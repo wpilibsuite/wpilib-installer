@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
           architecture: arm64
       - uses: actions/setup-dotnet@v4
         with:
@@ -60,7 +62,7 @@ jobs:
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
-          name: mac-${{ env.TARGET }}-public-inputs
+          name: mac-${{ env.TARGET }}-public-inputs-${{ github.run_attempt }}
           path: build/transfer/public.tar.gz
           retention-days: 1
           compression-level: 0
@@ -68,13 +70,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: test-client-${{ inputs.runner }}
+          overwrite: true
           path: build/online-fixture/manager-application.zip
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-${{ env.TARGET }}-build-evidence
+          name: mac-${{ env.TARGET }}-build-evidence-${{ github.run_attempt }}
           retention-days: 14
           path: |
             build/architecture.json
@@ -100,6 +103,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install -e .
       - run: brew install age
       - name: Create receiver identity (never uploaded)
@@ -114,7 +119,7 @@ jobs:
         run: |
           python tools/ci_fixture_transfer.py wait --target "$TARGET" --kind fixture --output build/transfer
           python tools/ci_fixture_transfer.py receive --archive build/transfer/fixture.tar.gz.age --identity build/receiver/identity.txt --output build/online-fixture --target "$TARGET"
-      - name: Native mirrors, manager updates, school TLS and online lifecycle
+      - name: Native manager updates and online lifecycle
         run: python tools/run_macos_acceptance.py --lane online --target "$TARGET" --fixture build/online-fixture --reports build/reports
       - name: Remove receiver identity
         if: always()
@@ -122,7 +127,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-${{ env.TARGET }}-online-evidence
+          name: mac-${{ env.TARGET }}-online-evidence-${{ github.run_attempt }}
           retention-days: 14
           path: |
             build/reports/*.json
@@ -135,10 +140,14 @@ jobs:
           if-no-files-found: warn
 
   offline:
-    name: Native offline and integration (${{ inputs.runner }})
+    name: Native ${{ matrix.lane }} (${{ inputs.runner }})
     needs: build
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [offline, network]
     env:
       TARGET: ${{ inputs.runner == 'macos-15-intel' && 'macos-x64' || 'macos-arm64' }}
     steps:
@@ -146,33 +155,41 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - uses: actions/setup-dotnet@v4
+        if: matrix.lane == 'offline'
         with:
           dotnet-version: '11.0.100'
       - run: python -m pip install -e .
       - uses: actions/download-artifact@v4
         with:
-          name: mac-${{ env.TARGET }}-public-inputs
+          name: mac-${{ env.TARGET }}-public-inputs-${{ github.run_attempt }}
           path: build/transfer
       - name: Restore public fixtures and create local TLS keys
         run: python tools/ci_fixture_transfer.py public-receive --archive build/transfer/public.tar.gz --output build/online-fixture --target "$TARGET"
       - name: Native core and build contracts
+        if: matrix.lane == 'offline'
         run: |
           python -m unittest -v tests.test_bootstrap_avalonia tests.test_school_tls_proxy tests.test_macos_signing
           python -m installer_tooling.client_isolation
           dotnet run --project client/tests/Tests.csproj -c Release
           WPILIB_CORE_TESTS=client/tests/bin/Release/net11.0/Tests.dll python -m unittest -v tests.test_manager_updates_client
-      - name: Native offline, UI and sidecar acceptance
-        run: python tools/run_macos_acceptance.py --lane offline --target "$TARGET" --fixture build/online-fixture --reports build/reports/offline
+      - name: Native public-fixture acceptance lane
+        run: python tools/run_macos_acceptance.py --lane ${{ matrix.lane }} --target "$TARGET" --fixture build/online-fixture --reports build/reports/${{ matrix.lane }}
       - name: Native crypto, worker ownership, recovery and accessibility
+        if: matrix.lane == 'offline'
         run: python tools/run_macos_acceptance.py --lane integration --target "$TARGET" --fixture build/online-fixture --reports build/reports/integration
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-${{ env.TARGET }}-offline-integration-evidence
+          name: mac-${{ env.TARGET }}-${{ matrix.lane }}-evidence-${{ github.run_attempt }}
           retention-days: 14
           path: |
             build/reports/offline/*.json
+            build/reports/network/*.json
+            build/online-fixture/mirrors/*.log
+            build/online-fixture/school-tls/*.log
             build/reports/integration/*.json
             build/online-fixture/offline/*.log
             build/online-fixture/offline/*.png
@@ -193,11 +210,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
           architecture: arm64
       - run: python -m pip install -e .
       - uses: actions/download-artifact@v4
         with:
           name: test-client-${{ inputs.runner }}
+          overwrite: true
           path: build/input
       - run: unzip -q build/input/manager-application.zip -d build/application
       - name: Trust and archival acceptance (Rosetta for Intel target)
@@ -205,7 +225,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: mac-${{ inputs.runner }}-trust-evidence
+          name: mac-${{ inputs.runner }}-trust-evidence-${{ github.run_attempt }}
           retention-days: 14
           path: |
             build/trust-report.json

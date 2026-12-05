@@ -22,7 +22,7 @@ class MacAcceptanceLanesTests(unittest.TestCase):
             commands = []
             with patch('tools.run_macos_acceptance.sys.platform', 'darwin'), patch('tools.run_macos_acceptance.host_target', return_value='macos-x64'), patch('tools.run_macos_acceptance.subprocess.run') as execute:
                 execute.side_effect = lambda args, **kw: commands.append(args)
-                for lane in ('offline', 'online', 'integration'):
+                for lane in ('offline', 'online', 'network', 'integration'):
                     run(lane, 'macos-x64', root, root / 'reports' / lane)
                 scripts = [arg for args in commands for arg in args if arg.startswith('tools/check_')]
                 self.assertCountEqual(scripts, [

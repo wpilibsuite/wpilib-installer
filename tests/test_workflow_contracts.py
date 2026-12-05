@@ -107,11 +107,19 @@ class WorkflowContracts(unittest.TestCase):
         self.assertEqual(jobs['build']['runs-on'], 'macos-15')
         self.assertNotIn('needs', jobs['online'])
         self.assertEqual(jobs['offline']['needs'], 'build')
+        self.assertEqual(jobs['offline']['strategy']['matrix']['lane'], ['offline', 'network'])
         self.assertEqual(jobs['trust']['needs'], 'build')
         self.assertEqual(jobs['trust']['runs-on'], 'macos-15')
         for job in jobs.values():
             for step in job['steps']:
+                if step.get('uses', '').startswith('actions/setup-python@'):
+                    self.assertEqual(step['with']['cache'], 'pip')
                 if step.get('uses', '').startswith('actions/upload-artifact@'):
+                    name = step['with']['name']
+                    if name.startswith('test-client-'):
+                        self.assertEqual(step['with']['overwrite'], 'true')
+                    else:
+                        self.assertIn('github.run_attempt', name)
                     paths = step['with']['path']
                     self.assertNotIn('**', paths)
                     self.assertNotIn('/identity.txt', paths)

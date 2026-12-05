@@ -53,8 +53,8 @@ class FixtureTransferTests(unittest.TestCase):
         data = pack(self.fixture, 'macos-x64', BINDING, public=True)
         output = self.root / 'public'
         unpack(data, output, 'macos-x64', BINDING)
-        self.assertFalse((output / 'demo').exists())
-        self.assertFalse((output / 'online-fixture.json').exists())
+        self.assertFalse((output / 'demo/key.pem').exists())
+        self.assertNotIn('keys', json.loads((output / 'online-fixture.json').read_text()))
         self.assertEqual((output / 'assets/bootstrap.json').read_bytes(), self.signed)
         (self.fixture / 'assets/unexpected.pem').write_text('-----BEGIN PRIVATE KEY-----')
         with self.assertRaisesRegex(ValueError, 'Private key'):

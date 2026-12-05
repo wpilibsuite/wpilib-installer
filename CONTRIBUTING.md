@@ -609,7 +609,7 @@ These use disposable development trust; macOS is ad-hoc signed, not notarized.
 Diagnostic runs upload evidence only. User profiles and private keys are never
 uploaded.
 
-The client, editor, SDK and tooling workflows cache hash-pinned public IFW archives and Python dependencies. Linux native client jobs also cache and share NuGet packages between the host and compiler container through `NUGET_PACKAGES`. Windows/macOS use native NuGet restore: hosted-runner measurements showed that restoring their large expanded package caches cost more than downloading packages. IFW cache hits are rehashed against `tools/ifw-lock.json` before extraction. BuildKit caches Linux compiler/runtime layers; `WPILIB_CLIENT_IMAGES_READY=1` is set only after the workflow builds and loads both exact Dockerfiles. Local builds keep building their images normally. Package payloads, editor sidecars, temporary signing keys, installations and acceptance caches are excluded from these caches.
+The client (including all parallel Mac jobs), editor, SDK and tooling workflows cache hash-pinned public IFW archives and Python dependencies. Linux native client jobs also cache and share NuGet packages between the host and compiler container through `NUGET_PACKAGES`. Windows/macOS use native NuGet restore: hosted-runner measurements showed that restoring their large expanded package caches cost more than downloading packages. IFW cache hits are rehashed against `tools/ifw-lock.json` before extraction. BuildKit caches Linux compiler/runtime layers; `WPILIB_CLIENT_IMAGES_READY=1` is set only after the workflow builds and loads both exact Dockerfiles. Local builds keep building their images normally. Package payloads, editor sidecars, temporary signing keys, installations and acceptance caches are excluded from these caches.
 
 The reusable native jobs change check names (`native-linux / native`,
 `native (...) / native`, `native-sdk-linux / native-sdk`, and
@@ -715,20 +715,20 @@ gh workflow run client.yml --ref BRANCH -f macos_crossbuild=true
 ```
 
 This suppresses every other client entry job regardless of other dispatch inputs.
-It runs eight jobs: for each Mac architecture, one ARM build job, one ARM trust job and two
+It runs ten jobs: for each Mac architecture, one ARM build job, one ARM trust job and three
 native acceptance lanes. Feature-branch pushes alone do not run the main matrices;
 opening a PR enables the usual PR workflows. This dispatch does not publish
 packages or use production signing secrets, and does not select SDK, editor,
 dashboard or Desktop VM acceptance.
 
 Each manager is built once on ARM with its matching signed fixtures. Independent
-lanes run offline/UI/sidecar/core/crypto/recovery/accessibility checks and
-online/cache/mirror/manager-update/school-TLS checks. Intel lifecycle and
+lanes run offline/UI/sidecar/core/crypto/recovery/accessibility checks,
+online/cache/manager-update checks, and mirror/school-TLS checks. Intel lifecycle and
 integration execute natively on `macos-15-intel`; ARM uses `macos-15`. Expensive
 trust-fixture generation stays on ARM, with the Intel trust/archival executable
 running under Rosetta. The same 39 trust checks remain enabled. Native crypto
 interoperability also runs on each target, using signatures prepared on ARM.
-Trust and offline checks start after the build, alongside the already waiting
+Trust and public-fixture checks start after the build, alongside the already waiting
 online receiver. Only the two builds and two online receivers start immediately,
 so the transfer does not require more than the standard five concurrent Mac slots.
 This preserves client coverage, but does not establish production Developer ID,
@@ -750,7 +750,7 @@ entrypoints and compatible private Mach-O dependencies. Qt is universal.
 Each online receiving job creates a fresh `age` identity and uploads only its public
 recipient. ARM seals the matching fixture archive for that recipient using
 [age](https://github.com/FiloSottile/age); only authenticated ciphertext is uploaded.
-Offline jobs receive an allowlisted public archive and generate fresh transport
+Offline and network jobs receive an allowlisted public archive and generate fresh transport
 TLS keys locally. The encrypted online-state handoff includes disposable signing keys needed
 for live renewal and expiry tests. Plaintext fixtures, signing keys and receiver
 identities are never uploaded. The identity stays on its receiving runner and is
@@ -762,8 +762,9 @@ harness paths are relocated; signed metadata and binaries remain unchanged.
 The build and online jobs exchange current-run artifacts while running, with
 bounded waits. Offline and trust jobs use normal build dependencies. **Use “Re-run all jobs” for this
 pipeline:** a fresh attempt needs new receiver identities and a new encrypted
-handoff. Retrying only failed consumers cannot recover identities from destroyed
-runners. A canceled or failed producer causes bounded consumer failure.
+handoff. Public inputs and evidence are attempt-scoped, and the downloadable
+manager is replaced by the new attempt. Retrying only failed consumers cannot
+recover identities from destroyed runners. A canceled or failed producer causes bounded consumer failure.
 
 `test-client-RUNNER` remains the downloadable manager artifact. Per-lane evidence
 contains architecture, lifecycle and timing reports with no private keys. Artifact

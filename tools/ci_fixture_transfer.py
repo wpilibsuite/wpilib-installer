@@ -80,6 +80,8 @@ def receiver(directory):
 PUBLIC_MEMBERS = (
     'baseline', 'candidate', 'assets', 'download', 'crypto-probe',
     'crypto/fixture.json', 'crypto/origin', 'sidecars/baseline',
+    'demo/store', 'demo/long-history/origin', 'online-fixture.json',
+    'online-source.json', 'online-registry.json',
     'sidecars/candidate', 'sidecars/store', 'sidecars/config.json',
 )
 
@@ -96,6 +98,14 @@ def pack(fixture, target, binding, *, public=False):
         for name in PUBLIC_MEMBERS if public else MEMBERS:
             path = fixture / name
             if path.exists():
+                if public and name == 'online-fixture.json':
+                    config = json.loads(path.read_text())
+                    config.pop('keys', None)
+                    data = json.dumps(config).encode()
+                    info = tarfile.TarInfo(name)
+                    info.size = len(data)
+                    archive.addfile(info, io.BytesIO(data))
+                    continue
                 if public:
                     for item in path.rglob('*') if path.is_dir() else [path]:
                         if item.is_file() and item.suffix in ('.json', '.pem', '.key'):
@@ -198,11 +208,14 @@ def main():
     elif args.command == 'public-receive':
         unpack(args.archive.read_bytes(), args.output, args.target, context())
         from network_fixture import prepare_tls
-        config_path = args.output / 'sidecars/config.json'
-        config = json.loads(config_path.read_text())
-        if config.get('tls'):
-            config['tls'] = prepare_tls(args.output / 'tls')
-            config_path.write_text(json.dumps(config) + '\n')
+        configs = [args.output / name for name in ('online-fixture.json', 'sidecars/config.json')]
+        tls = None
+        for config_path in configs:
+            config = json.loads(config_path.read_text())
+            if config.get('tls'):
+                tls = tls or prepare_tls(args.output / 'tls')
+                config['tls'] = tls
+                config_path.write_text(json.dumps(config) + '\n')
     elif args.command == 'seal':
         seal(args.fixture, args.output, args.target, args.recipient)
     else:

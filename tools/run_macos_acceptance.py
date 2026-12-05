@@ -44,10 +44,11 @@ def run(lane, target, fixture, reports):
                        '--report', reports / (name + '-report.json'), *extra])
 
     if lane == 'online':
-        check('mirrors', 'check_client_mirrors.py', '--fixture', fixture)
         check('manager-update', 'check_manager_update.py', '--fixture', fixture)
-        check('school-tls', 'check_client_school_tls.py', '--fixture', fixture)
         check('online', 'check_client_online.py', '--fixture', fixture, work='native')
+    elif lane == 'network':
+        check('mirrors', 'check_client_mirrors.py', '--fixture', fixture)
+        check('school-tls', 'check_client_school_tls.py', '--fixture', fixture)
     elif lane == 'offline':
         check('offline', 'check_client_offline.py', '--baseline', baseline, '--candidate', candidate)
         check('contrast', 'check_client_palettes.py', '--bundle', baseline)
@@ -69,7 +70,7 @@ def run(lane, target, fixture, reports):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--lane', choices=['offline', 'online', 'integration'], required=True)
+    parser.add_argument('--lane', choices=['offline', 'online', 'network', 'integration'], required=True)
     parser.add_argument('--target', required=True)
     parser.add_argument('--fixture', type=Path, required=True)
     parser.add_argument('--reports', type=Path, required=True)
