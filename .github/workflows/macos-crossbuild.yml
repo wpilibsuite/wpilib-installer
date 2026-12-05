@@ -1,89 +1,15 @@
-name: ARM-hosted macOS experiment
+name: Focused parallel macOS acceptance
 on:
   workflow_call:
 permissions:
   contents: read
   actions: read
 jobs:
-  experiment:
-    name: ${{ matrix.target }} on ARM
-    runs-on: macos-15
-    timeout-minutes: 60
+  macos:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - target: macos-arm64
-            rid: osx-arm64
-          - target: macos-x64
-            rid: osx-x64
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          architecture: arm64
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '11.0.100'
-      - uses: ./.github/actions/cache-build-tools
-      - run: python -m pip install -e '.[ci]'
-      - name: Check experiment contracts
-        run: python -m unittest -v tests.test_macos_crossbuild tests.test_acceptance_profile tests.test_workflow_contracts
-      - run: brew install sevenzip
-      - run: python tools/bootstrap_ifw.py
-      - name: Build target crypto probe using ARM SDK
-        run: dotnet publish client/crypto-tests/CryptoTests.csproj -c Release -r ${{ matrix.rid }} -o build/crypto-probe -p:UseLdClassicXCodeLinker=false
-      - name: Profile signed fixture preparation on ARM
-        run: python tools/profile_acceptance.py --report build/timings/fixtures.json tools/prepare_client_online.py --target ${{ matrix.target }} --ifw .tools/ifw --work build/experiment --https
-      - name: Profile target manager build on ARM
-        run: python tools/profile_acceptance.py --report build/timings/build.json tools/build_client.py --target ${{ matrix.target }} --source build/experiment/online-source.json --ifw .tools/ifw --assets build/experiment/assets --output build/experiment/download --macos-adhoc-signing
-      - name: Verify ARM host and target binary architectures
-        run: python tools/check_macos_crossbuild.py --target ${{ matrix.target }} --work build/experiment --probe build/crypto-probe/CryptoTests --report build/architecture.json
-      - name: Profile real post-quantum interoperability
-        run: python tools/profile_acceptance.py --report build/timings/crypto.json tools/check_post_quantum.py --app build/crypto-probe/CryptoTests --work build/crypto-interoperability
-      - name: Profile offline install, upgrade and retained maintenance
-        run: python tools/profile_acceptance.py --report build/timings/offline.json tools/check_client_offline.py --app 'build/experiment/download/WPILib Manager.app/Contents/MacOS/wpilib-manager' --baseline build/experiment/baseline/*.zip --candidate build/experiment/candidate/*.zip --work build/experiment/offline --report build/offline-report.json
-      - name: Profile authenticated refresh, caches and online upgrades
-        run: python tools/profile_acceptance.py --report build/timings/online.json tools/check_client_online.py --app 'build/experiment/download/WPILib Manager.app/Contents/MacOS/wpilib-manager' --fixture build/experiment --work build/experiment/online --report build/online-report.json
-      - name: Profile trust and archival regression suite
-        run: python tools/profile_acceptance.py --report build/timings/trust.json tools/check_client_trust.py --app 'build/experiment/download/WPILib Manager.app/Contents/MacOS/wpilib-manager' --work build/experiment/trust --report build/trust-report.json
-      - name: Summarize measured phases
-        if: always()
-        env:
-          TARGET: ${{ matrix.target }}
-        run: |
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('### ' + os.environ['TARGET'] + ' on ARM\n\n')
-              summary.write('Experiment only; does not replace native Intel or full release acceptance.\n\n')
-              summary.write('| Phase | Status | Wall seconds | SLH signing seconds | Child process seconds |\n|---|---|---:|---:|---:|\n')
-              for path in sorted(Path('build/timings').glob('*.json')):
-                  r = json.loads(path.read_text())
-                  c = r['counters']
-                  summary.write(f"| {path.stem} | {r['status']} | {r['wall_seconds']:.1f} | {c.get('slh_signing', {}).get('seconds', 0):.1f} | {c.get('subprocess_wall', {}).get('seconds', 0):.1f} |\n")
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: macos-experiment-${{ matrix.target }}-evidence
-          retention-days: 14
-          # Explicit allowlist: fixture directories contain disposable private keys.
-          path: |
-            build/architecture.json
-            build/timings/*.json
-            build/*-report.json
-            build/experiment/assets/dependency-audit.json
-            build/experiment/assets/macos-signing.json
-            build/experiment/trust/invocations.json
-            build/experiment/offline/*.log
-            build/experiment/online/*.log
-          if-no-files-found: warn
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-experiment-${{ matrix.target }}-manager
-          retention-days: 14
-          path: build/experiment/manager-application.zip
-          if-no-files-found: error
+        runner: [macos-15, macos-15-intel]
+    uses: ./.github/workflows/client-macos.yml
+    with:
+      runner: ${{ matrix.runner }}

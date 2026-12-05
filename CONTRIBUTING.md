@@ -538,7 +538,7 @@ offline release, including for documentation-only merges, as requested.
 | Entry point or reusable job | Role |
 | --- | --- |
 | `client-ui.yml` | Managed compilation, formatting, contracts and minimum-size screenshots. |
-| `client.yml` / `client-native.yml` | Native fixture acceptance and Desktop/accessibility gates. Manual `suite=offline`, `online`, or `extended` selects the additional real-dashboard and destination checks. |
+| `client.yml` / `client-native.yml` / `client-macos.yml` | Native fixture acceptance and Desktop/accessibility gates. Manual `suite=offline`, `online`, or `extended` selects the additional real-dashboard and destination checks. |
 | `launcher-output.yml`, `recovery-copy.yml` | Focused native launcher and recovery checks without SDK package rebuilds. Also selectable through `client.yml`. |
 | `package-validation.yml` | One entry point for SDK, editor and dashboard validation. Path selection preserves the previous ownership filters; `suite` and `platform` allow focused manual runs. |
 | `sdk-native.yml`, `editor-packages.yml`, `dashboard-releases.yml` | Reusable implementations of package-specific build/upgrade/lifecycle checks. They have no independent automatic triggers. SDK historical import checks remain intentional regression coverage. |
@@ -705,39 +705,71 @@ shared files are reconciled but before completion is recorded. The SDK Maven pro
 also compiles a vendor library/plugin against the installed SDK and tests the plugin
 marker and shared transitive dependency from a fresh offline Gradle home.
 
-## ARM-hosted macOS experiment
+## Parallel macOS client acceptance
 
-To compare native ARM with an Intel manager built and exercised on Apple Silicon,
-use the opt-in client dispatch on a feature branch:
+Normal client acceptance routes Mac targets through `client-macos.yml`. To run
+only that pipeline on a feature branch:
 
 ```sh
 gh workflow run client.yml --ref BRANCH -f macos_crossbuild=true
 ```
 
-This selects only two `macos-15` jobs and suppresses every other client job,
-regardless of the other dispatch inputs. A feature-branch push alone does not run
-the main matrices; opening a PR still enables the usual PR workflows. This
-experiment does not publish packages or use production signing secrets. It builds
-separate ARM and Intel managers with ad-hoc macOS signing and disposable real
-SLH-DSA/ML-DSA trust, then runs crypto interoperability, offline installation and
-retained maintenance, online/cache upgrades, and the trust/archival suite. It
-omits SDK, editor, dashboard and Desktop VM acceptance.
+This suppresses every other client entry job regardless of other dispatch inputs.
+It runs eight jobs: for each Mac architecture, one ARM build job, one ARM trust job and two
+native acceptance lanes. Feature-branch pushes alone do not run the main matrices;
+opening a PR enables the usual PR workflows. This dispatch does not publish
+packages or use production signing secrets, and does not select SDK, editor,
+dashboard or Desktop VM acceptance.
+
+Each manager is built once on ARM with its matching signed fixtures. Independent
+lanes run offline/UI/sidecar/core/crypto/recovery/accessibility checks and
+online/cache/mirror/manager-update/school-TLS checks. Intel lifecycle and
+integration execute natively on `macos-15-intel`; ARM uses `macos-15`. Expensive
+trust-fixture generation stays on ARM, with the Intel trust/archival executable
+running under Rosetta. The same 39 trust checks remain enabled. Native crypto
+interoperability also runs on each target, using signatures prepared on ARM.
+Trust and offline checks start after the build, alongside the already waiting
+online receiver. Only the two builds and two online receivers start immediately,
+so the transfer does not require more than the standard five concurrent Mac slots.
+This preserves client coverage, but does not establish production Developer ID,
+notarization, full SDK or hardware acceptance.
+
+The measured experiment found Intel cross-compilation substantially faster on ARM,
+while Rosetta was slower for lifecycle tests. The workflow therefore optimizes
+elapsed completion time through independent jobs, at the cost of more concurrent
+runner slots. Intel online acceptance is expected to determine the critical path;
+runner queue time and artifact transfers still affect the measured total.
 
 `build_client.py --target macos-x64` selects the Intel NativeAOT application and
-launcher while Python and the .NET SDK remain native ARM. The signed bootstrap
-must match that explicit target. Without `--target`, builds remain native to the
-host; cross-compilation is supported only between the two macOS architectures.
-The fixture preparation tools accept the same explicit target. An architecture
-audit requires thin target-specific manager entrypoints and checks every private
-Mach-O dependency. Running the thin Intel binaries on ARM exercises Rosetta;
-the universal Qt worker may execute natively. This evidence does not replace
-native Intel, Developer ID/notarization or full-release acceptance.
+launcher while Python and the .NET SDK remain native ARM. Its signed bootstrap
+must match that explicit target. The default remains the host architecture;
+cross-compilation is supported only between the two Mac architectures. The
+fixture tools accept the same target. Architecture auditing requires thin manager
+entrypoints and compatible private Mach-O dependencies. Qt is universal.
 
-Each job uploads its manager ZIP and an evidence artifact with architecture,
-lifecycle and timing reports. `tools/profile_acceptance.py --report FILE SCRIPT
-[ARGS...]` records phase wall time and aggregate root key generation, SLH signing,
-SLH verification and subprocess timing without saving arguments or key material.
-Operation counters cover the instrumented Python process only; child Python
-work appears in subprocess wall time. These counters are not a decomposition of
-all CPU time. Fixture directories and private keys are never uploaded. Existing
-native release gates remain unchanged while the experiment is evaluated.
+Each online receiving job creates a fresh `age` identity and uploads only its public
+recipient. ARM seals the matching fixture archive for that recipient using
+[age](https://github.com/FiloSottile/age); only authenticated ciphertext is uploaded.
+Offline jobs receive an allowlisted public archive and generate fresh transport
+TLS keys locally. The encrypted online-state handoff includes disposable signing keys needed
+for live renewal and expiry tests. Plaintext fixtures, signing keys and receiver
+identities are never uploaded. The identity stays on its receiving runner and is
+removed after acceptance; ciphertext/public-recipient artifacts expire after one
+day. No persistent CI secrets or production trust are involved. Decryption checks
+the repository, run, attempt, source SHA and target before extraction. Only unsigned
+harness paths are relocated; signed metadata and binaries remain unchanged.
+
+The build and online jobs exchange current-run artifacts while running, with
+bounded waits. Offline and trust jobs use normal build dependencies. **Use “Re-run all jobs” for this
+pipeline:** a fresh attempt needs new receiver identities and a new encrypted
+handoff. Retrying only failed consumers cannot recover identities from destroyed
+runners. A canceled or failed producer causes bounded consumer failure.
+
+`test-client-RUNNER` remains the downloadable manager artifact. Per-lane evidence
+contains architecture, lifecycle and timing reports with no private keys. Artifact
+presence alone does not imply acceptance: require the complete workflow to pass.
+`tools/profile_acceptance.py --report FILE SCRIPT [ARGS...]` measures phase wall
+time and root-key/signing/verification/subprocess costs. Counters cover only the
+instrumented Python process; child Python work appears in subprocess wall time.
+They are not a decomposition of all CPU time. `age` is a CI dependency installed
+with Homebrew; it is never shipped in the manager.

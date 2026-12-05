@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       macos_crossbuild:
-        description: Run only the ARM-hosted macOS cross-build and Rosetta experiment
+        description: Run only parallel macOS acceptance with ARM-hosted builds
         type: boolean
         default: false
       suite:
@@ -54,6 +54,8 @@ on:
       - '.github/actions/build-client-images/**'
       - '.github/workflows/client.yml'
       - '.github/workflows/client-native.yml'
+      - '.github/workflows/client-macos.yml'
+      - '.github/workflows/macos-crossbuild.yml'
       - '.github/workflows/desktop-acceptance.yml'
   pull_request:
     paths:
@@ -72,6 +74,8 @@ on:
       - '.github/actions/build-client-images/**'
       - '.github/workflows/client.yml'
       - '.github/workflows/client-native.yml'
+      - '.github/workflows/client-macos.yml'
+      - '.github/workflows/macos-crossbuild.yml'
       - '.github/workflows/desktop-acceptance.yml'
 # Manual acceptance runs are independent; only superseded automatic checks cancel.
 concurrency:

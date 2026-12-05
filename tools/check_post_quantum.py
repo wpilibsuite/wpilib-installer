@@ -171,8 +171,11 @@ def main():
     runner = parser.add_mutually_exclusive_group(required=True)
     runner.add_argument('--app', type=Path)
     runner.add_argument('--managed', type=Path)
+    runner.add_argument('--prepare-only', action='store_true')
     args = parser.parse_args()
     fixture = prepare(args.work)
+    if args.prepare_only:
+        return
     command = (
         [str(args.app.resolve())]
         if args.app

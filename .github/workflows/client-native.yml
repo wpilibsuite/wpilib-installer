@@ -9,7 +9,14 @@ permissions:
   contents: read
   actions: read
 jobs:
+  macos:
+    if: startsWith(inputs.runner, 'macos-')
+    uses: ./.github/workflows/client-macos.yml
+    with:
+      runner: ${{ inputs.runner }}
+
   native:
+    if: ${{ !startsWith(inputs.runner, 'macos-') }}
     runs-on: ${{ inputs.runner }}
     # Intel macOS needs more time for the full post-quantum trust/lifecycle suite.
     timeout-minutes: ${{ inputs.runner == 'macos-15-intel' && 120 || 90 }}

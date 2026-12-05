@@ -99,13 +99,25 @@ class WorkflowContracts(unittest.TestCase):
                     self.assertTrue(job['if'].startswith('${{ !inputs.macos_crossbuild && ('))
         experiment = self.workflows['macos-crossbuild.yml']
         self.assertEqual(set(experiment['on']), {'workflow_call'})
-        self.assertEqual(set(experiment['jobs']), {'experiment'})
-        job = experiment['jobs']['experiment']
-        self.assertEqual(job['runs-on'], 'macos-15')
-        self.assertEqual({r['target'] for r in job['strategy']['matrix']['include']}, {'macos-arm64', 'macos-x64'})
-        self.assertNotIn('secrets', str(experiment))
-        for step in job['steps']:
-            if step.get('uses', '').startswith('actions/upload-artifact@'):
-                paths = step['with']['path']
-                self.assertNotIn('**', paths)
-                self.assertNotIn('/keys', paths)
+        self.assertEqual(set(experiment['jobs']), {'macos'})
+        macos = self.workflows['client-macos.yml']
+        self.assertEqual(set(macos['on']), {'workflow_call'})
+        jobs = macos['jobs']
+        self.assertEqual(set(jobs), {'build', 'online', 'offline', 'trust'})
+        self.assertEqual(jobs['build']['runs-on'], 'macos-15')
+        self.assertNotIn('needs', jobs['online'])
+        self.assertEqual(jobs['offline']['needs'], 'build')
+        self.assertEqual(jobs['trust']['needs'], 'build')
+        self.assertEqual(jobs['trust']['runs-on'], 'macos-15')
+        for job in jobs.values():
+            for step in job['steps']:
+                if step.get('uses', '').startswith('actions/upload-artifact@'):
+                    paths = step['with']['path']
+                    self.assertNotIn('**', paths)
+                    self.assertNotIn('/identity.txt', paths)
+                    self.assertNotIn('/keys', paths)
+                    if 'fixture-' in step['with']['name']:
+                        self.assertEqual(paths, 'build/transfer/fixture.tar.gz.age')
+        native = self.workflows['client-native.yml']['jobs']
+        self.assertIn("!startsWith(inputs.runner, 'macos-')", native['native']['if'])
+        self.assertEqual(native['macos']['uses'], './.github/workflows/client-macos.yml')
