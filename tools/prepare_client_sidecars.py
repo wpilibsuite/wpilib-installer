@@ -9,6 +9,7 @@ import threading
 import zipfile
 
 from network_fixture import wrap_server
+from sidecar_rejections import prepare_rejections
 from installer_tooling.bundle import assemble
 from installer_tooling.common import atomic_json, digest, keygen
 from installer_tooling.payload import inventory
@@ -98,4 +99,5 @@ def prepare_sidecars(fixture, ifw):
         server.shutdown()
         thread.join()
         server.server_close()
+    prepare_rejections(work, work / 'rejections')
     return work

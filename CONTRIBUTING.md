@@ -774,3 +774,8 @@ time and root-key/signing/verification/subprocess costs. Counters cover only the
 instrumented Python process; child Python work appears in subprocess wall time.
 They are not a decomposition of all CPU time. `age` is a CI dependency installed
 with Homebrew; it is never shipped in the manager.
+
+Sidecar rejection bundles are signed during fixture preparation on ARM and
+transferred as public ZIPs. Native checks still verify each expected rejection;
+they do not need the producer’s private keys. Older local sidecar fixtures can
+prepare these bundles on demand using their existing disposable keys.

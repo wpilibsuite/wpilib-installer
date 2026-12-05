@@ -9,6 +9,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 from tools.ci_fixture_transfer import pack, unpack, receiver, seal, receive, wait_artifact
@@ -59,6 +60,47 @@ class FixtureTransferTests(unittest.TestCase):
         (self.fixture / 'assets/unexpected.pem').write_text('-----BEGIN PRIVATE KEY-----')
         with self.assertRaisesRegex(ValueError, 'Private key'):
             pack(self.fixture, 'macos-x64', BINDING, public=True)
+
+    def test_public_sidecar_rejections_retain_signatures_without_keys(self):
+        from installer_tooling.common import canonical, digest, keygen, sign, verify
+        from tools.sidecar_rejections import prepare_rejections
+
+        sidecars = self.fixture / 'sidecars'
+        bundle_key = self.fixture / 'demo/keys/bundle.pem'
+        editor_key = sidecars / 'keys/editor.pem'
+        bundle_public, editor_public = keygen(bundle_key), keygen(editor_key)
+        upstream = sidecars / 'store/macos-x64/upstream/editor-1.zip'
+        upstream.parent.mkdir(parents=True)
+        upstream.write_bytes(b'upstream archive')
+        release = {'external_files': {'upstream.zip': {'url': 'https://allowed.example/editor.zip'}}}
+        release_bytes = canonical(sign(release, editor_key))
+        manifest = {'external_downloads': [{'sha256': digest(upstream)}],
+                    'repositories': {'editor': {'sha256': 'original'}}}
+        baseline = sidecars / 'baseline/input.zip'
+        baseline.parent.mkdir()
+        with zipfile.ZipFile(baseline, 'w') as archive:
+            archive.writestr('bundle/bundle-manifest.json', canonical(sign(manifest, bundle_key)))
+            archive.writestr('bundle/repos/editor/release.json', release_bytes)
+        (sidecars / 'config.json').write_text('{"target":"macos-x64"}')
+        prepare_rejections(sidecars, sidecars / 'rejections')
+        output = self.root / 'public'
+        unpack(pack(self.fixture, 'macos-x64', BINDING, public=True), output, 'macos-x64', BINDING)
+        self.assertFalse((output / 'sidecars/keys').exists())
+        self.assertFalse((output / 'demo/keys').exists())
+        for mutation in ('download-list', 'unapproved-origin', 'embedded-archive'):
+            with zipfile.ZipFile(output / 'sidecars/rejections' / ('bad-' + mutation + '.zip')) as archive:
+                value = verify(json.loads(archive.read('bundle/bundle-manifest.json')), bundle_public)
+                published = archive.read('bundle/repos/editor/release.json')
+                metadata = verify(json.loads(published), editor_public)
+                if mutation == 'download-list':
+                    self.assertEqual(value['external_downloads'][0]['sha256'], '0' * 64)
+                elif mutation == 'unapproved-origin':
+                    self.assertEqual(metadata['external_files']['upstream.zip']['url'],
+                                     'https://unapproved.invalid/editor.zip')
+                    import hashlib
+                    self.assertEqual(value['repositories']['editor']['sha256'], hashlib.sha256(published).hexdigest())
+                else:
+                    self.assertEqual(archive.read('bundle/repos/editor/upstream.zip'), b'upstream archive')
 
     def test_mismatch_rejected_before_writing(self):
         data = pack(self.fixture, 'macos-x64', BINDING)

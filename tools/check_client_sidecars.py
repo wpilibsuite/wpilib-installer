@@ -4,8 +4,6 @@ from contextlib import nullcontext
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
-import hashlib
-import zipfile
 import os
 from pathlib import Path
 import shutil
@@ -18,7 +16,7 @@ from check_client_offline import app_path, unpack_manifest
 from installer_tooling.client_isolation import (
     MACOS_CLIENT_ISOLATION, MACOS_CLIENT_OFFLINE_POLICY, verify_macos_client_isolation,
 )
-from installer_tooling.common import atomic_json, canonical, digest, sign
+from installer_tooling.common import atomic_json, digest
 from installer_tooling.offline_acceptance import windows_firewall
 from installer_tooling.windows_ci_firewall import windows_ci_firewall
 from installer_tooling.payload import verify_installed
@@ -85,30 +83,15 @@ def check(a):
     blocked = cli('missing-sidecar-rejected', 'install', '--bundle', baseline, '--package', editor, '--accept-licenses', ok=False)
     assert 'Missing offline archive' in blocked['message'] and not root.exists()
     if a.phase == 'offline':
-        with zipfile.ZipFile(baseline) as archive:
-            original = {name: archive.read(name) for name in archive.namelist()}
-        manifest_name = next(name for name in original if name.endswith('/bundle-manifest.json'))
-        release_name = next(name for name in original if name.endswith('/repos/editor/release.json'))
+        rejections = fixture / 'rejections'
+        if not rejections.exists():
+            # Support older local fixtures prepared before rejection bundles
+            # moved to the producer. CI always supplies these public ZIPs.
+            from sidecar_rejections import prepare_rejections
+            rejections = work / 'rejections'
+            prepare_rejections(fixture, rejections)
         for mutation in ('download-list', 'unapproved-origin', 'embedded-archive'):
-            contents = dict(original)
-            manifest = json.loads(contents[manifest_name])['signed']
-            release = json.loads(contents[release_name])['signed']
-            external = next(iter(release['external_files']))
-            if mutation == 'download-list':
-                manifest['external_downloads'][0]['sha256'] = '0' * 64
-            elif mutation == 'unapproved-origin':
-                release['external_files'][external]['url'] = 'https://unapproved.invalid/editor.zip'
-                envelope = sign(release, fixture / 'keys/editor.pem')
-                contents[release_name] = canonical(envelope)
-                manifest['repositories']['editor']['sha256'] = hashlib.sha256(canonical(envelope)).hexdigest()
-                manifest['external_downloads'][0]['url'] = release['external_files'][external]['url']
-            else:
-                contents[release_name.rsplit('/', 1)[0] + '/' + external] = (upstream / 'editor-1.zip').read_bytes()
-            contents[manifest_name] = canonical(sign(manifest, fixture.parent / 'demo/keys/bundle.pem'))
-            bad_bundle = work / ('bad-' + mutation + '.zip')
-            with zipfile.ZipFile(bad_bundle, 'w') as archive:
-                for name, content in contents.items():
-                    archive.writestr(name, content)
+            bad_bundle = rejections / ('bad-' + mutation + '.zip')
             rejected = cli(mutation + '-rejected', 'verify', '--bundle', bad_bundle, ok=False)
             expected = {'download-list': 'external downloads differ', 'unapproved-origin': 'not authorized',
                         'embedded-archive': 'must not be embedded'}[mutation]

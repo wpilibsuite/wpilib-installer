@@ -82,7 +82,7 @@ PUBLIC_MEMBERS = (
     'crypto/fixture.json', 'crypto/origin', 'sidecars/baseline',
     'demo/store', 'demo/long-history/origin', 'online-fixture.json',
     'online-source.json', 'online-registry.json',
-    'sidecars/candidate', 'sidecars/store', 'sidecars/config.json',
+    'sidecars/rejections', 'sidecars/candidate', 'sidecars/store', 'sidecars/config.json',
 )
 
 
