@@ -246,8 +246,12 @@ and download-quarantine checks. Final artifact hashes and replicated bytes must 
 captured after signing, notarization/stapling and final packaging. The supplied
 secret convention is settled. The reusable
 [`manager-release.yml`](../.github/workflows/manager-release.yml) implements that
-handoff under `client-release`, using the reviewed production bootstrap and explicit
-numeric bundle version. The coordinated tag workflow tests its final signed ZIP
+handoff using the reviewed production bootstrap and explicit numeric bundle
+version. For Mac targets it calls `manager-macos.yml`: the ARM build job holds the
+`client-release` credentials and cross-builds, signs, notarizes and staples each
+target. Only the signed ZIP and public build evidence transfer to the native target
+runner, which checks the archive digest, architecture, signature and Gatekeeper
+acceptance before running the full offline suite. The coordinated tag workflow tests its final signed ZIP
 against the authenticated production bundle before calling `client-publish.yml`.
 The shared credential-import action uses the existing `APPLE_*` secret names.
 See [initial provisioning](production-setup.md) for independent feed signing keys.

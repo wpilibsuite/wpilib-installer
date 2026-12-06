@@ -86,20 +86,13 @@ class WorkflowContracts(unittest.TestCase):
         ):
             self.assertNotIn(deleted, self.workflows)
 
-    def test_mac_experiment_cannot_start_other_client_jobs(self):
+    def test_normal_client_uses_parallel_mac_pipeline_without_experiment_jobs(self):
         workflow = self.workflows['client.yml']
         self.assertEqual(workflow['on']['push']['branches'], ['main'])
-        jobs = workflow['jobs']
-        for name, job in jobs.items():
-            with self.subTest(job=name):
-                if name == 'macos-crossbuild':
-                    self.assertIn("github.event_name == 'workflow_dispatch'", job['if'])
-                    self.assertIn('&& inputs.macos_crossbuild', job['if'])
-                else:
-                    self.assertTrue(job['if'].startswith('${{ !inputs.macos_crossbuild && ('))
-        experiment = self.workflows['macos-crossbuild.yml']
-        self.assertEqual(set(experiment['on']), {'workflow_call'})
-        self.assertEqual(set(experiment['jobs']), {'macos'})
+        self.assertNotIn('macos_crossbuild', workflow['on']['workflow_dispatch']['inputs'])
+        self.assertNotIn('macos-crossbuild', workflow['jobs'])
+        self.assertNotIn('macos-crossbuild.yml', self.workflows)
+        self.assertEqual(workflow['jobs']['native']['uses'], './.github/workflows/client-native.yml')
         macos = self.workflows['client-macos.yml']
         self.assertEqual(set(macos['on']), {'workflow_call'})
         jobs = macos['jobs']
@@ -129,3 +122,51 @@ class WorkflowContracts(unittest.TestCase):
         native = self.workflows['client-native.yml']['jobs']
         self.assertIn("!startsWith(inputs.runner, 'macos-')", native['native']['if'])
         self.assertEqual(native['macos']['uses'], './.github/workflows/client-macos.yml')
+
+    def test_main_and_tag_release_paths_build_mac_on_arm_then_accept_natively(self):
+        coordinated = self.workflows['coordinated-release.yml']['jobs']
+        self.assertEqual(coordinated['build']['uses'], './.github/workflows/first-release-native.yml')
+        self.assertEqual(coordinated['manager']['uses'], './.github/workflows/manager-release.yml')
+        for entry, implementation, original in (
+            ('first-release-native.yml', 'first-release-macos.yml', 'full-catalog'),
+            ('manager-release.yml', 'manager-macos.yml', 'manager'),
+        ):
+            routes = self.workflows[entry]['jobs']
+            self.assertEqual(routes['macos']['uses'], './.github/workflows/' + implementation)
+            self.assertIn("startsWith(inputs.runner, 'macos-')", routes['macos']['if'])
+            self.assertIn("!startsWith(inputs.runner, 'macos-')", routes[original]['if'])
+            workflow = self.workflows[implementation]
+            self.assertEqual(set(workflow['on']), {'workflow_call'})
+            build, accept = workflow['jobs']['build'], workflow['jobs']['accept']
+            self.assertEqual(build['runs-on'], 'macos-15')
+            self.assertEqual(accept['runs-on'], '${{ inputs.runner }}')
+            self.assertEqual(accept['needs'], 'build')
+            command = next(s['run'] for s in build['steps'] if 'tools/build_client.py' in s.get('run', ''))
+            self.assertIn('--target "$TARGET"', command)
+            steps = accept['steps']
+            acceptance = next(i for i, s in enumerate(steps) if 'tools/check_first_release.py' in s.get('run', ''))
+            outputs = [i for i, s in enumerate(steps) if s.get('uses') == 'actions/upload-artifact@v4' and
+                       not s.get('if', '').startswith('always()')]
+            self.assertTrue(outputs)
+            self.assertTrue(all(i > acceptance for i in outputs))
+            for s in build['steps']:
+                if s.get('uses') == 'actions/upload-artifact@v4':
+                    self.assertEqual(s['with']['overwrite'], 'true')
+                    self.assertNotIn('github.run_attempt', s['with']['name'])
+                    paths = s['with']['path']
+                    self.assertNotIn('/keys', paths)
+                    self.assertNotIn('/production-fixture', paths)
+                    self.assertNotIn('/first-release-input/**', paths)
+                    self.assertNotIn('/first-release-input/*.zip', paths)
+            self.assertTrue(any('ci_release_media.py manager' in s.get('run', '') for s in steps))
+        production = self.workflows['manager-macos.yml']['jobs']
+        self.assertIn('refs/tags/v', production['build']['if'])
+        self.assertEqual(production['build']['environment'], 'client-release')
+        self.assertTrue(any(s.get('uses') == './.github/actions/macos-signing' for s in production['build']['steps']))
+        self.assertFalse(any('secrets.' in str(s) for s in production['accept']['steps']))
+        self.assertTrue(any('spctl --assess' in s.get('run', '') for s in production['accept']['steps']))
+        development = self.workflows['first-release-macos.yml']['jobs']
+        self.assertTrue(any('ci_release_media.py editor' in s.get('run', '') for s in development['accept']['steps']))
+        # Candidate publisher artifacts cannot reach publication before all native gates.
+        self.assertIn('build', coordinated['registry']['needs'])
+        self.assertIn('manager', coordinated['publish-manager']['needs'])

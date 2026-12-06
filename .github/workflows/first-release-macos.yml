@@ -1,0 +1,311 @@
+name: ARM-built full catalog with native Mac acceptance
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        required: true
+      target:
+        type: string
+        required: true
+      release_manifest:
+        type: string
+        default: ''
+      network_diagnostic:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    name: Build ${{ inputs.target }} on ARM
+    runs-on: macos-15
+    timeout-minutes: 150
+    env:
+      TARGET: ${{ inputs.target }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Mac target and acceptance scope
+        env:
+          ACCEPTANCE_RUNNER: ${{ inputs.runner }}
+          NETWORK_DIAGNOSTIC: ${{ inputs.network_diagnostic }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          expected = {'macos-15': 'macos-arm64', 'macos-15-intel': 'macos-x64'}
+          assert expected[os.environ['ACCEPTANCE_RUNNER']] == os.environ['TARGET']
+          assert os.environ['NETWORK_DIAGNOSTIC'] != 'true'
+          PYTHON
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/cache-build-tools
+      - run: python -m pip install .
+      - run: brew install sevenzip
+      - run: python tools/bootstrap_ifw.py
+      - name: Check locked extensions and complete publisher composition
+        run: python -m unittest -v tests.test_ci_release_media tests.test_extension_packages tests.test_editor_adapter tests.test_first_release tests.test_first_release_runtime tests.test_native_process
+      - name: Assemble all 24 components with disposable trust
+        shell: bash
+        env:
+          RELEASE_MANIFEST: ${{ inputs.release_manifest }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          mkdir -p build/first-release-results
+          args=(--target "$TARGET")
+          script=tools/prepare_first_release.py
+          if [ -n "$RELEASE_MANIFEST" ]; then
+            script=tools/prepare_coordinated_release.py
+            args+=(--manifest "$RELEASE_MANIFEST")
+          fi
+          python -u "$script" --work "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/first-release-downloads" "${args[@]}" 2>&1 | tee build/first-release-results/prepare.log
+          python - <<'PYTHON'
+          import os, shutil
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP'])
+          # The acceptance bundle and separately verified editor are now complete.
+          shutil.rmtree(root / 'first-release-downloads')
+          shutil.rmtree(root / 'first-release-input/store')
+          shutil.rmtree(root / 'first-release-input/keys')
+          shutil.copyfile(root / 'first-release-input/catalog.json', 'build/first-release-results/catalog.json')
+          PYTHON
+      - name: Build NativeAOT manager for the combined catalog
+        shell: bash
+        run: |
+          python -u tools/build_client.py --target "$TARGET" --source "$RUNNER_TEMP/first-release-input/registry-source.json" --ifw .tools/ifw --assets build/first-release-client/assets --output build/first-release-client/download --macos-adhoc-signing 2>&1 | tee build/first-release-results/build.log
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-distribution
+          path: ${{ runner.temp }}/first-release-input/handoffs/distribution/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-gradlerio
+          path: ${{ runner.temp }}/first-release-input/handoffs/gradlerio/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-core
+          path: ${{ runner.temp }}/first-release-input/handoffs/core/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-toolchains
+          path: ${{ runner.temp }}/first-release-input/handoffs/toolchains/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-vscode-wpilib
+          path: ${{ runner.temp }}/first-release-input/handoffs/vscode-wpilib/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-frc-docs
+          path: ${{ runner.temp }}/first-release-input/handoffs/frc-docs/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-robotpy
+          path: ${{ runner.temp }}/first-release-input/handoffs/robotpy/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-elastic
+          path: ${{ runner.temp }}/first-release-input/handoffs/elastic/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: publisher-${{ inputs.target }}-advantagescope
+          path: ${{ runner.temp }}/first-release-input/handoffs/advantagescope/release.tar
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        with:
+          overwrite: true
+          name: release-catalog-${{ inputs.target }}
+          path: build/first-release-results/catalog.json
+          if-no-files-found: error
+      - name: Transfer public acceptance inputs (never the Microsoft archive)
+        uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-inputs
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/first-release-input/bundle/*.zip
+            ${{ runner.temp }}/first-release-input/acceptance-input.json
+            ${{ runner.temp }}/first-release-input/catalog.json
+      - name: Transfer exact manager and public build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-build
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            build/first-release-client/manager-application.zip
+            build/first-release-client/assets/bootstrap.json
+            build/first-release-client/assets/macos-signing.json
+            build/first-release-client/assets/manager-provenance.json
+            build/first-release-client/assets/manager-sbom.cdx.json
+            build/first-release-client/assets/manager-source.tar
+            build/first-release-client/assets/build-source-identity.json
+            build/first-release-client/assets/dependency-audit.json
+            build/first-release-client/assets/sizes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-prepared
+          retention-days: 14
+          path: |
+            build/first-release-results/**
+            build/first-release-isolation/**
+            build/first-release-client/assets/sizes.json
+            build/first-release-client/assets/dependency-audit.json
+
+  accept:
+    name: Accept on ${{ inputs.runner }}
+    needs: build
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 150
+    env:
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-catalog-${{ inputs.runner }}-inputs
+          path: ${{ runner.temp }}/first-release-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-catalog-${{ inputs.runner }}-build
+          path: build/first-release-client
+      - name: Restore exact manager and acquire the editor privately
+        run: |
+          mkdir -p build/first-release-results
+          python tools/ci_release_media.py manager --client build/first-release-client --target "$TARGET"
+          python tools/ci_release_media.py editor --fixture "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/editor-cache" --target "$TARGET"
+      - name: Require fixed-root installation, offline projects and retained maintenance
+        shell: bash
+        env:
+          NETWORK_DIAGNOSTIC: ${{ inputs.network_diagnostic }}
+        run: |
+          app='build/first-release-client/download/WPILib Manager.app/Contents/MacOS/wpilib-manager'
+          python -u tools/check_first_release.py --app "$app" --fixture "$RUNNER_TEMP/first-release-input" --work "$RUNNER_TEMP/first-release-native" --report build/first-release-results/report.json 2>&1 | tee build/first-release-results/check.log
+      - name: Select accepted development installation media
+        if: ${{ !inputs.network_diagnostic }}
+        id: media
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ['RUNNER_TEMP']) / 'first-release-input'
+          manifest = json.loads((root / 'acceptance-input.json').read_text())
+          bundle = root / manifest['bundle']
+          if not bundle.is_file() or not bundle.resolve().is_relative_to(root.resolve()):
+              raise ValueError('Missing or invalid package bundle: ' + str(bundle))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'bundle={bundle.as_posix()}', file=output)
+          # Microsoft's binary license does not authorize rehosting VS Code.
+          # Publish only its locked upstream reference, never the local archive.
+          editor = manifest['editor']
+          instructions = (
+              '# VS Code download for this development installer\n\n'
+              'Download the matching VS Code archive directly from Microsoft:\n\n'
+              f"{editor['url']}\n\n"
+              f"Save as: `{editor['download_name']}`\n\n"
+              f"Size: {editor['size']} bytes\n\nSHA-256: `{editor['sha256']}`\n\n"
+              'Carry that archive with the matching manager and package bundle. '
+              'Pass the package ZIP with `--bundle` and the VS Code archive with '
+              '`--asset`; the manager verifies the archive before installation.\n\n'
+              'VS Code is not included in these GitHub artifacts. License: '
+              'https://code.visualstudio.com/license\n'
+          )
+          (root / 'EDITOR-DOWNLOAD.md').write_text(instructions, encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(instructions)
+          PYTHON
+      - name: Upload matching development manager
+        if: ${{ !inputs.network_diagnostic }}
+        uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-manager
+          retention-days: 14
+          compression-level: 0
+          path: build/first-release-client/manager-application.zip
+          if-no-files-found: error
+      - name: Upload matching development package bundle
+        if: ${{ !inputs.network_diagnostic }}
+        uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-bundle
+          retention-days: 14
+          compression-level: 0
+          path: |
+            ${{ steps.media.outputs.bundle }}
+            ${{ runner.temp }}/first-release-input/acceptance-input.json
+            ${{ runner.temp }}/first-release-input/catalog.json
+            ${{ runner.temp }}/first-release-input/EDITOR-DOWNLOAD.md
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true
+          name: full-catalog-${{ inputs.runner }}-results
+          retention-days: 14
+          path: |
+            build/first-release-results/**
+            build/first-release-client/assets/sizes.json
+            build/first-release-client/assets/manager-provenance.json
+            build/first-release-client/assets/manager-sbom.cdx.json
+            build/first-release-client/assets/manager-source.tar
+            build/first-release-client/assets/build-source-identity.json
+          if-no-files-found: warn

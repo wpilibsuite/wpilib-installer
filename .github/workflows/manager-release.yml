@@ -20,8 +20,18 @@ on:
 permissions:
   contents: read
 jobs:
+  macos:
+    if: startsWith(inputs.runner, 'macos-') && github.repository == 'wpilibsuite/wpilib-installer' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/manager-macos.yml
+    with:
+      runner: ${{ inputs.runner }}
+      target: ${{ inputs.target }}
+      bootstrap: ${{ inputs.bootstrap }}
+      bundle_artifact: ${{ inputs.bundle_artifact }}
+      bundle_version: ${{ inputs.bundle_version }}
+    secrets: inherit
   manager:
-    if: github.repository == 'wpilibsuite/wpilib-installer' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !startsWith(inputs.runner, 'macos-') && github.repository == 'wpilibsuite/wpilib-installer' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ${{ inputs.runner }}
     environment: client-release
     timeout-minutes: 180

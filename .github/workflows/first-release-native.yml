@@ -26,7 +26,16 @@ permissions:
   contents: read
   actions: read
 jobs:
+  macos:
+    if: startsWith(inputs.runner, 'macos-')
+    uses: ./.github/workflows/first-release-macos.yml
+    with:
+      runner: ${{ inputs.runner }}
+      target: ${{ inputs.target }}
+      release_manifest: ${{ inputs.release_manifest }}
+      network_diagnostic: ${{ inputs.network_diagnostic }}
   full-catalog:
+    if: ${{ !startsWith(inputs.runner, 'macos-') }}
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 150
     steps:

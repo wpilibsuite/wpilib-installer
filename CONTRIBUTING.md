@@ -546,10 +546,10 @@ offline release, including for documentation-only merges, as requested.
 | `tooling.yml` | Publishing/tooling contracts and native Qt gates; includes workflow and production-provisioning contracts. |
 | `ifw-notices.yml`, `windows-user-isolation.yml` | Focused provenance and Windows test-infrastructure probes, also selectable through tooling. |
 | `desktop-real.yml` / `desktop-acceptance.yml` | Real dashboard preparation and reusable clean Ubuntu Desktop VM acceptance. Existing matching application artifacts can be retested. |
-| `coordinated-release.yml` / `first-release-native.yml` | Main development manager/bundle builds and full-catalog acceptance. Tag publication requires every platform. Manual options include platform selection, debugger reuse, historical alpha-8 import and Windows network diagnosis. |
+| `coordinated-release.yml` / `first-release-native.yml` / `first-release-macos.yml` | Main development manager/bundle builds and full-catalog acceptance. Tag publication requires every platform. Manual options include platform selection, debugger reuse, historical alpha-8 import and Windows network diagnosis. |
 | `elastic-release.yml`, `advantagescope-release.yml` / `dashboard-publish.yml` | Manual independent dashboard preparation/acceptance; publication requires a tag and explicit opt-in. |
 | `registry-renewal.yml`, `publisher-release.yml`, `offline-bundles.yml` | Ordered production registry/package/bundle publication, plus separately enabled operational schedules. |
-| `manager-release.yml` / `client-publish.yml` | Production-trust NativeAOT manager build, Developer ID/notarization on macOS, exact final-binary offline acceptance, then identical publication to both endpoints. Windows Authenticode remains deferred. |
+| `manager-release.yml` / `manager-macos.yml` / `client-publish.yml` | Production-trust NativeAOT manager build, Developer ID/notarization on macOS, exact final-binary offline acceptance, then identical publication to both endpoints. Windows Authenticode remains deferred. |
 | `publication-maintenance.yml` | Daily publisher/manager renewal after enablement; manual frozen-generation recovery from a validated original run. Uses `publisher-renewal.yml` and `publication-resume.yml`. |
 
 See [production provisioning](deployment/production-setup.md) before tagging a
@@ -707,19 +707,18 @@ marker and shared transitive dependency from a fresh offline Gradle home.
 
 ## Parallel macOS client acceptance
 
-Normal client acceptance routes Mac targets through `client-macos.yml`. To run
-only that pipeline on a feature branch:
+Normal `client.yml` acceptance on main and PRs routes both Mac targets through
+`client-native.yml` to `client-macos.yml`. The temporary cross-build experiment
+entry point has been removed. A focused manual run uses the normal selector:
 
 ```sh
-gh workflow run client.yml --ref BRANCH -f macos_crossbuild=true
+gh workflow run client.yml --ref BRANCH -f platform=macos-15-intel -f desktop=false
 ```
 
-This suppresses every other client entry job regardless of other dispatch inputs.
-It runs ten jobs: for each Mac architecture, one ARM build job, one ARM trust job and three
-native acceptance lanes. Feature-branch pushes alone do not run the main matrices;
-opening a PR enables the usual PR workflows. This dispatch does not publish
-packages or use production signing secrets, and does not select SDK, editor,
-dashboard or Desktop VM acceptance.
+Each Mac target uses one ARM build job, one ARM trust job and three native
+acceptance lanes. Feature-branch pushes alone do not run the main matrices;
+opening a PR enables the usual PR workflows. Client acceptance does not publish
+packages or load production signing secrets.
 
 Each manager is built once on ARM with its matching signed fixtures. Independent
 lanes run offline/UI/sidecar/core/crypto/recovery/accessibility checks,
@@ -737,8 +736,8 @@ notarization, full SDK or hardware acceptance.
 The measured experiment found Intel cross-compilation substantially faster on ARM,
 while Rosetta was slower for lifecycle tests. The workflow therefore optimizes
 elapsed completion time through independent jobs, at the cost of more concurrent
-runner slots. Intel online acceptance is expected to determine the critical path;
-runner queue time and artifact transfers still affect the measured total.
+runner slots. Native lifecycle checks, runner queues and artifact transfers determine the
+critical path.
 
 `build_client.py --target macos-x64` selects the Intel NativeAOT application and
 launcher while Python and the .NET SDK remain native ARM. Its signed bootstrap
@@ -779,3 +778,33 @@ Sidecar rejection bundles are signed during fixture preparation on ARM and
 transferred as public ZIPs. Native checks still verify each expected rejection;
 they do not need the producer’s private keys. Older local sidecar fixtures can
 prepare these bundles on demand using their existing disposable keys.
+
+## Main and tagged Mac release builds
+
+The coordinated workflow uses `first-release-native.yml` to route Mac targets to
+`first-release-macos.yml`. Both Intel and ARM catalogs, publisher handoffs and
+matching development managers are prepared on `macos-15`, with an explicit target.
+The same workflow supports the manual historical-import regression. Public bundle
+and manager candidates transfer to the requested native runner for the existing
+fixed-root installation, offline Java/C++ projects, editor and retained-maintenance
+acceptance. Microsoft's editor is acquired privately from its pinned upstream URL
+on that runner; neither it nor disposable signing keys enter transfer artifacts.
+The accepted development manager and bundle retain their existing artifact names.
+Publisher handoffs uploaded by the build are candidates: coordinated publication
+still waits for the entire native acceptance workflow and the other package gates.
+
+On release tags, `manager-release.yml` routes Mac targets to `manager-macos.yml`.
+Its ARM build job uses the protected `client-release` environment to cross-build,
+Developer ID sign, notarize and staple each target. The native target runner then
+checks the unchanged ZIP against its signing evidence, verifies its architecture
+and signature, requires Gatekeeper acceptance, and runs offline full-catalog
+acceptance with the production bundle. Only success produces the
+`production-manager-TARGET` artifact consumed by publication. Signing credentials
+remain on the ARM build runner. These public release handoffs use stable same-run
+artifact names, so failed native acceptance can reuse its successful build on a
+retry; a rebuild replaces its candidate and evidence artifacts. Linux and Windows
+retain their existing workflows.
+
+The new release handoffs require their own full-catalog CI acceptance; the earlier
+client-fixture timings do not measure full release builds. Production notarization
+and publication additionally require the protected tag workflow and real secrets.

@@ -1,0 +1,186 @@
+name: ARM-signed production manager with native Mac acceptance
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        required: true
+      target:
+        type: string
+        required: true
+      bootstrap:
+        type: string
+        required: true
+      bundle_artifact:
+        type: string
+        required: true
+      bundle_version:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build ${{ inputs.target }} on ARM
+    if: github.repository == 'wpilibsuite/wpilib-installer' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    environment: client-release
+    timeout-minutes: 180
+    env:
+      TARGET: ${{ inputs.target }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/cache-build-tools
+      - run: python -m pip install .
+      - run: brew install sevenzip
+      - run: python tools/bootstrap_ifw.py
+      - uses: ./.github/actions/macos-signing
+        with:
+          APPLE_CERTIFICATE_DATA: ${{ secrets.APPLE_CERTIFICATE_DATA }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_KEYCHAIN_PASSWORD: ${{ secrets.APPLE_KEYCHAIN_PASSWORD }}
+          APPLE_NOTARIZATION_API_KEY_BASE64: ${{ secrets.APPLE_NOTARIZATION_API_KEY_BASE64 }}
+          APPLE_NOTARIZATION_API_KEY_ID: ${{ secrets.APPLE_NOTARIZATION_API_KEY_ID }}
+          APPLE_NOTARIZATION_API_ISSUER_ID: ${{ secrets.APPLE_NOTARIZATION_API_ISSUER_ID }}
+      - name: Build the final production-trust executable
+        shell: bash
+        env:
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+          BUNDLE_VERSION: ${{ inputs.bundle_version }}
+          APPLE_DEVELOPER_ID: ${{ secrets.APPLE_DEVELOPER_ID }}
+        run: |
+          signing=()
+          if [ "$RUNNER_OS" = macOS ]; then
+            [[ -n "$APPLE_DEVELOPER_ID" && "$APPLE_DEVELOPER_ID" != '-' ]]
+            signing=(--macos-signing-identity "$APPLE_DEVELOPER_ID" --macos-notarization-profile wpilib-notarization --macos-bundle-version "$BUNDLE_VERSION")
+          fi
+          python tools/build_client.py --target "$TARGET" --source "$BOOTSTRAP" --ifw .tools/ifw --assets build/production/assets --output build/production/download --require-release-evidence "${signing[@]}"
+      - name: Transfer signed candidate without signing credentials
+        uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: production-manager-build-${{ inputs.target }}
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            build/production/manager-application.zip
+            build/production/assets/bootstrap.json
+            build/production/assets/macos-signing.json
+            build/production/assets/manager-provenance.json
+            build/production/assets/manager-sbom.cdx.json
+            build/production/assets/manager-source.tar
+            build/production/assets/dependency-audit.json
+            build/production/assets/sizes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true
+          name: production-manager-build-evidence-${{ inputs.target }}
+          if-no-files-found: warn
+          path: |
+            build/production/acceptance.json
+            build/production/*.log
+            build/production/assets/dependency-audit.json
+            build/production/assets/sizes.json
+
+  accept:
+    name: Accept on ${{ inputs.runner }}
+    needs: build
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 180
+    env:
+      TARGET: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-manager-build-${{ inputs.target }}
+          path: build/production
+      - name: Restore the signed ZIP on its native target
+        run: python tools/ci_release_media.py manager --client build/production --target "$TARGET"
+      - name: Require Gatekeeper acceptance
+        run: spctl --assess --type execute --verbose=2 'build/production/download/WPILib Manager.app'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.bundle_artifact }}
+          path: build/production-candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-catalog-${{ inputs.target }}
+          path: build/release-catalog
+      - name: Reuse the accepted bundle and acquire the editor privately
+        shell: bash
+        env:
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+        run: |
+          python - <<'PYTHON'
+          import os, shutil
+          from pathlib import Path
+          from installer_tooling.production_release import prepare_fixture
+          prepare_fixture(os.environ['BOOTSTRAP'], 'build/production-candidate',
+                          'build/release-catalog/catalog.json',
+                          Path(os.environ['RUNNER_TEMP']) / 'production-fixture',
+                          Path(os.environ['RUNNER_TEMP']) / 'production-editor-cache')
+          shutil.rmtree('build/production-candidate')
+          shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / 'production-editor-cache')
+          PYTHON
+      - name: Accept the exact signed executable with the production bundle offline
+        shell: bash
+        run: |
+          app='build/production/download/WPILib Manager.app/Contents/MacOS/wpilib-manager'
+          python -u tools/check_first_release.py --app "$app" --fixture "$RUNNER_TEMP/production-fixture" --work "$RUNNER_TEMP/production-native" --report build/production/acceptance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          overwrite: true
+          name: production-manager-${{ inputs.target }}
+          if-no-files-found: error
+          path: |
+            build/production/manager-application.zip
+            build/production/acceptance.json
+            build/production/assets/bootstrap.json
+            build/production/assets/macos-signing.json
+            build/production/assets/manager-provenance.json
+            build/production/assets/manager-sbom.cdx.json
+            build/production/assets/manager-source.tar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          overwrite: true
+          name: production-manager-evidence-${{ inputs.target }}
+          if-no-files-found: warn
+          path: |
+            build/production/acceptance.json
+            build/production/*.log
+            build/production/assets/dependency-audit.json
+            build/production/assets/sizes.json
+      - name: Remove private editor test inputs
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import os, shutil
+          from pathlib import Path
+          for name in ('production-fixture', 'production-editor-cache', 'production-native'):
+              shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / name, ignore_errors=True)
+          PYTHON

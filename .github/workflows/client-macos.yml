@@ -217,7 +217,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: test-client-${{ inputs.runner }}
-          overwrite: true
           path: build/input
       - run: unzip -q build/input/manager-application.zip -d build/application
       - name: Trust and archival acceptance (Rosetta for Intel target)
