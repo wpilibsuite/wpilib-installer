@@ -13,7 +13,9 @@ from tools import check_dashboard_releases as dashboards
 class PackageCrossbuildTests(unittest.TestCase):
     def test_editor_native_gate_keeps_inventory_maintenance_and_signature_checks(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            # Match the harness's canonical path, including macOS /var aliases
+            # and Windows short temporary-directory names.
+            root = Path(temporary).resolve()
             (root / 'client-input.json').write_text('{"target":"macos-x64","release":"1.134.0"}')
             candidate = root / 'recipe-candidate'
             candidate.mkdir()
@@ -36,7 +38,7 @@ class PackageCrossbuildTests(unittest.TestCase):
 
     def test_dashboard_native_gate_checks_actual_current_release_inventory(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
+            root = Path(temporary).resolve()
             lock = root / 'lock.json'
             lock.write_text(json.dumps({'publishers': {'fixture': {'component': 'org.example.tool',
                 'releases': [{'version': '1.0'}, {'version': '2.0'}]}}}))
