@@ -317,7 +317,9 @@ def worker(args):
             shutil.copyfile(path, destination)
     # Make file:// fixture origins unavailable before the first offline install,
     # just as HTTPS origins are unreachable on a disconnected USB installation.
-    shutil.rmtree(work / 'store')
+    # Transferred public fixtures omit publisher origins altogether.
+    if (work / 'store').exists():
+        shutil.rmtree(work / 'store')
     download = state / 'download'
     if sys.platform == 'darwin':
         shutil.copytree(args.app.resolve().parents[2], download / 'WPILib Manager.app')

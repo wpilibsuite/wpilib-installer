@@ -174,6 +174,9 @@ class PackageSelectionTests(unittest.TestCase):
     def test_path_ownership_and_explicit_selection(self):
         ownership = json.loads((REPO / '.github/package-checks.json').read_text())
         self.assertFalse(any(select(ownership, ['README.md']).values()))
+        for shared in ('.github/workflows/package-macos.yml', 'tools/ci_package_media.py',
+                       'tools/ci_release_media.py', 'tests/test_package_crossbuild.py'):
+            self.assertTrue(all(select(ownership, [shared]).values()))
         self.assertFalse(select(ownership, ['client/app/Program.cs'])['sdk'])
         self.assertTrue(select(ownership, ['client/core/Request.cs'])['sdk'])
         self.assertTrue(select(ownership, ['tools/check_editor_client.py'])['editor'])

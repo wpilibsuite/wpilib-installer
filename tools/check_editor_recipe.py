@@ -23,8 +23,12 @@ from installer_tooling.repository import publish
 from installer_tooling.tuf_repository import demo_trust
 
 
-def check(lock, release, legacy_config, ifw, report, client_work=None, baseline='1.133.0', cache=None):
-    target = host_target()
+def check(lock, release, legacy_config, ifw, report, client_work=None, baseline='1.133.0', cache=None, *, prepare_only=False, target=None):
+    target = target or host_target()
+    if prepare_only and client_work is None:
+        raise ValueError('Prepare-only requires a private client workspace')
+    if not prepare_only and target != host_target():
+        raise ValueError('Editor acceptance requires the native target')
     _, recipe, _, _ = definition(lock, release, target)
     report = Path(report).resolve()
     report.unlink(missing_ok=True)
@@ -98,13 +102,10 @@ def check(lock, release, legacy_config, ifw, report, client_work=None, baseline=
         publication = plan['current']['publication']['signed']
         if len(publication['external_downloads']) != 1:
             raise ValueError('Real editor bundle lost its upstream archive prerequisite')
-        result = check_candidate(candidate, source_path, ifw, root / 'native', report)
-        if (result['inventory'] != {COMPONENT: release}
-                or result['upgrade_mode'] != 'initial-reinstall'
-                or 'native-executable' not in result['package_validation'][COMPONENT]['checks']):
-            raise ValueError('Real editor recipe did not pass native initial installation and maintenance')
-        if target.startswith('macos') and not result['package_validation'][COMPONENT]['native']['codesign_verified']:
-            raise ValueError('Installed editor application signature was not verified')
+        result = {'status': 'prepared', 'target': target}
+        if not prepare_only:
+            result = check_candidate(candidate, source_path, ifw, root / 'native', report)
+            require_recipe_acceptance(result, release, target)
         if client_work is not None:
             client_work.mkdir(parents=True)
             shutil.copyfile(source_path, client_work / 'registry-source.json')
@@ -118,11 +119,39 @@ def check(lock, release, legacy_config, ifw, report, client_work=None, baseline=
                 'release': release, 'commit': json.loads(Path(lock).read_text())['versions'][release]['commit'],
                 'recipe': recipe, 'bundle_sha256': digest(bundle), 'archive': descriptor['download_name'],
                 'baseline': baseline_input})
-        # The previous Microsoft release is used only by the native upgrade gate;
-        # the release catalog keeps the editor pinned by WPILib alpha-8.
-        print(json.dumps({'target': target, 'status': result['status'], 'version': release,
-                          'upgrade_mode': result['upgrade_mode'],
-                          'package_validation': result['package_validation']}, indent=2))
+        if prepare_only:
+            # Candidate metadata and bundles are redistributable; Microsoft
+            # archives stay private and are acquired again on the native runner.
+            shutil.copytree(candidate, client_work / 'recipe-candidate')
+            atomic_json(report, result)
+        else:
+            print(json.dumps({'target': target, 'status': result['status'], 'version': release,
+                              'upgrade_mode': result['upgrade_mode'],
+                              'package_validation': result['package_validation']}, indent=2))
+    return result
+
+
+def require_recipe_acceptance(result, release, target):
+    if (result['inventory'] != {COMPONENT: release}
+            or result['upgrade_mode'] != 'initial-reinstall'
+            or 'native-executable' not in result['package_validation'][COMPONENT]['checks']):
+        raise ValueError('Real editor recipe did not pass native initial installation and maintenance')
+    if target.startswith('macos') and not result['package_validation'][COMPONENT]['native']['codesign_verified']:
+        raise ValueError('Installed editor application signature was not verified')
+
+
+def check_prepared(client_work, ifw, report):
+    work = Path(client_work).resolve()
+    config = json.loads((work / 'client-input.json').read_text())
+    if config['target'] != host_target():
+        raise ValueError('Editor acceptance requires the native target')
+    with tempfile.TemporaryDirectory(prefix='wpilib-editor-native-') as temporary:
+        result = check_candidate(work / 'recipe-candidate', work / 'registry-source.json',
+                                 ifw, Path(temporary) / 'native', report)
+    require_recipe_acceptance(result, config['release'], config['target'])
+    # The subsequent manager gate removes every original input and requires an
+    # exact file set. The separate Qt candidate has now served its purpose.
+    shutil.rmtree(work / 'recipe-candidate')
     return result
 
 
@@ -135,9 +164,18 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--client-work', type=Path, help='Export temporary inputs outside the repository for the C# manager gate')
     parser.add_argument('--cache', type=Path, help='Reuse verified upstream archive downloads')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prepare-only', action='store_true')
+    mode.add_argument('--check-only', action='store_true')
+    parser.add_argument('--target', help='Preparation target; checks always require the native host')
     args = parser.parse_args()
-    check(args.lock.resolve(), args.release, args.legacy_config.resolve(), args.ifw.resolve(), args.report,
-          args.client_work, cache=args.cache)
+    if args.check_only:
+        if args.client_work is None:
+            parser.error('--check-only requires --client-work')
+        check_prepared(args.client_work, args.ifw.resolve(), args.report)
+    else:
+        check(args.lock.resolve(), args.release, args.legacy_config.resolve(), args.ifw.resolve(), args.report,
+              args.client_work, cache=args.cache, prepare_only=args.prepare_only, target=args.target)
 
 
 if __name__ == '__main__':

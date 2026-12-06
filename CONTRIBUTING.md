@@ -541,7 +541,7 @@ offline release, including for documentation-only merges, as requested.
 | `client.yml` / `client-native.yml` / `client-macos.yml` | Native fixture acceptance and Desktop/accessibility gates. Manual `suite=offline`, `online`, or `extended` selects the additional real-dashboard and destination checks. |
 | `launcher-output.yml`, `recovery-copy.yml` | Focused native launcher and recovery checks without SDK package rebuilds. Also selectable through `client.yml`. |
 | `package-validation.yml` | One entry point for SDK, editor and dashboard validation. Path selection preserves the previous ownership filters; `suite` and `platform` allow focused manual runs. |
-| `sdk-native.yml`, `editor-packages.yml`, `dashboard-releases.yml` | Reusable implementations of package-specific build/upgrade/lifecycle checks. They have no independent automatic triggers. SDK historical import checks remain intentional regression coverage. |
+| `sdk-native.yml`, `editor-packages.yml`, `dashboard-releases.yml`, `package-macos.yml` | Reusable implementations of package-specific build/upgrade/lifecycle checks. They have no independent automatic triggers. SDK historical import checks remain intentional regression coverage. |
 | `linux-debugger.yml` | Build pinned debugger sources and verify Python-free relocation/debugging. Main builds it once and shares the handoff; manual runs may supply `debugger_run`. |
 | `tooling.yml` | Publishing/tooling contracts and native Qt gates; includes workflow and production-provisioning contracts. |
 | `ifw-notices.yml`, `windows-user-isolation.yml` | Focused provenance and Windows test-infrastructure probes, also selectable through tooling. |
@@ -808,3 +808,35 @@ retain their existing workflows.
 The new release handoffs require their own full-catalog CI acceptance; the earlier
 client-fixture timings do not measure full release builds. Production notarization
 and publication additionally require the protected tag workflow and real secrets.
+
+## Mac package-specific validation
+
+`package-validation.yml` keeps the existing SDK, editor and dashboard selectors.
+Their reusable workflows route Mac targets through `package-macos.yml`: package
+preparation and SDK/editor manager compilation run on ARM with the explicit target,
+then acceptance runs on the requested native Intel or ARM runner. Dashboards use
+the existing Qt package acceptance harness and do not build a manager. Linux and
+Windows continue through their existing jobs. SDK `preflight_only` still runs only
+the native prerequisite checks and never starts an ARM package build.
+
+The SDK gate retains native offline Java/C++ builds, Maven/plugin closure checks,
+documentation rendering, tool runtime checks, upgrades and retained maintenance.
+Editor preparation retains the producer/legacy comparison; native acceptance runs
+both the original Qt recipe gate and manager upgrade/startup/maintenance gate.
+Dashboard acceptance retains native offline fresh/profile/upgrade/downgrade checks.
+The editor and dashboard scripts now support `--prepare-only --target TARGET` and
+`--check-only`; combined local invocation continues to prepare and check natively.
+
+`ci_package_media.py` exports only public bundle candidates, bootstrap and fixture
+metadata. SDK bundle paths are relocated in the unsigned harness index; signed
+metadata and ZIP bytes stay unchanged. Transfers bind to repository, run, source
+revision, suite and target. Private keys, publisher stores, extracted payloads and
+Microsoft archives are excluded. Native editor acceptance reacquires both pinned
+Microsoft versions directly. No production signing secrets are used.
+
+Same-run public artifacts use stable names and are replaced on rebuild, allowing a
+failed acceptance job to reuse a successful build. Evidence is under
+`package-SUITE-RUNNER-prepared` and `package-SUITE-RUNNER-results`; transfer inputs
+and manager candidates expire after one day. Existing non-Mac evidence names are
+unchanged. These package jobs are separate from the full-catalog release and
+production-signing gates.

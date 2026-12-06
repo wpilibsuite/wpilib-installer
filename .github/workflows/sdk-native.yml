@@ -19,7 +19,15 @@ permissions:
   contents: read
   actions: read
 jobs:
+  macos:
+    if: startsWith(inputs.runner, 'macos-') && !inputs.preflight_only
+    uses: ./.github/workflows/package-macos.yml
+    with:
+      suite: sdk
+      runner: ${{ inputs.runner }}
+      network_diagnostic: ${{ inputs.network_diagnostic }}
   native-sdk:
+    if: ${{ !startsWith(inputs.runner, 'macos-') || inputs.preflight_only }}
     runs-on: ${{ inputs.runner }}
     # Measured Intel preparation plus the bounded 90-minute lifecycle can exceed
     # two hours. Leave time to upload failure/timeout evidence and clean up.

@@ -15,7 +15,7 @@ from installer_tooling.repository import publish
 from installer_tooling.tuf_repository import demo_trust
 
 
-def check_releases(lock_path, ifw, work, cache, report, *, prepare_only=False):
+def check_releases(lock_path, ifw, work, cache, report, *, prepare_only=False, target=None):
     work = Path(work).resolve()
     if work.exists():
         raise ValueError('Real release workspace must be new')
@@ -24,7 +24,9 @@ def check_releases(lock_path, ifw, work, cache, report, *, prepare_only=False):
         releases = definition['releases']
         if len(releases) != 2 or version(releases[0]['version']) >= version(releases[1]['version']):
             raise ValueError('Acceptance lock must specify exactly two increasing versions per publisher')
-    target = host_target()
+    target = target or host_target()
+    if not prepare_only and target != host_target():
+        raise ValueError("Dashboard acceptance requires the native target")
     keys, store = work / 'keys', work / 'store'
     registry = {'schema': 1, 'target': target, 'season': '2026', 'channel': 'real-packages',
                 'online_trust': 'tuf', 'archive_policy': dict(INDEFINITE_POLICY), 'repositories': {},
@@ -75,6 +77,15 @@ def check_releases(lock_path, ifw, work, cache, report, *, prepare_only=False):
     atomic_json(work / 'provenance.json', provenance)
     if prepare_only:
         return provenance
+    return check_prepared(lock_path, ifw, work, report)
+
+
+def check_prepared(lock_path, ifw, work, report):
+    work = Path(work).resolve()
+    lock = json.loads(Path(lock_path).read_text())
+    provenance = json.loads((work / 'provenance.json').read_text())
+    if provenance['target'] != host_target():
+        raise ValueError('Dashboard acceptance requires the native target')
     print('Running native offline fresh/profile/upgrade/downgrade checks', flush=True)
     result = check_candidate(work / 'candidate', work / 'registry-source.json', ifw, work / 'native', report)
     expected = {d['component']: d['releases'][1]['version'] for d in lock['publishers'].values()}
@@ -91,9 +102,16 @@ def main():
     parser.add_argument('--work', type=Path, default=Path('build/dashboard-releases'))
     parser.add_argument('--cache', type=Path, default=Path('build/upstream-cache'))
     parser.add_argument('--report', type=Path, default=Path('build/dashboard-report.json'))
-    parser.add_argument('--prepare-only', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prepare-only', action='store_true')
+    mode.add_argument('--check-only', action='store_true')
+    parser.add_argument('--target', help='Preparation target; checks always require the native host')
     args = parser.parse_args()
-    check_releases(args.lock, args.ifw, args.work, args.cache, args.report, prepare_only=args.prepare_only)
+    if args.check_only:
+        check_prepared(args.lock, args.ifw, args.work, args.report)
+    else:
+        check_releases(args.lock, args.ifw, args.work, args.cache, args.report,
+                       prepare_only=args.prepare_only, target=args.target)
 
 
 if __name__ == '__main__':

@@ -170,3 +170,39 @@ class WorkflowContracts(unittest.TestCase):
         # Candidate publisher artifacts cannot reach publication before all native gates.
         self.assertIn('build', coordinated['registry']['needs'])
         self.assertIn('manager', coordinated['publish-manager']['needs'])
+
+    def test_package_mac_routes_build_on_arm_and_keep_native_acceptance(self):
+        sdk = self.workflows['sdk-native.yml']['jobs']
+        self.assertEqual(sdk['macos']['uses'], './.github/workflows/package-macos.yml')
+        self.assertIn('!inputs.preflight_only', sdk['macos']['if'])
+        self.assertIn('inputs.preflight_only', sdk['native-sdk']['if'])
+        for name, suite, native in (('editor-packages.yml', 'editor', 'native-editor'),
+                                    ('dashboard-releases.yml', 'dashboards', 'native')):
+            jobs = self.workflows[name]['jobs']
+            self.assertEqual(jobs['macos']['uses'], './.github/workflows/package-macos.yml')
+            self.assertEqual(jobs['macos']['with']['suite'], suite)
+            self.assertIn("!startsWith(inputs.platform, 'macos-')", jobs[native]['if'])
+            self.assertNotIn('macos-', jobs[native]['strategy']['matrix']['os'])
+        workflow = self.workflows['package-macos.yml']
+        self.assertEqual(set(workflow['on']), {'workflow_call'})
+        build, accept = workflow['jobs']['build'], workflow['jobs']['accept']
+        self.assertEqual(build['runs-on'], 'macos-15')
+        self.assertEqual(accept['runs-on'], '${{ inputs.runner }}')
+        self.assertEqual(accept['needs'], 'build')
+        build_commands = '\n'.join(s.get('run', '') for s in build['steps'])
+        accept_commands = '\n'.join(s.get('run', '') for s in accept['steps'])
+        self.assertIn('check_sdk_packages.py prepare --target "$TARGET"', build_commands)
+        self.assertIn('check_editor_recipe.py --prepare-only --target "$TARGET"', build_commands)
+        self.assertIn('check_dashboard_releases.py --prepare-only --target "$TARGET"', build_commands)
+        self.assertIn('build_client.py --target "$TARGET"', build_commands)
+        self.assertIn('check_sdk_packages.py check --target "$TARGET"', accept_commands)
+        self.assertIn('check_editor_recipe.py --check-only', accept_commands)
+        self.assertIn('check_editor_client.py check', accept_commands)
+        self.assertIn('check_dashboard_releases.py --check-only', accept_commands)
+        self.assertIn('MACOS_OFFLINE_POLICY', accept_commands)
+        self.assertIn('ci_package_media.py editor-archives', accept_commands)
+        for step in build['steps']:
+            if step.get('uses') == 'actions/upload-artifact@v4':
+                self.assertEqual(step['with']['overwrite'], 'true')
+                self.assertNotIn('runner.temp', step['with']['path'])
+                self.assertNotIn('/keys', step['with']['path'])

@@ -28,6 +28,11 @@ def select(ownership, changed, suite='auto'):
         '.github/workflows/package-validation.yml',
         '.github/package-checks.json',
         'tools/ci_package_plan.py',
+        '.github/workflows/package-macos.yml',
+        'tools/ci_package_media.py',
+        'tools/ci_release_media.py',
+        'tests/test_ci_package_media.py',
+        'tests/test_package_crossbuild.py',
     }
     return {
         name: suite in {'all', name}

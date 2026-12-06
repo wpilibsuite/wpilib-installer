@@ -1,0 +1,245 @@
+name: ARM package preparation with native Mac acceptance
+on:
+  workflow_call:
+    inputs:
+      suite:
+        type: string
+        required: true
+      runner:
+        type: string
+        required: true
+      network_diagnostic:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Prepare ${{ inputs.suite }} for ${{ inputs.runner }} on ARM
+    runs-on: macos-15
+    timeout-minutes: 150
+    env:
+      TARGET: ${{ inputs.runner == 'macos-15-intel' && 'macos-x64' || 'macos-arm64' }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package scope
+        env:
+          SUITE: ${{ inputs.suite }}
+          ACCEPTANCE_RUNNER: ${{ inputs.runner }}
+          NETWORK_DIAGNOSTIC: ${{ inputs.network_diagnostic }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          assert os.environ['SUITE'] in ('sdk', 'editor', 'dashboards')
+          assert os.environ['ACCEPTANCE_RUNNER'] in ('macos-15', 'macos-15-intel')
+          assert os.environ['NETWORK_DIAGNOSTIC'] != 'true', 'Diagnostics require native Windows SDK acceptance'
+          PYTHON
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-dotnet@v4
+        if: inputs.suite != 'dashboards'
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/cache-build-tools
+      - run: python -m pip install .
+      - run: brew install sevenzip
+      - run: python tools/bootstrap_ifw.py
+      - name: Verify public package handoff contracts
+        run: python -m unittest -v tests.test_ci_package_media tests.test_package_crossbuild
+      - name: Verify SDK recipe and archive security regressions
+        if: inputs.suite == 'sdk'
+        run: python -m unittest tests.test_windows_ci_firewall tests.test_documentation_browser tests.test_native_process tests.test_sdk_diagnostics tests.test_sdk_packages tests.test_native_tool_packages tests.test_documentation_packages tests.test_static_documentation tests.test_payloads tests.test_package_licenses tests.test_dependencies tests.test_cpp_packages tests.test_training_packages tests.test_toolchain_packages tests.test_gdb_rebuild
+      - name: Verify metadata-only editor recipe and source rejection checks
+        if: inputs.suite == 'editor'
+        run: python -m unittest -v tests.test_editor_packages tests.test_package_validation tests.test_editor_startup tests.test_macos_ci_firewall
+      - name: Prepare locked package fixtures for the target
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: |
+          mkdir -p build
+          case "$SUITE" in
+            sdk)
+              python -u tools/check_sdk_packages.py prepare --target "$TARGET" --work "$RUNNER_TEMP/package-input" --cache "$RUNNER_TEMP/package-downloads" --discard-downloads --tools-lock packaging/wpilib-tools-lock.json --docs-lock packaging/wpilib-docs-lock.json --static-docs-lock packaging/wpilib-static-docs-lock.json --training-lock packaging/wpilib-training-lock.json --cpp-lock packaging/wpilib-cpp-lock.json 2>&1 | tee build/package-prepare.log
+              ;;
+            editor)
+              python -u tools/check_editor_recipe.py --prepare-only --target "$TARGET" --ifw .tools/ifw --client-work "$RUNNER_TEMP/package-input" --report build/editor-preparation.json 2>&1 | tee build/package-prepare.log
+              ;;
+            dashboards)
+              python -u tools/check_dashboard_releases.py --prepare-only --target "$TARGET" --ifw .tools/ifw --work "$RUNNER_TEMP/package-input" --cache "$RUNNER_TEMP/package-downloads" 2>&1 | tee build/package-prepare.log
+              ;;
+          esac
+      - name: Cross-build the matching manager
+        if: inputs.suite != 'dashboards'
+        run: python -u tools/build_client.py --target "$TARGET" --source "$RUNNER_TEMP/package-input/registry-source.json" --ifw .tools/ifw --assets build/package-client/assets --output build/package-client/download --macos-adhoc-signing 2>&1 | tee build/package-client-build.log
+      - name: Select public fixtures without signing keys or editor archives
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: python tools/ci_package_media.py pack --suite "$SUITE" --target "$TARGET" --fixture "$RUNNER_TEMP/package-input" --output build/package-inputs.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-inputs
+          overwrite: true
+          retention-days: 1
+          compression-level: 0
+          path: build/package-inputs.tar
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: inputs.suite != 'dashboards'
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-manager
+          overwrite: true
+          retention-days: 1
+          compression-level: 0
+          path: |
+            build/package-client/manager-application.zip
+            build/package-client/assets/bootstrap.json
+            build/package-client/assets/macos-signing.json
+            build/package-client/assets/sizes.json
+            build/package-client/assets/dependency-audit.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-prepared
+          overwrite: true
+          retention-days: 14
+          path: |
+            build/package-prepare.log
+            build/package-client-build.log
+            build/editor-preparation.json
+            build/package-client/assets/sizes.json
+            build/package-client/assets/dependency-audit.json
+          if-no-files-found: warn
+
+  accept:
+    name: Accept ${{ inputs.suite }} on ${{ inputs.runner }}
+    needs: build
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 150
+    env:
+      TARGET: ${{ inputs.runner == 'macos-15-intel' && 'macos-x64' || 'macos-arm64' }}
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install .
+      - uses: ./.github/actions/cache-build-tools
+        if: inputs.suite != 'sdk'
+      - run: brew install sevenzip
+        if: inputs.suite != 'sdk'
+      - run: python tools/bootstrap_ifw.py
+        if: inputs.suite != 'sdk'
+      - name: Install pinned macOS headless test browser
+        if: inputs.suite == 'sdk'
+        shell: bash
+        run: python tools/bootstrap_browser.py --github-env "$GITHUB_ENV"
+      - name: Verify macOS offline browser IPC before downloading packages
+        if: inputs.suite == 'sdk'
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          import subprocess, sys
+          from tools.check_sdk_packages import MACOS_OFFLINE_POLICY
+          child = """
+          from pathlib import Path
+          from tools.check_sdk_packages import verify_network_isolation
+          from tools.check_documentation import native_browser, render
+          verify_network_isolation()
+          root = Path('build/sdk-browser-preflight')
+          root.mkdir(parents=True)
+          page = root / 'index.html'
+          page.write_text('<html><head><title>Offline browser preflight</title></head><body>Local file</body></html>')
+          render(native_browser(), page, root / 'result')
+          """
+          subprocess.run(['sandbox-exec', '-p', MACOS_OFFLINE_POLICY, sys.executable, '-c', child], check=True, timeout=120)
+          PYTHON
+      - name: Diagnose a failed macOS browser outside the offline sandbox
+        if: failure() && inputs.suite == 'sdk'
+        shell: bash
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          from tools.check_documentation import native_browser, render
+          # Diagnostic only: this cannot satisfy the offline acceptance gate.
+          root = Path('build/sdk-browser-preflight')
+          if (root / 'index.html').exists():
+              render(native_browser(), root / 'index.html', root / 'unconfined-diagnostic')
+          PYTHON
+      - uses: actions/download-artifact@v4
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-inputs
+          path: build/transfer
+      - name: Restore public fixtures on the actual native target
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: python tools/ci_package_media.py restore --suite "$SUITE" --target "$TARGET" --archive build/transfer/package-inputs.tar --output "$RUNNER_TEMP/package-input"
+      - uses: actions/download-artifact@v4
+        if: inputs.suite != 'dashboards'
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-manager
+          path: build/package-client
+      - name: Verify the exact ARM-built manager on its target
+        if: inputs.suite != 'dashboards'
+        run: python tools/ci_release_media.py manager --client build/package-client --target "$TARGET"
+      - name: Require native offline package acceptance
+        env:
+          SUITE: ${{ inputs.suite }}
+        run: |
+          app='build/package-client/download/WPILib Manager.app/Contents/MacOS/wpilib-manager'
+          case "$SUITE" in
+            sdk)
+              python -u tools/check_sdk_packages.py check --target "$TARGET" --work "$RUNNER_TEMP/package-input" --app "$app" 2>&1 | tee build/package-check.log
+              ;;
+            editor)
+              python -u tools/check_editor_recipe.py --check-only --ifw .tools/ifw --client-work "$RUNNER_TEMP/package-input" --report build/editor-report.json 2>&1 | tee build/editor-recipe-check.log
+              python tools/ci_package_media.py editor-archives --target "$TARGET" --fixture "$RUNNER_TEMP/package-input" --cache "$RUNNER_TEMP/package-editor-cache"
+              python -u tools/check_editor_client.py check --app "$app" --fixture "$RUNNER_TEMP/package-input" --work "$RUNNER_TEMP/editor-client-run/native" --report build/editor-client-results/report.json 2>&1 | tee build/package-check.log
+              ;;
+            dashboards)
+              python -u tools/check_dashboard_releases.py --check-only --ifw .tools/ifw --work "$RUNNER_TEMP/package-input" --report build/dashboard-report.json 2>&1 | tee build/package-check.log
+              ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: package-${{ inputs.suite }}-${{ inputs.runner }}-results
+          overwrite: true
+          retention-days: 14
+          path: |
+            build/package-check.log
+            build/editor-recipe-check.log
+            build/editor-report.json
+            build/editor-client-results/**
+            build/dashboard-report.json
+            build/sdk-browser-preflight/**
+            build/package-client/assets/sizes.json
+            ${{ runner.temp }}/package-input/sdk-report.json
+            ${{ runner.temp }}/package-input/sdk-progress.json
+            ${{ runner.temp }}/package-input/provenance.json
+            ${{ runner.temp }}/package-input/native/*.log
+            ${{ runner.temp }}/package-input/native/*/closure.json
+            ${{ runner.temp }}/package-input/native/*/*.log
+            ${{ runner.temp }}/package-input/native/*/cpp-report.json
+            ${{ runner.temp }}/package-input/native/*/runtime-report.json
+            ${{ runner.temp }}/package-input/native/*/native-layout.json
+            ${{ runner.temp }}/package-input/native/*documentation-browser/**
+            ${{ runner.temp }}/package-input/native/documentation-only-browser/**
+          if-no-files-found: warn
+      - name: Remove private editor inputs and installations
+        if: always() && inputs.suite == 'editor'
+        run: |
+          python - <<'PYTHON'
+          import os, shutil
+          from pathlib import Path
+          for name in ('package-input', 'editor-client-run', 'package-editor-cache'):
+              shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / name, ignore_errors=True)
+          PYTHON
