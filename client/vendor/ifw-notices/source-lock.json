@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "version": "4.11.0",
-  "commit": "aac2cf9c93b80a0f5959ab6c8a00bc378c54fdec",
+  "version": "4.11.1",
+  "commit": "00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
   "source_archive": {
-    "url": "https://download.qt.io/official_releases/qt-installer-framework/4.11.0/installer-framework-everywhere-src-4.11.0.tar.xz",
-    "sha256": "4abdad903a52b1c20bb46c715d7d12c65905791a3e366e574212fdd74cc47629"
+    "url": "https://download.qt.io/official_releases/qt-installer-framework/4.11.1/installer-framework-everywhere-src-4.11.1.tar.xz",
+    "sha256": "3ccbb0bb2b81486109ac92d73329e3c3937311679d252f9700b77f9a0678d14f"
   },
   "notices": [
     {
@@ -48,15 +48,6 @@
       "sha256": "084c48d46afa2cceeef990848a11006ad27bc5291463e3ec93614b111188b1f0"
     }
   ],
-  "platform_sources": {
-    "Darwin": {
-      "commit": "e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
-      "source_archive": {
-        "url": "https://codeload.github.com/qtproject/installer-framework/tar.gz/e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
-        "sha256": "8c66cc393aa684f4c3daa8c4fb0f742304ce58d57724039af68b96553ca3a272"
-      }
-    }
-  },
   "qt": {
     "version": "6.9.3",
     "source_archive": {
@@ -69,60 +60,60 @@
     "Windows": [
       {
         "name": "zlib",
-        "version": "1.3.1",
-        "reported_identity": "zlib/1.3.1",
+        "version": "1.4",
+        "reported_identity": "zlib/1.4",
         "source_archive": {
-          "url": "https://zlib.net/fossils/zlib-1.3.1.tar.gz",
-          "sha256": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
-          "size": 1512791
+          "url": "https://github.com/madler/zlib/releases/download/v1.4/zlib-1.4.tar.gz",
+          "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+          "size": 1507140
         },
         "notices": [
           {
             "path": "zlib-LICENSE.txt",
-            "upstream_path": "zlib-1.3.1/LICENSE",
-            "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+            "upstream_path": "zlib-1.4/LICENSE",
+            "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
           }
         ]
       },
       {
         "name": "xz",
-        "version": "5.6.4",
-        "reported_identity": "liblzma/5.6.4",
+        "version": "5.8.4",
+        "reported_identity": "liblzma/5.8.4",
         "source_archive": {
-          "url": "https://github.com/tukaani-project/xz/releases/download/v5.6.4/xz-5.6.4.tar.xz",
-          "sha256": "829ccfe79d769748f7557e7a4429a64d06858e27e1e362e25d01ab7b931d9c95",
-          "size": 1340516
+          "url": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.xz",
+          "sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+          "size": 1567192
         },
         "notices": [
           {
             "path": "xz-COPYING.txt",
-            "upstream_path": "xz-5.6.4/COPYING",
-            "sha256": "ee3b35b82f7bb0ba5fd9f13ca34ebbe757a59c05bfde5ab9d50ff4188ed33396"
+            "upstream_path": "xz-5.8.4/COPYING",
+            "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8"
           },
           {
             "path": "xz-COPYING.0BSD.txt",
-            "upstream_path": "xz-5.6.4/COPYING.0BSD",
+            "upstream_path": "xz-5.8.4/COPYING.0BSD",
             "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1"
           },
           {
             "path": "xz-COPYING.GPLv2.txt",
-            "upstream_path": "xz-5.6.4/COPYING.GPLv2",
-            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+            "upstream_path": "xz-5.8.4/COPYING.GPLv2",
+            "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
           },
           {
             "path": "xz-COPYING.GPLv3.txt",
-            "upstream_path": "xz-5.6.4/COPYING.GPLv3",
+            "upstream_path": "xz-5.8.4/COPYING.GPLv3",
             "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
           },
           {
             "path": "xz-COPYING.LGPLv2.1.txt",
-            "upstream_path": "xz-5.6.4/COPYING.LGPLv2.1",
-            "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551"
+            "upstream_path": "xz-5.8.4/COPYING.LGPLv2.1",
+            "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
           },
           {
             "path": "xz-AUTHORS.txt",
-            "upstream_path": "xz-5.6.4/AUTHORS",
-            "sha256": "653b31fe6bebcc7fc2aa7089219df259e0d4df88b114c361df51ee6d134ac3c6"
+            "upstream_path": "xz-5.8.4/AUTHORS",
+            "sha256": "01e6df90d71d591f4307db3f397a5a4fac93b18533f5a3862156f1a0a7dc8610"
           }
         ]
       },

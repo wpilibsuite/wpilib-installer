@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Python 3.11+ is for build, publishing, and test tooling. .NET SDK 11.0.100 is pinned in `client/global.json`; NativeAOT targets .NET 11.0.0. Avalonia 12.1.6 is built from [pinned patched sources](client/vendor/avalonia/README.md); Git is required on build hosts. Qt Installer Framework 4.11.0 is pinned in `tools/ifw-lock.json`; the bootstrap verifies its archive hash. Download extraction requires `7z` or `7zz`.
+Python 3.11+ is for build, publishing, and test tooling. .NET SDK 11.0.100 is pinned in `client/global.json`; NativeAOT targets .NET 11.0.0. Avalonia 12.1.6 is built from [pinned patched sources](client/vendor/avalonia/README.md); Git is required on build hosts. Qt Installer Framework 4.11.1 is pinned in `tools/ifw-lock.json`; the bootstrap verifies its archive hash. Download extraction requires `7z` or `7zz`.
 
 On Ubuntu 24.04 build hosts, `bash .github/scripts/install-linux-dependencies.sh` installs Qt tool dependencies and the extractor using sudo; its package repositories are specific to that Ubuntu release. On other distributions, install the equivalent dependencies using the host package manager. Linux client compilation runs in Docker on an Ubuntu 22.04 baseline and includes its .NET SDK and native compiler; a host .NET SDK is only needed for managed development and tests. Verify that your user can run `docker info` before building. Native GUI tests additionally need a display or Xvfb. Clean Desktop acceptance uses host-only QEMU/KVM and xorriso; no packages are installed in the Desktop guest. These are development requirements, not end-user prerequisites.
 

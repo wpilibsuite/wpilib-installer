@@ -86,10 +86,10 @@ coordinator checkpoint below includes these ownership checks. The worker ownersh
 fault check uses the managed core with the actual Qt engine; the lifecycle suites
 use the packaged NativeAOT application.
 
-Package versions alone cannot prove that Qt finished. Qt 4.11.0 writes component
+Package versions alone cannot prove that Qt finished. Qt 4.11.1 writes component
 inventory during installation and commits maintenance-tool data separately; its
 normal exception path can undo operations in the current session. That is not a
-power-loss recovery guarantee. See the pinned [Qt implementation](https://github.com/qtproject/installer-framework/blob/4.11.0/src/libs/installer/packagemanagercore_p.cpp)
+power-loss recovery guarantee. See the pinned [Qt implementation](https://github.com/qtproject/installer-framework/blob/4.11.1/src/libs/installer/packagemanagercore_p.cpp)
 and [rollback API](https://doc.qt.io/qtinstallerframework/qinstaller-packagemanagercore.html#rollBackInstallation).
 
 ## Execution boundary and journal contract
@@ -652,7 +652,7 @@ rollback are recorded above.
 The rollback snapshot must cover more than package payloads. Include the Qt
 configuration, resources and application/data files above, and account for the
 Windows uninstall registration written by
-[Qt's `registerMaintenanceTool`](https://github.com/qtproject/installer-framework/blob/4.11.0/src/libs/installer/packagemanagercore_p.cpp).
+[Qt's `registerMaintenanceTool`](https://github.com/qtproject/installer-framework/blob/4.11.1/src/libs/installer/packagemanagercore_p.cpp).
 Filesystem restoration alone cannot establish that this external state was restored.
 In the pinned Qt source, `registerPath()` uses `ProductUUID` under the Windows
 Uninstall key, choosing HKCU or HKLM from `AllUsers`. If the UUID is missing, Qt
@@ -778,7 +778,7 @@ On a fresh install, Qt initially registers its own maintenance tool before the
 manager can publish the public commands. If interrupted at that point, use the
 matching public installer to review recovery; this checkpoint does not establish
 an Apps & Features entry that opens the public manager at every crash boundary.
-[The pinned Qt implementation](https://raw.githubusercontent.com/qtproject/installer-framework/4.11.0/src/libs/installer/packagemanagercore_p.cpp)
+[The pinned Qt implementation](https://raw.githubusercontent.com/qtproject/installer-framework/4.11.1/src/libs/installer/packagemanagercore_p.cpp)
 registers during initial worker persistence. Removing that transient exposure is
 part of the remaining interrupted-installation work.
 

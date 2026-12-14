@@ -49,7 +49,7 @@ Release publication must authenticate these sidecars together with the final
 manager bytes; generating them does not close that delivery gate.
 
 The private application carries `ifw-notices/inventory.json` and eight original
-license/notice files from the hash-pinned official IFW 4.11.0 source archive. The
+license/notice files from the hash-pinned official IFW 4.11.1 source archive. The
 collector requires the actual `installerbase --version` source commit to match
 its platform source pin, verifies the notice bytes and records the binary's
 reported Qt/compression-library versions. The reported Qt version must match the
@@ -57,8 +57,7 @@ hash-pinned full Qt source archive in the same lock. Compression versions report
 by a dynamically linked worker can reflect host libraries; the Linux shipped-file
 source inventory below identifies the actual bundled versions. This is partial attribution: the full
 Qt/native inventory and corresponding-source/relinking materials remain open.
-The macOS universal tool uses a separately pinned immutable source snapshot;
-the other hosts match the official release source archive's `.tag`.
+All three worker archives match the official release source archive's `.tag`.
 
 The private application also retains `qt-notices/inventory.json`, the original
 license files and attribution records for the six Qt modules named by IFW's
@@ -103,8 +102,7 @@ step, not complete manager source/relinking coverage or a published source offer
 `tools/prepare_manager_sources.py` assembles platform source inputs with the
 manager's exact tree, pinned IFW/Qt source archives and upstream build recipes.
 Windows includes the three reviewed compression-library sources; Linux includes
-the collected Ubuntu sources and packaging patches. macOS uses its separate IFW
-source revision and OS-provided compression libraries. The assembler uses the
+the collected Ubuntu sources and packaging patches. macOS uses OS-provided compression libraries. The assembler uses the
 build's provenance and BOM to reject a different
 application, substituted inventory, source version or archive bytes. It reads the
 built Git revision even if the working checkout has subsequently changed. The
@@ -155,7 +153,7 @@ component and its redistribution terms have been accounted for.
 | --- | --- | --- |
 | IFW and Qt | Actual worker commit/version, matching IFW source, full Qt 6.9.3 source, upstream build recipes and original notices/attribution records. | Establish any supplier patches or build changes beyond those published inputs, and validate the corresponding rebuild procedure. |
 | Ubuntu private libraries/fonts | Every shipped byte mapped to an exact binary/source package; 31 exact source packages with verified descriptors, archives and packaging patches for the accepted Linux build. | Review runtime attribution and the documented replacement/rebuild procedure against the delivered application. |
-| Windows compression libraries | Reported zlib 1.3.1, XZ 5.6.4 and bzip2 1.0.8 versions, hash-pinned sources and original notices. | Confirm the source/build correspondence for the static libraries in the supplier's worker. |
+| Windows compression libraries | Reported zlib 1.4, XZ 5.8.4 and bzip2 1.0.8 versions, hash-pinned sources and original notices. | Confirm the source/build correspondence for the static libraries in the supplier's worker. |
 | NativeAOT and NuGet inputs | Resolved archive/content hashes, upstream repository/commit declarations, original packaged notices and pinned source-license supplements. All 20 resolved inputs on each of the four inspected native builds have notices. | Map the actually linked native dependencies to their attributions, account for SDK packs and determine any additional source/relinking materials needed. The collected source kit does not contain complete .NET/NuGet source trees. |
 | Patched Avalonia | Source revision/archive lock, local patches and notices retained in the exact manager checkout. | Review the complete rebuilt dependency set alongside the native NuGet inputs above. |
 

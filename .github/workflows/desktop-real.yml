@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'packaging/**'
+      - 'tools/ifw-lock.json'
+      - 'tools/bootstrap_ifw.py'
       - 'tools/check_dashboard_releases.py'
       - 'tools/check_desktop*.py'
       - 'tools/check_linux_sandbox_guest.py'
@@ -16,6 +18,8 @@ on:
   pull_request:
     paths:
       - 'packaging/**'
+      - 'tools/ifw-lock.json'
+      - 'tools/bootstrap_ifw.py'
       - 'tools/check_dashboard_releases.py'
       - 'tools/check_desktop*.py'
       - 'tools/check_linux_sandbox_guest.py'
@@ -44,6 +48,9 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e .
       - run: bash .github/scripts/install-linux-dependencies.sh
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: false
       - run: python tools/bootstrap_ifw.py
       - name: Package pinned real release pairs and assemble signed offline bundles
         run: python -u tools/check_dashboard_releases.py --ifw .tools/ifw --work build/desktop-real --prepare-only
