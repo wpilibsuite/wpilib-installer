@@ -239,11 +239,11 @@ the guide is a separately pinned snapshot. RobotPy is excluded. This downloads a
 and needs substantially more disk space and time than the synthetic fixture.
 Build on the target host; leave `--target` unset to select it automatically.
 
-Linux additionally needs the pinned rebuilt debugger. To build it locally, use
+Linux additionally needs the pinned rebuilt debugger. The builder script uses the signed Ubuntu snapshot from the original build to keep compiler updates from changing the locked binary. To build it locally, use
 fresh work/output directories:
 
 ```sh
-docker build -t wpilib-gdb-builder:22.04 packaging/toolchains/linux-gdb
+bash tools/build_linux_debugger_image.sh
 python -m installer_tooling.gdb_rebuild --work build/gdb-build --output build/gdb-release --jobs 4
 python tools/prepare_coordinated_release.py --manifest packaging/release.json --work build/first-release-input --cache build/upstream-cache --debugger-inputs build/gdb-release/payload
 ```

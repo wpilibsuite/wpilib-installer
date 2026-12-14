@@ -20,7 +20,7 @@ jobs:
         run: python -m unittest tests.test_gdb_rebuild -v
       - name: Prepare build and Python-free runtime images
         run: |
-          docker build -t wpilib-gdb-builder:22.04 packaging/toolchains/linux-gdb
+          bash tools/build_linux_debugger_image.sh
           docker build -f tools/containers/gdb-runtime.Dockerfile -t wpilib-gdb-runtime:26.04 .
       - name: Build pinned debugger with network disabled
         run: python -u -m installer_tooling.gdb_rebuild --work build/gdb-build --output build/gdb-release --jobs 4
