@@ -450,6 +450,8 @@ cache interoperation. The native client matrix runs these checks on all targets.
 Their staged executables contain inert fixture bytes; these checks do not execute
 an updater or establish platform-signing, restart or replacement acceptance.
 
+The synthetic offline lifecycle also checks one approved install with new, updated and unchanged packages, a repeated install without consent or staging, stale approval rejection and selection reset after local uninstall. The online run checks a retired community publisher, empty offline path rejection after online use, and repeated signed renewals with one four-file proof per accepted repository. It checks payload corruption during a real reinstall because unchanged selections need no payload. The recovery suite includes termination between Qt commands with `--scenario install-between-qt-operations`.
+
 ## Contrast development checks
 
 The managed runner accepts `--contrast light` or `--contrast dark` with

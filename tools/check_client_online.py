@@ -147,7 +147,7 @@ def check(a):
         report()
         return value
 
-    def gui(name, command, *extra):
+    def gui(name, command, *extra, ok=True):
         path = work / (name + '.json')
         p = subprocess.run([str(application), '--root', str(root), '--ui-test-report', str(path),
                             '--ui-test-command', command, *map(str, extra)], env=env, cwd=work,
@@ -158,6 +158,9 @@ def check(a):
         final = json.loads(path.read_text())
         assert startup['native_window'] and startup['elapsed_ms'] < 10000, startup
         assert Path(startup['screenshot']).stat().st_size > 5000
+        if not ok:
+            assert final['error'] and 'Choose an offline bundle ZIP' in final['error'], final
+            return record(name, {'error': final['error']})
         assert final['error'] is None and final['result']['status'] == 'ok', final
         return record(name, {'startup_frame_ms': startup['elapsed_ms'], 'result': final['result']})
 
@@ -282,6 +285,21 @@ def check(a):
         old_timestamp = timestamp.read_bytes()
         renew()
         cli('renewed-metadata-accepted', 'verify', '--online')
+        # Renew the same catalog repeatedly. Only one replayable chain should
+        # remain after acceptance, irrespective of the number of renewals.
+        for iteration in range(4):
+            renew()
+            cli(f'bounded-renewal-{iteration}', 'verify', '--online')
+            pointers = list((work / '.installation.online/tuf').glob('*/current.json'))
+            assert pointers
+            for pointer in pointers:
+                directory = pointer.parent
+                head = json.loads(pointer.read_text())
+                assert head == json.loads((directory / 'accepted.json').read_text())
+                proof = directory / 'generations' / head['generation'] / head['proof']
+                files = [p for p in (directory / 'generations').rglob('*') if p.is_file()]
+                assert len(files) == 4 and all(p.is_relative_to(proof) for p in files), files
+        cli('cached-after-renewals', 'verify', '--cached')
         changed(timestamp, lambda _: old_timestamp, 'timestamp-rollback-after-key-rotation')
         def invalid_signature(data):
             # Fixture reuse/renewal advances versions. Always change the actual
@@ -422,14 +440,36 @@ def check(a):
         saved = payload_cache.read_bytes()
         try:
             payload_cache.write_bytes(b'X' + saved[1:])
+            count = len(requests)
+            assert not cli('repeat-cached-no-payload', 'install', '--cached', '--package', primary)['changed']
+            assert len(requests) == count
+            cli('remove-before-corrupt-payload', 'remove', '--package', primary, '--accept-licenses')
             cli('corrupt-payload-cache-rejected', 'install', '--cached', '--package', primary, '--accept-licenses', ok=False)
         finally:
             payload_cache.write_bytes(saved)
+        cli('restore-after-corrupt-payload', 'install', '--cached', '--package', primary, '--accept-licenses')
+        count = len(requests)
+        cli('explicit-empty-bundle-rejected', 'verify', '--bundle', '', ok=False)
+        gui('explicit-empty-bundle-ui', 'verify', '--bundle', '', ok=False)
+        assert len(requests) == count
         if not config['real']:
             cli('uncached-payload-fails-before-mutation', 'install', '--cached', '--profile', 'community', '--accept-licenses', ok=False)
             assert 'org.community.example' not in inventory(root)
             cli('dynamic-publisher-profile', 'install', '--online', '--profile', 'community', '--accept-licenses')
             assert (root / 'community.txt').read_text().startswith('Dynamically')
+            from installer_tooling.registry_updates import publish_registry
+            retired = json.loads(json.dumps(registry))
+            del retired['repositories']['community']
+            retired['repository_order'].remove('community')
+            del retired['profiles']['community']
+            publish_registry(retired, source, home / 'keys/renewed-archive.pem', 3, registry_dir, tuf_keys=keys)
+            cli('retired-publisher-remove-other', 'remove', '--package', secondary, '--accept-licenses')
+            kept = inventory(root)
+            result = cli('retired-publisher-install-other', 'install', '--online', '--package', secondary, '--accept-licenses')
+            assert 'org.community.example' not in result['packages']
+            assert result['inventory'] == {**kept, secondary: current[secondary]['version']}
+            assert (root / 'community.txt').read_text().startswith('Dynamically')
+            cli('retired-component-unavailable', 'install', '--cached', '--package', 'org.community.example', ok=False)
         # A fresh online installation also works from the same single executable.
         fresh = work / 'fresh-online'
         r = cli('fresh-online-root-catchup', 'install', '--online', '--package', primary, '--accept-licenses', install_root=fresh, ok=False)

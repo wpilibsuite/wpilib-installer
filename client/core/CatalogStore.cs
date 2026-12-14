@@ -12,8 +12,7 @@ public sealed record VerifiedCatalog(
     JsonObject Head
 )
 {
-    public void Accept() =>
-        Storage.Write(Path.Combine(Directory, "accepted.json"), Archive.Canonical(Head));
+    public void Accept() => CatalogStore.Accept(Directory, Head);
 }
 
 public static class CatalogStore
@@ -100,15 +99,86 @@ public static class CatalogStore
         return path;
     }
 
-    static void CopyTree(string from, string to)
+    static FileStream Lock(string directory) =>
+        new(
+            Path.Combine(directory, ".operation-lock"),
+            FileMode.OpenOrCreate,
+            FileAccess.ReadWrite,
+            FileShare.None
+        );
+
+    internal static void Accept(string directory, JsonObject head)
     {
-        foreach (var file in Walk(from))
+        using var gate = Lock(directory);
+        Archive.Require(
+            JsonNode.DeepEquals(head, Storage.Object(Path.Combine(directory, "current.json"))),
+            "Catalog changed during acceptance"
+        );
+        Proof(directory, head);
+        Storage.Write(Path.Combine(directory, "accepted.json"), Archive.Canonical(head));
+        Reclaim(directory, head, head);
+    }
+
+    // Only remove complete, content-addressed proof directories. Never follow a
+    // link, remove root history, or discard the last application-accepted view
+    // while a newer TUF view is still being checked by the package resolver.
+    static void Reclaim(string directory, JsonObject current, JsonObject? accepted)
+    {
+        static bool DigestName(string path) =>
+            Path.GetFileName(path) is { Length: 64 } name
+            && name.All(c => char.IsAsciiDigit(c) || c is >= 'a' and <= 'f');
+        var generations = Path.Combine(directory, "generations");
+        try
         {
-            Files.RejectLink(file);
-            var dest = Path.Combine(to, Path.GetRelativePath(from, file));
-            System.IO.Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-            File.Copy(file, dest, true);
+            Files.RejectLink(generations);
+            foreach (
+                var generation in Directory.EnumerateDirectories(generations).Where(DigestName)
+            )
+            {
+                Files.RejectLink(generation);
+                foreach (var path in Directory.EnumerateDirectories(generation).Where(DigestName))
+                {
+                    bool Matches(JsonObject? pointer) =>
+                        pointer is not null
+                        && Path.GetFileName(generation) == Files.Text(pointer["generation"])
+                        && Path.GetFileName(path) == Files.Text(pointer["proof"]);
+                    if (Matches(current) || Matches(accepted))
+                        continue;
+                    if (Storage.Hash(Archive.Canonical(FileHashes(path))) == Path.GetFileName(path))
+                        Directory.Delete(path, true);
+                }
+                if (!Directory.EnumerateFileSystemEntries(generation).Any())
+                    Directory.Delete(generation);
+            }
         }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+        {
+            // Cleanup is best effort. Retry on the next refresh.
+        }
+    }
+
+    static void CopyEvidence(string from, string to, string generation)
+    {
+        // Resolve just the authenticated chain, including when migrating an
+        // older proof containing responses for many earlier snapshots.
+        void Copy(string relative)
+        {
+            var destination = Storage.Under(to, relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+            File.Copy(Storage.Under(from, relative), destination, true);
+        }
+        const string timestamp = "metadata/timestamp.json";
+        Copy(timestamp);
+        var snapshotVersion = Storage.Object(Path.Combine(from, timestamp))["signed"]!["meta"]![
+            "snapshot.json"
+        ]!["version"]!.GetValue<int>();
+        var snapshot = $"metadata/{snapshotVersion}.snapshot.json";
+        Copy(snapshot);
+        var targetsVersion = Storage.Object(Path.Combine(from, snapshot))["signed"]!["meta"]![
+            "targets.json"
+        ]!["version"]!.GetValue<int>();
+        Copy($"metadata/{targetsVersion}.targets.json");
+        Copy($"targets/{generation}.catalog.json");
     }
 
     // Only transport failures permit fallback. Signature, expiry and missing-file failures
@@ -146,12 +216,7 @@ public static class CatalogStore
         var identity = new JsonObject { ["id"] = id, ["root"] = trust["root"]!.DeepClone() };
         var directory = Path.Combine(cache, "tuf", Storage.Hash(Archive.Canonical(identity)));
         System.IO.Directory.CreateDirectory(directory);
-        using var gate = new FileStream(
-            Path.Combine(directory, ".operation-lock"),
-            FileMode.OpenOrCreate,
-            FileAccess.ReadWrite,
-            FileShare.None
-        );
+        using var gate = Lock(directory);
         var roots = Path.Combine(directory, "roots");
         System.IO.Directory.CreateDirectory(roots);
         var pin = trust["root"]!;
@@ -174,10 +239,11 @@ public static class CatalogStore
             Historical(pin, roots, directory, head);
         }
         var acceptedPath = Path.Combine(directory, "accepted.json");
+        JsonObject? accepted = null;
         if (File.Exists(acceptedPath))
         {
             Archive.Require(head is not null, "Missing high-water view");
-            var accepted = Storage.Object(acceptedPath);
+            accepted = Storage.Object(acceptedPath);
             previous = Historical(pin, roots, directory, accepted);
         }
         var origin = Url(Files.Text(trust["url"]), development).AbsoluteUri;
@@ -191,7 +257,7 @@ public static class CatalogStore
             System.IO.Directory.CreateDirectory(responses);
             if (head is not null)
             {
-                CopyTree(Proof(directory, head), responses);
+                CopyEvidence(Proof(directory, head), responses, Files.Text(head["generation"]));
             }
             var cachedRoots = Path.Combine(responses, "metadata");
             System.IO.Directory.CreateDirectory(cachedRoots);
@@ -294,24 +360,29 @@ public static class CatalogStore
             }
             else
             {
-                // Root evidence has its own authenticated history; keep generation proofs small.
-                foreach (var file in System.IO.Directory.EnumerateFiles(cachedRoots, "*.root.json"))
-                {
-                    File.Delete(file);
-                }
-                var files = FileHashes(responses);
-                var proof = Storage.Hash(Archive.Canonical(files));
                 var generation = Files.Text(result["catalog_sha256"]);
-                var dest = Path.Combine(directory, "generations", generation, proof);
-                System.IO.Directory.CreateDirectory(dest);
-                CopyTree(responses, dest);
+                using var staging = new Workspace(directory);
+                var evidence = Path.Combine(staging.Path, "evidence");
+                CopyEvidence(responses, evidence, generation);
+                var proof = Storage.Hash(Archive.Canonical(FileHashes(evidence)));
+                var generations = Path.Combine(directory, "generations");
+                Directory.CreateDirectory(generations);
+                Files.RejectLink(generations);
+                var parent = Path.Combine(generations, generation);
+                Directory.CreateDirectory(parent);
+                Files.RejectLink(parent);
+                var dest = Path.Combine(parent, proof);
+                if (!Directory.Exists(dest))
+                    Directory.Move(evidence, dest);
                 newHead = new JsonObject
                 {
                     ["generation"] = generation,
                     ["proof"] = proof,
                     ["root_version"] = result["root_version"]!.DeepClone(),
                 };
+                Proof(directory, newHead);
                 Storage.Write(headPath, Archive.Canonical(newHead));
+                Reclaim(directory, newHead, accepted);
             }
             return new VerifiedCatalog(
                 catalog.DeepClone(),

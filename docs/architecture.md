@@ -25,6 +25,10 @@ in [operation recovery](operation-recovery.md).
 
 Linux uses host graphics, the Ubuntu 22.04 ABI baseline, and private client OpenSSL libraries. A narrowly scoped matched X11 keyboard fallback is available when the desktop lacks that bridge. Qt library/font paths are set only on its child process; the GUI does not inherit Qt's general library directory. Native Wayland is explicitly enabled; Avalonia currently describes that backend as experimental. See the [runtime contract](self-contained-runtime.md) and [client guide](client.md). Windows and macOS retain private native libraries and Qt assets.
 
+A review binds the complete before and after package records, selected dependency closure, installation, operation and registry identity. The manager verifies the changed archives before starting a single journal. It installs additions first, checks that Qt advanced only approved dependencies to their exact target versions, then applies any remaining upgrades. It verifies the entire resulting inventory before committing. Unchanged selections remain in the review fingerprint and require no payload or license acceptance. A repeated installation still authenticates metadata and checks the approved fingerprint but skips the bundle copy, payload staging, worker and journal.
+
+Retiring a publisher removes its offers from the signed registry. Installed components remain in local inventory with their original records until explicitly removed. They receive no updates from an absent source. An unrelated change must satisfy their dependencies and file claims, including the shared Maven ownership rules. The offline publication gate checks the same combined inventory and verifies retained files after a candidate upgrade.
+
 Package removal checks retained dependency/ownership records. `uninstall` removes all installed packages using local Qt operation records without repository access; user files, the manager and caches remain available for reinstall. Complete removal of the maintenance application/caches is a separate future operation.
 
 ## Independent publication and dynamic discovery
@@ -74,6 +78,8 @@ usage, redirects and TUF verification retain their checks. TLS failures cannot
 trigger availability fallback. Offline and explicit cache operations initialize
 no transport, allowing maintenance after proxy/CA resources disappear. See the
 [network configuration contract](../client/README.md#proxy-and-tls-settings).
+
+For each repository, a catalog proof holds the timestamp, the exact versioned snapshot and targets it references, and the hash-named catalog body. Under the repository lock the manager preserves the current TUF view and the last application-accepted view, which may differ after an unsuccessful catalog check. A delayed acceptance cannot replace a newer current view. Once a pointer is durable, cleanup can reclaim unreferenced complete proofs. Failed cleanup is retried on later refreshes. Root rotation history and authenticated rollback checkpoints remain separate and can grow with actual root rotations.
 
 Offline bundles use a separate archival authority with explicit indefinite authorization. The signed bundle binds its registry revision/hash, exact publisher manifests and archives, and matching archival trust. No clock adjustment or network connection is needed to use matching old media. An offline bundle cannot silently teach a client to trust a new key, erase newer online cache state, or request a downgrade of an installed component.
 
