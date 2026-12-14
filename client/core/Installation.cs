@@ -864,8 +864,12 @@ public static class Installation
             // leave its next maintenance invocation unable to read the state.
             _ = InstallationState.Encode(next);
             var plan = packagePlan.Review(root, command, before, bundle);
+            // A real online change also populates the reinstall cache for its
+            // dependency closure, including dependencies installed from media.
+            // Cache-only and offline changes need just the mutated components.
+            var archives = online && !request.Cached ? packagePlan.Selection : selected;
             plan["archive_prerequisites"] = ExternalAssets.Prerequisites(
-                bundle.RequiredFiles(selected),
+                bundle.RequiredFiles(archives),
                 onlineCache,
                 request.Assets,
                 !request.Cached && (online || request.DownloadAssets == true)
@@ -880,6 +884,7 @@ public static class Installation
                 hash,
                 state is null,
                 onlineCache,
+                archiveSelection: archives,
                 assets: request.Assets,
                 retainBundle: retainBundle,
                 includeSnapshot: preview,
@@ -899,7 +904,7 @@ public static class Installation
             control.Stage(OperationStage.PreparingPackages);
             var packageProgress = new PackageProgress(
                 bundle
-                    .RequiredFiles(selected)
+                    .RequiredFiles(archives)
                     .Where(file => online || file.External is not null)
                     .Select(file => file.Record),
                 control
@@ -910,7 +915,7 @@ public static class Installation
                 {
                     await OnlinePackages.Materialize(
                         bundle,
-                        selected,
+                        archives,
                         onlineCache,
                         source,
                         request.Cached,
@@ -1054,6 +1059,7 @@ public static class Installation
         IReadOnlyList<string>? assets = null,
         bool retainBundle = true,
         bool includeSnapshot = false,
+        IReadOnlySet<string>? archiveSelection = null,
         CancellationToken token = default
     )
     {
@@ -1094,7 +1100,11 @@ public static class Installation
         if (bundle is not null)
         {
             var hashes = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var file in bundle.RequiredFiles(adding ? selected : new HashSet<string>()))
+            foreach (
+                var file in bundle.RequiredFiles(
+                    adding ? archiveSelection ?? selected : new HashSet<string>()
+                )
+            )
             {
                 var size = file.Record["size"]!.GetValue<long>();
                 archives = checked(archives + size + 4096);
