@@ -635,6 +635,10 @@ public static class Installation
             removed["shortcuts"] = ShortcutIntegration.TryRefresh(root, remaining, log);
             return removed;
         }
+        Archive.Require(
+            request.Bundle is null || !string.IsNullOrWhiteSpace(request.Bundle),
+            "Choose an offline bundle ZIP"
+        );
         bool online =
             request.Online
             || request.Cached
@@ -703,6 +707,43 @@ public static class Installation
                 }
                 else
                 {
+                    // Inspect signed metadata before allocating a potentially multi-GB
+                    // snapshot. Mutations are planned again from the private copy below.
+                    if (state is not null && command is "install" or "update")
+                    {
+                        using var media = Bundle.Open(
+                            path,
+                            source,
+                            log,
+                            metadataOnly: true,
+                            cancellationToken: cancellationToken,
+                            workspaceParent: work.Path
+                        );
+                        var prior = InstalledRecords(state, installed);
+                        var proposed = PackagePlan.Create(
+                            request,
+                            command,
+                            media,
+                            prior,
+                            installed
+                        );
+                        if (proposed.Changes.Count == 0)
+                        {
+                            if (request.Bundle is null)
+                                Archive.Require(
+                                    Files.Hash(path) == Files.Text(state["bundle_sha256"]),
+                                    "Cached bundle digest mismatch"
+                                );
+                            return proposed.Unchanged(
+                                root,
+                                command,
+                                prior,
+                                media,
+                                request,
+                                CatalogResult(root, media, installed, null)
+                            );
+                        }
+                    }
                     snapshot = Path.Combine(work.Path, "bundle.zip");
                     using (var input = File.OpenRead(path))
                     {
@@ -761,7 +802,7 @@ public static class Installation
             control.Stage(OperationStage.Planning);
             var catalog = CatalogResult(root, bundle, installed, hash);
             cancellationToken.ThrowIfCancellationRequested();
-            var updates = catalog["updates"]!.AsArray();
+
             if (command is "verify" or "check-updates")
             {
                 return catalog;
@@ -776,89 +817,11 @@ public static class Installation
             // payload collision before Qt runs, including after staging.
             using var planningTimer = new OperationTiming(log, "planning");
             var before = InstalledRecords(state, installed);
-            var selected = new HashSet<string>(request.Packages, StringComparer.Ordinal);
-            if (request.Profile is not null)
-            {
-                Archive.Require(command == "install", "Profiles are only valid for install");
-                var profile = bundle.Registry["profiles"]![request.Profile]?.AsArray()
-                    ?? throw new IOException("Unknown profile");
-                selected.UnionWith(profile.Select(Files.Text));
-            }
-            if (command == "update")
-            {
-                if (selected.Count == 0)
-                {
-                    selected.UnionWith(installed.Keys);
-                }
-                Archive.Require(
-                    selected.All(installed.ContainsKey),
-                    "Update requires installed components"
-                );
-                selected.IntersectWith(updates.Select(u => Files.Text(u!["id"])));
-                if (selected.Count == 0)
-                {
-                    var unchanged = before;
-                    var noChangePlan = PlanPreview.Create(
-                        root,
-                        command,
-                        unchanged,
-                        unchanged,
-                        [],
-                        bundle.Identity
-                    );
-                    noChangePlan["storage"] = DiskSpace.Assess([]);
-                    if (preview)
-                    {
-                        return noChangePlan;
-                    }
-                    PlanPreview.RequireApproval(noChangePlan, request.ExpectedPlan);
-                    catalog["message"] = "No newer packages; installed versions preserved";
-                    catalog["changed"] = false;
-                    catalog["maven_metadata"] = MavenMetadata.TryRefresh(root, before, log);
-                    return catalog;
-                }
-            }
-            Archive.Require(selected.Count > 0, "Select at least one package or profile");
-            selected = bundle.Closure(selected);
-            foreach (var id in selected)
-            {
-                if (installed.TryGetValue(id, out var version))
-                {
-                    Archive.Require(
-                        Files.Version(Files.Text(bundle.Packages[id]!["version"]))
-                            >= Files.Version(version),
-                        "Older media cannot downgrade an installed package"
-                    );
-                }
-            }
-            foreach (var (id, version) in installed)
-            {
-                var offered = bundle.Packages[id]
-                    ?? throw new IOException("Bundle omits installed component");
-                Archive.Require(
-                    Files.Version(Files.Text(offered["version"])) >= Files.Version(version),
-                    "Bundle is older than the installation"
-                );
-            }
-            var planned = before.DeepClone().AsObject();
-            foreach (var id in selected)
-            {
-                var offered = bundle.Packages[id]!;
-                if (
-                    planned[id] is JsonNode old
-                    && JsonNode.DeepEquals(old["version"], offered["version"])
-                )
-                {
-                    Archive.Require(
-                        JsonNode.DeepEquals(old, offered),
-                        "Publisher changed a package without increasing its version"
-                    );
-                }
-                planned[id] = offered.DeepClone();
-            }
-            // Validate the complete resulting package set, including unselected packages.
-            // Download and verify every needed archive before invoking the mutating worker.
-            Bundle.ValidatePlan(planned);
+            var packagePlan = PackagePlan.Create(request, command, bundle, before, installed);
+            if (packagePlan.Changes.Count == 0)
+                return packagePlan.Unchanged(root, command, before, bundle, request, catalog);
+            var planned = packagePlan.After;
+            var selected = packagePlan.Changes;
             InstallationPaths.Check(root, before, planned, selected, requireFresh: state is null);
             var next = new JsonObject
             {
@@ -900,14 +863,7 @@ public static class Installation
             // preview or the mutating worker. A successful install must never
             // leave its next maintenance invocation unable to read the state.
             _ = InstallationState.Encode(next);
-            var plan = PlanPreview.Create(
-                root,
-                command,
-                before,
-                planned,
-                selected,
-                bundle.Identity
-            );
+            var plan = packagePlan.Review(root, command, before, bundle);
             plan["archive_prerequisites"] = ExternalAssets.Prerequisites(
                 bundle.RequiredFiles(selected),
                 onlineCache,
@@ -1037,12 +993,12 @@ public static class Installation
             control.Stage(OperationStage.ApplyingPackages);
             using (new OperationTiming(log, "qt"))
             {
-                await Qt(
+                await PackageWorker.Apply(
                     gate,
                     root,
                     state is null,
-                    command,
-                    selected,
+                    installed,
+                    packagePlan,
                     bundle.Repositories.Values,
                     journal.QtArguments,
                     log
@@ -1050,24 +1006,6 @@ public static class Installation
             }
             control.Stage(OperationStage.SavingInstallation);
             var after = Files.Inventory(root);
-            foreach (var id in selected)
-            {
-                Archive.Require(
-                    after.TryGetValue(id, out var v)
-                        && v == Files.Text(bundle.Packages[id]!["version"]),
-                    "Qt returned an unexpected component version"
-                );
-            }
-            foreach (var (id, v) in installed)
-            {
-                if (!selected.Contains(id))
-                {
-                    Archive.Require(
-                        after.TryGetValue(id, out var current) && current == v,
-                        "Qt changed an unselected component"
-                    );
-                }
-            }
             Archive.Require(
                 JsonNode.DeepEquals(Files.Json(after), next["inventory"]),
                 "Qt inventory differs from the approved package set"
@@ -1359,7 +1297,16 @@ public static class Installation
         control.Stage(OperationStage.ApplyingPackages);
         if (selected.Count > 0)
         {
-            await Qt(gate, root, false, "remove", selected, [repo], journal.QtArguments, log);
+            await PackageWorker.Qt(
+                gate,
+                root,
+                false,
+                "remove",
+                selected,
+                [repo],
+                journal.QtArguments,
+                log
+            );
         }
         control.Stage(OperationStage.SavingInstallation);
         var inventory = Files.Json(Files.Inventory(root));
@@ -1380,157 +1327,5 @@ public static class Installation
                     ? "All packages uninstalled. User files, the maintenance application and verified caches are retained."
                     : "Selected packages removed. Other packages, user files and the maintenance application are retained.",
         };
-    }
-
-    static string QtExecutable(string path) =>
-        path.EndsWith(".app", StringComparison.Ordinal)
-            ? Directory.GetFiles(Path.Combine(path, "Contents/MacOS")).Single()
-            : path;
-
-    static async Task Qt(
-        InstallationLease gate,
-        string root,
-        bool fresh,
-        string command,
-        IEnumerable<string> selected,
-        IEnumerable<string> repositories,
-        IEnumerable<string> registrationArguments,
-        Action<string> log
-    )
-    {
-        var worker = Path.Combine(
-            Path.GetDirectoryName(root)!,
-            "." + Path.GetFileName(root) + ".operation",
-            "qt-worker"
-        );
-        // Keep abandoned worker files with their journal. Recovery retires the
-        // whole journal, preserving evidence without blocking the next operation.
-        RecoveryFiles.Directory(Path.GetDirectoryName(worker)!);
-        Archive.Require(
-            RecoveryFiles.Attributes(worker) is null
-                && !Directory.Exists(worker)
-                && !File.Exists(worker),
-            "Private Qt workspace already exists; an interrupted operation may need cleanup"
-        );
-        if (OperatingSystem.IsWindows())
-        {
-            Directory.CreateDirectory(worker);
-        }
-        else
-        {
-            Directory.CreateDirectory(worker, (UnixFileMode)448);
-        }
-        try
-        {
-            // Only private, authenticated working indexes are changed. Retained
-            // inventory is normalized after the journal has captured its preimage,
-            // so old installations also get exact selections with verified rollback.
-            foreach (var repository in repositories)
-                QtComponentTree.Flatten(Path.Combine(repository, "Updates.xml"), "PackageUpdate");
-            if (!fresh)
-                QtComponentTree.Flatten(Path.Combine(root, "components.xml"), "Package");
-            var engine = EnginePath(root);
-            if (fresh)
-            {
-                using var archive = Resource("engine.zip")!;
-                Files.Extract(archive, worker, true);
-                engine = Path.Combine(
-                    worker,
-                    OperatingSystem.IsWindows() ? "engine.exe"
-                        : OperatingSystem.IsMacOS() ? "engine.app"
-                        : "engine"
-                );
-            }
-            var start = new ProcessStartInfo(QtExecutable(engine))
-            {
-                UseShellExecute = false,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                CreateNoWindow = true,
-            };
-            var urls = string.Join(
-                ',',
-                repositories.Select(p =>
-                    new Uri(Path.GetFullPath(p) + Path.DirectorySeparatorChar).AbsoluteUri
-                )
-            );
-            foreach (
-                var arg in new[]
-                {
-                    "--set-temp-repository",
-                    urls,
-                    "--cache-path",
-                    Path.Combine(worker, "qt-cache"),
-                    "--type",
-                    "package",
-                    "--accept-licenses",
-                    "--accept-messages",
-                    "--confirm-command",
-                    "--root",
-                    root,
-                    command,
-                }
-            )
-            {
-                start.ArgumentList.Add(arg);
-            }
-            foreach (var id in selected.Order(StringComparer.Ordinal))
-            {
-                start.ArgumentList.Add(id);
-            }
-            // Supported Qt internal key/value arguments override saved variables
-            // and keep registration scoped to the identity reserved in the journal.
-            foreach (var argument in registrationArguments)
-                start.ArgumentList.Add(argument);
-            start.Environment["QT_QPA_PLATFORM"] = "offscreen";
-            // Match Qt's temporary allocations to the filesystem in the estimate.
-            using var temporary = new Workspace(worker);
-            start.Environment["TMPDIR"] = temporary.Path;
-            start.Environment["TMP"] = temporary.Path;
-            start.Environment["TEMP"] = temporary.Path;
-            if (OperatingSystem.IsLinux())
-            {
-                // Keep Qt's private libraries separate from Avalonia and host graphics.
-                // This environment belongs only to the worker process.
-                var runtime = Path.Combine(worker, "runtime");
-                using var archive = Resource("runtime.zip")!;
-                Files.Extract(archive, runtime, true);
-                start.Environment["LD_LIBRARY_PATH"] = Path.Combine(runtime, "lib");
-                start.Environment["FONTCONFIG_FILE"] = Path.Combine(runtime, "share/fonts.conf");
-                start.Environment["FONTCONFIG_PATH"] = Path.Combine(runtime, "share");
-            }
-            log("Applying " + command + ": " + string.Join(", ", selected));
-            using var process = gate.StartWorker(start);
-            async Task Drain(StreamReader reader)
-            {
-                while (await reader.ReadLineAsync() is string line)
-                {
-                    log(line);
-                }
-            }
-            var output = Drain(process.StandardOutput);
-            var errors = Drain(process.StandardError);
-            OperationJournal.WorkerStarted?.Invoke(process);
-            await Task.WhenAll(output, errors, process.WaitForExitAsync());
-            Archive.Require(
-                process.ExitCode == 0,
-                "Qt operation failed; previous bundle cache retained. Inspect the installation before retrying."
-            );
-            var shortData = Path.Combine(root, ".dat");
-            if (File.Exists(shortData))
-            {
-                Files.CopyAtomic(shortData, Path.Combine(root, ".wpilib-engine.dat"));
-                File.Delete(shortData);
-            }
-        }
-        finally
-        {
-            try
-            {
-                Directory.Delete(worker, true);
-            }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
-        }
     }
 }

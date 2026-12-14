@@ -58,6 +58,8 @@ retain historical results; their limitations apply to those recorded revisions.
 
 ## Current failure boundary
 
+A mixed install and upgrade has one approval, one pre-operation snapshot and one completion receipt. The journal records the IDs that change and, when different, the full selection reviewed by the user. Recovery reconstructs the fingerprint including unchanged dependencies and verifies the mutation set. An interruption between Qt commands requires rollback to the original inventory. The intermediate inventory never authorizes finishing. Run `tools/check_operation_recovery.py` with `--scenario install-between-qt-operations` to exercise this boundary with the development fault driver, then the packaged recovery and retained manager.
+
 The manager holds its installation lock while invoking Qt. It checks the resulting
 inventory, retains maintenance assets, and then atomically writes manager state.
 If the coordinator exits between those steps, Qt and manager state can disagree.

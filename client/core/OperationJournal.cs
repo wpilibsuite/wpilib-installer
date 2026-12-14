@@ -225,6 +225,14 @@ internal sealed partial class OperationJournal : IDisposable
             ["snapshot_sha256"] = null,
             ["assets"] = new JsonObject(),
         };
+        if (command is "install" or "update" && plan["changes"]!.AsArray().Count != selected.Count)
+        {
+            // Preserve keeps in the approval fingerprint without snapshotting
+            // or restoring packages that the worker never mutates.
+            intent["reviewed"] = new JsonArray(
+                plan["changes"]!.AsArray().Select(c => c!["id"]!.DeepClone()).ToArray()
+            );
+        }
         var journal = new OperationJournal(root, staging, intent, before, after);
         try
         {
@@ -597,7 +605,7 @@ internal sealed partial class OperationJournal : IDisposable
             "Unsupported recovery proof version; preserve the journal for repair"
         );
         Archive.Require(
-            intent.Count == 14
+            intent.Count == (intent.ContainsKey("reviewed") ? 15 : 14)
                 && Files.Text(intent["root"]) == root
                 && JsonNode.DeepEquals(intent["binding"], binding)
                 && Guid.TryParseExact(Files.Text(intent["id"]), "N", out _)
@@ -616,6 +624,22 @@ internal sealed partial class OperationJournal : IDisposable
                     == selection.Count,
             "Invalid recovery selection"
         );
+        if (intent.ContainsKey("reviewed"))
+        {
+            Archive.Require(
+                Files.Text(intent["command"]) is "install" or "update"
+                    && intent["reviewed"] is JsonArray reviewed
+                    && reviewed.Count <= 4096
+                    && reviewed.Select(Files.Text).Distinct(StringComparer.Ordinal).Count()
+                        == reviewed.Count
+                    && !intent["selected"]!
+                        .AsArray()
+                        .Select(Files.Text)
+                        .Except(reviewed.Select(Files.Text))
+                        .Any(),
+                "Invalid reviewed recovery selection"
+            );
+        }
         var partial = new OperationJournal(root, location, intent, null, new JsonObject());
         var after = Storage.Object(
             partial.ReadStateBytes("after.json", Files.Text(intent["after_sha256"]))
@@ -648,13 +672,24 @@ internal sealed partial class OperationJournal : IDisposable
                     Files.Text(intent["command"]),
                     journal.BeforePackages,
                     journal.AfterPackages,
-                    journal.Selected,
+                    intent["reviewed"]?.AsArray().Select(Files.Text) ?? journal.Selected,
                     after["registry"]
                 );
         Archive.Require(
             Files.Text(plan["plan_id"]) == Files.Text(intent["plan_id"]),
             "Staged state differs from the approved plan"
         );
+        if (intent["reviewed"] is not null)
+        {
+            var changed = plan["changes"]!
+                .AsArray()
+                .Where(c => Files.Text(c!["action"]) != "keep")
+                .Select(c => Files.Text(c!["id"]));
+            Archive.Require(
+                changed.ToHashSet(StringComparer.Ordinal).SetEquals(journal.Selected),
+                "Recovery selection differs from the approved changes"
+            );
+        }
         foreach (var (name, _) in intent["assets"]!.AsObject())
             _ = journal.Target(name);
         RecoverySnapshot.VerifySaved(location, Files.Text(intent["snapshot_sha256"]));

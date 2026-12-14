@@ -39,6 +39,7 @@ public static class PlanPreview
             ["registry"] = registryBinding,
         };
         var changes = new JsonArray();
+        var affected = new List<string>();
         long selectedBytes = 0;
         bool completeSizes = true;
         foreach (var id in selection)
@@ -62,6 +63,9 @@ public static class PlanPreview
                         ["available"] = next?["version"]?.DeepClone(),
                     }
             );
+            if (action == "keep")
+                continue;
+            affected.Add(id);
             if (package["file_records"] is JsonObject files)
             {
                 foreach (var (_, file) in files)
@@ -87,10 +91,10 @@ public static class PlanPreview
             ["operation"] = operation,
             ["plan_id"] = Storage.Hash(Archive.Canonical(binding)),
             ["changes"] = changes,
-            ["running_applications"] = RunningApplications.Describe(root, before, after, selection),
+            ["running_applications"] = RunningApplications.Describe(root, before, after, affected),
             ["licenses"] = operation is "remove" or "uninstall"
                 ? new JsonArray()
-                : LicenseMetadata.ForReview(after, selection),
+                : LicenseMetadata.ForReview(after, affected),
             ["selected_payload_bytes"] = selectedBytes,
             ["payload_sizes_complete"] = completeSizes,
             ["packages"] = after.DeepClone(),
