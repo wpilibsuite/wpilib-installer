@@ -66,6 +66,9 @@ jobs:
         run: bash .github/scripts/install-linux-dependencies.sh
       - if: runner.os == 'macOS'
         run: brew install sevenzip
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: 'false'
       - run: python tools/bootstrap_ifw.py
       - name: Prepare pinned official release and prior baseline
         shell: bash

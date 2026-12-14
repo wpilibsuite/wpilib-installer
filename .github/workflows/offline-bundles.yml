@@ -98,6 +98,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y 7zip libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-cursor0 libxcb-shape0 libxcb-xfixes0 libxcb-sync1 libx11-xcb1
       - if: runner.os == 'macOS'
         run: brew install sevenzip
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: 'false'
       - run: python tools/bootstrap_ifw.py
       - name: Require native offline fresh install and real version upgrade
         run: python tools/check_offline_fixture.py --ifw .tools/ifw --work build/fixture --report build/fixture-report.json
@@ -183,6 +186,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y 7zip libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-cursor0 libxcb-shape0 libxcb-xfixes0 libxcb-sync1 libx11-xcb1
       - if: runner.os == 'macOS'
         run: brew install sevenzip
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: 'false'
       - run: python tools/bootstrap_ifw.py
       - uses: actions/download-artifact@v4
         with:

@@ -57,7 +57,8 @@ hash-pinned full Qt source archive in the same lock. Compression versions report
 by a dynamically linked worker can reflect host libraries; the Linux shipped-file
 source inventory below identifies the actual bundled versions. This is partial attribution: the full
 Qt/native inventory and corresponding-source/relinking materials remain open.
-All three worker archives match the official release source archive's `.tag`.
+The macOS universal IFW 4.11.0 tool uses a separately pinned immutable source snapshot;
+the other hosts match the official release source archive's `.tag`.
 
 The private application also retains `qt-notices/inventory.json`, the original
 license files and attribution records for the six Qt modules named by IFW's
@@ -102,7 +103,8 @@ step, not complete manager source/relinking coverage or a published source offer
 `tools/prepare_manager_sources.py` assembles platform source inputs with the
 manager's exact tree, pinned IFW/Qt source archives and upstream build recipes.
 Windows includes the three reviewed compression-library sources; Linux includes
-the collected Ubuntu sources and packaging patches. macOS uses OS-provided compression libraries. The assembler uses the
+the collected Ubuntu sources and packaging patches. macOS uses its separate IFW
+source revision and OS-provided compression libraries. The assembler uses the
 build's provenance and BOM to reject a different
 application, substituted inventory, source version or archive bytes. It reads the
 built Git revision even if the working checkout has subsequently changed. The

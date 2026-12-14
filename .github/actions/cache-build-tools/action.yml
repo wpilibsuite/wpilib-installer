@@ -12,6 +12,9 @@ runs:
       with:
         path: .tools/ifw-downloads
         key: ifw-v1-${{ runner.os }}-${{ hashFiles('tools/ifw-lock.json') }}
+        # Qt retired the universal 4.11.0 download. Seed from the original
+        # lock's cache. Bootstrap rehashes the exact archive before extraction.
+        restore-keys: ifw-v1-${{ runner.os }}-eecbb993bf9496ac488632fa732ba7cb552dad335a1ed82b32815958b9ba5561
     - name: Select shared host and container NuGet cache
       # Expanded native caches are 700-820 MB. On Windows/macOS, measured
       # restore overhead exceeds a fresh NuGet restore from the public CDN.

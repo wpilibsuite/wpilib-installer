@@ -24,7 +24,7 @@ class IfwNoticesTests(unittest.TestCase):
         self.ifw = self.root / 'ifw'; self.ifw.mkdir()
         (self.ifw / ('installerbase.exe' if os.name == 'nt' else 'installerbase')).write_bytes(b'fixture')
         self.output = self.root / 'output'
-        self.version = (f'IFW Version: {self.lock["version"]}, built with Qt 6.9.3.\n'
+        self.version = (f'IFW Version: {self.source["version"]}, built with Qt 6.9.3.\n'
                         f'Installer Framework SHA1: {self.source["commit"]}\n'
                         'Libarchive version: libarchive 3.8.11 zlib/1.4 liblzma/5.8.4 bz2lib/1.0.8 cng/1.0 libb2/bundled\n')
 
@@ -52,25 +52,29 @@ class IfwNoticesTests(unittest.TestCase):
     def test_wrong_binary_version_or_source_commit_preserves_previous_output(self):
         self.collect()
         before = (self.output / 'inventory.json').read_bytes()
-        for version in ('no identity', self.version.replace('4.11.1', '4.12.0'),
+        for version in ('no identity', self.version.replace(self.source['version'], '4.12.0'),
                         self.version.replace('6.9.3', '6.9.4'),
                         self.version.replace(self.source['commit'], 'a' * 40)):
             with self.subTest(version=version), self.assertRaisesRegex(ValueError, 'worker source'):
                 self.collect(version)
             self.assertEqual((self.output / 'inventory.json').read_bytes(), before)
 
-    def test_universal_macos_uses_the_release_source(self):
-        source = self.lock
-        version = self.version.replace(self.source['commit'], source['commit'])
+    def test_universal_macos_source_is_bound_separately(self):
+        source = self.lock['platform_sources']['Darwin']
+        version = self.version.replace(self.source['commit'], source['commit']).replace(
+            self.source['version'], source['version'])
         with patch('tools.collect_ifw_notices.platform.system', return_value='Darwin'):
             result = self.collect(version)
+            self.assertEqual(result['version'], source['version'])
             self.assertEqual(result['commit'], source['commit'])
             self.assertEqual(result['source_archive'], source['source_archive'])
-            with self.assertRaisesRegex(ValueError, 'worker source'):
-                self.collect(version.replace(source['commit'], 'e60b898e66bdf7b9668494458ebf9a8cd3d2f085'))
+            for key in ('commit', 'version'):
+                with self.assertRaisesRegex(ValueError, 'worker source'):
+                    self.collect(version.replace(source[key], self.lock[key]))
 
     def test_windows_compression_notices_require_exact_reported_versions(self):
-        version = self.version.replace(self.source['commit'], self.lock['commit'])
+        version = self.version.replace(self.source['commit'], self.lock['commit']).replace(
+            self.source['version'], self.lock['version'])
         with patch('tools.collect_ifw_notices.platform.system', return_value='Windows'):
             result = self.collect(version)
             self.assertEqual([v['name'] for v in result['native_dependencies']], ['zlib', 'xz', 'bzip2'])

@@ -36,6 +36,9 @@ jobs:
         run: bash .github/scripts/install-linux-dependencies.sh
       - if: runner.os == 'macOS'
         run: brew install sevenzip
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: 'false'
       - run: python tools/bootstrap_ifw.py
       - name: Package official releases and require native offline install and upgrade
         shell: bash

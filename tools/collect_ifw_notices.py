@@ -25,6 +25,7 @@ def collect(ifw, output, *, notices=NOTICES):
     if lock.get('schema') != 1:
         raise ValueError('Unsupported IFW source notice inventory')
     source = lock.get('platform_sources', {}).get(platform.system(), lock)
+    expected_version = source.get('version', lock['version'])
     native_dependencies = lock.get('native_dependencies', {}).get(platform.system(), [])
     executable = tool(ifw, 'installerbase')
     result = subprocess.run([executable, '--version'], check=True, capture_output=True,
@@ -32,7 +33,7 @@ def collect(ifw, output, *, notices=NOTICES):
     version = result.stdout + result.stderr
     identity = re.search(r'IFW Version: ([\d.]+), built with Qt ([\d.]+)\.', version)
     commit = re.search(r'Installer Framework SHA1: ([a-f0-9]{40})', version)
-    if (not identity or not commit or identity[1] != lock['version'] or commit[1] != source['commit']
+    if (not identity or not commit or identity[1] != expected_version or commit[1] != source['commit']
             or identity[2] != lock['qt']['version']):
         raise ValueError('IFW worker source differs from the reviewed notice inventory: ' + version.strip()[:1024])
     for dependency in native_dependencies:
@@ -58,7 +59,7 @@ def collect(ifw, output, *, notices=NOTICES):
     if not files:
         raise ValueError('IFW source notice inventory is empty')
     inventory = {
-        'schema': 1, 'version': lock['version'], 'commit': source['commit'],
+        'schema': 1, 'version': expected_version, 'commit': source['commit'],
         'source_archive': source['source_archive'], 'notices': notices_to_copy,
         'native_dependencies': native_dependencies,
         'complete': False, 'reported_qt_version': identity[2], 'qt': lock['qt'],

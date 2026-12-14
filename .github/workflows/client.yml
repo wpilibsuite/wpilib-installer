@@ -321,6 +321,9 @@ jobs:
         run: bash .github/scripts/install-linux-dependencies.sh xvfb libgl1-mesa-dri
       - if: runner.os == 'macOS'
         run: brew install sevenzip
+      - uses: ./.github/actions/cache-build-tools
+        with:
+          nuget: 'false'
       - run: python tools/bootstrap_ifw.py
       - name: Prepare signed HTTP fixtures and long root history
         run: python tools/prepare_client_online.py --ifw .tools/ifw --work build/online-fixture

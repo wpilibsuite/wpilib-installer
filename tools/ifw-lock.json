@@ -8,7 +8,7 @@
     "sha256": "f97a2911755d0d7022e12b1e87eafa130e4a22ab3bacbc49d47b314e89983b6f"
   },
   "Darwin": {
-    "url": "https://download.qt.io/online/qtsdkrepository/mac_x64/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.1-0-202612021339ifw-mac-universal.7z",
-    "sha256": "b8c83e3acd09e17567f0e69bdcfb2b581e0269884e601c76160543124044c750"
+    "url": "https://download.qt.io/online/qtsdkrepository/mac_x64/ifw/tools_ifw_411/qt.tools.ifw.411/4.11.0-0-202603311245ifw-mac-universal.7z",
+    "sha256": "140397cb4776a00a8efb76e5b8a362f8e6adc9a213da7a074e81b9b912f0c8f3"
   }
 }

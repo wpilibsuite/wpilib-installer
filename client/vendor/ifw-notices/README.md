@@ -5,7 +5,11 @@ by URL and SHA-256 in `source-lock.json`. Its `.tag` records the source commit.
 The build checks the actual `installerbase --version` version and source commit
 before using these notices, and verifies every checked-in notice's original bytes.
 
-The Linux, Windows and universal macOS workers all identify the same release commit.
+The locked macOS universal IFW 4.11.0 binary uses upstream commit
+`e60b898e66bdf7b9668494458ebf9a8cd3d2f085`, which enables the universal macOS 14
+build. `platform_sources.Darwin` binds its exact source archive separately. Every
+retained notice was also verified byte-for-byte against that archive; the same
+notice files apply to both pinned source trees.
 
 All top-level source licenses, the installer distribution's combined license,
 libarchive's copying notice and KDTools' license are retained. Inclusion records

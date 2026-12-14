@@ -86,7 +86,7 @@ coordinator checkpoint below includes these ownership checks. The worker ownersh
 fault check uses the managed core with the actual Qt engine; the lifecycle suites
 use the packaged NativeAOT application.
 
-Package versions alone cannot prove that Qt finished. Qt 4.11.1 writes component
+Package versions alone cannot prove that Qt finished. Qt IFW 4.11.0 and 4.11.1 write component
 inventory during installation and commits maintenance-tool data separately; its
 normal exception path can undo operations in the current session. That is not a
 power-loss recovery guarantee. See the pinned [Qt implementation](https://github.com/qtproject/installer-framework/blob/4.11.1/src/libs/installer/packagemanagercore_p.cpp)
