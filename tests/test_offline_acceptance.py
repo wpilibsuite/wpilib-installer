@@ -10,6 +10,24 @@ from installer_tooling.offline_acceptance import (CHECKS, check_candidate, profi
 
 
 class OfflineAcceptanceTests(unittest.TestCase):
+    def test_retired_publisher_is_retained_and_constrains_maintenance(self):
+        from installer_tooling.offline_acceptance import maintenance_changes
+
+        def package(revision, path):
+            return {'version': revision, 'owned_files': [path]}
+
+        old = {'retired': package('1.0.0', 'kept.txt'), 'sdk': package('1.0.0', 'sdk.txt')}
+        new = {'tool': package('1.0.0', 'tool.txt'), 'sdk': package('2.0.0', 'sdk.txt')}
+        self.assertEqual(maintenance_changes(old, new), (['tool'], ['sdk']))
+        self.assertEqual(maintenance_changes(old, {'sdk': old['sdk']}), ([], []))
+        with self.assertRaisesRegex(ValueError, 'ownership'):
+            maintenance_changes(old, {'tool': package('1.0.0', 'kept.txt')})
+        with self.assertRaisesRegex(ValueError, 'without increasing'):
+            maintenance_changes(old, {'sdk': package('1.0.0', 'changed.txt')})
+        old['retired']['dependencies'] = {'sdk': {'exact': '1.0.0'}}
+        with self.assertRaisesRegex(ValueError, 'break dependency'):
+            maintenance_changes(old, new)
+
     def test_unsupported_native_targets_fail_closed(self):
         for target in ("windows-arm64", "linux-arm64", "unknown"):
             with self.assertRaisesRegex(ValueError, "publication is blocked"):

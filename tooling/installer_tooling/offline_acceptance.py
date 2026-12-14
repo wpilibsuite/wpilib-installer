@@ -124,6 +124,30 @@ def profile_closure(packages, selected):
     return result
 
 
+def maintenance_changes(previous, offered):
+    """Validate the full post-upgrade inventory, including retired publishers."""
+    from .dependencies import satisfies
+    from .maven_artifacts import validate_claims
+
+    combined = {**previous, **offered}
+    validate_claims(combined.values())
+    for name, package in combined.items():
+        for dep, constraint in package.get('dependencies', {}).items():
+            if dep not in combined or not satisfies(combined[dep]['version'], constraint):
+                raise ValueError(f'Upgrade would break dependency of {name} on {dep}')
+    additions = sorted(offered.keys() - previous.keys())
+    upgrades = []
+    for name in sorted(offered.keys() & previous.keys()):
+        old, new = previous[name], offered[name]
+        if version(new['version']) < version(old['version']):
+            raise ValueError('Candidate would downgrade a previously published component')
+        if new['version'] != old['version']:
+            upgrades.append(name)
+        elif new != old:
+            raise ValueError('Candidate changed a component without increasing its version')
+    return additions, upgrades
+
+
 def installed_files(root, packages, validations=None):
     from .package_validation import verify_package
     result = {}
@@ -207,13 +231,15 @@ def exercise(directory, source, engine, work, report_path, isolation, assets=())
     if inventory(upgraded) != old_versions:
         raise ValueError("Baseline offline install differs from the previous bundle")
     old_files = installed_files(upgraded, old_packages)
-    if any(version(offered[name]) < version(old_versions[name]) for name in offered.keys() & old_versions.keys()):
-        raise ValueError("Candidate would downgrade a previously published component")
+    added, updates = maintenance_changes(old_packages, packages)
     maintenance = upgraded / ("maintenancetool" + suffix)
-    operation(current, upgraded, "update", engine_path=maintenance)
-    added = sorted(offered.keys() - old_versions.keys())
     if added:
         operation(current, upgraded, "install", engine_path=maintenance, packages=added)
+        intermediate = {**old_versions, **{name: offered[name] for name in added}}
+        if inventory(upgraded) != intermediate:
+            raise ValueError("Unexpected intermediate Qt inventory")
+    if updates:
+        operation(current, upgraded, "update", engine_path=maintenance, packages=updates)
     expected = {**old_versions, **offered}
     if inventory(upgraded) != expected or installed_files(upgraded, packages) != fresh_files:
         raise ValueError("Offline upgrade inventory or payload differs from fresh installation")
