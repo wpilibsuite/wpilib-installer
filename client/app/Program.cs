@@ -668,7 +668,13 @@ internal sealed class ManagerWindow : Window
                 return;
             }
             ClearRetry();
-            selection.ChooseProfile(profiles, (string)profile.SelectedItem!);
+            if (
+                profile.SelectedItem is not string name
+                || profiles[name] is not JsonArray members
+                || !members.All(id => catalog!.ContainsKey(Files.Text(id)))
+            )
+                return;
+            selection.ChooseProfile(profiles, name);
             customizedWorkloads = true;
             RefreshSelection();
         };
@@ -1357,10 +1363,7 @@ internal sealed class ManagerWindow : Window
             {
                 Command = command,
                 Root = folder.Text ?? "",
-                Bundle =
-                    source.SelectedIndex == 1 && !string.IsNullOrWhiteSpace(media.Text)
-                        ? media.Text
-                        : null,
+                Bundle = source.SelectedIndex == 1 ? media.Text ?? "" : null,
                 Online = source.SelectedIndex == 2,
                 Cached = source.SelectedIndex == 3,
                 Packages = selection?.Roots.ToList() ?? selected.ToList(),
@@ -1591,7 +1594,7 @@ internal sealed class ManagerWindow : Window
                     }
                 );
                 PlanPreview.RequireApproval(plan, req.ExpectedPlan);
-                if (plan["changes"]!.AsArray().Count == 0)
+                if (!plan["changed"]!.GetValue<bool>())
                 {
                     // Re-run the bound no-op so its verified catalog/inventory
                     // refreshes the UI even if another manager changed it earlier.
@@ -1722,18 +1725,8 @@ internal sealed class ManagerWindow : Window
                     packageChoices.Add(id, box);
                     packageList.Children.Add(box);
                 }
-                var names = new[] { T("Individual packages") }
-                    .Concat(
-                        profiles
-                            .Where(p =>
-                                p.Value!.AsArray().All(id => packages.ContainsKey(Files.Text(id)))
-                            )
-                            .Select(x => x.Key)
-                    )
-                    .ToArray();
                 renderingSelection = true;
-                profile.ItemsSource = names;
-                profile.SelectedIndex = Math.Max(0, Array.IndexOf(names, previousProfile));
+                var names = RefreshProfiles(packages, previousProfile);
                 if (
                     !initialProfileApplied
                     && initial.Profile is not null
@@ -1806,14 +1799,16 @@ internal sealed class ManagerWindow : Window
                         packageChoices.Remove(id);
                     }
                 }
-                if (installedCatalog || (workloadMode && !wizard))
+                if (command is "remove" or "uninstall")
                 {
                     selection = new PackageSelection(
                         catalog,
-                        (selection?.Roots ?? selected).Where(id =>
-                            inventory.ContainsKey(id) && catalog.ContainsKey(id)
-                        )
+                        inventory.Select(p => p.Key).Where(catalog.ContainsKey)
                     );
+                    customizedWorkloads = false;
+                    renderingSelection = true;
+                    RefreshProfiles(catalog, null);
+                    renderingSelection = false;
                 }
                 foreach (var (id, box) in packageChoices)
                 {
@@ -2042,6 +2037,20 @@ internal sealed class ManagerWindow : Window
         );
     }
 
+    string[] RefreshProfiles(JsonObject packages, string? preferred)
+    {
+        var names = new[] { T("Individual packages") }
+            .Concat(
+                profiles!
+                    .Where(p => p.Value!.AsArray().All(id => packages.ContainsKey(Files.Text(id))))
+                    .Select(p => p.Key)
+            )
+            .ToArray();
+        profile.ItemsSource = names;
+        profile.SelectedIndex = Math.Max(0, Array.IndexOf(names, preferred));
+        return names;
+    }
+
     void RefreshSelection()
     {
         if (selection is null)
@@ -2077,7 +2086,7 @@ internal sealed class ManagerWindow : Window
                     : T("Explicit package choice")
             );
         }
-        if (workloadMode && !wizard && profiles is not null)
+        if (workloadMode && profiles is not null && (!wizard || installedCatalog))
         {
             workloadHelp.Text = WorkloadSelection.Names.Any(profiles.ContainsKey)
                 ? T("Selections start from installed packages. A dash means partly selected.")
@@ -2336,6 +2345,13 @@ internal sealed class ManagerWindow : Window
                         !packageChoices[id].IsEnabled
                     ),
                     ["profile"] = profile.SelectedItem as string,
+                    ["available_profiles"] = new JsonArray(
+                        profile
+                            .Items.Cast<string>()
+                            .Skip(1)
+                            .Select(name => (JsonNode?)JsonValue.Create(name))
+                            .ToArray()
+                    ),
                 },
         };
         if (phase is "compact-details" or "wizard-advanced-compact")

@@ -195,6 +195,36 @@ def worker(a):
         verify_installed(legacy, initial[primary])
         cli('legacy-removed-fresh-uninstall', 'uninstall', '--root', legacy, '--accept-licenses')
         assert preserved.read_text() == 'User data'
+    if not real:
+        mixed = work / 'mixed'
+        base_args = ['--root', mixed, '--package', primary, '--package', 'org.wpilib.java']
+        cli('mixed-baseline', 'install', *base_args, '--bundle', baseline, '--accept-licenses')
+        previous = inventory(mixed)
+        changes = [*base_args, '--bundle', candidate, '--package', secondary]
+        plan = cli('mixed-plan', 'plan', '--operation', 'install', *changes)
+        actions = {item['id']: item['action'] for item in plan['changes']}
+        assert actions[primary] == 'update' and actions[secondary] == 'install'
+        assert actions['org.wpilib.java'] == 'keep'
+        cli('mixed-no-consent', 'install', *changes, '--expected-plan', plan['plan_id'], ok=False)
+        assert inventory(mixed) == previous
+        result = cli('mixed-apply', 'install', *changes, '--expected-plan', plan['plan_id'], '--accept-licenses')
+        expected = {name: current[name]['version'] for name in previous.keys() | {secondary}}
+        assert result['inventory'] == inventory(mixed) == expected
+        for name in expected:
+            verify_installed(mixed, current[name])
+        saved = (mixed / '.wpilib-manager.json').read_bytes()
+        repeat = cli('repeat-preview', 'plan', '--operation', 'install', *changes)
+        assert not repeat['changed'] and not repeat['licenses'] and not repeat['selected_payload_bytes']
+        cli('repeat-stale', 'install', *changes, '--expected-plan', plan['plan_id'], ok=False)
+        unchanged = cli('repeat-install', 'install', *changes, '--expected-plan', repeat['plan_id'])
+        assert not unchanged['changed'] and inventory(mixed) == expected
+        assert (mixed / '.wpilib-manager.json').read_bytes() == saved
+        assert not (work / '.mixed.operation').exists()
+        log = (work / 'repeat-install.log').read_text()
+        assert all(marker not in log for marker in ('Applying ', 'Copying offline bundle', 'Staging interrupted'))
+        empty = gui('mixed-local-uninstall', 'list,uninstall', '--root', mixed, '--accept-licenses')
+        assert not empty['package_labels'] and not any(empty['workloads'].values())
+        assert not empty['selection']['checked'] and not empty['selection']['available_profiles']
     failed = gui('invalid-media', 'verify,retry', '--bundle', media / 'missing.zip', ok=False)
     assert failed['retry_attempts'] == 1 and failed['retry_visible'] and failed['retry_command'] == 'verify'
     if not real:
@@ -447,6 +477,8 @@ def worker(a):
                 '--bundle', media / 'missing.zip', '--expected-plan', removal['plan_id'], '--accept-licenses')
     assert local['catalog_kind'] == 'installed' and primary not in local['package_labels']
     assert set(local['package_labels']) == set(inventory(root))
+    assert set(local['selection']['roots']) == set(inventory(root))
+    assert 'tools' not in local['selection']['available_profiles']
     assert all('available ' not in label for label in local['package_labels'].values())
     assert inventory(root) == {k: v for k, v in before.items() if k != primary}
     assert all(not (root / name).exists() for name in current[primary]['owned_files'])

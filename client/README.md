@@ -5,7 +5,8 @@ The selected client is one NativeAOT executable (one `.app` on macOS), containin
 - `launcher/`: public application; extracts compiled private assets into a fresh per-run directory, forwards arguments/results, and identifies the retained public executable.
 - `app/`: Avalonia UI and JSON CLI entry point; both invoke the same background operation layer. Native Wayland is selected when `WAYLAND_DISPLAY` exists; otherwise platform detection selects X11, Cocoa or Win32.
 - `core/Coordinator.cs`, `CoordinatorServer.cs`: private per-operation process, current-user IPC, apply acknowledgment and bounded progress delivery for GUI/CLI mutations.
-- `core/Installation.cs`: package operations, installed state, locks, worker execution and retained maintenance application.
+- `core/Installation.cs`: operation coordination, installed state, locking and retained maintenance.
+- `core/PackagePlan.cs` expands profiles and dependencies and validates the complete proposed inventory. `core/PackageWorker.cs` runs the private Qt commands and checks the intermediate inventory.
 - `core/Bundle.cs`, `Files.cs`: bundle verification, safe extraction, inventory, ownership and dependency planning.
 - `core/OnlinePackages.cs`: authenticated registry/publisher selection, compatibility and bounded payload downloads.
 - `core/CatalogStore.cs`, `Online.cs`, `TrustHistory.cs`: current-clock TUF verification, signed rollback checkpoints, historical proof authentication, resumable roots and verified caches.
@@ -138,6 +139,8 @@ Pass the returned `plan_id` as `--expected-plan ID` on the matching modifying co
 Running a separately downloaded manager with `--root EXISTING_ROOT` does not automatically replace the retained manager until a successful install or update operation. Cache cleanup, selected removal and all-package uninstall preserve the existing retained executable. The bootstrap's scope/archival key must match; arbitrary test binaries are not interchangeable.
 
 See [architecture](../docs/architecture.md), [acceptance and limitations](../docs/client.md), and [release gates](../docs/production-readiness.md).
+
+Choosing **Offline bundle** requires a ZIP path even when the last successful installation used online repositories. An empty or unreadable path fails before repository access. To reuse retained media choose **Last installation source** after an offline install. Removal and uninstall remain local. After either action, the installed view recomputes available profiles and workload selections from the remaining inventory. A loaded source catalog still offers removed packages for reinstallation.
 
 ## Download cache cleanup
 
