@@ -1,5 +1,11 @@
 # Static user guide and Python API documentation
 
+The direct producer pins the December 14, 2026 Read the Docs ZIP for guide version
+`2027.0.8.3`. The upstream URL tracks the latest build. If the bytes change, review
+the ZIP, update its size and SHA-256 on every target, and regenerate the complete
+normalized file inventory under a new component version. Keep the Python API
+documentation at the alpha-8 baseline.
+
 `wpilib-static-docs-lock.json` pins the released alpha-8 Linux installer archive,
 its inner artifacts archive, source notices, local MathJax inputs and the complete
 normalized file inventory. The platform-neutral payloads are identical on all four
