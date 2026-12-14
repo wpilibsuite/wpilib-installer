@@ -429,6 +429,45 @@ static void Reject(Action action, string message)
     throw new Exception(message);
 }
 
+{
+    var baselineVersions = new Dictionary<string, string>
+    {
+        ["runtime"] = "1",
+        ["sdk"] = "1",
+        ["retired"] = "1",
+    };
+    var mixed = new PackagePlan(
+        JsonNode
+            .Parse(
+                """{"runtime":{"version":"2"},"sdk":{"version":"2"},"retired":{"version":"1"},"tool":{"version":"1"}}"""
+            )!
+            .AsObject(),
+        ["runtime", "sdk", "tool"],
+        ["runtime", "sdk", "tool"]
+    );
+    var actual = new Dictionary<string, string>(baselineVersions)
+    {
+        ["runtime"] = "2",
+        ["tool"] = "1",
+    };
+    Require(
+        PackageWorker.RemainingUpgrades(baselineVersions, mixed, actual).SequenceEqual(["sdk"]),
+        "Qt already upgraded the runtime while installing the tool"
+    );
+    actual["sdk"] = "2";
+    Require(
+        PackageWorker.RemainingUpgrades(baselineVersions, mixed, actual).Length == 0,
+        "An empty Qt update would target all packages"
+    );
+    foreach (var id in actual.Keys)
+    {
+        var unexpected = new Dictionary<string, string>(actual) { [id] = "3" };
+        Reject(
+            () => PackageWorker.RemainingUpgrades(baselineVersions, mixed, unexpected),
+            "Unapproved intermediate package version"
+        );
+    }
+}
 var package = Package("Original license terms");
 LicenseMetadata.Validate(package["licenses"]);
 LicenseMetadata.Validate(null);

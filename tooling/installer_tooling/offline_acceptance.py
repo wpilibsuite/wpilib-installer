@@ -148,6 +148,16 @@ def maintenance_changes(previous, offered):
     return additions, upgrades
 
 
+def remaining_upgrades(previous, offered, actual, upgrades):
+    # Qt may have upgraded dependencies while installing new packages.
+    expected = {**previous, **offered}
+    pending = [name for name in upgrades if actual.get(name) == previous[name]]
+    expected.update({name: previous[name] for name in pending})
+    if actual != expected:
+        raise ValueError("Unexpected intermediate Qt inventory")
+    return pending
+
+
 def installed_files(root, packages, validations=None):
     from .package_validation import verify_package
     result = {}
@@ -235,9 +245,7 @@ def exercise(directory, source, engine, work, report_path, isolation, assets=())
     maintenance = upgraded / ("maintenancetool" + suffix)
     if added:
         operation(current, upgraded, "install", engine_path=maintenance, packages=added)
-        intermediate = {**old_versions, **{name: offered[name] for name in added}}
-        if inventory(upgraded) != intermediate:
-            raise ValueError("Unexpected intermediate Qt inventory")
+        updates = remaining_upgrades(old_versions, offered, inventory(upgraded), updates)
     if updates:
         operation(current, upgraded, "update", engine_path=maintenance, packages=updates)
     expected = {**old_versions, **offered}

@@ -1,10 +1,37 @@
 using System.Diagnostics;
-using System.Text.Json.Nodes;
 
 namespace Wpilib.Installer;
 
 internal static class PackageWorker
 {
+    // Qt install can also advance an installed dependency of a new component.
+    // Each approved upgrade may be at its original or final version. Every
+    // other component must already match the final inventory exactly.
+    internal static string[] RemainingUpgrades(
+        IReadOnlyDictionary<string, string> installed,
+        PackagePlan plan,
+        IReadOnlyDictionary<string, string> actual
+    )
+    {
+        const string mismatch = "Unexpected intermediate Qt inventory";
+        Archive.Require(actual.Count == plan.After.Count, mismatch);
+        var pending = new List<string>();
+        foreach (var (id, package) in plan.After)
+        {
+            Archive.Require(actual.TryGetValue(id, out var version), mismatch);
+            if (version == Files.Text(package!["version"]))
+                continue;
+            Archive.Require(
+                plan.Changes.Contains(id)
+                    && installed.TryGetValue(id, out var prior)
+                    && prior == version,
+                mismatch
+            );
+            pending.Add(id);
+        }
+        return pending.ToArray();
+    }
+
     internal static async Task Apply(
         InstallationLease gate,
         string root,
@@ -16,7 +43,6 @@ internal static class PackageWorker
         Action<string> log
     )
     {
-        var expected = Files.Json(installed);
         var additions = plan.Changes.Except(installed.Keys).ToArray();
         var upgrades = plan.Changes.Intersect(installed.Keys).ToArray();
         if (additions.Length > 0)
@@ -24,13 +50,9 @@ internal static class PackageWorker
             await Qt(gate, root, fresh, "install", additions, repositories, registration, log);
             if (upgrades.Length > 0)
             {
-                foreach (var id in additions)
-                    expected[id] = plan.After[id]!["version"]!.DeepClone();
-                Archive.Require(
-                    JsonNode.DeepEquals(expected, Files.Json(Files.Inventory(root))),
-                    "Unexpected intermediate Qt inventory"
-                );
-                OperationJournal.Checkpoint?.Invoke("between-qt-operations");
+                upgrades = RemainingUpgrades(installed, plan, Files.Inventory(root));
+                if (upgrades.Length > 0)
+                    OperationJournal.Checkpoint?.Invoke("between-qt-operations");
             }
         }
         if (upgrades.Length > 0)

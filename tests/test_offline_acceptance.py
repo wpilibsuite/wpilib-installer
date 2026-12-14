@@ -10,6 +10,19 @@ from installer_tooling.offline_acceptance import (CHECKS, check_candidate, profi
 
 
 class OfflineAcceptanceTests(unittest.TestCase):
+    def test_qt_install_advances_only_approved_dependencies(self):
+        from installer_tooling.offline_acceptance import remaining_upgrades
+
+        old = {'runtime': '1', 'sdk': '1', 'retired': '1'}
+        offered = {'runtime': '2', 'sdk': '2', 'tool': '1'}
+        actual = {**old, 'runtime': '2', 'tool': '1'}
+        upgrades = ['runtime', 'sdk']
+        self.assertEqual(remaining_upgrades(old, offered, actual, upgrades), ['sdk'])
+        self.assertEqual(remaining_upgrades(old, offered, {**actual, 'sdk': '2'}, upgrades), [])
+        for name in actual:
+            with self.assertRaisesRegex(ValueError, 'intermediate'):
+                remaining_upgrades(old, offered, {**actual, name: '3'}, upgrades)
+
     def test_retired_publisher_is_retained_and_constrains_maintenance(self):
         from installer_tooling.offline_acceptance import maintenance_changes
 
