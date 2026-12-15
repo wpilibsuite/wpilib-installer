@@ -31,3 +31,16 @@ class DebianSourcesTests(unittest.TestCase):
                 descriptor.write_text('Source: example\nVersion: 1\nChecksums-Sha256:' + checksum + '\n')
                 with self.subTest(checksum=checksum), self.assertRaises(ValueError):
                     verify(root, 'example', '1')
+
+    def test_snapshot_hints_are_validated_and_include_legacy_builds(self):
+        from tools.collect_debian_sources import archive_dates
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / 'runtime.json', Path(tmp) / 'openssl.json'
+            first.write_text('{}')
+            second.write_text('{"apt_date":"20261215T120000Z"}')
+            self.assertEqual(archive_dates([second, first, second]), ['20261129T020000Z', '20261215T120000Z'])
+            for value in ['https://example.com', '20261129T020000Z/../', '20261129T020000Z\n', 42]:
+                second.write_text(json.dumps({'apt_date': value}))
+                with self.assertRaises(ValueError):
+                    archive_dates([first, second])

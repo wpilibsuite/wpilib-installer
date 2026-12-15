@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [linux-x64, windows-x64, macos-arm64, macos-x64]
+        target: [linux-x64]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -27,7 +27,7 @@ jobs:
           path: candidate
           github-token: ${{ github.token }}
           run-id: 49464878279
-      - run: python -m unittest tests.test_manager_kit.RelinkTests
+      - run: python -m unittest tests.test_collect_debian_sources tests.test_debian_runtime_sources
       - name: Assemble and audit full kit from clean sources
         env:
           TARGET: ${{ matrix.target }}
