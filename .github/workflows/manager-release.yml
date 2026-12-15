@@ -57,7 +57,15 @@ jobs:
         run: bash .github/scripts/install-linux-dependencies.sh
       - if: runner.os == 'macOS'
         run: brew install sevenzip
-      - run: python tools/bootstrap_ifw.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: manager-worker-${{ runner.os }}
+          path: .tools/ifw
+      - name: Restore executable modes and verify worker inputs before signing
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" != Windows ]]; then chmod +x .tools/ifw/bin/*; fi
+          python -c 'from tools.worker_distribution import verify; verify(".tools/ifw")'
       - uses: ./.github/actions/build-client-images
         if: runner.os == 'Linux'
       - uses: ./.github/actions/macos-signing

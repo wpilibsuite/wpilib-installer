@@ -105,3 +105,55 @@ class WorkerBuildTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Invalid source'):
                     prepare(root, root, root / 'bad')
                 self.assertFalse((root / 'bad').exists())
+
+
+class WorkerDistributionTests(unittest.TestCase):
+    def test_release_cannot_use_prebuilt_ifw(self):
+        from tools.collect_ifw_notices import collect as notices
+
+        with tempfile.TemporaryDirectory() as tmp, patch('subprocess.run') as run:
+            root = Path(tmp)
+            with self.assertRaises(FileNotFoundError):
+                notices(root, root / 'notices', require_source_build=True)
+            run.assert_not_called()
+
+    def test_transfer_binds_archives_module_tags_tools_and_sboms(self):
+        from tools.worker_distribution import MODULE_REVISIONS, PROGRAMS, ROOT, inputs, stage, verify
+
+        for system in ('Linux', 'Windows', 'Darwin'):
+            with self.subTest(system=system), patch('platform.system', return_value=system), tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                output = work / 'transfer'
+                worker, qt, native = inputs(ROOT)
+                receipt = {
+                    'ifw': worker['commit'], 'qt': qt['version'], 'modules': MODULE_REVISIONS,
+                    'configure': ['-static'], 'qmake': ['setting'],
+                    'archives': {r['source_archive']['url']: r['source_archive']['sha256']
+                                 for r in [worker, qt, *native]},
+                    'binaries': {},
+                }
+                (work / 'bzip2-version').write_text('1.0.8-5ubuntu0.1')
+                (work / 'ifw/bin').mkdir(parents=True)
+                (work / 'qt/sbom').mkdir(parents=True)
+                for module in MODULE_REVISIONS:
+                    name = module + '-' + qt['version']
+                    (work / 'qt/sbom' / (name + '.spdx')).write_text('DocumentName: ' + name + '\n')
+                suffix = '.exe' if system == 'Windows' else ''
+                for name in PROGRAMS:
+                    (work / 'ifw/bin' / (name + suffix)).write_bytes(name.encode())
+                    receipt['binaries'][name] = hashlib.sha256(name.encode()).hexdigest()
+                (work / 'worker-build.json').write_text(json.dumps(receipt))
+                stage(work, output)
+                record = verify(output)
+                for field in ('modules', 'archives'):
+                    wrong = {**record, field: {}}
+                    (output / 'worker-build.json').write_text(json.dumps(wrong))
+                    with self.assertRaises(ValueError):
+                        verify(output)
+                (output / 'worker-build.json').write_text(json.dumps(record))
+                for path in [output / 'bin' / ('binarycreator' + suffix), next((output / 'sbom').iterdir())]:
+                    original = path.read_bytes()
+                    path.write_bytes(b'changed')
+                    with self.assertRaisesRegex(ValueError, 'differs'):
+                        verify(output)
+                    path.write_bytes(original)

@@ -40,7 +40,7 @@ class WorkflowContracts(unittest.TestCase):
     def test_production_is_after_acceptance_and_exact_artifact_publication(self):
         jobs = self.workflows['coordinated-release.yml']['jobs']
         self.assertEqual(
-            set(jobs['registry']['needs']), {'plan', 'linux', 'build', 'packages'}
+            set(jobs['registry']['needs']), {'plan', 'linux', 'build', 'packages', 'worker'}
         )
         for job, gate in [
             ('publish', 'registry'),
@@ -69,6 +69,28 @@ class WorkflowContracts(unittest.TestCase):
             'if', steps[upload]
         )  # Success only, never upload failed candidates for publication.
         self.assertNotIn('production-fixture', steps[upload]['with']['path'])
+
+    def test_production_worker_is_built_without_credentials_before_publication(self):
+        caller = self.workflows['coordinated-release.yml']['jobs']['worker']
+        self.assertIn("production == 'true'", caller['if'])
+        self.assertNotIn('secrets', caller)
+        workflow = self.workflows[Path(caller['uses']).name]
+        self.assertEqual(set(workflow['on']), {'workflow_call'})
+        self.assertNotIn('secrets.', str(workflow))
+        job = workflow['jobs']['rebuild']
+        self.assertEqual(set(job['strategy']['matrix']['os']), {'ubuntu-24.04', 'macos-15', 'windows-2025'})
+        self.assertNotIn('environment', job)
+        self.assertNotIn('actions/cache', str(job))
+        for filename, name in [('manager-release.yml', 'manager'), ('manager-macos.yml', 'build')]:
+            steps = self.workflows[filename]['jobs'][name]['steps']
+            self.assertNotIn('bootstrap_ifw.py', str(steps))
+            download = next(i for i, s in enumerate(steps)
+                            if s.get('with', {}).get('name') == 'manager-worker-${{ runner.os }}')
+            verify = next(i for i, s in enumerate(steps) if 'worker_distribution' in s.get('run', ''))
+            signing = next(i for i, s in enumerate(steps) if 'macos-signing' in s.get('uses', ''))
+            self.assertLess(download, verify)
+            self.assertLess(verify, signing)
+            self.assertIn('--require-release-evidence', str(steps))
 
     def test_production_manager_includes_accepted_source_kit(self):
         sources = self.workflows['manager-release.yml']['jobs']['sources']

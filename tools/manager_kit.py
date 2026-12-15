@@ -15,6 +15,7 @@ from tools.manager_native_assets import asset_identity
 from tools.manager_source_archive import verify as verify_tree
 from tools.prepare_manager_sources import prepare, safe_name, select_recipes, upstream_name
 from tools.relink_manager import payloads
+from tools.worker_distribution import validate as validate_worker
 
 TOOLS = Path(__file__).resolve().parent
 EVIDENCE = ('manager-source.tar', 'manager-provenance.json', 'manager-sbom.cdx.json')
@@ -122,6 +123,7 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
                 safe_path(name)
                 bundle.data('notices/' + name, archive.read(item))
         prefix = 'WPILib Client.app/Contents/Resources/' if target.startswith('macos-') else ''
+        source_built = 'source_build' in json.loads(archive.read(prefix + 'ifw-notices/inventory.json'))
         packages = json.loads(archive.read(prefix + 'nuget-notices/inventory.json'))['packages']
         resolved = package_index(bom, packages, records)
         for package in packages:
@@ -165,7 +167,8 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
              'native_files': native_index(work, target, resolved, dependencies['native_assets'])}
     bundle.data('evidence/attribution.json', canonical(index) + b'\n')
     manifest.update(scope='Manager source, dependency sources, original notices and local relinking tools',
-                    remaining=['Confirm supplier modifications and exact native transitive build inputs',
+                    remaining=['Confirm native graphics supplier transitive build inputs' if source_built
+                               else 'Confirm supplier modifications and exact native transitive build inputs',
                                'Repeat native relinking acceptance for production-signed builds',
                                'Release-specific licensing review and authenticated public delivery'])
 
@@ -201,6 +204,21 @@ def check_materials(archive, manifest, build, bom):
 
     worker = read('notices/ifw-notices/inventory.json')
     require('evidence/ifw-inventory.json', files['notices/ifw-notices/inventory.json']['sha256'])
+    materials = {item['name']: item['digest']['sha256'] for item in build['resolvedDependencies']}
+    if 'source_build' in worker or 'ifw-inventory.json' in materials:
+        receipt = worker['source_build']
+        validate_worker(receipt, worker, worker['qt'], worker['native_dependencies'])
+        if receipt['binaries']['installerbase'] != worker['installerbase_sha256']:
+            raise ValueError('Installerbase differs from source build')
+        require('evidence/ifw-inventory.json', materials['ifw-inventory.json'])
+        require('rebuild_ifw.py', materials['tools/rebuild_ifw.py'])
+        require('ifw-rebuild.Dockerfile', materials['.github/containers/ifw-rebuild.Dockerfile'])
+        for name, sha in receipt['sboms'].items():
+            require('notices/ifw-notices/' + name, sha)
+        if manifest['target'] == 'linux-x64':
+            bzip = read('evidence/source-packages.json')['files']['lib/libbz2.so.1']
+            if (bzip['source_package'], bzip['source_version']) != ('bzip2', receipt['bzip2_source_version']):
+                raise ValueError('Missing matching bzip2 sources for worker')
     for group in [worker, *worker['native_dependencies']]:
         for notice in group['notices']:
             require('notices/ifw-notices/' + notice['path'], notice['sha256'])

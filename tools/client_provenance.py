@@ -125,9 +125,17 @@ def generate(repo, assets, work, archive, source_record):
     bom_path = assets / 'manager-sbom.cdx.json'
     bom_path.write_bytes(canonical(bom) + b'\n')
     materials = []
+    worker = assets / 'ifw-notices/inventory.json'
+    worker_inputs = [('tools/ifw-lock.json', repo / 'tools/ifw-lock.json')]
+    if worker.exists() and 'source_build' in json.loads(worker.read_bytes()):
+        worker_inputs = [
+            ('ifw-inventory.json', worker),
+            ('tools/rebuild_ifw.py', repo / 'tools/rebuild_ifw.py'),
+            ('.github/containers/ifw-rebuild.Dockerfile', repo / '.github/containers/ifw-rebuild.Dockerfile'),
+        ]
     for name, path in [
         ('client/global.json', repo / 'client/global.json'),
-        ('tools/ifw-lock.json', repo / 'tools/ifw-lock.json'),
+        *worker_inputs,
         ('client/vendor/avalonia/source-lock.json', repo / 'client/vendor/avalonia/source-lock.json'),
         ('client/vendor/ifw-notices/source-lock.json', repo / 'client/vendor/ifw-notices/source-lock.json'),
         ('client/vendor/qt-notices/inventory.json', repo / 'client/vendor/qt-notices/inventory.json'),

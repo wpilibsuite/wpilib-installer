@@ -48,6 +48,22 @@ class ClientProvenanceTests(unittest.TestCase):
     def generate(self):
         return generate(self.root, self.assets, self.work, self.archive, self.source)
 
+    def test_source_worker_records_actual_builder_instead_of_binary_download(self):
+        paths = {
+            'ifw-inventory.json': self.assets / 'ifw-notices/inventory.json',
+            'tools/rebuild_ifw.py': self.root / 'tools/rebuild_ifw.py',
+            '.github/containers/ifw-rebuild.Dockerfile': self.root / '.github/containers/ifw-rebuild.Dockerfile',
+        }
+        for path in paths.values():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('{"source_build":{}}')
+        _, statement = self.generate()
+        items = statement['predicate']['buildDefinition']['resolvedDependencies']
+        materials = {item['name']: item['digest']['sha256'] for item in items}
+        self.assertNotIn('tools/ifw-lock.json', materials)
+        for name, path in paths.items():
+            self.assertEqual(materials[name], digest(path))
+
     def test_exact_output_digests_and_explicit_incomplete_inventory(self):
         bom, provenance = self.generate()
         self.assertEqual(bom['compositions'][0]['aggregate'], 'incomplete')

@@ -98,8 +98,12 @@ jobs:
       base: ${{ github.event.before }}
       suite: ${{ github.ref_type == 'tag' && 'all' || 'auto' }}
       debugger_run: ${{ needs.plan.outputs.debugger == 'true' && format('{0}', github.run_id) || '' }}
+  worker:
+    needs: plan
+    if: needs.plan.outputs.production == 'true' && github.repository == 'wpilibsuite/wpilib-installer'
+    uses: ./.github/workflows/manager-worker.yml
   registry:
-    needs: [plan, linux, build, packages]
+    needs: [plan, linux, build, packages, worker]
     if: needs.plan.outputs.production == 'true' && github.repository == 'wpilibsuite/wpilib-installer'
     uses: ./.github/workflows/registry-renewal.yml
     with:
