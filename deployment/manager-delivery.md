@@ -18,8 +18,9 @@ artifact containing:
 - `manager-application.zip`, unchanged after platform signing and notarization;
 - `assets/bootstrap.json`, `manager-provenance.json`, and `manager-sbom.cdx.json`;
 - `assets/manager-source.tar` when named by the build provenance (all new clean
-  builds retain it), and optionally `assets/manager-sources.zip` produced by
-  `tools/prepare_manager_sources.py` for that exact build;
+  builds retain it), and `assets/manager-sources.zip` from the
+  [source kit assembler](../docs/self-contained-runtime.md#manager-source-kits)
+  for that exact build on coordinated tags;
 - `assets/macos-signing.json` for macOS, recording accepted worker, private app and
   outer app notarization and the final ZIP hash;
 - `acceptance.json`, with passing named native checks, target and exact public
@@ -46,6 +47,27 @@ have an independent 8 GiB bound; the updater validates their catalog records but
 downloads only the application it needs. The input manifest's completeness and
 remaining-work declarations are preserved: publishing collected source inputs is
 not a declaration that all source/license obligations are closed.
+
+On coordinated production tags, the source job runs on Ubuntu after native
+acceptance, outside the signing environment. It accepts only the successful
+native route for that target. It checks the actual application against its
+evidence and stages `production-manager-with-sources-<target>`. The publisher
+consumes that artifact. A collection or verification failure stops this
+manager release. The lower-level catalog format still accepts historical
+managers without a source ZIP. Renewals preserve their original byte identities.
+
+The public ZIP's `WPILib-LICENSE.txt` directs recipients to the adjacent
+`manager-sources.zip` and carries the WPILib license and Qt/IFW license texts.
+For the release review, link **Manager source, licenses and relinking instructions**
+beside each application's download. Resolve the link to the same catalog entry's
+`source_inputs` path on each replica. Include that ZIP with any physical offline
+redistribution. Identify the Qt Installer Framework, Qt and LGPL libraries and
+point to the license texts and rebuilding directions in the kit. Verify that
+access requires no extra payment or account and that the source remains
+available as long as the binary is distributed. Check distribution terms
+against [GPLv3 section 6](https://doc.qt.io/qt-6/gpl.html),
+[LGPLv3 section 4](https://doc.qt.io/qt-6/lgpl.html) and the bundled licenses
+and exceptions before approving the actual release.
 
 Renewal verifies each immutable artifact's recorded SHA-256 and length through
 the same origin checksum contract used after upload (R2 object metadata and

@@ -158,3 +158,36 @@ jobs:
           for name in ('production-fixture', 'production-editor-cache', 'production-native'):
               shutil.rmtree(Path(os.environ['RUNNER_TEMP']) / name, ignore_errors=True)
           PYTHON
+  sources:
+    needs: [manager, macos]
+    # Exactly one native route runs for a given target.
+    if: >-
+      ${{ !cancelled() && github.repository == 'wpilibsuite/wpilib-installer' &&
+          github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') &&
+          ((needs.manager.result == 'success' && needs.macos.result == 'skipped') ||
+           (needs.macos.result == 'success' && needs.manager.result == 'skipped')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: production-manager-${{ inputs.target }}
+          path: candidate
+      - name: Collect exact sources and verify the accepted application
+        env:
+          TARGET: ${{ inputs.target }}
+        run: bash .github/scripts/assemble-manager-sources.sh "$TARGET"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-manager-with-sources-${{ inputs.target }}
+          path: candidate/
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true

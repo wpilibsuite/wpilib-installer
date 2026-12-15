@@ -70,6 +70,26 @@ class WorkflowContracts(unittest.TestCase):
         )  # Success only, never upload failed candidates for publication.
         self.assertNotIn('production-fixture', steps[upload]['with']['path'])
 
+    def test_production_manager_includes_accepted_source_kit(self):
+        sources = self.workflows['manager-release.yml']['jobs']['sources']
+        self.assertEqual(set(sources['needs']), {'manager', 'macos'})
+        self.assertNotIn('environment', sources)
+        self.assertNotIn('secrets.', str(sources))
+        self.assertIn("refs/tags/v", sources['if'])
+        steps = sources['steps']
+        download = next(i for i, s in enumerate(steps) if 'download-artifact' in s.get('uses', ''))
+        assemble = next(i for i, s in enumerate(steps) if 'assemble-manager-sources.sh' in s.get('run', ''))
+        upload = next(i for i, s in enumerate(steps) if 'upload-artifact' in s.get('uses', ''))
+        self.assertLess(download, assemble)
+        self.assertLess(assemble, upload)
+        self.assertNotIn('if', steps[upload])
+        self.assertEqual(steps[download]['with']['path'], 'candidate')
+        self.assertEqual(steps[upload]['with']['path'], 'candidate/')
+        self.assertNotEqual(steps[download]['with']['name'], steps[upload]['with']['name'])
+        publication = self.workflows['coordinated-release.yml']['jobs']['publish-manager']
+        self.assertEqual(publication['with']['artifact_name'],
+                         steps[upload]['with']['name'].replace('inputs.target', 'matrix.target'))
+
     def test_main_has_one_package_orchestrator_and_shared_debugger(self):
         for name in ('editor-packages.yml', 'dashboard-releases.yml', 'sdk-native.yml'):
             self.assertEqual(set(self.workflows[name]['on']), {'workflow_call'})

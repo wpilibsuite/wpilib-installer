@@ -155,6 +155,6 @@ jobs:
       tooling_repository: ${{ github.repository }}
       tooling_ref: ${{ github.sha }}
       publication_config: ${{ matrix.manager_config }}
-      artifact_name: production-manager-${{ matrix.target }}
+      artifact_name: production-manager-with-sources-${{ matrix.target }}
       initialize: ${{ needs.plan.outputs.initialize == 'true' }}
     secrets: inherit

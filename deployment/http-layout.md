@@ -56,7 +56,7 @@ https://packages.wpilib.org/installer/       # same tree on frcmaven.wpi.edu
         │   ├── acceptance.json
         │   ├── macos-signing.json          # macOS releases only
         │   ├── manager-source.tar          # when bound by build provenance
-        │   └── manager-sources.zip         # when supplied and validated
+        │   └── manager-sources.zip         # required on coordinated manager tags
         └── tuf/                           # independent manager update authority
 ```
 
@@ -149,12 +149,13 @@ Such additional download aliases/pages would need a separate publication step.
 | `linux-x64` | `wpilib-manager` |
 | `macos-x64`, `macos-arm64` | `WPILib Manager.app/Contents/MacOS/wpilib-manager` |
 
-The ZIP also contains `WPILib-LICENSE.txt` and, on macOS, the reviewed app-bundle
+The ZIP also contains `WPILib-LICENSE.txt` with the source offer, WPILib license,
+IFW exception and GPL/LGPL texts and, on macOS, the reviewed app-bundle
 metadata/resources/signature files. The manager contains its private runtime
 assets; users do not download a separate .NET or Qt runtime. macOS production ZIPs
 contain the final Developer ID signed/notarized app; Windows Authenticode is deferred.
 
-Adjacent bootstrap, provenance, SBOM, acceptance and optional source artifacts are
+Adjacent bootstrap, provenance, SBOM, acceptance and source artifacts are
 authenticated by the same manager catalog. Downloading `bootstrap.json` from a
 server is not sufficient to establish trust in that server. Manager update trust
 is pinned independently of package-publisher authority. Publishing a package or
