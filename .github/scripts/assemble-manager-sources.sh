@@ -23,19 +23,36 @@ Dir::Log "$dir";
 Acquire::Retries "3";
 Acquire::Languages "none";
 CONFIG
-    for pocket in jammy jammy-updates jammy-security; do
-        mirror=https://archive.ubuntu.com/ubuntu/
-        if [[ "$pocket" == jammy-security ]]; then mirror=https://security.ubuntu.com/ubuntu/; fi
-        if [[ -n "${UBUNTU_SNAPSHOT:-}" ]]; then
-            [[ "$UBUNTU_SNAPSHOT" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]
-            mirror="https://snapshot.ubuntu.com/ubuntu/$UBUNTU_SNAPSHOT/"
-        fi
-        echo "deb-src [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] $mirror $pocket main universe"
-    done > "$dir/jammy.list"
+    jammy_sources() {
+        local stamp=$1 pocket mirror
+        for pocket in jammy jammy-updates jammy-security; do
+            mirror=https://archive.ubuntu.com/ubuntu/
+            if [[ "$pocket" == jammy-security ]]; then mirror=https://security.ubuntu.com/ubuntu/; fi
+            if [[ -n "$stamp" ]]; then
+                [[ "$stamp" =~ ^[0-9]{8}T[0-9]{6}Z$ ]]
+                mirror="https://snapshot.ubuntu.com/ubuntu/$stamp/"
+            fi
+            echo "deb-src [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] $mirror $pocket main universe"
+        done
+    }
+    openssl="$dir/inventories/OpenSSL-source-packages.json"
+    runtime="$dir/inventories/source-packages.json"
+    collect_sources() {
+        python tools/collect_debian_sources.py --inventory "$openssl" --inventory "$runtime" --output "$dir/ubuntu"
+    }
+    jammy_sources "${UBUNTU_SNAPSHOT:-}" > "$dir/jammy.list"
     apt-get update --error-on=any
-    python tools/collect_debian_sources.py \
-        --inventory "$dir/inventories/OpenSSL-source-packages.json" \
-        --inventory "$dir/inventories/source-packages.json" --output "$dir/ubuntu"
+    if ! collect_sources; then
+        # Explicit snapshot selection stays exclusive. Otherwise add the
+        # signed indexes from the cached images and retry the same versions.
+        if [[ -n "${UBUNTU_SNAPSHOT:-}" ]]; then exit 1; fi
+        dates=$(python -c 'import sys
+from tools.collect_debian_sources import archive_dates
+print(*archive_dates(sys.argv[1:]))' "$openssl" "$runtime")
+        for stamp in $dates; do jammy_sources "$stamp" >> "$dir/jammy.list"; done
+        apt-get update --error-on=any
+        collect_sources
+    fi
     ubuntu=(--ubuntu-sources "$dir/ubuntu")
 fi
 python -m tools.manager_kit assemble "${inputs[@]}" --source-cache "$dir/cache" \

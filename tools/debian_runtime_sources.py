@@ -51,7 +51,11 @@ def inventory(files):
         entries[name] = {**identity, 'sha256': hashed, 'size': source.stat().st_size}
     if not entries:
         raise ValueError('Empty shipped Ubuntu runtime inventory')
+    # The two Docker layers can be cached on different dates. This is a
+    # lookup hint only. APT still authenticates the archive and exact version.
+    date = Path('/etc/wpilib-apt-date')
     return {'schema': 1, 'distribution': 'Ubuntu 22.04', 'files': entries,
+            **({'apt_date': date.read_text().strip()} if date.exists() else {}),
             'source_delivery_complete': False,
             'remaining': ['Collect exact source archives and packaging patches',
                           'Include rebuild/relinking instructions and source delivery artifacts']}

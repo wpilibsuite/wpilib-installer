@@ -62,6 +62,18 @@ def verify(directory, package, version):
     return files
 
 
+def archive_dates(inventories):
+    """Return only timestamp selectors for the fixed Ubuntu snapshot origin."""
+    dates = set()
+    for inventory in inventories:
+        # Known Jammy source index for the original cached alpha images.
+        stamp = json.loads(Path(inventory).read_bytes()).get('apt_date', '20261129T020000Z')
+        if not isinstance(stamp, str) or not re.fullmatch(r'[0-9]{8}T[0-9]{6}Z', stamp):
+            raise ValueError('Invalid Ubuntu archive date')
+        dates.add(stamp)
+    return sorted(dates)
+
+
 def collect(inventories, output):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)

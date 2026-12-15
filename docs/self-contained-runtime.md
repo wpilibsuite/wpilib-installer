@@ -94,10 +94,13 @@ or ambiguous package owner fails the build.
 Ubuntu builder with authenticated `deb-src` indexes. It downloads exact source
 versions and packaging patches, verifies descriptor identity and every archive's
 SHA-256/length, and emits `manifest.json` only after all requested sources pass.
-If an installed version has left the live apt index, configure an appropriate
-[official Ubuntu snapshot](https://snapshot.ubuntu.com/) for source collection;
-never substitute the latest source version. This is a Linux source collection
-step, not complete manager source/relinking coverage or a published source offer.
+If live collection fails, the release script adds signed indexes from
+[Ubuntu snapshots](https://snapshot.ubuntu.com/) and retries the same exact
+versions. Each Jammy build image records its own package index date in
+`/etc/wpilib-apt-date`. The corresponding inventory carries this lookup hint
+as `apt_date`. The original cached images lack this file, so the collector
+uses the known November 29 snapshot for those inventories. An explicit
+`UBUNTU_SNAPSHOT` disables fallback. Missing versions still fail collection.
 
 ### Manager source kits
 
@@ -183,6 +186,22 @@ Development builds and package producers can still use bootstrap IFW.
 A prebuilt worker with no source record fails `--require-release-evidence`.
 The production configuration removes the need to infer supplier patches for
 new worker builds. It cannot establish the history of older binaries.
+
+The [source-worker validation record](manager-worker-validation.json) links
+each compiler, manager, native acceptance and source assembly job to its output
+hashes. These tests used disposable signed package fixtures with ad hoc signing
+on macOS. All four launchers passed native offline acceptance. The first
+kit jobs failed on indented bootstrap JSON. The corrected reader matches the
+exact embedded bytes against provenance, including CRLF. The Linux retry also
+needed archived expat and OpenSSL sources. The final four CI kit hashes
+matched local assembly, and the shipped relinking helper unpacked each pair.
+
+| Target | Native offline checks | Source kit files excluding manifest |
+| --- | ---: | ---: |
+| Linux x64 | 68 | 628 |
+| Windows x64 | 67 | 428 |
+| macOS ARM64 | 71 | 394 |
+| macOS Intel | 71 | 394 |
 
 ### Source review handoff
 
