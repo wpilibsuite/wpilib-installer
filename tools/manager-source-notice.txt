@@ -1,0 +1,18 @@
+WPILib Manager source, licenses and relinking
+
+WPILib Manager includes a separate Qt Installer Framework executable
+(GNU GPL version 3 with the Qt Company exception), Qt and libraries
+covered by the GNU LGPL. Component licenses apply to their respective
+parts. The WPILib license below covers the WPILib code.
+
+For published releases we offer every recipient the matching source,
+including the Qt Installer Framework, its changes, Qt sources, library
+sources, build scripts and relinking instructions. Download
+manager-sources.zip from the same directory as manager-application.zip
+at no additional charge. Use the kit for the exact application and
+platform. For offline redistribution include that kit with the manager.
+
+See README.md in the kit for rebuilding instructions, notices/ for license
+and copyright texts and evidence/attribution.json for component mappings.
+You may modify and relink the covered libraries and reverse engineer to
+debug your modifications. Local builds require no WPILib signing key.

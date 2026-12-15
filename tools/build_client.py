@@ -31,6 +31,19 @@ else:
 REPO = Path(__file__).resolve().parents[1]
 
 
+def public_notices():
+    # Keep the existing public ZIP layout accepted by installed updaters.
+    vendor = REPO / 'client/vendor'
+    sections = [
+        REPO / 'tools/manager-source-notice.txt',
+        REPO / 'LICENSE.md',
+        vendor / 'ifw-notices/06-LICENSE.GPL3-EXCEPT.txt',
+        vendor / 'ifw-notices/08-LICENSE.LGPL.txt',
+        vendor / 'qt-notices/qtbase/LICENSES/LGPL-3.0-only.txt',
+    ]
+    return b'\n\n'.join(path.read_bytes() for path in sections)
+
+
 def zip_tree(source, destination):
     with zipfile.ZipFile(
         destination, 'w', zipfile.ZIP_DEFLATED, compresslevel=6
@@ -339,7 +352,7 @@ def build(
         / ('WPILibManager.exe' if os.name == 'nt' else 'WPILibManager'),
         executable,
     )
-    shutil.copy2(REPO / 'LICENSE.md', output / 'WPILib-LICENSE.txt')
+    (output / 'WPILib-LICENSE.txt').write_bytes(public_notices())
     if mac_signing:
         mac_signing.bundle(app, 'manager')
         mac_signing.report(assets / 'macos-signing.json')

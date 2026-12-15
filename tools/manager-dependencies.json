@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "component": "AvaloniaUI/angle",
+      "revision": "1c89805903c1482166356d3b950d474973180e61",
+      "file": "angle-1c89805903c1482166356d3b950d474973180e61.tar.gz",
+      "url": "https://codeload.github.com/AvaloniaUI/angle/tar.gz/1c89805903c1482166356d3b950d474973180e61",
+      "sha256": "df6fd0819bb0993a28a00cd03047a5c066d25c74d101a58fffc772ae4cf52d9c",
+      "size": 16714399
+    },
+    {
+      "component": "AvaloniaUI/Avalonia.BuildServices",
+      "revision": "777f975b0a0cecf0311273711d56697212c558c0",
+      "file": "Avalonia.BuildServices-777f975b0a0cecf0311273711d56697212c558c0.tar.gz",
+      "url": "https://codeload.github.com/AvaloniaUI/Avalonia.BuildServices/tar.gz/777f975b0a0cecf0311273711d56697212c558c0",
+      "sha256": "c149357d353374ab3f13aeeee176cef2fe429ba17053dba5444391186fbb4989",
+      "size": 75087
+    },
+    {
+      "component": "bcgit/bc-csharp",
+      "revision": "4007498b13582d90ee1eda5d9920c324428b98b3",
+      "file": "bc-csharp-4007498b13582d90ee1eda5d9920c324428b98b3.tar.gz",
+      "url": "https://codeload.github.com/bcgit/bc-csharp/tar.gz/4007498b13582d90ee1eda5d9920c324428b98b3",
+      "sha256": "6bd6a66f06b29d19b2a171ead2010735e58ea24b5efbdc9551d5ec06eaec8337",
+      "size": 15593252
+    },
+    {
+      "component": "mono/SkiaSharp",
+      "revision": "2888c737ad016d584c74525e2d35db5097ea8576",
+      "file": "SkiaSharp-2888c737ad016d584c74525e2d35db5097ea8576.tar.gz",
+      "url": "https://codeload.github.com/mono/SkiaSharp/tar.gz/2888c737ad016d584c74525e2d35db5097ea8576",
+      "sha256": "41fe64aa6837e1052246d2431741360fee714a7906ff4f9383902063ee51fa49",
+      "size": 33793934,
+      "externals/skia": "927041a58f130e0dd0562ba86cb4170989ad39e9"
+    },
+    {
+      "component": "kekekeks/MicroCom",
+      "revision": "76785efcafd91b5902fd19dd11145f6dd655b7b4",
+      "file": "MicroCom-76785efcafd91b5902fd19dd11145f6dd655b7b4.tar.gz",
+      "url": "https://codeload.github.com/kekekeks/MicroCom/tar.gz/76785efcafd91b5902fd19dd11145f6dd655b7b4",
+      "sha256": "ca4c5c734b90f43ef1dbceff1127c974813bbdfd48bc060d684fe04ad127bf17",
+      "size": 39213
+    },
+    {
+      "component": "dotnet/dotnet",
+      "revision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "file": "dotnet-297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f.tar.gz",
+      "url": "https://codeload.github.com/dotnet/dotnet/tar.gz/297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "sha256": "21e082ec84a5d16c78bf926cb43a7ecd8e010cd52ac38790d300db5bfb1af814",
+      "size": 488298121
+    },
+    {
+      "component": "kekekeks/NWayland",
+      "revision": "2c37c6f84c45e2e0428221b24ff486187e8ae873",
+      "file": "NWayland-2c37c6f84c45e2e0428221b24ff486187e8ae873.tar.gz",
+      "url": "https://codeload.github.com/kekekeks/NWayland/tar.gz/2c37c6f84c45e2e0428221b24ff486187e8ae873",
+      "sha256": "278c8d4613821628d1d0325d07a3a92fdb80992aea50cd4a671dbe3e523ac3b0",
+      "size": 113305
+    },
+    {
+      "component": "mono/SkiaSharp",
+      "revision": "f568ac94dd768ef9a2f593537cfde2dd0d348ef5",
+      "file": "SkiaSharp-f568ac94dd768ef9a2f593537cfde2dd0d348ef5.tar.gz",
+      "url": "https://codeload.github.com/mono/SkiaSharp/tar.gz/f568ac94dd768ef9a2f593537cfde2dd0d348ef5",
+      "sha256": "0c701134ba124d7b41b9fd2ce1ef13c4de28e0dbc6fa856de4b77cbff5529012",
+      "size": 274457506,
+      "externals/skia": "7dbfc07dd33181f84e0958afb7ee805c6c769f0b"
+    },
+    {
+      "component": "tmds/Tmds.DBus",
+      "revision": "b4a7fed0b878f74cb54f7cca84d2889af4e596ba",
+      "file": "Tmds.DBus-b4a7fed0b878f74cb54f7cca84d2889af4e596ba.tar.gz",
+      "url": "https://codeload.github.com/tmds/Tmds.DBus/tar.gz/b4a7fed0b878f74cb54f7cca84d2889af4e596ba",
+      "sha256": "269b1533da9eac6b63a7314733ea7e53161caa2a7fcd0c32de17c69d63968dff",
+      "size": 341030
+    },
+    {
+      "component": "AvaloniaUI/Avalonia",
+      "revision": "cf8e564674700348947e93ab19105f27afe859a9",
+      "file": "Avalonia-cf8e564674700348947e93ab19105f27afe859a9.tar.gz",
+      "url": "https://codeload.github.com/AvaloniaUI/Avalonia/tar.gz/cf8e564674700348947e93ab19105f27afe859a9",
+      "sha256": "7df88dd44b1abdcb825e1b044ed28ca021f0379ad468dda07b6cba7b259ebdfc",
+      "size": 51222236
+    },
+    {
+      "component": "AvaloniaUI/Avalonia.DBus",
+      "revision": "cada3ecfc153a9efbc8d64f530136d737c1a7eec",
+      "file": "Avalonia.DBus-cada3ecfc153a9efbc8d64f530136d737c1a7eec.tar.gz",
+      "url": "https://codeload.github.com/AvaloniaUI/Avalonia.DBus/tar.gz/cada3ecfc153a9efbc8d64f530136d737c1a7eec",
+      "sha256": "16aa20730169f3a3fb6358b974d9024b88a0b3d74d8cce480128bb21f9a99638",
+      "size": 393371
+    },
+    {
+      "component": "kekekeks/XamlX",
+      "revision": "d7e37ca63dc9b13cdc95ca165938d4904fa0eddf",
+      "file": "XamlX-d7e37ca63dc9b13cdc95ca165938d4904fa0eddf.tar.gz",
+      "url": "https://codeload.github.com/kekekeks/XamlX/tar.gz/d7e37ca63dc9b13cdc95ca165938d4904fa0eddf",
+      "sha256": "d252743f53d5e9e2c73b6327a85dc3f68f24e0b44b0d3e3e13872e38961e20ea",
+      "size": 143583
+    },
+    {
+      "component": "mitchdenny/sigstore-dotnet",
+      "revision": "c0f5ff9747aa9b00c45a964dca275be4066cd489",
+      "file": "sigstore-dotnet-c0f5ff9747aa9b00c45a964dca275be4066cd489.tar.gz",
+      "url": "https://codeload.github.com/mitchdenny/sigstore-dotnet/tar.gz/c0f5ff9747aa9b00c45a964dca275be4066cd489",
+      "sha256": "07223e688004442a18798b40eecab32ba03696e0a57c91703fc8c8414352a0cb",
+      "size": 219809
+    },
+    {
+      "component": "mono/skia",
+      "revision": "7dbfc07dd33181f84e0958afb7ee805c6c769f0b",
+      "file": "skia-7dbfc07dd33181f84e0958afb7ee805c6c769f0b.tar.gz",
+      "url": "https://codeload.github.com/mono/skia/tar.gz/7dbfc07dd33181f84e0958afb7ee805c6c769f0b",
+      "sha256": "5265180696746618c344acda2916c9ad1022a0313289018197876cf2612743a9",
+      "size": 63390345,
+      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c"
+    },
+    {
+      "component": "mono/skia",
+      "revision": "927041a58f130e0dd0562ba86cb4170989ad39e9",
+      "file": "skia-927041a58f130e0dd0562ba86cb4170989ad39e9.tar.gz",
+      "url": "https://codeload.github.com/mono/skia/tar.gz/927041a58f130e0dd0562ba86cb4170989ad39e9",
+      "sha256": "be2591f6446770a5431e8931957c0dd4532161b7dfcc40e3cbd633ba9ac4deb4",
+      "size": 63387991,
+      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c"
+    },
+    {
+      "component": "harfbuzz/harfbuzz",
+      "revision": "2b3631a866b3077d9d675caa4ec9010b342b5a7c",
+      "file": "harfbuzz-2b3631a866b3077d9d675caa4ec9010b342b5a7c.tar.gz",
+      "url": "https://codeload.github.com/harfbuzz/harfbuzz/tar.gz/2b3631a866b3077d9d675caa4ec9010b342b5a7c",
+      "sha256": "984fdd77e4bb6fc4472378e09193773db728f6a0cd7b50c2bd7fd0af8ae0f080",
+      "size": 36553581
+    }
+  ],
+  "ubuntu_licenses": {
+    "Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "Artistic": "b7fd9b73ea99602016a326e0b62e6646060d18febdd065ceca8bb482208c3d88",
+    "BSD": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+    "CC0-1.0": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+    "GFDL-1.2": "56976e64523fa1e68db4e6f464f5b2cb89d7d08f54b1d012e317b8db286b3faf",
+    "GFDL-1.3": "4748f03ed2dbcc14cde6ebc30799899c403e356a7465dc30fcf2b80c45fc0059",
+    "GPL-1": "d77d235e41d54594865151f4751e835c5a82322b0e87ace266567c3391a4b912",
+    "GPL-2": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "GPL-3": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "LGPL-2": "b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c",
+    "LGPL-2.1": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+    "LGPL-3": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+    "MPL-2.0": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+  },
+  "runtime_packs": {
+    "linux-x64": {
+      "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
+      "version": "11.0.0",
+      "revision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "file": "microsoft.netcore.app.runtime.nativeaot.linux-x64.11.0.0.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.nativeaot.linux-x64/11.0.0/microsoft.netcore.app.runtime.nativeaot.linux-x64.11.0.0.nupkg",
+      "sha256": "7d425fde097698274bbf5ecc162acbee7dbb41ba7072152cae869bdb2eb6c1d0",
+      "size": 28539939,
+      "notices": {
+        "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64.nuspec": "4423448f1aa83d96b92eaeae45c08040cce4e7a65fc30c68ecfb9bb55109ca96",
+        "LICENSE.TXT": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "THIRD-PARTY-NOTICES.TXT": "4790bb15f0edd1b105aecb05174fc6c589d4d9fad0c50616ef5f7dc365f1c8a6",
+        "Microsoft.NETCore.App.versions.txt": "70be0581c05ead351dd4e1ae64d3a8576030249cbf4af4beb9c8cd3339f7288c"
+      }
+    },
+    "macos-arm64": {
+      "id": "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64",
+      "version": "11.0.0",
+      "revision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "file": "microsoft.netcore.app.runtime.nativeaot.osx-arm64.11.0.0.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.nativeaot.osx-arm64/11.0.0/microsoft.netcore.app.runtime.nativeaot.osx-arm64.11.0.0.nupkg",
+      "sha256": "d238326326fa70a0f2c388b5e9bfd67d1dee3b159ecae5c70364dfae70c984e7",
+      "size": 28943896,
+      "notices": {
+        "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64.nuspec": "0a7d5d4def119de7c3dcaf8076ddf2da49c82a4c1ea0c86f9c5f5ac22699ab80",
+        "LICENSE.TXT": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "THIRD-PARTY-NOTICES.TXT": "4790bb15f0edd1b105aecb05174fc6c589d4d9fad0c50616ef5f7dc365f1c8a6",
+        "Microsoft.NETCore.App.versions.txt": "70be0581c05ead351dd4e1ae64d3a8576030249cbf4af4beb9c8cd3339f7288c"
+      }
+    },
+    "macos-x64": {
+      "id": "Microsoft.NETCore.App.Runtime.NativeAOT.osx-x64",
+      "version": "11.0.0",
+      "revision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "file": "microsoft.netcore.app.runtime.nativeaot.osx-x64.11.0.0.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.nativeaot.osx-x64/11.0.0/microsoft.netcore.app.runtime.nativeaot.osx-x64.11.0.0.nupkg",
+      "sha256": "20aaca66ab3c74cb7ac38c636fe07fc8d1210093a6f37e5f20d9a77b6418b443",
+      "size": 29701459,
+      "notices": {
+        "Microsoft.NETCore.App.Runtime.NativeAOT.osx-x64.nuspec": "eb6964de26712d7f3487b677716f1b68a2fa9e461c6b2e841baf1ba7e5bc58e8",
+        "LICENSE.TXT": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
+        "THIRD-PARTY-NOTICES.TXT": "4790bb15f0edd1b105aecb05174fc6c589d4d9fad0c50616ef5f7dc365f1c8a6",
+        "Microsoft.NETCore.App.versions.txt": "70be0581c05ead351dd4e1ae64d3a8576030249cbf4af4beb9c8cd3339f7288c"
+      }
+    },
+    "windows-x64": {
+      "id": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64",
+      "version": "11.0.0",
+      "revision": "297acf930fb0f5c07fd4e51d78e521b4ad2e5d1f",
+      "file": "microsoft.netcore.app.runtime.nativeaot.win-x64.11.0.0.nupkg",
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.nativeaot.win-x64/11.0.0/microsoft.netcore.app.runtime.nativeaot.win-x64.11.0.0.nupkg",
+      "sha256": "e8b686737b49f9c0b205d739cff6c57423b6f2c3dfe8b95d2009db361bf5616e",
+      "size": 32501101,
+      "notices": {
+        "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64.nuspec": "18ee489c459872c941516e7432f9d7b29b706b6edcb0a327673e29f1e87fd6e3",
+        "LICENSE.TXT": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+        "THIRD-PARTY-NOTICES.TXT": "e3a241a6cf35167d82bf7e081de9641c59d10d2dbd8824409817bed31980d407",
+        "Microsoft.NETCore.App.versions.txt": "72e450ccfa4a2a8b2022e851dc84e052c8efec29b04dc90ed300c7035009f8f7"
+      }
+    }
+  }
+}

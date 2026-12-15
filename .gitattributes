@@ -27,3 +27,10 @@ client/vendor/ifw-notices/*.txt -text
 client/vendor/ifw-notices/source-lock.json text eol=lf
 client/vendor/qt-notices/** -text
 client/vendor/qt-notices/inventory.json text eol=lf
+
+# Source kit locks and recipient tools must have the same bytes on every host.
+tools/manager-source-recipes.json text eol=lf
+tools/manager-dependencies.json text eol=lf
+tools/manager-kit.md text eol=lf
+tools/relink_manager.py text eol=lf
+tools/manager-source-notice.txt text eol=lf
