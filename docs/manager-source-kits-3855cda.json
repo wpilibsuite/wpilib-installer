@@ -6,27 +6,31 @@
   "kits": [
     {
       "application_sha256": "aff2bfe0f3ef52d40bdc3c2f8875d6773171c116728c06afa8b71832f97dee36",
-      "files": 617,
-      "kit_sha256": "231657d335bfea0ab5d8e13bbe2ee9045632961ce9bee0a2793ab7acb7175960",
+      "files": 619,
+      "kit_sha256": "7219cf231f5dee23da6583a2fafb5fc87cd05891080fa8dd60affc08f1dd2b09",
       "native_entries": 56,
       "nuget_packages": 19,
       "target": "linux-x64",
-      "bytes": 2374951744,
+      "bytes": 2374971648,
       "application_artifact": "full-catalog-ubuntu-24.04-manager",
       "relinked_launcher_sha256": "730a746617db8bbef38aebd80ecaab778116f29bda1571df3b6a446353f6d00c",
       "validation": "Local Linux. Rebuilt libXau with marker and regenerated worker, verified both embedded and observed library initialization. Public launcher list succeeded.",
       "worker_sha256": "475033e7d94b0c42c84e8a0009643f845350f0df56da29633a21c5974061c1ce",
       "libXau_sha256": "16fc48bcb4933b1b2ad00fb8f369a84adba09f9a04b70792085868b3a8b81128",
-      "clean_assembly_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741"
+      "prior_clean_build": {
+        "run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741",
+        "kit_sha256": "231657d335bfea0ab5d8e13bbe2ee9045632961ce9bee0a2793ab7acb7175960",
+        "files": 617
+      }
     },
     {
       "application_sha256": "74bf6a75e83d2a4d9ae5b0c2182a45db17e544a4f76d65e7c6128a368d33749d",
-      "files": 341,
-      "kit_sha256": "b8fcb1e88717c5e9f6e8720d7d8575a4360aa509d32aa7cc8628fbca7327b56a",
+      "files": 343,
+      "kit_sha256": "44373bf6c6576975c9e13c4e2ab9912b489c7d89a1547afb7f317c1b0ddf1ee8",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-arm64",
-      "bytes": 2198925148,
+      "bytes": 2198945045,
       "application_artifact": "full-catalog-macos-15-manager",
       "relinked_launcher_sha256": "bf4aa688dce7ddb7098988f5e13c147ea288f18c91d184d4488bccd5684af222",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -34,12 +38,12 @@
     },
     {
       "application_sha256": "73eb30649f9618df92169f047573bb57ed480e22836b2fd7b315a8f802d8e730",
-      "files": 341,
-      "kit_sha256": "ce16441442dc79bf98b0e3a3da5383a75ecdb3a0b68d7ef88a7e1febeba8027d",
+      "files": 343,
+      "kit_sha256": "928df74a55ef1c70d5baa86d89710831384b7442267fd75789eacffc57c711c7",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-x64",
-      "bytes": 2198925052,
+      "bytes": 2198944949,
       "application_artifact": "full-catalog-macos-15-intel-manager",
       "relinked_launcher_sha256": "f72727e7b55d0d8be818d18e4678b479f8929d5dcb64b95d17bf42141487d2ac",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -47,12 +51,12 @@
     },
     {
       "application_sha256": "f3c9ad2883f608a308356e79fb54543a0cf5c75ffaa3c09d75cace81405aed36",
-      "files": 353,
-      "kit_sha256": "b89750312b3142df4319ed8e0d4c98e217cfc2b2d27061000667abd18dbc8fc1",
+      "files": 355,
+      "kit_sha256": "9f020b74f983fbb4d53e75c8c4147e25b42c49aec8c0539f4a9343a85b3972b4",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "windows-x64",
-      "bytes": 2206090912,
+      "bytes": 2206110856,
       "application_artifact": "full-catalog-windows-2025-manager",
       "relinked_launcher_sha256": "81943e54a0ba9c895462a0f799eb724490df715a63f35b774b810b3318251fea",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -63,5 +67,179 @@
     "Confirm supplier modifications and exact native transitive build inputs",
     "Repeat native relinking acceptance for production-signed builds",
     "Release-specific licensing review and authenticated public delivery"
+  ],
+  "worker_helper_sha256": "227b92771dd287b5a27553c968baf0484989d9d510772815684c5b11fbba7fc2",
+  "linux_worker_rebuild": {
+    "scope": "Separate test launcher with fixture bootstrap and modified libXau, compiled on Ubuntu 22.04. Qt and IFW built manually with the documented settings. Native lifecycle ran offline in Ubuntu 26.04 under Xvfb.",
+    "sources": {
+      "archives": {
+        "qt-everywhere-src-6.9.3.tar.xz": "59d4fbf50d2524a9082f85d565f0197316cde89c26e97cfc6c157cb255b7ea18",
+        "installer-framework-everywhere-src-4.11.1.tar.xz": "3ccbb0bb2b81486109ac92d73329e3c3937311679d252f9700b77f9a0678d14f"
+      },
+      "ifw": "00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
+      "qt": "6.9.3",
+      "modules": {
+        "qtbase": "be09b211db70e1b0155d05c18668ad76e7e3df51",
+        "qtsvg": "84a5bad7715ac1a05043014a0f81f636117290da",
+        "qtdeclarative": "557a7173ae9827db9374d586106320e2592ddf37",
+        "qttools": "89031fa54058af5e4d92ee08d31642ca338e9c0c",
+        "qttranslations": "59bf5e665fd9629e06564fdd9ceed5c3197c7eca",
+        "qt5compat": "17b8b1fa09abc3f3c1fa8b2895d11bdb90c70d2e"
+      }
+    },
+    "qmake": [
+      "QTPLUGIN.platforms=qminimal qoffscreen",
+      "IFW_BZIP2_LIBRARY=/usr/lib/x86_64-linux-gnu/libbz2.a"
+    ],
+    "tool_sha256": {
+      "installerbase": "7002693d1bd6e3fc9d7a611ca7922a7b176323e473b68f97fe811a56a0a889d3",
+      "binarycreator": "95b8e7f54957fa0d00afc46408294a124c23e58812ac729f88c13b7fa38d6ce9",
+      "repogen": "2ab10243b42c815e0a8446ba9a8aa1ac1a31b4a7874a444c6b5907ad1c334b53"
+    },
+    "engine_sha256": "d11dd325e3a445502a3746b4855cde89b93408c6070aea9514752e6e9687ec62",
+    "launcher_sha256": "4a19c3b366bdf32ef77ddf1a506fae0932181c422aaaad384e082d5f5546bf9e",
+    "report_sha256": "0f7e2a9832ae19521e528636dbc38e54afcc8ccdf558b99f51000158e09ad4f4",
+    "checks_passed": 61,
+    "isolation": "docker-none",
+    "payload": "prototype-fixtures"
+  },
+  "native_worker_builds": [
+    {
+      "job": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49450781824/job/152223404068",
+      "runner": "windows-2025",
+      "targets": [
+        "windows-x64"
+      ],
+      "scope": "Source compilation, notices, generated worker dependency audit and version. Universal macOS installerbase architecture check on arm64. No replacement worker lifecycle on these hosts.",
+      "receipt": {
+        "archives": {
+          "qt-everywhere-src-6.9.3.tar.xz": "59d4fbf50d2524a9082f85d565f0197316cde89c26e97cfc6c157cb255b7ea18",
+          "installer-framework-everywhere-src-4.11.1.tar.xz": "3ccbb0bb2b81486109ac92d73329e3c3937311679d252f9700b77f9a0678d14f",
+          "zlib-1.4.tar.gz": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+          "xz-5.8.4.tar.xz": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+          "bzip2-1.0.8.tar.gz": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269"
+        },
+        "ifw": "00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
+        "qt": "6.9.3",
+        "modules": {
+          "qtbase": "be09b211db70e1b0155d05c18668ad76e7e3df51",
+          "qtsvg": "84a5bad7715ac1a05043014a0f81f636117290da",
+          "qtdeclarative": "557a7173ae9827db9374d586106320e2592ddf37",
+          "qttools": "89031fa54058af5e4d92ee08d31642ca338e9c0c",
+          "qttranslations": "59bf5e665fd9629e06564fdd9ceed5c3197c7eca",
+          "qt5compat": "17b8b1fa09abc3f3c1fa8b2895d11bdb90c70d2e"
+        },
+        "configure": [
+          "-prefix",
+          "D:\\q\\qt",
+          "-static",
+          "-release",
+          "-opensource",
+          "-confirm-license",
+          "-submodules",
+          "qtbase,qtsvg,qtdeclarative,qttools,qttranslations,qt5compat",
+          "-accessibility",
+          "-qt-libpng",
+          "-qt-libjpeg",
+          "-qt-pcre",
+          "-no-sql-sqlite",
+          "-no-qml-debug",
+          "-no-icu",
+          "-nomake",
+          "examples",
+          "-nomake",
+          "tests",
+          "-qt-harfbuzz",
+          "-qt-doubleconversion",
+          "-static-runtime",
+          "-qt-zlib",
+          "--",
+          "-DFEATURE_assistant=OFF",
+          "-DFEATURE_designer=OFF",
+          "-DFEATURE_qdoc=OFF",
+          "-DQT_GENERATE_SBOM=ON"
+        ],
+        "qmake": [
+          "IFW_ZLIB_LIBRARY=D:/q/zlib-build/libzs.lib",
+          "IFW_LZMA_LIBRARY=D:/q/xz-build/lzma.lib",
+          "IFW_BZIP2_LIBRARY=D:/q/bzip2/libbz2.lib"
+        ],
+        "version": "IFW Version: 4.11.1, built with Qt 6.9.3.\nBuild date: Dec 15 2026\nInstaller Framework SHA1: 00d280b12fc91b7f8f6bf5526d36c570aad4c66e\nLibarchive version: libarchive 3.8.11 zlib/1.4 liblzma/5.8.4 bz2lib/1.0.8 libb2/bundled\n",
+        "binaries": {
+          "installerbase": "21efcb0468bb7788bdc3f7563c02a857ddd12b218970ce2dd74ba23b57317b90",
+          "binarycreator": "b927b35be252a4bd974d0cb4755f7a6eeb3a3b72b9820276877da249148c7fc0",
+          "repogen": "007669bb46e1f13d706189ee29161f3441b65eec772b652a57fd68b4b04588e5"
+        }
+      }
+    },
+    {
+      "job": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49456014908/job/152241092108",
+      "runner": "macos-15",
+      "targets": [
+        "macos-arm64",
+        "macos-x64"
+      ],
+      "scope": "Source compilation, notices, generated worker dependency audit and version. Universal macOS installerbase architecture check on arm64. No replacement worker lifecycle on these hosts.",
+      "receipt": {
+        "archives": {
+          "qt-everywhere-src-6.9.3.tar.xz": "59d4fbf50d2524a9082f85d565f0197316cde89c26e97cfc6c157cb255b7ea18",
+          "ifw-e60b898e66bdf7b9668494458ebf9a8cd3d2f085.tar.gz": "8c66cc393aa684f4c3daa8c4fb0f742304ce58d57724039af68b96553ca3a272"
+        },
+        "ifw": "e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
+        "qt": "6.9.3",
+        "modules": {
+          "qtbase": "be09b211db70e1b0155d05c18668ad76e7e3df51",
+          "qtsvg": "84a5bad7715ac1a05043014a0f81f636117290da",
+          "qtdeclarative": "557a7173ae9827db9374d586106320e2592ddf37",
+          "qttools": "89031fa54058af5e4d92ee08d31642ca338e9c0c",
+          "qttranslations": "59bf5e665fd9629e06564fdd9ceed5c3197c7eca",
+          "qt5compat": "17b8b1fa09abc3f3c1fa8b2895d11bdb90c70d2e"
+        },
+        "configure": [
+          "-prefix",
+          "/private/tmp/qtbuild/qt",
+          "-static",
+          "-release",
+          "-opensource",
+          "-confirm-license",
+          "-submodules",
+          "qtbase,qtsvg,qtdeclarative,qttools,qttranslations,qt5compat",
+          "-accessibility",
+          "-qt-libpng",
+          "-qt-libjpeg",
+          "-qt-pcre",
+          "-no-sql-sqlite",
+          "-no-qml-debug",
+          "-no-icu",
+          "-nomake",
+          "examples",
+          "-nomake",
+          "tests",
+          "-qt-harfbuzz",
+          "-qt-doubleconversion",
+          "-no-cups",
+          "-no-freetype",
+          "-system-zlib",
+          "--",
+          "-DFEATURE_assistant=OFF",
+          "-DFEATURE_designer=OFF",
+          "-DFEATURE_qdoc=OFF",
+          "-DQT_GENERATE_SBOM=ON",
+          "-DCMAKE_OSX_ARCHITECTURES=x86_64;arm64",
+          "-DCMAKE_OSX_DEPLOYMENT_TARGET=14.0"
+        ],
+        "qmake": [
+          "QMAKE_APPLE_DEVICE_ARCHS=x86_64 arm64",
+          "QMAKE_MACOSX_DEPLOYMENT_TARGET=14.0",
+          "INCLUDEPATH+=/opt/homebrew/opt/xz/include"
+        ],
+        "version": "IFW Version: 4.11.0, built with Qt 6.9.3.\nBuild date: Dec 15 2026\nInstaller Framework SHA1: e60b898e66bdf7b9668494458ebf9a8cd3d2f085\nLibarchive version: libarchive 3.8.5 zlib/1.2.12 liblzma/5.4.3 bz2lib/1.0.8 CommonCrypto/system libb2/bundled\n",
+        "binaries": {
+          "installerbase": "e04d27b3320027b9fe4bc8e612b1caae4dd2145634ba4e324c8a790024a71abf",
+          "binarycreator": "285e4b84debed05d47112b3704698ba297c0c1c85a93e361cddd663139692308",
+          "repogen": "6d9a9739d12d3b84d019b29df51674bac765a84a3270f4df2cffc08073fbb42b"
+        }
+      }
+    }
   ]
 }

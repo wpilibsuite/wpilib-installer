@@ -165,12 +165,14 @@ obtain the expected hash from the signed manager catalog. The older
 
 The [accepted development builds](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674)
 at `3855cda` have [per-target evidence](manager-source-kits-3855cda.json).
-The Linux kit has 617 files besides the manifest, Windows 353 and each
-macOS architecture 341. The public application hash and source snapshot
+The Linux kit has 619 files besides the manifest, Windows 355 and each
+macOS architecture 343. The public application hash and source snapshot
 are specific to each build. The ZIP includes a [recipient guide](../tools/manager-kit.md)
-and a standalone relinking helper. No release signing credentials are needed.
+and standalone helpers for local relinking and rebuilding Qt and IFW.
+No release signing credentials are needed.
 A [clean Ubuntu run](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741)
-fetched the Linux source inputs and produced the same kit SHA-256 as local assembly.
+reproduced the original Linux kit before we added the worker build helper
+and graphics archive checks. The evidence records that earlier hash separately.
 
 * The private worker reports IFW 4.11.1 at `00d280b` on Linux and Windows,
   4.11.0 at `e60b898` on macOS and Qt 6.9.3 throughout. The kit includes
@@ -188,11 +190,39 @@ fetched the Linux source inputs and produced the same kit SHA-256 as local assem
 * The source trees include Avalonia, its submodules, patches, TUF, graphics
   bindings, Skia and HarfBuzz. The Linux kit also retains all 31 Ubuntu
   source packages, including packaging patches and package copyright files.
+* To refresh the graphics pins, run
+  `python -m tools.manager_native_assets NUGET_CACHE nuget-notices/inventory.json`
+  on a restore containing all three platforms. Review the resulting seven
+  records against `native_assets` in `tools/manager-dependencies.json`.
+  Each archive must match the resolved SHA-512. The assembler compares the
+  shipped DLL or ELF bytes to the archive member. On macOS it compares both
+  Mach-O slices before their signatures, normalizing only the signature
+  length and two link-edit sizes. The full application hash and signature
+  checks still cover the delivered bytes.
 * Linux validation compiled a modified libXau from the kit, regenerated the
   Qt worker with the matching binarycreator, rebuilt the client and launcher
   offline with cached build tools, compared both embedded replacements, saw
   the loader initialize the modified library and ran the public launcher
-  against an empty test root. This did not compile Qt itself from scratch.
+  against an empty test root.
+* A second Linux test compiled static Qt and IFW from source in Ubuntu
+  22.04. The default worker needed an extra XCB cursor library and a different
+  bzip2 SONAME. The [build helper](../tools/rebuild_ifw.py) selects the
+  minimal and offscreen plugins and links Jammy bzip2 statically. The resulting
+  worker passed the dependency audit with a maximum glibc version of 2.35.
+  With this worker, the modified libXau and a disposable fixture trust root,
+  the rebuilt manager passed 61 offline checks in a network-disabled Ubuntu
+  26.04 container. This tests replacement against small signed fixtures.
+  It does not identify how the original supplier built its worker.
+* The [Windows source build](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49450781824/job/152223404068)
+  compiled Qt and IFW with static zlib, XZ and bzip2. The macOS job in
+  that run failed because Xcode lacked the XZ headers. The
+  [macOS retry](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49456014908/job/152241092108)
+  reused the compiled Qt, supplied the XZ headers and verified both arm64
+  and x86_64 in installerbase. Both successful jobs checked the source
+  notices, generated a worker, audited its dependencies and ran it with
+  `--version`. These were worker checks, separate from the following
+  launcher tests. Only Linux ran the full offline lifecycle with a
+  source-built replacement worker.
 * [Native relinking CI](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956)
   rebuilt the client and launcher on Windows and both Macs and executed a
   new client command through each public launcher. The probe used the pinned

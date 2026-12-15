@@ -54,6 +54,16 @@ class NativeLibraryTests(unittest.TestCase):
 
 
 class WorkerBuildTests(unittest.TestCase):
+    def test_macos_uses_only_xz_headers_from_the_build_host(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict('os.environ', XZ_INCLUDE_DIR=tmp):
+            with self.assertRaisesRegex(ValueError, 'lzma.h'):
+                framework_options(Path('work'), 'Darwin', '3')
+            (Path(tmp) / 'lzma.h').touch()
+            args = framework_options(Path('work'), 'Darwin', '3')
+            self.assertIn('INCLUDEPATH+=' + tmp, args)
+            self.assertIn('QMAKE_APPLE_DEVICE_ARCHS=x86_64 arm64', args)
+            self.assertFalse(any('LIBS' in arg or '-L' in arg for arg in args))
+
     def test_linux_worker_uses_only_headless_plugins_and_static_bzip2(self):
         args = framework_options(Path("work"), "Linux", "4")
         self.assertIn("QTPLUGIN.platforms=qminimal qoffscreen", args)

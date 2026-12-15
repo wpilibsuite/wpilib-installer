@@ -85,7 +85,8 @@ The manager still checks package signatures.
 Use a new short work path without spaces. Install a native C++ compiler,
 CMake, Ninja, Perl and Python 3.12 or later. For Windows run from a Visual
 Studio x64 developer prompt. For macOS install Xcode and its command-line
-tools. Linux build prerequisites are listed in ifw-rebuild.Dockerfile.
+tools and XZ headers (`brew install xz`, or set `XZ_INCLUDE_DIR` to the
+directory containing lzma.h). Linux build prerequisites are listed in ifw-rebuild.Dockerfile.
 
     python rebuild_ifw.py prepare /path/to/worker-build
     # Optionally edit worker-build/src (Qt) or worker-build/ifw (IFW).
