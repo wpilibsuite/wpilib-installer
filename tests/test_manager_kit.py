@@ -2,12 +2,14 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
 
-from tools.fetch_manager_sources import inputs, populate
+from tools.fetch_manager_sources import inputs, normalize_gitiles, populate
+from tools.graphics_sources import check_deps
 from tools.manager_kit import TOOLS, compiler_id, package_index
 from tools.prepare_manager_sources import select_recipes, upstream_name
 from tools.relink_manager import embedded, pack, payloads, unpack
@@ -26,6 +28,51 @@ def sha(data):
 
 
 class RecipeTests(unittest.TestCase):
+    def test_graphics_sources_resolve_and_match_platform(self):
+        sources = json.loads((TOOLS / 'manager-dependencies.json').read_bytes())['sources']
+        records = {entry['revision']: entry for entry in sources}
+        parents = {entry['component']: entry['dependencies'] for entry in sources if 'dependencies' in entry}
+        self.assertEqual(len(parents['mono/skia']), 15)
+        self.assertEqual(len(parents['AvaloniaUI/angle']), 8)
+        for target in ('linux-x64', 'windows-x64', 'macos-arm64', 'macos-x64'):
+            available = {item['file'] for item in inputs(target)}
+            for parent, deps in parents.items():
+                for revision in deps.values():
+                    entry = records[revision]
+                    self.assertTrue(entry['notices'])
+                    self.assertEqual(entry['file'] in available, target == 'windows-x64' or parent == 'mono/skia')
+
+    def test_deps_pins_reject_changed_revisions_and_unmapped_skia_trees(self):
+        rev = 'd' * 40
+        skia = '  "third_party/externals/zlib" : "https://example.org/zlib@' + rev + '",'
+        angle = "  'third_party/zlib': {\n    'url': Var('chromium_git') + '/zlib@" + rev + "',"
+        for project, path, text in [('mono/skia', 'third_party/externals/zlib', skia),
+                                    ('AvaloniaUI/angle', 'third_party/zlib', angle)]:
+            check_deps(project, text, {path: rev})
+            with self.assertRaises(ValueError):
+                check_deps(project, text, {path: 'b' * 40})
+        with self.assertRaises(ValueError):
+            check_deps('mono/skia', skia, {})
+
+    def test_gitiles_normalization_preserves_bytes_and_modes_without_download_time(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def normalize(t, data, name='build'):
+                with tarfile.open(root / 'in.gz', 'w:gz') as archive:
+                    item = tarfile.TarInfo(name)
+                    item.size, item.mode, item.mtime = len(data), 0o755, t
+                    archive.addfile(item, io.BytesIO(data))
+                normalize_gitiles(root / 'in.gz', root / 'out.tar', 10240)
+                return (root / 'out.tar').read_bytes()
+            first = normalize(10.11, b'original')
+            self.assertEqual(first, normalize(12.22, b'original'))
+            with tarfile.open(root / 'out.tar') as archive:
+                self.assertEqual(archive.getmember('build').mode, 0o755)
+                self.assertEqual(archive.extractfile('build').read(), b'original')
+            self.assertNotEqual(first, normalize(10.11, b'changed'))
+            with self.assertRaises(ValueError):
+                normalize(10, b'outside', '../outside')
+
     def test_public_zip_offers_source_and_preserves_original_license_texts(self):
         from tools.build_client import public_notices, zip_tree
 

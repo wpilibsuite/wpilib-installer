@@ -48,6 +48,12 @@ downloads only the application it needs. The input manifest's completeness and
 remaining-work declarations are preserved: publishing collected source inputs is
 not a declaration that all source/license obligations are closed.
 
+Coordinated tags first compile the private worker using the
+[reviewed source inputs](../docs/self-contained-runtime.md#production-worker-provenance).
+Before approving release, check the worker build receipt and six Qt SPDX
+documents in the matching kit. Confirm the independent graphics build inputs
+against the supplier records for the exact NuGet package versions.
+
 On coordinated production tags, the source job runs on Ubuntu after native
 acceptance, outside the signing environment. It accepts only the successful
 native route for that target. It checks the actual application against its

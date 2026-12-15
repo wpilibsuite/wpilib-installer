@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import posixpath
 import shutil
 import subprocess
 import tarfile
@@ -9,6 +10,7 @@ import tempfile
 from urllib.parse import urlparse
 
 from tools.client_provenance import digest
+from tools.graphics_sources import included
 from tools.ifw_recipe import instructions
 from tools.prepare_manager_sources import safe_name
 
@@ -37,7 +39,7 @@ def inputs(target=None):
         workers = [workers[1] if target.startswith('macos-') else lock]
     commits = {worker['commit'] for worker in workers}
     yield from (r for r in recipes if r['component'] == 'qt' or r['revision'] in commits)
-    yield from dependencies['sources']
+    yield from (source for source in dependencies['sources'] if included(source, target))
     yield from (pack for platform, pack in packs.items() if not target or platform == target)
     native = lock['native_dependencies']['Windows'] if target in (None, 'windows-x64') else []
     for source in (lock['qt'], *workers, *native):
@@ -53,6 +55,38 @@ def check(path, entry):
     if (path.is_symlink() or not path.is_file() or
             ('size' in entry and path.stat().st_size != entry['size']) or digest(path) != entry['sha256']):
         raise ValueError('Incorrect source cache input: ' + entry['file'])
+
+
+def normalize_gitiles(download, output, limit):
+    """Gitiles timestamps every member at request time. Pin a plain GNU tar.
+
+    Preserve paths, link targets, executable bits and bytes without extracting.
+    Fresh headers omit variable PAX timestamps and host metadata.
+    """
+    seen = set()
+    with tarfile.open(download, 'r|gz') as source, tarfile.open(output, 'w', format=tarfile.GNU_FORMAT) as dest:
+        for item in source:
+            name = item.name
+            if (not name or name in seen or name.startswith('/') or '\\' in name
+                    or any(p in ('', '.', '..') for p in name.split('/'))):
+                raise ValueError('Invalid Gitiles source path')
+            seen.add(name)
+            entry = tarfile.TarInfo(name)
+            if item.isfile():
+                entry.mode = 0o755 if item.mode & 0o111 else 0o644
+                entry.size = item.size
+            elif item.isdir():
+                entry.type, entry.mode = tarfile.DIRTYPE, 0o755
+            elif item.issym():
+                target = posixpath.normpath(posixpath.join(posixpath.dirname(name), item.linkname))
+                if target.startswith(('/', '../')) or target == '..' or '\\' in target:
+                    raise ValueError('Invalid Gitiles link')
+                entry.type, entry.linkname = tarfile.SYMTYPE, item.linkname
+            else:
+                raise ValueError('Unsupported Gitiles entry')
+            if dest.offset + 512 + entry.size > limit:
+                raise ValueError('Gitiles archive exceeds size pin')
+            dest.addfile(entry, source.extractfile(item) if item.isfile() else None)
 
 
 def populate(cache, entries, licenses, offline=False):
@@ -78,8 +112,12 @@ def populate(cache, entries, licenses, offline=False):
                                 entry['url'], entry['revision']], check=True)
                 tmp.write_bytes(instructions(directory, entry['revision']))
             else:
+                gitiles = entry.get('format') == 'gitiles-tar'
+                download = tmp.with_suffix('.tar.gz') if gitiles else tmp
                 subprocess.run(['curl', '--proto', '=https', '-fsSL', '--retry', '3',
-                                '-o', tmp, entry['url']], check=True)
+                                '-o', download, entry['url']], check=True)
+                if gitiles:
+                    normalize_gitiles(download, tmp, entry['size'])
             check(tmp, entry)
             tmp.rename(path)
 

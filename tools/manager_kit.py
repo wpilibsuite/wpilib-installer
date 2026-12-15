@@ -11,6 +11,7 @@ from installer_tooling.common import safe_path
 from installer_tooling.manager_sources import source_artifacts
 from tools.client_provenance import canonical, digest
 from tools.collect_debian_sources import verify as verify_debian
+from tools import graphics_sources
 from tools.manager_native_assets import asset_identity
 from tools.manager_source_archive import verify as verify_tree
 from tools.prepare_manager_sources import prepare, safe_name, select_recipes, upstream_name
@@ -149,8 +150,11 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
         for name in pack['notices']:
             bundle.data('notices/nativeaot/' + safe_name(name), runtime.read(name))
     for entry in records.values():
+        if not graphics_sources.included(entry, target):
+            continue
         name = safe_name(entry['file'])
         bundle.file('dependencies/' + name, cache / name, entry['sha256'], entry['size'])
+        graphics_sources.add_graphics(bundle, cache, entry, records)
     if target == 'linux-x64':
         with zipfile.ZipFile(work / 'runtime.zip') as archive:
             for name in archive.namelist():
@@ -237,7 +241,11 @@ def check_materials(archive, manifest, build, bom):
         require('notices/nativeaot/' + name, sha)
     records = {r['revision']: r for r in lock['sources']}
     for entry in records.values():
+        if not graphics_sources.included(entry, manifest['target']):
+            continue
         require('dependencies/' + entry['file'], entry['sha256'])
+        for _, path, sha in graphics_sources.notices(entry):
+            require(path, sha)
     packages = read('notices/nuget-notices/inventory.json')['packages']
     index = read('evidence/attribution.json')
     if package_index(bom, packages, records) != index['resolved_packages']:

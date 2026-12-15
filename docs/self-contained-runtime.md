@@ -161,12 +161,35 @@ A local checksum alone cannot authenticate the distributor. For delivery,
 obtain the expected hash from the signed manager catalog. The older
 `prepare_manager_sources.py` command alone collects only a subset of the kit.
 
+### Production worker provenance
+
+Coordinated tags build the private worker from the pinned public Qt and
+IFW archives in [manager-worker.yml](../.github/workflows/manager-worker.yml).
+This job has read-only access and no signing environment. It runs in parallel
+with package preparation. Registry publication waits for all three builds.
+The ARM Mac job builds a universal toolset once. The other jobs use MSVC
+on Windows x64 and Ubuntu 22.04 in Docker on Linux x64.
+
+Release builds verify the three executables, source archive hashes, six Qt
+module revisions and generated SPDX documents before running installerbase.
+The manager embeds the build record in `ifw-notices/inventory.json`. The
+provenance binds that inventory and the rebuild files, and the kit checks
+the SPDX documents against the record. Linux also matches the static bzip2
+source version against the Jammy sources collected for the runtime.
+The runtime explicitly includes the X11 libraries used by Avalonia even
+when Qt imports only headless plugins.
+
+Development builds and package producers can still use bootstrap IFW.
+A prebuilt worker with no source record fails `--require-release-evidence`.
+The production configuration removes the need to infer supplier patches for
+new worker builds. It cannot establish the history of older binaries.
+
 ### Source review handoff
 
 The [accepted development builds](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674)
 at `3855cda` have [per-target evidence](manager-source-kits-3855cda.json).
-The Linux kit has 619 files besides the manifest, Windows 355 and each
-macOS architecture 343. The public application hash and source snapshot
+The Linux kit has 664 files besides the manifest, Windows 422 and each
+macOS architecture 388. The public application hash and source snapshot
 are specific to each build. The ZIP includes a [recipient guide](../tools/manager-kit.md)
 and standalone helpers for local relinking and rebuilding Qt and IFW.
 No release signing credentials are needed.
@@ -190,6 +213,14 @@ and graphics archive checks. The evidence records that earlier hash separately.
 * The source trees include Avalonia, its submodules, patches, TUF, graphics
   bindings, Skia and HarfBuzz. The Linux kit also retains all 31 Ubuntu
   source packages, including packaging patches and package copyright files.
+  The renderer's Skia tree maps all 15 active literal external pins in DEPS.
+  The Windows kit adds eight ANGLE dependencies. The assembler checks
+  the revisions against DEPS without running that file. See
+  `notices/graphics/` for original license, copyright and patent texts.
+  Gitiles generates fresh archive timestamps per request. The collector
+  writes a plain tar with stable headers and verifies its size and SHA-256.
+  These source mappings can include optional dependencies and do not
+  establish the exact link inputs of supplier-built graphics binaries.
 * To refresh the graphics pins, run
   `python -m tools.manager_native_assets NUGET_CACHE nuget-notices/inventory.json`
   on a restore containing all three platforms. Review the resulting seven
@@ -211,7 +242,8 @@ and graphics archive checks. The evidence records that earlier hash separately.
   worker passed the dependency audit with a maximum glibc version of 2.35.
   With this worker, the modified libXau and a disposable fixture trust root,
   the rebuilt manager passed 61 offline checks in a network-disabled Ubuntu
-  26.04 container. This tests replacement against small signed fixtures.
+  26.04 container. A fresh runtime built from the headless worker with
+  stock libXau also passed all 61 checks. Both tests used small signed fixtures.
   It does not identify how the original supplier built its worker.
 * The [Windows source build](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49450781824/job/152223404068)
   compiled Qt and IFW with static zlib, XZ and bzip2. The macOS job in

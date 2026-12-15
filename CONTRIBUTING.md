@@ -809,13 +809,20 @@ The accepted development manager and bundle retain their existing artifact names
 Publisher handoffs uploaded by the build are candidates: coordinated publication
 still waits for the entire native acceptance workflow and the other package gates.
 
-On release tags, `manager-release.yml` routes Mac targets to `manager-macos.yml`.
+On release tags, `manager-worker.yml` builds the private Qt tools from
+source without signing credentials. The protected manager jobs verify the
+matching `manager-worker-OS` artifact before use. See
+[production worker provenance](docs/self-contained-runtime.md#production-worker-provenance)
+for the source and evidence requirements.
+
+`manager-release.yml` routes Mac targets to `manager-macos.yml`.
 Its ARM build job uses the protected `client-release` environment to cross-build,
 Developer ID sign, notarize and staple each target. The native target runner then
 checks the unchanged ZIP against its signing evidence, verifies its architecture
 and signature, requires Gatekeeper acceptance, and runs offline full-catalog
 acceptance with the production bundle. Only success produces the
-`production-manager-TARGET` artifact consumed by publication. Signing credentials
+`production-manager-TARGET` artifact consumed by the source kit job. Publication
+uses `production-manager-with-sources-TARGET`. Signing credentials
 remain on the ARM build runner. These public release handoffs use stable same-run
 artifact names, so failed native acceptance can reuse its successful build on a
 retry; a rebuild replaces its candidate and evidence artifacts. Linux and Windows

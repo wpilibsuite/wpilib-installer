@@ -36,6 +36,21 @@ and the original THIRD-PARTY-NOTICES files. Cross-target restore includes
 packages for other platforms. Check native_files in evidence/attribution.json
 to see which files were actually packaged.
 
+The native Skia checkout declares its external projects in DEPS. Under
+evidence/dependencies.json follow the NativeAssets repository revision to
+the matching SkiaSharp source, then `externals/skia` to the Skia source.
+For HarfBuzzSharp use that tree's `third_party/externals/harfbuzz` revision.
+The SkiaSharp renderer and Windows ANGLE records map additional source
+directories to revisions under `dependencies`. For each revision, find the
+record with that `revision` and unpack its `file` from dependencies/ at the
+mapped directory. Strip one top-level directory from GitHub archives.
+The plain Gitiles tar files already start at the repository root. See
+notices/graphics/ for the corresponding license and attribution files.
+The Windows kit includes selected ANGLE externals. These mappings describe
+source inputs, including optional libraries, and cannot prove which objects
+were linked into a prebuilt DLL. See the platform recipes in SkiaSharp's
+native/ directory and ANGLE's .github/workflows/build.yml.
+
 The Qt Installer Framework is a separate executable. Read its GPL and Qt
 exception texts and the licenses of the individual Qt modules and bundled
 libraries before redistribution. The exception is specific to its terms.
@@ -100,6 +115,12 @@ The input hashes describe the original archives before local edits. Keep
 your patches with that record. Use worker-build/ifw as the IFW directory
 below. Budget space for object files and precompiled headers as well as
 the installation. The Linux build can use over 12 GiB.
+
+For managers built with the source worker, compare your configuration and
+module revisions with `source_build` in evidence/ifw-inventory.json. The
+six original Qt SPDX documents are under notices/ifw-notices/. Older
+supplier-built workers have no such record. For these, the scripts describe
+how to build a compatible replacement from the public sources.
 
 For an isolated Ubuntu 22.04 Linux build, run preparation on the host, then
 run these commands from the kit root with the prepared directory mounted

@@ -6,12 +6,12 @@
   "kits": [
     {
       "application_sha256": "aff2bfe0f3ef52d40bdc3c2f8875d6773171c116728c06afa8b71832f97dee36",
-      "files": 619,
-      "kit_sha256": "7219cf231f5dee23da6583a2fafb5fc87cd05891080fa8dd60affc08f1dd2b09",
+      "files": 664,
+      "kit_sha256": "72acbfd8e907f7b9b3daece5cd24e74b2019b9b016e79aa26a57eac905545d0e",
       "native_entries": 56,
       "nuget_packages": 19,
       "target": "linux-x64",
-      "bytes": 2374971648,
+      "bytes": 2428846695,
       "application_artifact": "full-catalog-ubuntu-24.04-manager",
       "relinked_launcher_sha256": "730a746617db8bbef38aebd80ecaab778116f29bda1571df3b6a446353f6d00c",
       "validation": "Local Linux. Rebuilt libXau with marker and regenerated worker, verified both embedded and observed library initialization. Public launcher list succeeded.",
@@ -21,46 +21,54 @@
         "run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741",
         "kit_sha256": "231657d335bfea0ab5d8e13bbe2ee9045632961ce9bee0a2793ab7acb7175960",
         "files": 617
-      }
+      },
+      "graphics_notices": 31,
+      "dependency_archives": 30
     },
     {
       "application_sha256": "74bf6a75e83d2a4d9ae5b0c2182a45db17e544a4f76d65e7c6128a368d33749d",
-      "files": 343,
-      "kit_sha256": "44373bf6c6576975c9e13c4e2ab9912b489c7d89a1547afb7f317c1b0ddf1ee8",
+      "files": 388,
+      "kit_sha256": "6a6eacd70566169f2307f4c766bc47f54372dcb1e84f08d46f5fe86fddaf795e",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-arm64",
-      "bytes": 2198945045,
+      "bytes": 2252820080,
       "application_artifact": "full-catalog-macos-15-manager",
       "relinked_launcher_sha256": "bf4aa688dce7ddb7098988f5e13c147ea288f18c91d184d4488bccd5684af222",
       "validation": "Ran the modified client through the rebuilt public launcher.",
-      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956",
+      "graphics_notices": 31,
+      "dependency_archives": 30
     },
     {
       "application_sha256": "73eb30649f9618df92169f047573bb57ed480e22836b2fd7b315a8f802d8e730",
-      "files": 343,
-      "kit_sha256": "928df74a55ef1c70d5baa86d89710831384b7442267fd75789eacffc57c711c7",
+      "files": 388,
+      "kit_sha256": "aaa82c198c64825752f55835766e96a9a7781287f2b07856dcc1391a8bfbb618",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-x64",
-      "bytes": 2198944949,
+      "bytes": 2252819984,
       "application_artifact": "full-catalog-macos-15-intel-manager",
       "relinked_launcher_sha256": "f72727e7b55d0d8be818d18e4678b479f8929d5dcb64b95d17bf42141487d2ac",
       "validation": "Ran the modified client through the rebuilt public launcher.",
-      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956",
+      "graphics_notices": 31,
+      "dependency_archives": 30
     },
     {
       "application_sha256": "f3c9ad2883f608a308356e79fb54543a0cf5c75ffaa3c09d75cace81405aed36",
-      "files": 355,
-      "kit_sha256": "9f020b74f983fbb4d53e75c8c4147e25b42c49aec8c0539f4a9343a85b3972b4",
+      "files": 422,
+      "kit_sha256": "029108642fb4dcc8ebcab3e2c4642ba49dde6a7bc968038de637540a39747ca5",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "windows-x64",
-      "bytes": 2206110856,
+      "bytes": 2426650899,
       "application_artifact": "full-catalog-windows-2025-manager",
       "relinked_launcher_sha256": "81943e54a0ba9c895462a0f799eb724490df715a63f35b774b810b3318251fea",
       "validation": "Ran the modified client through the rebuilt public launcher.",
-      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956",
+      "graphics_notices": 45,
+      "dependency_archives": 38
     }
   ],
   "remaining": [
@@ -101,7 +109,14 @@
     "report_sha256": "0f7e2a9832ae19521e528636dbc38e54afcc8ccdf558b99f51000158e09ad4f4",
     "checks_passed": 61,
     "isolation": "docker-none",
-    "payload": "prototype-fixtures"
+    "payload": "prototype-fixtures",
+    "fresh_runtime": {
+      "scope": "Repackaged runtime from Jammy with explicit X11 and bzip2, stock libXau and the same source-built worker. Separate disposable fixture launcher.",
+      "runtime_archive_sha256": "a72735450ffe618a038f21c00ff281dad62f09dce918cf3f0e3426497934b65d",
+      "launcher_sha256": "363d7ee4f8beb9f6699b2420dae9d6faba6a7e669b779481c521d72fc8f1f90b",
+      "report_sha256": "d74eae17ae6da7509775bce6f3c1d42f7c66d007e36bc8974521d0932fe6f11f",
+      "checks_passed": 61
+    }
   },
   "native_worker_builds": [
     {
