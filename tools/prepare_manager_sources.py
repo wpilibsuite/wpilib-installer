@@ -83,8 +83,31 @@ class Bundle:
         self.add(name, io.BytesIO(data))
 
 
+def select_recipes(recipe_lock, ifw, *, require_instructions):
+    required_recipes = {('ifw', ifw['commit']), ('qt', ifw['reported_qt_version'])}
+    selected_recipes = [entry for entry in recipe_lock['sources'] if (entry['component'], entry['revision']) in required_recipes]
+    if recipe_lock.get('schema') != 1 or {(e['component'], e['revision']) for e in selected_recipes} != required_recipes:
+        raise ValueError('Missing exact upstream build recipe sources')
+    if require_instructions:
+        commit = ifw['commit']
+        snapshots = [e['file'] for e in selected_recipes if e['component'] == 'ifw']
+        if (len(selected_recipes) != 3 or len(snapshots) != 2
+                or f'ifw-{commit}.tar.gz' not in snapshots
+                or not {f'ifw-coin-{commit}.tar', f'ifw-coin-{commit}.tar.gz'}.intersection(snapshots)):
+            raise ValueError('Missing or ambiguous IFW build instructions')
+    return selected_recipes
+
+
+def upstream_name(entry, recipes):
+    # Historical Darwin builds used a codeload URL ending in a bare commit.
+    # A reviewed mirror of the same bytes has a conventional archive name.
+    recipe = next((v for v in recipes if v['sha256'] == entry['sha256']), None)
+    return safe_name(recipe['file'] if recipe else Path(urlparse(entry['url']).path).name)
+
+
 def prepare(*, application, provenance, sbom, private, source_cache, output, runtime=None, ubuntu_sources=None,
-            repo=REPO, recipes=REPO / 'tools/manager-source-recipes.json', manager_source=None):
+            repo=REPO, recipes=REPO / 'tools/manager-source-recipes.json', manager_source=None,
+            relink_inputs=None):
     application, provenance, sbom, private, source_cache, output, repo, recipes = map(
         Path, (application, provenance, sbom, private, source_cache, output, repo, recipes))
     statement = json.loads(provenance.read_bytes())
@@ -137,10 +160,7 @@ def prepare(*, application, provenance, sbom, private, source_cache, output, run
         if {entry['sha256'] for entry in sources['inputs']} != {hashlib.sha256(data).hexdigest() for _, data in inventories}:
             raise ValueError('Ubuntu source collection used different inventories')
     recipe_lock = json.loads(recipes.read_bytes())
-    required_recipes = {('ifw', ifw['commit']), ('qt', ifw['reported_qt_version'])}
-    selected_recipes = [entry for entry in recipe_lock['sources'] if (entry['component'], entry['revision']) in required_recipes]
-    if recipe_lock.get('schema') != 1 or {(e['component'], e['revision']) for e in selected_recipes} != required_recipes:
-        raise ValueError('Missing exact upstream build recipe sources')
+    selected_recipes = select_recipes(recipe_lock, ifw, require_instructions=bool(relink_inputs))
     if output.exists() or output.is_symlink():
         raise ValueError('Source bundle destination already exists')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -162,6 +182,8 @@ def prepare(*, application, provenance, sbom, private, source_cache, output, run
         worker = lock.get('platform_sources', {}).get(platform, lock)
         native = lock.get('native_dependencies', {}).get(platform, [])
         if (worker['commit'] != ifw['commit'] or worker['source_archive'] != ifw['source_archive']
+                or worker.get('version', lock.get('version')) != ifw.get('version')
+                or lock['qt']['version'] != ifw['reported_qt_version']
                 or native != ifw.get('native_dependencies', [])
                 or lock['qt'] != ifw['qt']):
             raise ValueError('Worker source pins differ from the manager source revision')
@@ -189,9 +211,7 @@ def prepare(*, application, provenance, sbom, private, source_cache, output, run
                                 record['sha256'], record['size'])
             upstream = []
             for entry in [ifw['source_archive'], ifw['qt']['source_archive'], *(v['source_archive'] for v in native)]:
-                recipe = next((v for v in selected_recipes if v['sha256'] == entry['sha256']), None)
-                name = recipe['file'] if recipe else Path(urlparse(entry['url']).path).name
-                upstream.append(dict(entry, file=safe_name(name)))
+                upstream.append(dict(entry, file=upstream_name(entry, selected_recipes)))
             for entry in upstream + selected_recipes:
                 name = safe_name(entry['file'])
                 if 'upstream/' + name in bundle.files:
@@ -207,6 +227,9 @@ def prepare(*, application, provenance, sbom, private, source_cache, output, run
                                       'Supplier build modifications not established by source/version correspondence',
                                       'Production authentication and publication of source artifacts'],
                         'upstream': upstream + selected_recipes, 'files': dict(bundle.files)}
+            if relink_inputs:
+                relink_inputs(bundle, target, manifest)
+                manifest['files'] = dict(bundle.files)
             bundle.data('manifest.json', canonical(manifest) + b'\n')
         # A failed check never publishes a partial archive or replaces prior evidence.
         staged.replace(output)

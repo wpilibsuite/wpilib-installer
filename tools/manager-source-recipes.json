@@ -5,15 +5,32 @@
       "component": "ifw",
       "revision": "e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
       "file": "ifw-e60b898e66bdf7b9668494458ebf9a8cd3d2f085.tar.gz",
-      "url": "https://codeload.github.com/qtproject/installer-framework/tar.gz/e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
+      "url": "https://wpilib.jfrog.io/artifactory/api/download/thirdparty-tooling-local/qt-installer-framework/4.11.0/sources/ifw-e60b898e66bdf7b9668494458ebf9a8cd3d2f085.tar.gz",
       "sha256": "8c66cc393aa684f4c3daa8c4fb0f742304ce58d57724039af68b96553ca3a272"
     },
     {
       "component": "ifw",
-      "revision": "aac2cf9c93b80a0f5959ab6c8a00bc378c54fdec",
-      "file": "ifw-aac2cf9c93b80a0f5959ab6c8a00bc378c54fdec.tar.gz",
-      "url": "https://codeload.github.com/qtproject/installer-framework/tar.gz/aac2cf9c93b80a0f5959ab6c8a00bc378c54fdec",
-      "sha256": "0790f134f4f881f7ab6f8d06149024de755e25b261174accf5a2950d5a6a14c5"
+      "revision": "e60b898e66bdf7b9668494458ebf9a8cd3d2f085",
+      "file": "ifw-coin-e60b898e66bdf7b9668494458ebf9a8cd3d2f085.tar.gz",
+      "url": "https://wpilib.jfrog.io/artifactory/api/download/thirdparty-tooling-local/qt-installer-framework/4.11.0/supplements/ifw-coin-e60b898e66bdf7b9668494458ebf9a8cd3d2f085.tar.gz",
+      "sha256": "d7832d6fe62a1e4f81175b71aa549c95992570605d4e14f295694f56b933255c"
+    },
+    {
+      "component": "ifw",
+      "revision": "00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
+      "file": "ifw-00d280b12fc91b7f8f6bf5526d36c570aad4c66e.tar.gz",
+      "url": "https://codeload.github.com/qtproject/installer-framework/tar.gz/00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
+      "sha256": "2e24673a9ee7c89ae425733759ff7b8b472bb8bd536c8687c8acdac945685a8e",
+      "size": 3349859
+    },
+    {
+      "component": "ifw",
+      "revision": "00d280b12fc91b7f8f6bf5526d36c570aad4c66e",
+      "file": "ifw-coin-00d280b12fc91b7f8f6bf5526d36c570aad4c66e.tar",
+      "url": "https://github.com/qtproject/installer-framework.git",
+      "sha256": "20641f0f791a19f5956b045d2d47635b121f51ca1aeca0ca722fd4b95576a00f",
+      "size": 51200,
+      "format": "git-coin-tar"
     },
     {
       "component": "qt",
