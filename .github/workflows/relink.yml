@@ -1,0 +1,39 @@
+name: Check local relinking of 3855cda managers
+on:
+  push:
+    branches: [codex/relink-3855cda]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  relink:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.100'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49380423674
+          name: full-catalog-${{ matrix.os }}-manager
+          path: app
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49380423674
+          name: full-catalog-${{ matrix.os }}-results
+          path: results
+      - run: python smoke.py ${{ matrix.os }}
+        env:
+          NuGetAudit: 'false'

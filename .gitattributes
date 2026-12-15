@@ -27,3 +27,4 @@ client/vendor/ifw-notices/*.txt -text
 client/vendor/ifw-notices/source-lock.json text eol=lf
 client/vendor/qt-notices/** -text
 client/vendor/qt-notices/inventory.json text eol=lf
+relink_manager.py text eol=lf

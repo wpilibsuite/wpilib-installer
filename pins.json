@@ -1,0 +1,113 @@
+{
+  "windows-2025": {
+    "target": "windows-x64",
+    "files": {
+      "dependencies/Avalonia-cf8e564674700348947e93ab19105f27afe859a9.tar.gz": {
+        "sha256": "7df88dd44b1abdcb825e1b044ed28ca021f0379ad468dda07b6cba7b259ebdfc",
+        "size": 51222236,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia/tar.gz/cf8e564674700348947e93ab19105f27afe859a9"
+      },
+      "dependencies/Avalonia.DBus-cada3ecfc153a9efbc8d64f530136d737c1a7eec.tar.gz": {
+        "sha256": "16aa20730169f3a3fb6358b974d9024b88a0b3d74d8cce480128bb21f9a99638",
+        "size": 393371,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia.DBus/tar.gz/cada3ecfc153a9efbc8d64f530136d737c1a7eec"
+      },
+      "dependencies/XamlX-d7e37ca63dc9b13cdc95ca165938d4904fa0eddf.tar.gz": {
+        "sha256": "d252743f53d5e9e2c73b6327a85dc3f68f24e0b44b0d3e3e13872e38961e20ea",
+        "size": 143583,
+        "url": "https://codeload.github.com/kekekeks/XamlX/tar.gz/d7e37ca63dc9b13cdc95ca165938d4904fa0eddf"
+      },
+      "evidence/manager-provenance.json": {
+        "sha256": "b0338c0ea41696ec244daa500e8274143269543194e2bbfa26ed8e53c92a17eb",
+        "size": 2306
+      },
+      "evidence/manager-sbom.cdx.json": {
+        "sha256": "29243974c93b6df4080c9a0463d974fb9637065d59586293942a6b91aa334b6d",
+        "size": 123238
+      },
+      "manager/source.tar": {
+        "sha256": "08c763d28444d39714518337350c9bf9acc88abab04b130634093eba0b662e67",
+        "size": 44728320
+      },
+      "relink_manager.py": {
+        "sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+        "size": 10261
+      }
+    },
+    "application_sha256": "f3c9ad2883f608a308356e79fb54543a0cf5c75ffaa3c09d75cace81405aed36"
+  },
+  "macos-15": {
+    "target": "macos-arm64",
+    "files": {
+      "dependencies/Avalonia-cf8e564674700348947e93ab19105f27afe859a9.tar.gz": {
+        "sha256": "7df88dd44b1abdcb825e1b044ed28ca021f0379ad468dda07b6cba7b259ebdfc",
+        "size": 51222236,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia/tar.gz/cf8e564674700348947e93ab19105f27afe859a9"
+      },
+      "dependencies/Avalonia.DBus-cada3ecfc153a9efbc8d64f530136d737c1a7eec.tar.gz": {
+        "sha256": "16aa20730169f3a3fb6358b974d9024b88a0b3d74d8cce480128bb21f9a99638",
+        "size": 393371,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia.DBus/tar.gz/cada3ecfc153a9efbc8d64f530136d737c1a7eec"
+      },
+      "dependencies/XamlX-d7e37ca63dc9b13cdc95ca165938d4904fa0eddf.tar.gz": {
+        "sha256": "d252743f53d5e9e2c73b6327a85dc3f68f24e0b44b0d3e3e13872e38961e20ea",
+        "size": 143583,
+        "url": "https://codeload.github.com/kekekeks/XamlX/tar.gz/d7e37ca63dc9b13cdc95ca165938d4904fa0eddf"
+      },
+      "evidence/manager-provenance.json": {
+        "sha256": "628a614ca341d7f3e7faf198e59a2c81d2bbb5a71f57655071b431bc35f28ab5",
+        "size": 2306
+      },
+      "evidence/manager-sbom.cdx.json": {
+        "sha256": "9675d570b2f36060fb82dfd55b4bd403aa959533c3565fa2055844eca7d912ca",
+        "size": 152860
+      },
+      "manager/source.tar": {
+        "sha256": "35d2fad7e0744caf3f4c959c56136f449744bb77ef04f7ffdcf81d25f87b0be4",
+        "size": 44062720
+      },
+      "relink_manager.py": {
+        "sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+        "size": 10261
+      }
+    },
+    "application_sha256": "74bf6a75e83d2a4d9ae5b0c2182a45db17e544a4f76d65e7c6128a368d33749d"
+  },
+  "macos-15-intel": {
+    "target": "macos-x64",
+    "files": {
+      "dependencies/Avalonia-cf8e564674700348947e93ab19105f27afe859a9.tar.gz": {
+        "sha256": "7df88dd44b1abdcb825e1b044ed28ca021f0379ad468dda07b6cba7b259ebdfc",
+        "size": 51222236,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia/tar.gz/cf8e564674700348947e93ab19105f27afe859a9"
+      },
+      "dependencies/Avalonia.DBus-cada3ecfc153a9efbc8d64f530136d737c1a7eec.tar.gz": {
+        "sha256": "16aa20730169f3a3fb6358b974d9024b88a0b3d74d8cce480128bb21f9a99638",
+        "size": 393371,
+        "url": "https://codeload.github.com/AvaloniaUI/Avalonia.DBus/tar.gz/cada3ecfc153a9efbc8d64f530136d737c1a7eec"
+      },
+      "dependencies/XamlX-d7e37ca63dc9b13cdc95ca165938d4904fa0eddf.tar.gz": {
+        "sha256": "d252743f53d5e9e2c73b6327a85dc3f68f24e0b44b0d3e3e13872e38961e20ea",
+        "size": 143583,
+        "url": "https://codeload.github.com/kekekeks/XamlX/tar.gz/d7e37ca63dc9b13cdc95ca165938d4904fa0eddf"
+      },
+      "evidence/manager-provenance.json": {
+        "sha256": "0a013d97d0118a3572129fc1e1b320a425c798ec022224ba56101f2de4ef8772",
+        "size": 2304
+      },
+      "evidence/manager-sbom.cdx.json": {
+        "sha256": "c125788bf6f678edabf7a66d8ed4b249518477d3a54b3b63da61447962b7a9d0",
+        "size": 152828
+      },
+      "manager/source.tar": {
+        "sha256": "35d2fad7e0744caf3f4c959c56136f449744bb77ef04f7ffdcf81d25f87b0be4",
+        "size": 44062720
+      },
+      "relink_manager.py": {
+        "sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+        "size": 10261
+      }
+    },
+    "application_sha256": "73eb30649f9618df92169f047573bb57ed480e22836b2fd7b315a8f802d8e730"
+  }
+}
