@@ -131,6 +131,28 @@ def qt_options(work, host):
     return opts + ['--'] + cmake
 
 
+def framework_options(work, host, jobs):
+    if host == 'Windows':
+        return windows_libraries(work, jobs)
+    if host == 'Darwin':
+        # Xcode supplies the system library, but not the headers. Avoid
+        # linking the host-only Homebrew dylib into a universal executable.
+        include = os.environ.get('XZ_INCLUDE_DIR')
+        if not include:
+            prefix = subprocess.check_output(['brew', '--prefix', 'xz'], text=True).strip()
+            include = str(Path(prefix) / 'include')
+        if not (Path(include) / 'lzma.h').is_file():
+            raise ValueError('Install xz or set XZ_INCLUDE_DIR to the directory containing lzma.h')
+        return ['QMAKE_APPLE_DEVICE_ARCHS=x86_64 arm64', 'QMAKE_MACOSX_DEPLOYMENT_TARGET=14.0',
+                'INCLUDEPATH+=' + include]
+    if host == 'Linux':
+        # The headless worker needs no XCB cursor library. Jammy's shared
+        # bzip2 SONAME differs from the one bundled for the upstream worker.
+        return ['QTPLUGIN.platforms=qminimal qoffscreen',
+                'IFW_BZIP2_LIBRARY=/usr/lib/x86_64-linux-gnu/libbz2.a']
+    raise ValueError('Unsupported host')
+
+
 def build(work, jobs, qt_only=False):
     host = platform.system()
     windows = host == 'Windows'
@@ -151,11 +173,7 @@ def build(work, jobs, qt_only=False):
     if qt_only:
         return
     framework = work / 'ifw'
-    args = []
-    if windows:
-        args = windows_libraries(work, jobs)
-    if host == 'Darwin':
-        args = ['QMAKE_APPLE_DEVICE_ARCHS=x86_64 arm64', 'QMAKE_MACOSX_DEPLOYMENT_TARGET=14.0']
+    args = framework_options(work, host, jobs)
     run(framework, work / 'qt/bin' / ('qmake' + suffix), *args)
     if windows:
         run(framework, 'nmake')
