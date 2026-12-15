@@ -1,0 +1,65 @@
+name: Compile private manager tools from reviewed sources
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 210
+    env:
+      CMAKE_POLICY_VERSION_MINIMUM: '3.5'
+      WORK: ${{ matrix.os == 'windows-2025' && 'D:/q' || '/tmp/qtbuild' }}
+      MACOSX_DEPLOYMENT_TARGET: '14.0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Free space for Qt object files
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+      - name: Fetch and verify worker sources
+        shell: bash
+        run: python -m tools.worker_distribution fetch "$WORK"
+      - name: Build on Ubuntu 22.04
+        if: runner.os == 'Linux'
+        run: |
+          docker build -t worker-build - < .github/containers/ifw-rebuild.Dockerfile
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/work \
+            -v "$WORK:/work" -v "$PWD/tools/rebuild_ifw.py:/build.py:ro" worker-build \
+            bash -ec 'dpkg-query -W -f="\${source:Version}" libbz2-dev > bzip2-version
+                      python3 /build.py build /work --jobs 4'
+      - name: Set up compiler
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw "No Visual Studio" }
+          "VCVARS=$vs\VC\Auxiliary\Build\vcvars64.bat" >> $env:GITHUB_ENV
+      - name: Build on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call "%VCVARS%"
+          python -u tools/rebuild_ifw.py build "%WORK%" --jobs 4
+      - name: Build both Mac architectures
+        if: runner.os == 'macOS'
+        run: python -u tools/rebuild_ifw.py build "$WORK" --jobs 3
+      - name: Stage only verified tools and build evidence
+        shell: bash
+        run: python -m tools.worker_distribution stage "$WORK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manager-worker-${{ runner.os }}
+          path: worker/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
