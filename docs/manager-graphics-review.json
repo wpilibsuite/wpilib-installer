@@ -1,0 +1,116 @@
+{
+  "scope": "The four fbbfeb0 fixture applications identified in manager-worker-validation.json. Recheck final signed bytes separately.",
+  "checked_utc": "2026-12-15",
+  "github_lookup": "GET /repos/{repository}/attestations/sha256:{digest} for each NuGet archive and native member returned HTTP 404. No corresponding build attestations were retrieved. This does not rule out evidence elsewhere.",
+  "angle_build": "https://github.com/AvaloniaUI/angle/actions/runs/24629955434",
+  "angle_artifacts_available_at_check": 0,
+  "supplier_request": "For each original native member SHA-256, provide a matching build manifest or link map identifying compiled dependencies, source revisions, patches and configuration. Include license and notice records for additional components.",
+  "packages": {
+    "HarfBuzzSharp.NativeAssets.Linux": {
+      "version": "8.3.1.3",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "7de58e9daffc9dcbe6aeaec2c670dccefd5f69c576a68655e51f8ec82b687295",
+      "native_member": "runtimes/linux-x64/native/libHarfBuzzSharp.so",
+      "original_sha256": "1d5c3afef13545bf34bf8f068b14e25ee619c3b6dee235c44e260fe61cb24018",
+      "source": "dependencies/SkiaSharp-2888c737ad016d584c74525e2d35db5097ea8576.tar.gz",
+      "notices_sha256": {
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+      },
+      "shipped_sha256": {
+        "linux-x64": "1d5c3afef13545bf34bf8f068b14e25ee619c3b6dee235c44e260fe61cb24018"
+      }
+    },
+    "SkiaSharp.NativeAssets.Linux": {
+      "version": "3.119.4",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "fae0554059b1107ef7888e46c20bdfb548401ef7a7a6f7391ad4fadc7432d50a",
+      "native_member": "runtimes/linux-x64/native/libSkiaSharp.so",
+      "original_sha256": "66c856eaf1a47a00b23204c30c6ee407987bf5086ecc0a1a6b4fd67526b0cd02",
+      "source": "dependencies/SkiaSharp-f568ac94dd768ef9a2f593537cfde2dd0d348ef5.tar.gz",
+      "notices_sha256": {
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+      },
+      "shipped_sha256": {
+        "linux-x64": "66c856eaf1a47a00b23204c30c6ee407987bf5086ecc0a1a6b4fd67526b0cd02"
+      }
+    },
+    "HarfBuzzSharp.NativeAssets.macOS": {
+      "version": "8.3.1.3",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "e962ac27f8c5f691e7696710bda7b3739015e9f96edd7b0ec50b3b8b8046609b",
+      "native_member": "runtimes/osx/native/libHarfBuzzSharp.dylib",
+      "original_sha256": "b2d7d39a46954b3d7310540bdf393f398ac4194ee029b995deeb1db0c161c43d",
+      "source": "dependencies/SkiaSharp-2888c737ad016d584c74525e2d35db5097ea8576.tar.gz",
+      "notices_sha256": {
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+      },
+      "shipped_sha256": {
+        "macos-arm64": "7e538e17228a4f7c05cdcabfec1fe897df2f0b983e284ceccde613be355c5e2c",
+        "macos-x64": "7e538e17228a4f7c05cdcabfec1fe897df2f0b983e284ceccde613be355c5e2c"
+      }
+    },
+    "SkiaSharp.NativeAssets.macOS": {
+      "version": "3.119.4",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "f7f2f539ce5bba337aa4a8d6eac25caf58cbdd12edf3f32ddcc98294e730cf2c",
+      "native_member": "runtimes/osx/native/libSkiaSharp.dylib",
+      "original_sha256": "e09f07ae1df62ded475351f56d8dc8366cd679043f28b65d9dee597a5fd0da6c",
+      "source": "dependencies/SkiaSharp-f568ac94dd768ef9a2f593537cfde2dd0d348ef5.tar.gz",
+      "notices_sha256": {
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+      },
+      "shipped_sha256": {
+        "macos-arm64": "5f69e4b1053aa38ffd566d05abac2b4dc316079b549bf23f4516e1489e70d2e2",
+        "macos-x64": "5f69e4b1053aa38ffd566d05abac2b4dc316079b549bf23f4516e1489e70d2e2"
+      }
+    },
+    "Avalonia.Angle.Windows.Natives": {
+      "version": "2.1.27548.20260419",
+      "repository": "AvaloniaUI/angle",
+      "archive_sha256": "76d67901097e9173d155efc4c2b7d2c8e3122f2c2e0415028eb0c88478a386f9",
+      "native_member": "runtimes/win-x64/native/av_libglesv2.dll",
+      "original_sha256": "53191a77fe783cd757ca7767077c2a64a662e7043777a5b4ab74980d4a0b73e3",
+      "source": "dependencies/angle-1c89805903c1482166356d3b950d474973180e61.tar.gz",
+      "notices_sha256": {
+        "LICENSE": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63"
+      },
+      "shipped_sha256": {
+        "windows-x64": "53191a77fe783cd757ca7767077c2a64a662e7043777a5b4ab74980d4a0b73e3"
+      }
+    },
+    "HarfBuzzSharp.NativeAssets.Win32": {
+      "version": "8.3.1.3",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "58d51098b595152c01293f71ed47614b3f53d8503bc226efc23b8f7b0ff7c943",
+      "native_member": "runtimes/win-x64/native/libHarfBuzzSharp.dll",
+      "original_sha256": "145ade963eba427027d5e1381db5d51a0ef9e98e9fef9efbfa6074ca20da246f",
+      "source": "dependencies/SkiaSharp-2888c737ad016d584c74525e2d35db5097ea8576.tar.gz",
+      "notices_sha256": {
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938"
+      },
+      "shipped_sha256": {
+        "windows-x64": "145ade963eba427027d5e1381db5d51a0ef9e98e9fef9efbfa6074ca20da246f"
+      }
+    },
+    "SkiaSharp.NativeAssets.Win32": {
+      "version": "3.119.4",
+      "repository": "mono/SkiaSharp",
+      "archive_sha256": "5a5698b1b4e1fdc9ffe9868df6874db5fa69f21a4de76ba71a01a542e9b43391",
+      "native_member": "runtimes/win-x64/native/libSkiaSharp.dll",
+      "original_sha256": "7dec3ba900ab353491e6446f0083739924c6f8dd668832e2f09d38ebffdbbe1c",
+      "source": "dependencies/SkiaSharp-f568ac94dd768ef9a2f593537cfde2dd0d348ef5.tar.gz",
+      "notices_sha256": {
+        "LICENSE.txt": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
+        "THIRD-PARTY-NOTICES.txt": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5"
+      },
+      "shipped_sha256": {
+        "windows-x64": "7dec3ba900ab353491e6446f0083739924c6f8dd668832e2f09d38ebffdbbe1c"
+      }
+    }
+  }
+}

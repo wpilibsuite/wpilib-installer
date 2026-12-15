@@ -286,8 +286,14 @@ public qt5 supermodule configuration. Neither a matching version line nor
 the public recipes establish whether the supplier applied additional patches.
 For release review, match the recorded installerbase SHA-256 values to the
 supplier's Qt module revisions, build flags, patches and static link inputs.
-For prebuilt native graphics packages, compare the upstream notices and
-source pins with the supplier's native build manifest. If that evidence
+For prebuilt native graphics packages, the
+[graphics review record](manager-graphics-review.json) identifies the seven
+NuGet archives and all nine shipped library copies in the source-worker
+fixtures. Use the original member hash to request a matching build manifest
+or link map from the supplier. On macOS the delivered hashes also reflect
+local signing. Compare the linked components and patches with the source pins
+and notices in the kit, and resolve any differences. The public attestation
+lookups did not return this evidence. If that evidence
 is unavailable, building from reviewed sources requires a new binary and
 a new acceptance record. Review the actual licensing terms,
 including the IFW exception and library modification rights. Repeat the
