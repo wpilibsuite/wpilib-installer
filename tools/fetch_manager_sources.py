@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import tempfile
 from urllib.parse import urlparse
 
@@ -12,6 +13,16 @@ from tools.ifw_recipe import instructions
 from tools.prepare_manager_sources import safe_name
 
 TOOLS = Path(__file__).resolve().parent
+
+
+# From the signed Jammy updates Sources index. Common-license text can
+# differ even between Ubuntu releases with identically named license files.
+BASE_FILES = {
+    'file': 'base-files_12ubuntu4.7.tar.xz',
+    'url': 'https://snapshot.ubuntu.com/ubuntu/20261129T020000Z/pool/main/b/base-files/base-files_12ubuntu4.7.tar.xz',
+    'size': 81888,
+    'sha256': '000a3d5f46f1e1cc5379a8cb1b6461cff55f150b4847576d4f1f6e4ad628fdce',
+}
 
 
 def inputs(target=None):
@@ -54,7 +65,13 @@ def populate(cache, entries, licenses, offline=False):
         with tempfile.TemporaryDirectory(dir=cache) as directory:
             tmp = Path(directory) / path.name
             if entry.get('format') == 'common-license':
-                shutil.copyfile(licenses / path.name, tmp)
+                if licenses:
+                    shutil.copyfile(licenses / path.name, tmp)
+                else:
+                    populate(cache, [BASE_FILES], None)
+                    with tarfile.open(cache / BASE_FILES['file']) as archive:
+                        member = 'base-files-12ubuntu4.7/licenses/' + path.name
+                        tmp.write_bytes(archive.extractfile(member).read())
             elif entry.get('format') == 'git-coin-tar':
                 subprocess.run(['git', 'init', '-q', directory], check=True)
                 subprocess.run(['git', '-C', directory, 'fetch', '--depth=1',
@@ -71,7 +88,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('cache', type=Path)
     parser.add_argument('--target', help='Limit downloads to one manager target')
-    parser.add_argument('--common-licenses', type=Path, default=Path('/usr/share/common-licenses'))
+    parser.add_argument('--common-licenses', type=Path, help='Use a local copy of Jammy license texts')
     parser.add_argument('--offline', action='store_true', help='Check only, never fetch missing inputs')
     args = parser.parse_args()
     populate(args.cache, inputs(args.target), args.common_licenses, args.offline)
