@@ -39,6 +39,23 @@ def embedded(data, marker):
     return matches[0]
 
 
+def bootstrap_bytes(app, expected):
+    """Recover the original UTF-8 bytes, including indentation and line endings."""
+    # A legal JSON prefix is only a locator. The provenance digest determines
+    # the exact resource boundary, including any final newline. Hash each byte
+    # once per candidate instead of rehashing every nested object.
+    for match in re.finditer(rb'\{\s*"archive_policy"\s*:', app):
+        start = offset = match.start()
+        limit = min(start + 4 * 1024**2, len(app))
+        hashed = hashlib.sha256()
+        for end in re.compile(rb'[}\n]').finditer(app, offset, limit):
+            hashed.update(app[offset:end.end()])
+            offset = end.end()
+            if hashed.hexdigest() == expected:
+                return app[start:offset]
+    raise ValueError('Could not recover provenance-bound public bootstrap')
+
+
 def payloads(application, assets, destination):
     """Recover archive bytes from the public delivery and match every member to the BOM."""
     statement = json.loads((assets / 'manager-provenance.json').read_bytes())
@@ -75,15 +92,9 @@ def payloads(application, assets, destination):
         (destination / (role + '.zip')).write_bytes(data)
     if files:
         raise ValueError('Missing files listed in manager BOM')
-    # The registry bootstrap is canonical UTF-8 JSON with a final LF.
     expected = next(x['digest']['sha256'] for x in build['resolvedDependencies'] if x['name'] == 'bootstrap.json')
-    for match in re.finditer(rb'\{"archive_policy":', app):
-        start = match.start()
-        end = app.find(b'\n', start, start + 4 * 1024**2)
-        if end > start and hashlib.sha256(app[start:end + 1]).hexdigest() == expected:
-            (destination / 'bootstrap.json').write_bytes(app[start:end + 1])
-            return target
-    raise ValueError('Could not recover provenance-bound public bootstrap')
+    (destination / 'bootstrap.json').write_bytes(bootstrap_bytes(app, expected))
+    return target
 
 
 def unpack(kit, application, work):
