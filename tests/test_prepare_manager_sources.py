@@ -219,12 +219,14 @@ class ManagerSourcesTests(unittest.TestCase):
             self.assertIn('upstream/' + entry['name'] + '.tar.gz', result['files'])
         self.assertNotIn('ubuntu/manifest.json', result['files'])
 
-    def test_mac_source_commit_and_shared_recipe_archive_are_bound(self):
-        source = self.upstream('mac-ifw.tar.gz', b'mac source and build recipes')
+    def test_mac_source_and_separate_build_recipes_are_bound(self):
+        source = self.upstream('mac-ifw.tar.gz', b'mac source')
+        coin = self.upstream('mac-ifw-coin.tar.gz', b'universal build recipes')
         worker = {'commit': 'd' * 40, 'source_archive': source}
         self.lock['platform_sources'] = {'Darwin': worker}
         recipes = json.loads(self.args['recipes'].read_bytes())
         recipes['sources'].append(dict(source, component='ifw', revision=worker['commit'], file='mac-ifw.tar.gz'))
+        recipes['sources'].append(dict(coin, component='ifw', revision=worker['commit'], file='mac-ifw-coin.tar.gz'))
         self.write(self.args['recipes'], recipes)
         for target in ('macos-x64', 'macos-arm64'):
             with self.subTest(target=target):
@@ -232,6 +234,7 @@ class ManagerSourcesTests(unittest.TestCase):
                 result = prepare(**self.args)
                 self.assertEqual(result['target'], target)
                 self.assertIn('upstream/mac-ifw.tar.gz', result['files'])
+                self.assertEqual(result['files']['upstream/mac-ifw-coin.tar.gz']['sha256'], coin['sha256'])
                 self.assertNotIn('upstream/ifw.tar.xz', result['files'])
 
     def test_windows_sources_without_compression_mapping_are_rejected(self):

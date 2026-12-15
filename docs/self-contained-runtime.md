@@ -125,8 +125,11 @@ python tools/prepare_manager_sources.py \
 ```
 
 The source cache must contain the filenames from the built IFW source lock and
-`tools/manager-source-recipes.json`. The small official IFW source archive omits
-its `coin` build recipes; a separately hash-pinned Git snapshot supplies them.
+`tools/manager-source-recipes.json`. For either macOS target, cache both the
+`ifw-<revision>.tar.gz` source snapshot and the `ifw-coin-<revision>.tar.gz`
+build instructions from [WPILib's mirror](https://wpilib.jfrog.io/artifactory/api/download/thirdparty-tooling-local/qt-installer-framework/4.11.0/bin/SOURCES.txt).
+Qt excludes `coin/` from Git archives. Extract the matching supplement at the
+root of the IFW source tree to restore the universal macOS build instructions.
 The Qt supermodule snapshot supplies its static-release configurations alongside
 the full Qt source archive. These are upstream recipes, not proof of the exact
 supplier build environment or absence of additional supplier patches.
