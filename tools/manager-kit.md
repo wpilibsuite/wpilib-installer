@@ -36,6 +36,21 @@ and the original THIRD-PARTY-NOTICES files. Cross-target restore includes
 packages for other platforms. Check native_files in evidence/attribution.json
 to see which files were actually packaged.
 
+The native Skia checkout declares its external projects in DEPS. Under
+evidence/dependencies.json follow the NativeAssets repository revision to
+the matching SkiaSharp source, then `externals/skia` to the Skia source.
+For HarfBuzzSharp use that tree's `third_party/externals/harfbuzz` revision.
+The SkiaSharp renderer and Windows ANGLE records map additional source
+directories to revisions under `dependencies`. For each revision, find the
+record with that `revision` and unpack its `file` from dependencies/ at the
+mapped directory. Strip one top-level directory from GitHub archives.
+The plain Gitiles tar files already start at the repository root. See
+notices/graphics/ for the corresponding license and attribution files.
+The Windows kit includes selected ANGLE externals. These mappings describe
+source inputs, including optional libraries, and cannot prove which objects
+were linked into a prebuilt DLL. See the platform recipes in SkiaSharp's
+native/ directory and ANGLE's .github/workflows/build.yml.
+
 The Qt Installer Framework is a separate executable. Read its GPL and Qt
 exception texts and the licenses of the individual Qt modules and bundled
 libraries before redistribution. The exception is specific to its terms.
@@ -82,7 +97,45 @@ The manager still checks package signatures.
 
 ## Replace the Qt worker
 
-Extract the matching ifw-<commit>.tar.gz and overlay the ifw-coin-<commit>
+Use a new short work path without spaces. Install a native C++ compiler,
+CMake, Ninja, Perl and Python 3.12 or later. For Windows run from a Visual
+Studio x64 developer prompt. For macOS install Xcode and its command-line
+tools and XZ headers (`brew install xz`, or set `XZ_INCLUDE_DIR` to the
+directory containing lzma.h). Linux build prerequisites are listed in ifw-rebuild.Dockerfile.
+
+    python rebuild_ifw.py prepare /path/to/worker-build
+    # Optionally edit worker-build/src (Qt) or worker-build/ifw (IFW).
+    python rebuild_ifw.py build /path/to/worker-build --jobs 4
+
+Preparation verifies source archives against the IFW inventory and extracts
+the six relevant Qt modules, excluding example and test directories. The
+build compiles static Qt, builds the IFW tools and records the input hashes,
+module revisions, configuration and output hashes in worker-build.json.
+The input hashes describe the original archives before local edits. Keep
+your patches with that record. Use worker-build/ifw as the IFW directory
+below. Budget space for object files and precompiled headers as well as
+the installation. The Linux build can use over 12 GiB.
+
+For managers built with the source worker, compare your configuration and
+module revisions with `source_build` in evidence/ifw-inventory.json. The
+six original Qt SPDX documents are under notices/ifw-notices/. Older
+supplier-built workers have no such record. For these, the scripts describe
+how to build a compatible replacement from the public sources.
+
+For an isolated Ubuntu 22.04 Linux build, run preparation on the host, then
+run these commands from the kit root with the prepared directory mounted
+as /work. The first command requires network access to install build tools.
+
+    docker build -t local-ifw-build - < ifw-rebuild.Dockerfile
+    docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/work \
+      -v /path/to/worker-build:/work -v "$PWD/rebuild_ifw.py:/build.py:ro" \
+      local-ifw-build python3 /build.py build /work --jobs 4
+
+### Manual build and upstream settings
+
+The automated build uses the official IFW source release on Linux and Windows
+and the exact commit archive on macOS. To compare upstream instructions,
+extract the matching ifw-<commit>.tar.gz and overlay the ifw-coin-<commit>
 archive at its root, keeping coin/. See evidence/ifw-inventory.json for the
 reported revision and Qt version. Extract qt-everywhere-src and consult the
 qt5 supermodule archive for the Qt build configuration under coin/. Follow
@@ -95,7 +148,11 @@ binarycreator and installerbase together under bin in the new IFW tree.
 On Windows, build zlib, XZ (liblzma) and bzip2 from upstream/ with matching
 MSVC static release runtime flags. Pass IFW_ZLIB_LIBRARY, IFW_LZMA_LIBRARY
 and IFW_BZIP2_LIBRARY to qmake with the absolute paths of the libraries.
-Linux uses the Ubuntu shared libraries. On macOS see INSTALL for iconv and
+Linux x86-64 uses Ubuntu 22.04 libraries. Pass both
+`QTPLUGIN.platforms=qminimal qoffscreen` (one argument) and
+`IFW_BZIP2_LIBRARY=/usr/lib/x86_64-linux-gnu/libbz2.a` to qmake to avoid
+extra shared libraries. The bzip2 sources are under ubuntu/.
+On macOS see INSTALL for iconv and
 compression dependencies.
 
 From work/source, with the Python tooling dependencies installed as described
@@ -103,6 +160,7 @@ in CONTRIBUTING.md, generate a replacement in an empty directory using
 
     python -c "from installer_tooling.qt_engine import build_installer; build_installer('/path/to/ifw', '/path/to/new/engine', maintenance_name='.wpilib-engine')"
 
+Use engine.exe on Windows and engine.app on macOS as the output path.
 Replace the matching engine, engine.exe or engine.app in work/worker and use
 the client rebuild above. The controller and configuration generator are in
 tooling/installer_tooling. Supplier build recipes are evidence of upstream

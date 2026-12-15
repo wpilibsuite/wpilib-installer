@@ -48,8 +48,13 @@ def dependencies(path):
 def package(engine, output):
     if 'VERSION_ID="22.04"' not in Path('/etc/os-release').read_text():
         raise ValueError('Build the Linux runtime in the pinned Ubuntu 22.04 builder')
-    libraries = {}
-    pending = [Path(engine)]
+    # The Avalonia X11 compatibility files are copied from this archive even
+    # when the headless worker doesn't import XCB. Keep the bzip2 ABI used by
+    # the upstream worker and collect its Jammy sources for static relinking.
+    libdir = Path('/usr/lib/x86_64-linux-gnu')
+    libraries = {name: (libdir / name).resolve(strict=True)
+                 for name in ('libxkbcommon-x11.so.0', 'libbz2.so.1')}
+    pending = [Path(engine), *libraries.values()]
     visited = set()
     while pending:
         p = pending.pop()

@@ -31,6 +31,19 @@ else:
 REPO = Path(__file__).resolve().parents[1]
 
 
+def public_notices():
+    # Keep the existing public ZIP layout accepted by installed updaters.
+    vendor = REPO / 'client/vendor'
+    sections = [
+        REPO / 'tools/manager-source-notice.txt',
+        REPO / 'LICENSE.md',
+        vendor / 'ifw-notices/06-LICENSE.GPL3-EXCEPT.txt',
+        vendor / 'ifw-notices/08-LICENSE.LGPL.txt',
+        vendor / 'qt-notices/qtbase/LICENSES/LGPL-3.0-only.txt',
+    ]
+    return b'\n\n'.join(path.read_bytes() for path in sections)
+
+
 def zip_tree(source, destination):
     with zipfile.ZipFile(
         destination, 'w', zipfile.ZIP_DEFLATED, compresslevel=6
@@ -233,7 +246,9 @@ def build(
         'manager-source.tar',
     ):
         (assets / name).unlink(missing_ok=True)
-    ifw_inventory = collect_ifw_notices(ifw, assets / 'ifw-notices')
+    ifw_inventory = collect_ifw_notices(
+        ifw, assets / 'ifw-notices', require_source_build=require_release_evidence
+    )
     collect_qt_notices(ifw_inventory, assets / 'qt-notices')
     suffix = '.exe' if os.name == 'nt' else '.app' if sys.platform == 'darwin' else ''
     engine = build_installer(
@@ -277,6 +292,13 @@ def build(
             ],
             check=True,
         )
+        if 'source_build' in ifw_inventory:
+            with zipfile.ZipFile(assets / 'runtime.zip') as archive:
+                packages = json.loads(archive.read('source-packages.json'))
+            bzip = packages['files']['lib/libbz2.so.1']
+            if (bzip['source_package'] != 'bzip2' or bzip['source_version']
+                    != ifw_inventory['source_build']['bzip2_source_version']):
+                raise ValueError('Runtime sources do not cover the static worker bzip2 version')
         image = 'wpilib-installer-dotnet:22.04-11.0.100'
         build_image('.github/containers/dotnet-client.Dockerfile', image)
         nuget = Path(os.environ.get('NUGET_PACKAGES', str(work / 'nuget'))).resolve()
@@ -339,7 +361,7 @@ def build(
         / ('WPILibManager.exe' if os.name == 'nt' else 'WPILibManager'),
         executable,
     )
-    shutil.copy2(REPO / 'LICENSE.md', output / 'WPILib-LICENSE.txt')
+    (output / 'WPILib-LICENSE.txt').write_bytes(public_notices())
     if mac_signing:
         mac_signing.bundle(app, 'manager')
         mac_signing.report(assets / 'macos-signing.json')

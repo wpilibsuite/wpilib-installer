@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 NOTICES = REPO / 'client/vendor/ifw-notices'
 
 
-def collect(ifw, output, *, notices=NOTICES):
+def collect(ifw, output, *, notices=NOTICES, require_source_build=False):
     # The isolated .NET publish image only copies the already checked assets.
     from installer_tooling.repository import tool
 
@@ -27,6 +27,13 @@ def collect(ifw, output, *, notices=NOTICES):
     source = lock.get('platform_sources', {}).get(platform.system(), lock)
     expected_version = source.get('version', lock['version'])
     native_dependencies = lock.get('native_dependencies', {}).get(platform.system(), [])
+    receipt = None
+    if require_source_build or (Path(ifw) / 'worker-build.json').exists():
+        if __package__:
+            from .worker_distribution import verify
+        else:
+            from worker_distribution import verify
+        receipt = verify(ifw)
     executable = tool(ifw, 'installerbase')
     result = subprocess.run([executable, '--version'], check=True, capture_output=True,
                             text=True, timeout=30)
@@ -68,6 +75,12 @@ def collect(ifw, output, *, notices=NOTICES):
         'excluded': ['Complete Qt and native dependency attribution',
                      'Corresponding source and relinking materials'],
     }
+    if receipt:
+        if receipt['binaries']['installerbase'] != inventory['installerbase_sha256']:
+            raise ValueError('Unexpected installerbase in source build')
+        inventory['source_build'] = receipt
+        for name in receipt['sboms']:
+            files[name] = (Path(ifw) / 'sbom' / name).read_bytes()
     # Validate every source before replacing a previous generated notice tree.
     if output.is_symlink():
         raise ValueError('IFW notice destination must not be a symlink')

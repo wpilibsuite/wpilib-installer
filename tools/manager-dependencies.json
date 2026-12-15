@@ -7,7 +7,20 @@
       "file": "angle-1c89805903c1482166356d3b950d474973180e61.tar.gz",
       "url": "https://codeload.github.com/AvaloniaUI/angle/tar.gz/1c89805903c1482166356d3b950d474973180e61",
       "sha256": "df6fd0819bb0993a28a00cd03047a5c066d25c74d101a58fffc772ae4cf52d9c",
-      "size": 16714399
+      "size": 16714399,
+      "dependencies": {
+        "third_party/abseil-cpp": "677093525ed5a2f357482681a222274866088a2c",
+        "third_party/astc-encoder/src": "2319d9c4d4af53a7fc7c52985e264ce6e8a02a9b",
+        "third_party/flatbuffers/src": "a86afae9399bbe631d1ea0783f8816e780e236cc",
+        "third_party/libc++/src": "cb9c06560a6821f4d8272805df1bb4eb39ba9a2c",
+        "third_party/libc++abi/src": "8f11bb1d4438d0239d0dfc1bd9456a9f31629dda",
+        "third_party/libunwind/src": "6ca46ff28e3578c57cbead6f233969eb3dabc176",
+        "third_party/rapidjson/src": "24b5e7a8b27f42fa16b96fc70aade9106cf7102f",
+        "third_party/zlib": "b80f1d1e5256ac25f6aea3f31f13d458981cb1f9"
+      },
+      "notices": {
+        "angle-1c89805903c1482166356d3b950d474973180e61/LICENSE": "bf4da21bd20bcfb5b60b7ecc67fa864a79be049e21d6178076887f178dd6c71a"
+      }
     },
     {
       "component": "AvaloniaUI/Avalonia.BuildServices",
@@ -114,7 +127,27 @@
       "url": "https://codeload.github.com/mono/skia/tar.gz/7dbfc07dd33181f84e0958afb7ee805c6c769f0b",
       "sha256": "5265180696746618c344acda2916c9ad1022a0313289018197876cf2612743a9",
       "size": 63390345,
-      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c"
+      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c",
+      "dependencies": {
+        "third_party/externals/brotli": "028fb5a23661f123017c060daa546b55cf4bde29",
+        "third_party/externals/d3d12allocator": "169895d529dfce00390a20e69c2f516066fe7a3b",
+        "third_party/externals/dng_sdk": "c8d0c9b1d16bfda56f15165d39e0ffa360a11123",
+        "third_party/externals/expat": "f31adfd584b7f6c50bbf4d22eb928538ffc9145a",
+        "third_party/externals/freetype": "83af801b552111e37d9466a887e1783a0fb5f196",
+        "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c",
+        "third_party/externals/libjpeg-turbo": "927aabfcd26897abb9776ecf2a6c38ea5bb52ab6",
+        "third_party/externals/libpng": "3061454d980de7d53608f594194cfac722721d2a",
+        "third_party/externals/libwebp": "4fa21912338357f89e4fd51cf2368325b59e9bd9",
+        "third_party/externals/piex": "bb217acdca1cc0c16b704669dd6f91a1b509c406",
+        "third_party/externals/spirv-cross": "6e1fb9b09efadee38748e0fd0e6210d329087e89",
+        "third_party/externals/vulkan-headers": "7e691380166fb1cd9b193ac9db896bc23a4ea9ad",
+        "third_party/externals/vulkanmemoryallocator": "c788c52156f3ef7bc7ab769cb03c110a53ac8fcb",
+        "third_party/externals/wuffs": "e3f919ccfe3ef542cfc983a82146070258fb57f8",
+        "third_party/externals/zlib": "e432200a7931de1b0b1b50201aac8a46d9380cb2"
+      },
+      "notices": {
+        "skia-7dbfc07dd33181f84e0958afb7ee805c6c769f0b/LICENSE": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd"
+      }
     },
     {
       "component": "mono/skia",
@@ -123,7 +156,10 @@
       "url": "https://codeload.github.com/mono/skia/tar.gz/927041a58f130e0dd0562ba86cb4170989ad39e9",
       "sha256": "be2591f6446770a5431e8931957c0dd4532161b7dfcc40e3cbd633ba9ac4deb4",
       "size": 63387991,
-      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c"
+      "third_party/externals/harfbuzz": "2b3631a866b3077d9d675caa4ec9010b342b5a7c",
+      "notices": {
+        "skia-927041a58f130e0dd0562ba86cb4170989ad39e9/LICENSE": "5f787c1dee3c56547f09ccc2906ab5f5293c4d8dd6c8654e573216c38e908dbd"
+      }
     },
     {
       "component": "harfbuzz/harfbuzz",
@@ -131,7 +167,286 @@
       "file": "harfbuzz-2b3631a866b3077d9d675caa4ec9010b342b5a7c.tar.gz",
       "url": "https://codeload.github.com/harfbuzz/harfbuzz/tar.gz/2b3631a866b3077d9d675caa4ec9010b342b5a7c",
       "sha256": "984fdd77e4bb6fc4472378e09193773db728f6a0cd7b50c2bd7fd0af8ae0f080",
-      "size": 36553581
+      "size": 36553581,
+      "notices": {
+        "harfbuzz-2b3631a866b3077d9d675caa4ec9010b342b5a7c/COPYING": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64"
+      }
+    },
+    {
+      "component": "skia/brotli",
+      "revision": "028fb5a23661f123017c060daa546b55cf4bde29",
+      "file": "skia-brotli-028fb5a23661f123017c060daa546b55cf4bde29.tar.gz",
+      "url": "https://codeload.github.com/google/brotli/tar.gz/028fb5a23661f123017c060daa546b55cf4bde29",
+      "sha256": "0afe09a53c8bad9861c8dd1fc1284308d54f19d2979ba3541cfdcc9b05fe360f",
+      "size": 646475,
+      "notices": {
+        "brotli-028fb5a23661f123017c060daa546b55cf4bde29/LICENSE": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94"
+      }
+    },
+    {
+      "component": "skia/d3d12allocator",
+      "revision": "169895d529dfce00390a20e69c2f516066fe7a3b",
+      "file": "skia-d3d12allocator-169895d529dfce00390a20e69c2f516066fe7a3b.tar.gz",
+      "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/tar.gz/169895d529dfce00390a20e69c2f516066fe7a3b",
+      "sha256": "145fd395dc97bd57dab7763f68a97de7ce745eb8d862c1b875b6f9093cff4e19",
+      "size": 731463,
+      "notices": {
+        "D3D12MemoryAllocator-169895d529dfce00390a20e69c2f516066fe7a3b/LICENSE.txt": "e078ee4f8c5ed0673f4d93b5318557eb8b4e0d7dbccef2ab45c763c7693f0f37",
+        "D3D12MemoryAllocator-169895d529dfce00390a20e69c2f516066fe7a3b/premake/LICENSE.txt": "602cb6e9e4c2697d1c5b25f8e55485b596a704d834d477b49b76795074210d9c"
+      }
+    },
+    {
+      "component": "skia/dng_sdk",
+      "revision": "c8d0c9b1d16bfda56f15165d39e0ffa360a11123",
+      "file": "skia-dng_sdk-c8d0c9b1d16bfda56f15165d39e0ffa360a11123.tar",
+      "url": "https://android.googlesource.com/platform/external/dng_sdk/+archive/c8d0c9b1d16bfda56f15165d39e0ffa360a11123.tar.gz",
+      "sha256": "f48728dbbdac80763baf05f0a377fba03b9803653b56156055780fd479801d26",
+      "size": 2375680,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "012e875468ac2f9a2070ee25a950588afa2735b4b2d961f491e3d72c8f572306",
+        "LICENSE.source_code": "0c993758dd78dbb15ce6aae8aee79639b428d8ebeca6d416019939dc90fdc08f",
+        "LICENSE.technology": "4731d85e841e1d8b5dbf7e0ba07e0b524c012f9371db3508551f996cb40c8fe6",
+        "NOTICE": "b60660d2a5a3ee1a49366400e7e9b01c1872356d6f08942f095d356a44deb5f6",
+        "PATENTS": "bd958835863f42d8479457503a7ed716424d35b6e76ef76db06b72b109696ec4"
+      }
+    },
+    {
+      "component": "skia/expat",
+      "revision": "f31adfd584b7f6c50bbf4d22eb928538ffc9145a",
+      "file": "skia-expat-f31adfd584b7f6c50bbf4d22eb928538ffc9145a.tar.gz",
+      "url": "https://codeload.github.com/libexpat/libexpat/tar.gz/f31adfd584b7f6c50bbf4d22eb928538ffc9145a",
+      "sha256": "595322e2a8f96a03b1cc985b34dc644f9716a7365889a1828929f782f8ea4d6e",
+      "size": 8449671,
+      "notices": {
+        "libexpat-f31adfd584b7f6c50bbf4d22eb928538ffc9145a/COPYING": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+        "libexpat-f31adfd584b7f6c50bbf4d22eb928538ffc9145a/expat/COPYING": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87"
+      }
+    },
+    {
+      "component": "skia/freetype",
+      "revision": "83af801b552111e37d9466a887e1783a0fb5f196",
+      "file": "skia-freetype-83af801b552111e37d9466a887e1783a0fb5f196.tar",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/freetype2/+archive/83af801b552111e37d9466a887e1783a0fb5f196.tar.gz",
+      "sha256": "53cfdcc256811c58e9d5caaff22b4384f3c3c30f646f74c55fac3b483b62e855",
+      "size": 11612160,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.TXT": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b",
+        "docs/FTL.TXT": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+      }
+    },
+    {
+      "component": "skia/libjpeg-turbo",
+      "revision": "927aabfcd26897abb9776ecf2a6c38ea5bb52ab6",
+      "file": "skia-libjpeg-turbo-927aabfcd26897abb9776ecf2a6c38ea5bb52ab6.tar",
+      "url": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo/+archive/927aabfcd26897abb9776ecf2a6c38ea5bb52ab6.tar.gz",
+      "sha256": "32441c37945d0b962b1c102e5597d2e0323a9f7d007fe1032a05f90ce2588ecb",
+      "size": 7024640,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.md": "60c756742db3ad1913304e8b13f0e86e22e51adb50cc0b3333c163f7e45ceec1",
+        "README.ijg": "4b7b9f8c03bb8d60270dfd12684e70ab21e4abfd27e73905cd1a7c4cae6f5cdb"
+      }
+    },
+    {
+      "component": "skia/libpng",
+      "revision": "3061454d980de7d53608f594194cfac722721d2a",
+      "file": "skia-libpng-3061454d980de7d53608f594194cfac722721d2a.tar",
+      "url": "https://skia.googlesource.com/third_party/libpng/+archive/3061454d980de7d53608f594194cfac722721d2a.tar.gz",
+      "sha256": "1299848978157560f816b1d11c42923920fce9cef4b5e5cb52c50f2473342a4a",
+      "size": 6850560,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+        "contrib/gregbook/COPYING": "d6cb0e9e560f51085556949a84af12b79a00f10ab8b66c752537faf7cd665572",
+        "contrib/gregbook/LICENSE": "b6a03c1803eb58ffb1f1278d5c7d4096c4c116e66dce8a7553e8c77d163c3438",
+        "contrib/pngminus/LICENSE.txt": "1806f1f10d393e9e377b3a8d1b968452b54f1a90378f14eeef45426946ace330"
+      }
+    },
+    {
+      "component": "skia/libwebp",
+      "revision": "4fa21912338357f89e4fd51cf2368325b59e9bd9",
+      "file": "skia-libwebp-4fa21912338357f89e4fd51cf2368325b59e9bd9.tar",
+      "url": "https://chromium.googlesource.com/webm/libwebp/+archive/4fa21912338357f89e4fd51cf2368325b59e9bd9.tar.gz",
+      "sha256": "8f58a2e8ede317e6df5f1c5fcce8651c02096af2aa9d19e131d8017fe4804bdf",
+      "size": 8366080,
+      "format": "gitiles-tar",
+      "notices": {
+        "COPYING": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+        "PATENTS": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c"
+      }
+    },
+    {
+      "component": "skia/piex",
+      "revision": "bb217acdca1cc0c16b704669dd6f91a1b509c406",
+      "file": "skia-piex-bb217acdca1cc0c16b704669dd6f91a1b509c406.tar",
+      "url": "https://android.googlesource.com/platform/external/piex/+archive/bb217acdca1cc0c16b704669dd6f91a1b509c406.tar.gz",
+      "sha256": "f5d54ef4477303810183faf4fb8f79d656ef240aa83157843424080cc4eb8908",
+      "size": 215040,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+        "NOTICE": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+      }
+    },
+    {
+      "component": "skia/vulkanmemoryallocator",
+      "revision": "c788c52156f3ef7bc7ab769cb03c110a53ac8fcb",
+      "file": "skia-vulkanmemoryallocator-c788c52156f3ef7bc7ab769cb03c110a53ac8fcb.tar.gz",
+      "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/tar.gz/c788c52156f3ef7bc7ab769cb03c110a53ac8fcb",
+      "sha256": "7dacd2f5010f6e9c6a860d2767518b524c433912fcd38f8ff5681e6f40596c7a",
+      "size": 985122,
+      "notices": {
+        "VulkanMemoryAllocator-c788c52156f3ef7bc7ab769cb03c110a53ac8fcb/LICENSE.txt": "8d70e4cf2a9941f6454da71cd60e38484dd3e34810c824760d550e982af6d97a"
+      }
+    },
+    {
+      "component": "skia/spirv-cross",
+      "revision": "6e1fb9b09efadee38748e0fd0e6210d329087e89",
+      "file": "skia-spirv-cross-6e1fb9b09efadee38748e0fd0e6210d329087e89.tar.gz",
+      "url": "https://codeload.github.com/KhronosGroup/SPIRV-Cross/tar.gz/6e1fb9b09efadee38748e0fd0e6210d329087e89",
+      "sha256": "e8f175054803997c98df5270fde711b7d6d9d5434194718df5a2b8527f654e7c",
+      "size": 1753464,
+      "notices": {
+        "SPIRV-Cross-6e1fb9b09efadee38748e0fd0e6210d329087e89/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "component": "skia/vulkan-headers",
+      "revision": "7e691380166fb1cd9b193ac9db896bc23a4ea9ad",
+      "file": "skia-vulkan-headers-7e691380166fb1cd9b193ac9db896bc23a4ea9ad.tar.gz",
+      "url": "https://codeload.github.com/KhronosGroup/Vulkan-Headers/tar.gz/7e691380166fb1cd9b193ac9db896bc23a4ea9ad",
+      "sha256": "a579b9449c6a8c67075ee0f4cde28b24c9b6bac5b5f41b8e350b7fee084d17a0",
+      "size": 2128891,
+      "notices": {
+        "Vulkan-Headers-7e691380166fb1cd9b193ac9db896bc23a4ea9ad/LICENSE.md": "ac24e5ea920e4318e4d02c4086ae51f53cfb03feed06c18df1019e7ada1ec7bc"
+      }
+    },
+    {
+      "component": "skia/wuffs",
+      "revision": "e3f919ccfe3ef542cfc983a82146070258fb57f8",
+      "file": "skia-wuffs-e3f919ccfe3ef542cfc983a82146070258fb57f8.tar.gz",
+      "url": "https://codeload.github.com/google/wuffs-mirror-release-c/tar.gz/e3f919ccfe3ef542cfc983a82146070258fb57f8",
+      "sha256": "e849dab1f372f16b782ba7528e7f70281e35425bd2d644c92a36fb95909f98db",
+      "size": 329864,
+      "notices": {
+        "wuffs-mirror-release-c-e3f919ccfe3ef542cfc983a82146070258fb57f8/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    },
+    {
+      "component": "skia/zlib",
+      "revision": "e432200a7931de1b0b1b50201aac8a46d9380cb2",
+      "file": "skia-zlib-e432200a7931de1b0b1b50201aac8a46d9380cb2.tar",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+archive/e432200a7931de1b0b1b50201aac8a46d9380cb2.tar.gz",
+      "sha256": "81ffc193074d57c1608f0142165def91d0e9de8939c91af4460092c809ef3e46",
+      "size": 2232320,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c"
+      }
+    },
+    {
+      "component": "angle/zlib",
+      "revision": "b80f1d1e5256ac25f6aea3f31f13d458981cb1f9",
+      "file": "angle-zlib-b80f1d1e5256ac25f6aea3f31f13d458981cb1f9.tar",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+archive/b80f1d1e5256ac25f6aea3f31f13d458981cb1f9.tar.gz",
+      "sha256": "700cf84e5ed471f1f8a8e6ecdb4caaf5380ec97f7e488306ac77a54e9e23b698",
+      "size": 3266560,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+      }
+    },
+    {
+      "component": "angle/abseil-cpp",
+      "revision": "677093525ed5a2f357482681a222274866088a2c",
+      "file": "angle-abseil-cpp-677093525ed5a2f357482681a222274866088a2c.tar",
+      "url": "https://chromium.googlesource.com/chromium/src/third_party/abseil-cpp/+archive/677093525ed5a2f357482681a222274866088a2c.tar.gz",
+      "sha256": "4e956777ec6bd0e1d0d7c10648dd18b03bb9f0742c23086e9de5fb3705d35cd4",
+      "size": 21278720,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "c79a7fea0e3cac04cd43f20e7b648e5a0ff8fa5344e644b0ee09ca1162b62747"
+      }
+    },
+    {
+      "component": "angle/astc-encoder",
+      "revision": "2319d9c4d4af53a7fc7c52985e264ce6e8a02a9b",
+      "file": "angle-astc-encoder-2319d9c4d4af53a7fc7c52985e264ce6e8a02a9b.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/ARM-software/astc-encoder/+archive/2319d9c4d4af53a7fc7c52985e264ce6e8a02a9b.tar.gz",
+      "sha256": "e8efef872dac2fe03222b720382c4b5738aa68a1380edb400e490a989ab20484",
+      "size": 43806720,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.txt": "494accc32e50eb523a0e384d0ae6d4b702db867a89d6971216760e92b240ee12",
+        "Test/Images/HDRIHaven/LICENSE.txt": "f7230d5a427449430ec09e331f751ae8a7e26cafdc0af89c02e5312e4320de9b",
+        "Test/Images/Khronos/LICENSE.txt": "edc930ca714966b56089c5a3e9a790366f9bf37e1749fb17e6dcf40b8783251f"
+      }
+    },
+    {
+      "component": "angle/rapidjson",
+      "revision": "24b5e7a8b27f42fa16b96fc70aade9106cf7102f",
+      "file": "angle-rapidjson-24b5e7a8b27f42fa16b96fc70aade9106cf7102f.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/Tencent/rapidjson/+archive/24b5e7a8b27f42fa16b96fc70aade9106cf7102f.tar.gz",
+      "sha256": "af880dec4b48f9b77bb82eef20d25c7e09f8783784811eb1a79daec99688c31a",
+      "size": 3799040,
+      "format": "gitiles-tar",
+      "notices": {
+        "bin/jsonschema/LICENSE": "837402bd25fad9b704265801ca3f92566a98157c1f9a7acd6f446299ba1c305a",
+        "contrib/natvis/LICENSE": "394faaedb93c1da8ecbd61322518834908fee64381117e01a611bf9fac20baa6",
+        "license.txt": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+      }
+    },
+    {
+      "component": "angle/libcxx",
+      "revision": "cb9c06560a6821f4d8272805df1bb4eb39ba9a2c",
+      "file": "angle-libcxx-cb9c06560a6821f4d8272805df1bb4eb39ba9a2c.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+archive/cb9c06560a6821f4d8272805df1bb4eb39ba9a2c.tar.gz",
+      "sha256": "458a102a0a1022055ad3bcbf2a3b71d68f5b2175fd534936760e78bcaed52a44",
+      "size": 72069120,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.TXT": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b"
+      }
+    },
+    {
+      "component": "angle/libcxxabi",
+      "revision": "8f11bb1d4438d0239d0dfc1bd9456a9f31629dda",
+      "file": "angle-libcxxabi-8f11bb1d4438d0239d0dfc1bd9456a9f31629dda.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi/+archive/8f11bb1d4438d0239d0dfc1bd9456a9f31629dda.tar.gz",
+      "sha256": "5c9f425e8543f1ef7c15e76afdcc3afa3b4da69320962dfafc9e69c5b0c69c07",
+      "size": 6563840,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.TXT": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c"
+      }
+    },
+    {
+      "component": "angle/libunwind",
+      "revision": "6ca46ff28e3578c57cbead6f233969eb3dabc176",
+      "file": "angle-libunwind-6ca46ff28e3578c57cbead6f233969eb3dabc176.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libunwind/+archive/6ca46ff28e3578c57cbead6f233969eb3dabc176.tar.gz",
+      "sha256": "ffb27673d1c19caae905611c8b1c3d9595b5a9fce49ee94fa66128986828b3df",
+      "size": 931840,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE.TXT": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d"
+      }
+    },
+    {
+      "component": "angle/flatbuffers",
+      "revision": "a86afae9399bbe631d1ea0783f8816e780e236cc",
+      "file": "angle-flatbuffers-a86afae9399bbe631d1ea0783f8816e780e236cc.tar",
+      "url": "https://chromium.googlesource.com/external/github.com/google/flatbuffers/+archive/a86afae9399bbe631d1ea0783f8816e780e236cc.tar.gz",
+      "sha256": "7c90eafae3e04d5947048bae4304d8401a1ae6af016693629bc67f875b4963c5",
+      "size": 14817280,
+      "format": "gitiles-tar",
+      "notices": {
+        "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "dart/LICENSE": "edd9b3459bee4c79b549a5ef66d06d12bd144ddb8d08e0b448fb421267f43dd5",
+        "swift/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
     }
   ],
   "ubuntu_licenses": {

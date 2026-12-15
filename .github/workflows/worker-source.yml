@@ -1,9 +1,162 @@
-name: Exercise release worker
+name: Native source worker validation
 on:
   push:
     branches: [codex/worker-source-build]
 permissions:
   contents: read
+  actions: read
 jobs:
-  compile:
-    uses: ./.github/workflows/manager-worker.yml
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: linux-x64}
+          - {runner: windows-2025, target: windows-x64}
+          - {runner: macos-15, target: macos-arm64}
+          - {runner: macos-15, target: macos-x64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        if: runner.os != 'Linux'
+        with:
+          dotnet-version: '11.0.100'
+      - run: python -m pip install -e '.[ci]'
+      - run: python -m unittest tests.test_worker_sources tests.test_ifw_notices tests.test_manager_kit tests.test_client_provenance
+      - if: runner.os == 'Linux'
+        run: bash .github/scripts/install-linux-dependencies.sh
+      - if: runner.os == 'macOS'
+        run: brew install sevenzip
+      - uses: actions/download-artifact@v4
+        with:
+          name: manager-worker-${{ runner.os }}
+          path: .tools/ifw
+          github-token: ${{ github.token }}
+          run-id: 49458026699
+      - shell: bash
+        run: |
+          if [[ "$RUNNER_OS" != Windows ]]; then chmod +x .tools/ifw/bin/*; fi
+          python -c 'from tools.worker_distribution import verify; verify(".tools/ifw")'
+      - if: runner.os == 'Linux'
+        uses: ./.github/actions/build-client-images
+      - name: Generate signed disposable offline fixtures
+        shell: bash
+        run: python tools/prepare_client_fixture.py --target "$TARGET" --ifw .tools/ifw --work build/fixture
+      - name: Build the public manager with release evidence
+        shell: bash
+        run: |
+          signing=()
+          if [[ "$RUNNER_OS" == macOS ]]; then signing=(--macos-adhoc-signing); fi
+          python -u tools/build_client.py --source build/fixture/demo/registry-source.json --ifw .tools/ifw --target "$TARGET" --assets build/client/assets --output build/client/download --require-release-evidence "${signing[@]}"
+      - name: Transfer only public media
+        shell: bash
+        run: |
+          mkdir -p candidate/assets candidate/baseline candidate/candidate
+          cp build/client/manager-application.zip candidate/
+          cp build/client/assets/manager-{source.tar,provenance.json,sbom.cdx.json} candidate/assets/
+          cp build/fixture/baseline/*.zip candidate/baseline/
+          cp build/fixture/candidate/*.zip candidate/candidate/
+      - uses: actions/upload-artifact@v4
+        with:
+          path: candidate/
+          name: fixture-${{ matrix.target }}
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+  accept:
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, target: linux-x64}
+          - {runner: windows-2025, target: windows-x64}
+          - {runner: macos-15, target: macos-arm64}
+          - {runner: macos-15-intel, target: macos-x64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - if: runner.os == 'Linux'
+        run: bash .github/scripts/install-linux-dependencies.sh xvfb
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixture-${{ matrix.target }}
+          path: build/client
+      - name: Run native offline lifecycle
+        shell: bash
+        run: |
+          app=build/client/download/wpilib-manager
+          mkdir -p build/client/download
+          prefix=()
+          case "$RUNNER_OS" in
+          Linux) unzip -q build/client/manager-application.zip -d build/client/download; chmod +x "$app"; prefix=(xvfb-run -a);;
+          macOS) ditto -x -k build/client/manager-application.zip build/client/download; app='build/client/download/WPILib Manager.app/Contents/MacOS/wpilib-manager';;
+          Windows) python -m zipfile -e build/client/manager-application.zip build/client/download; app=build/client/download/WPILibManager.exe;;
+          esac
+          "${prefix[@]}" python -u tools/check_client_offline.py --app "$app" --baseline build/client/baseline/*.zip --candidate build/client/candidate/*.zip --work build/offline --report build/report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-${{ matrix.target }}
+          retention-days: 7
+          path: |
+            build/report.json
+            build/offline/*.log
+  kits:
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [linux-x64, windows-x64, macos-arm64, macos-x64]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - uses: actions/download-artifact@v4
+        with:
+          name: fixture-${{ matrix.target }}
+          path: candidate
+      - name: Assemble and audit full kit from clean sources
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          bash .github/scripts/assemble-manager-sources.sh "$TARGET"
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile,json
+          with zipfile.ZipFile('candidate/assets/manager-sources.zip') as kit:
+              record = json.loads(kit.read('evidence/ifw-inventory.json'))['source_build']
+              assert len(record['sboms'])==6
+              Path('receipt.json').write_text(json.dumps(record,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-evidence-${{ matrix.target }}
+          path: |
+            receipt.json
+            candidate/source-verification.json
+          if-no-files-found: error
