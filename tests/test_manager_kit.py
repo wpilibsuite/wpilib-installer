@@ -101,7 +101,7 @@ class RecipeTests(unittest.TestCase):
     def test_attribution_requires_hash_source_and_notice(self):
         component = {'name': 'A', 'version': '1', 'bom-ref': 'pkg:nuget/A@1',
                      'hashes': [{'alg': 'SHA-512', 'content': 'abc'}]}
-        package = dict(id='A', version='1', sha512='abc', needs_source_notice_review=False,
+        package = dict(id='A', version='1', sha512='abc', archive_sha512='archive', needs_source_notice_review=False,
                        notice_files=['LICENSE'], source_notices=[], repository={'commit': 'abc'},
                        license='MIT', path='a/1')
         records = {'abc': {'file': 'a.tar'}}

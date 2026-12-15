@@ -34,3 +34,5 @@ tools/manager-dependencies.json text eol=lf
 tools/manager-kit.md text eol=lf
 tools/relink_manager.py text eol=lf
 tools/manager-source-notice.txt text eol=lf
+tools/rebuild_ifw.py text eol=lf
+.github/containers/ifw-rebuild.Dockerfile text eol=lf

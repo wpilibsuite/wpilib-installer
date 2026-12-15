@@ -11,12 +11,20 @@ from installer_tooling.common import safe_path
 from installer_tooling.manager_sources import source_artifacts
 from tools.client_provenance import canonical, digest
 from tools.collect_debian_sources import verify as verify_debian
+from tools.manager_native_assets import asset_identity
 from tools.manager_source_archive import verify as verify_tree
 from tools.prepare_manager_sources import prepare, safe_name, select_recipes, upstream_name
 from tools.relink_manager import payloads
 
 TOOLS = Path(__file__).resolve().parent
 EVIDENCE = ('manager-source.tar', 'manager-provenance.json', 'manager-sbom.cdx.json')
+MATERIALS = {
+    'README.md': TOOLS / 'manager-kit.md',
+    'relink_manager.py': TOOLS / 'relink_manager.py',
+    'rebuild_ifw.py': TOOLS / 'rebuild_ifw.py',
+    'ifw-rebuild.Dockerfile': TOOLS.parent / '.github/containers/ifw-rebuild.Dockerfile',
+    'evidence/dependencies.json': TOOLS / 'manager-dependencies.json',
+}
 
 
 def package_index(bom, packages, records):
@@ -36,7 +44,7 @@ def package_index(bom, packages, records):
         revision = p['repository']['commit']
         if revision not in records:
             raise ValueError('Missing source for ' + p['id'])
-        result[p['id']] = {'version': p['version'], 'license': p['license'],
+        result[p['id']] = {'version': p['version'], 'license': p['license'], 'archive_sha512': p['archive_sha512'],
                            'source': 'dependencies/' + records[revision]['file'],
                            'notices': 'notices/nuget-notices/' + p['path']}
     if expected:
@@ -49,14 +57,14 @@ def compiler_id(target):
     return 'runtime.' + rid + '.Microsoft.DotNet.ILCompiler'
 
 
-def native_index(work, target, packages):
+def native_index(work, target, packages, assets):
     """Map the delivered native files to their package or build inputs."""
     index = {}
-    mac = target.startswith('macos-')
-    platform = 'macOS' if mac else 'Win32' if target == 'windows-x64' else 'Linux'
-    libraries = {'libHarfBuzzSharp': 'HarfBuzzSharp.NativeAssets.' + platform,
-                 'libSkiaSharp': 'SkiaSharp.NativeAssets.' + platform,
-                 'av_libglesv2': 'Avalonia.Angle.Windows.Natives'}
+    rid = 'osx' if target.startswith('macos-') else target.replace('windows-', 'win-')
+    libraries = {Path(record['member']).name: (name, record) for name, record in assets.items()
+                 if record['member'].startswith('runtimes/' + rid + '/native/')}
+    if not libraries:
+        raise ValueError('Missing graphics asset pins')
     compiler = compiler_id(target)
     if compiler not in packages:
         raise ValueError('Missing target NativeAOT compiler')
@@ -83,15 +91,18 @@ def native_index(work, target, packages):
                 index[key] = ['manager/source.tar', compiler, 'notices/nativeaot/', 'evidence/dependencies.json']
             elif path.stem == 'libAvaloniaNative':
                 index[key] = ['notices/avalonia-notices/build-source.json']
-            elif path.stem in libraries:
-                package = libraries[path.stem]
-                if package not in packages:
-                    raise ValueError('Unmapped package for ' + name)
-                index[key] = [package]
+            elif path.name in libraries:
+                package, pin = libraries.pop(path.name)
+                if (packages.get(package, {}).get('archive_sha512') != pin['archive_sha512']
+                        or asset_identity(private.read(name), rid) != pin['identity']):
+                    raise ValueError('Native payload differs from NuGet input: ' + name)
+                index[key] = [package, pin['member']]
             elif name.startswith('x11-compat/'):
                 index[key] = ubuntu[hashlib.sha256(private.read(name)).hexdigest()]
             elif path.suffix in ('.dll', '.exe', '.dylib', '.so') or '.so.' in path.name:
                 raise ValueError('Unmapped native library: ' + name)
+    if libraries:
+        raise ValueError('Missing graphics libraries: ' + ', '.join(sorted(libraries)))
     return index
 
 
@@ -101,9 +112,8 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
     records = {r['revision']: r for r in dependencies['sources']}
     if dependencies['schema'] != 1 or len(records) != len(dependencies['sources']):
         raise ValueError('Invalid dependency source pins')
-    bundle.file('evidence/dependencies.json', lock)
-    bundle.file('relink_manager.py', TOOLS / 'relink_manager.py')
-    bundle.file('README.md', TOOLS / 'manager-kit.md')
+    for name, source in MATERIALS.items():
+        bundle.file(name, source)
     bundle.file('evidence/bootstrap.json', work / 'bootstrap.json')
     with zipfile.ZipFile(work / 'private.zip') as archive:
         for item in archive.infolist():
@@ -151,7 +161,8 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
                     raise ValueError('Missing Ubuntu notice for ' + package)
         for name, sha in dependencies['ubuntu_licenses'].items():
             bundle.file('notices/common-licenses/' + safe_name(name), cache / name, sha)
-    index = {'resolved_packages': resolved, 'native_files': native_index(work, target, resolved)}
+    index = {'resolved_packages': resolved,
+             'native_files': native_index(work, target, resolved, dependencies['native_assets'])}
     bundle.data('evidence/attribution.json', canonical(index) + b'\n')
     manifest.update(scope='Manager source, dependency sources, original notices and local relinking tools',
                     remaining=['Confirm supplier modifications and exact native transitive build inputs',
@@ -170,10 +181,9 @@ def check_materials(archive, manifest, build, bom):
     def read(name):
         return json.loads(archive.read(name))
 
-    for name, filename in [('README.md', 'manager-kit.md'), ('relink_manager.py', 'relink_manager.py'),
-                           ('evidence/dependencies.json', 'manager-dependencies.json'),
-                           ('evidence/source-recipes.json', 'manager-source-recipes.json')]:
-        require(name, digest(TOOLS / filename))
+    for name, source in MATERIALS.items():
+        require(name, digest(source))
+    require('evidence/source-recipes.json', digest(TOOLS / 'manager-source-recipes.json'))
     require('evidence/bootstrap.json', next(x['digest']['sha256'] for x in build['resolvedDependencies']
                                             if x['name'] == 'bootstrap.json'))
     for item in bom['components']:
@@ -274,7 +284,8 @@ def verify(application, assets, expected_sha256=None):
         with tempfile.TemporaryDirectory() as tmp:
             work = Path(tmp)
             target = payloads(application, assets, work)
-            if index['native_files'] != native_index(work, target, index['resolved_packages']):
+            assets_lock = json.loads(z.read('evidence/dependencies.json'))['native_assets']
+            if index['native_files'] != native_index(work, target, index['resolved_packages'], assets_lock):
                 raise ValueError('Incorrect native attribution')
         return {'target': params['target'], 'revision': params['source']['revision'],
                 'application_sha256': digest(application), 'files': len(manifest['files']),

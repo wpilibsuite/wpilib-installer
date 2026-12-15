@@ -210,5 +210,65 @@
         "Microsoft.NETCore.App.versions.txt": "72e450ccfa4a2a8b2022e851dc84e052c8efec29b04dc90ed300c7035009f8f7"
       }
     }
+  },
+  "native_assets": {
+    "SkiaSharp.NativeAssets.Linux": {
+      "member": "runtimes/linux-x64/native/libSkiaSharp.so",
+      "archive_sha512": "f839cc35826b865ad45180427a16e2d7797be838192335aafcf3dcfda8b110ca04d7cf1aebf5f300c4adbf875454638d476fe8c44e9b32b388562bde0d558f72",
+      "original_sha256": "66c856eaf1a47a00b23204c30c6ee407987bf5086ecc0a1a6b4fd67526b0cd02",
+      "identity": {
+        "sha256": "66c856eaf1a47a00b23204c30c6ee407987bf5086ecc0a1a6b4fd67526b0cd02"
+      }
+    },
+    "HarfBuzzSharp.NativeAssets.Linux": {
+      "member": "runtimes/linux-x64/native/libHarfBuzzSharp.so",
+      "archive_sha512": "c413a4244f1fcf0caddd8e039f7e96324cee45ec0970aae23fc324bf40a8808c5fcf9e2b386be5a920f95e37cc2ee03a68d3dd7092fb9091c155e52a729ac8d7",
+      "original_sha256": "1d5c3afef13545bf34bf8f068b14e25ee619c3b6dee235c44e260fe61cb24018",
+      "identity": {
+        "sha256": "1d5c3afef13545bf34bf8f068b14e25ee619c3b6dee235c44e260fe61cb24018"
+      }
+    },
+    "SkiaSharp.NativeAssets.Win32": {
+      "member": "runtimes/win-x64/native/libSkiaSharp.dll",
+      "archive_sha512": "445bfd7c9305522e385110a672a43f15acbfb36b5c985c5af540db534f99ceb3a7ddf933a20587ee0527b14edf1b19cb9b167e781bea275ca2b3b77d9a0259cf",
+      "original_sha256": "7dec3ba900ab353491e6446f0083739924c6f8dd668832e2f09d38ebffdbbe1c",
+      "identity": {
+        "sha256": "7dec3ba900ab353491e6446f0083739924c6f8dd668832e2f09d38ebffdbbe1c"
+      }
+    },
+    "HarfBuzzSharp.NativeAssets.Win32": {
+      "member": "runtimes/win-x64/native/libHarfBuzzSharp.dll",
+      "archive_sha512": "156ab246a79aeb509672b10c109a1fa29e59b3ad1eb9713ac331e2f11b6bac4b7a96bcb765a8e2da4d3f59bb54d5b648e870aeae4d22543baca28b17cb046fcf",
+      "original_sha256": "145ade963eba427027d5e1381db5d51a0ef9e98e9fef9efbfa6074ca20da246f",
+      "identity": {
+        "sha256": "145ade963eba427027d5e1381db5d51a0ef9e98e9fef9efbfa6074ca20da246f"
+      }
+    },
+    "Avalonia.Angle.Windows.Natives": {
+      "member": "runtimes/win-x64/native/av_libglesv2.dll",
+      "archive_sha512": "8f74325403c40e4238fe3a77ac4a5bbe2e50e02c014492d5d233bf42546e0d4f2def8d7985ead670dc5c8e1ed567ac53a53c78819bf3fae9e705ee21f3a3ddc8",
+      "original_sha256": "53191a77fe783cd757ca7767077c2a64a662e7043777a5b4ab74980d4a0b73e3",
+      "identity": {
+        "sha256": "53191a77fe783cd757ca7767077c2a64a662e7043777a5b4ab74980d4a0b73e3"
+      }
+    },
+    "SkiaSharp.NativeAssets.macOS": {
+      "member": "runtimes/osx/native/libSkiaSharp.dylib",
+      "archive_sha512": "518871337537a3fa204530d70265b8fdcc81be29de8c8871b6a20526982372cc4f56e218e552e0c6cf3778fb8e05f341bbbb7f59e85317ec3810be6c7620640e",
+      "original_sha256": "e09f07ae1df62ded475351f56d8dc8366cd679043f28b65d9dee597a5fd0da6c",
+      "identity": {
+        "x86_64_presign_sha256": "ad6c3d9f776fa88c5dcc2bd77a0431004645c04b375c91601f50d455def7084d",
+        "arm64_presign_sha256": "e6c71ab2c166de0cc8bb69cef35520a573db035207a64fbf5f2175264b02e098"
+      }
+    },
+    "HarfBuzzSharp.NativeAssets.macOS": {
+      "member": "runtimes/osx/native/libHarfBuzzSharp.dylib",
+      "archive_sha512": "64222e104f945cc284c08fd98feaa4dbb355b92990eb77858d4179ab6ea112d1e6a127198075e9274745044fd41e99f691c4c68a138ddfd438c5ebdbb0571602",
+      "original_sha256": "b2d7d39a46954b3d7310540bdf393f398ac4194ee029b995deeb1db0c161c43d",
+      "identity": {
+        "x86_64_presign_sha256": "8b64b9292fa2c7ef657507ceca9673125d68dd6865317f3c2efb1b96f373d9eb",
+        "arm64_presign_sha256": "f54cdd70ee9ace3664460cc1c55720ac0680af70f282555fb2bc2decd4e40cce"
+      }
+    }
   }
 }
