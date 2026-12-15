@@ -12,7 +12,7 @@ from tools.fetch_manager_sources import inputs, normalize_gitiles, populate
 from tools.graphics_sources import check_deps
 from tools.manager_kit import TOOLS, compiler_id, package_index
 from tools.prepare_manager_sources import select_recipes, upstream_name
-from tools.relink_manager import embedded, pack, payloads, unpack
+from tools.relink_manager import bootstrap_bytes, embedded, pack, payloads, unpack
 
 
 def archive(**files):
@@ -161,6 +161,15 @@ class RecipeTests(unittest.TestCase):
 
 
 class RelinkTests(unittest.TestCase):
+    def test_embedded_bootstrap_preserves_nested_json_and_native_line_endings(self):
+        for ending in (b'', b'\n', b'\r\n'):
+            text = json.dumps({'archive_policy': {'nested': '}'}, 'target': 'linux-x64'}, indent=2)
+            original = text.encode().replace(b'\n', ending or b'\n') + ending
+            app = b'other' + original + b'PK'
+            self.assertEqual(bootstrap_bytes(app, sha(original)), original)
+            with self.assertRaisesRegex(ValueError, 'bootstrap'):
+                bootstrap_bytes(app, sha(original.replace(b'nested', b'changed')))
+
     def test_recovers_only_unambiguous_embedded_archives(self):
         worker = archive(engine=b'worker')
         data = b'native' + archive(other=b'other') + worker + b'suffix'

@@ -2,16 +2,16 @@
   "scope": "Development applications only. No production signing, licensing approval or publication.",
   "revision": "3855cda3a86b68ac76656844abe5789cd3d6b169",
   "application_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674",
-  "relink_helper_sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+  "relink_helper_sha256": "65924d85612f5625a683effaf881979dea45d59706b34c8c911a32b91168ed0b",
   "kits": [
     {
       "application_sha256": "aff2bfe0f3ef52d40bdc3c2f8875d6773171c116728c06afa8b71832f97dee36",
       "files": 664,
-      "kit_sha256": "72acbfd8e907f7b9b3daece5cd24e74b2019b9b016e79aa26a57eac905545d0e",
+      "kit_sha256": "370c63831d15eb2394fac80dd41e980b5b0431d18ec60e394689eb07266b6c99",
       "native_entries": 56,
       "nuget_packages": 19,
       "target": "linux-x64",
-      "bytes": 2428846695,
+      "bytes": 2428847161,
       "application_artifact": "full-catalog-ubuntu-24.04-manager",
       "relinked_launcher_sha256": "730a746617db8bbef38aebd80ecaab778116f29bda1571df3b6a446353f6d00c",
       "validation": "Local Linux. Rebuilt libXau with marker and regenerated worker, verified both embedded and observed library initialization. Public launcher list succeeded.",
@@ -28,11 +28,11 @@
     {
       "application_sha256": "74bf6a75e83d2a4d9ae5b0c2182a45db17e544a4f76d65e7c6128a368d33749d",
       "files": 388,
-      "kit_sha256": "6a6eacd70566169f2307f4c766bc47f54372dcb1e84f08d46f5fe86fddaf795e",
+      "kit_sha256": "6082badb2b72fb762c077e8ddb572e540e581964dc5e9e5716b8f1f17cc95dcf",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-arm64",
-      "bytes": 2252820080,
+      "bytes": 2252820546,
       "application_artifact": "full-catalog-macos-15-manager",
       "relinked_launcher_sha256": "bf4aa688dce7ddb7098988f5e13c147ea288f18c91d184d4488bccd5684af222",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -43,11 +43,11 @@
     {
       "application_sha256": "73eb30649f9618df92169f047573bb57ed480e22836b2fd7b315a8f802d8e730",
       "files": 388,
-      "kit_sha256": "aaa82c198c64825752f55835766e96a9a7781287f2b07856dcc1391a8bfbb618",
+      "kit_sha256": "80edc6cd675f4ac79a08210640632eb4adc4790c4e0926c88fb110e98cc104d9",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "macos-x64",
-      "bytes": 2252819984,
+      "bytes": 2252820450,
       "application_artifact": "full-catalog-macos-15-intel-manager",
       "relinked_launcher_sha256": "f72727e7b55d0d8be818d18e4678b479f8929d5dcb64b95d17bf42141487d2ac",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -58,11 +58,11 @@
     {
       "application_sha256": "f3c9ad2883f608a308356e79fb54543a0cf5c75ffaa3c09d75cace81405aed36",
       "files": 422,
-      "kit_sha256": "029108642fb4dcc8ebcab3e2c4642ba49dde6a7bc968038de637540a39747ca5",
+      "kit_sha256": "f9845e3ae01ae9fa3987c6a000ae7fae015bc60eeaec4e3ed748990fd907b877",
       "native_entries": 6,
       "nuget_packages": 19,
       "target": "windows-x64",
-      "bytes": 2426650899,
+      "bytes": 2426651365,
       "application_artifact": "full-catalog-windows-2025-manager",
       "relinked_launcher_sha256": "81943e54a0ba9c895462a0f799eb724490df715a63f35b774b810b3318251fea",
       "validation": "Ran the modified client through the rebuilt public launcher.",
@@ -256,5 +256,7 @@
         }
       }
     }
-  ]
+  ],
+  "tested_relink_helper_sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+  "helper_change": "After native rebuild validation, the bootstrap reader was extended to recover indented JSON and CRLF. The rebuild command was unchanged."
 }
