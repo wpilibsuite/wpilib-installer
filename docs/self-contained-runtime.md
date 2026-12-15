@@ -55,8 +55,7 @@ its platform source pin, verifies the notice bytes and records the binary's
 reported Qt/compression-library versions. The reported Qt version must match the
 hash-pinned full Qt source archive in the same lock. Compression versions reported
 by a dynamically linked worker can reflect host libraries; the Linux shipped-file
-source inventory below identifies the actual bundled versions. This is partial attribution: the full
-Qt/native inventory and corresponding-source/relinking materials remain open.
+source inventory below identifies the actual bundled versions. The [manager source kits](#manager-source-kits) supplement this embedded inventory.
 The macOS universal IFW 4.11.0 tool uses a separately pinned immutable source snapshot;
 the other hosts match the official release source archive's `.tag`.
 
@@ -100,72 +99,121 @@ If an installed version has left the live apt index, configure an appropriate
 never substitute the latest source version. This is a Linux source collection
 step, not complete manager source/relinking coverage or a published source offer.
 
-`tools/prepare_manager_sources.py` assembles platform source inputs with the
-manager's exact tree, pinned IFW/Qt source archives and upstream build recipes.
-Windows includes the three reviewed compression-library sources; Linux includes
-the collected Ubuntu sources and packaging patches. macOS uses its separate IFW
-source revision and OS-provided compression libraries. The assembler uses the
-build's provenance and BOM to reject a different
-application, substituted inventory, source version or archive bytes. It reads the
-built Git revision even if the working checkout has subsequently changed. The
-source tree must match the recorded tree hash; the tool never includes untracked
-files or extracts upstream archives. Failed assembly leaves no output archive.
+### Manager source kits
+
+Use the exact accepted manager ZIP and its own assets directory. For a
+coordinated CI build these come from the same run's
+`full-catalog-<runner>-manager` and
+`full-catalog-<runner>-results/first-release-client/assets`. Keep
+`manager-provenance.json`, `manager-sbom.cdx.json` and `manager-source.tar`
+together. A checkout of the same commit may have different line endings.
+
+Run from the repository root with the [tooling environment](../CONTRIBUTING.md),
+Git and curl. On an Ubuntu host, put the ZIP and assets in
+`candidate/manager-application.zip` and `candidate/assets/`. Start with a
+new `build/manager-sources` directory. The tag workflow uses this same script.
 
 ```sh
-python tools/prepare_manager_sources.py \
-  --application build/client/manager-application.zip \
-  --provenance build/client/assets/manager-provenance.json \
-  --sbom build/client/assets/manager-sbom.cdx.json \
-  --manager-source build/client/assets/manager-source.tar \
-  --private build/client/aot/application.zip \
-  --runtime build/client/assets/runtime.zip \
-  --ubuntu-sources build/source-delivery/ubuntu \
-  --source-cache build/source-delivery \
-  --output build/source-delivery/manager-linux-sources.zip
+bash .github/scripts/assemble-manager-sources.sh linux-x64
 ```
 
-The source cache must contain the filenames from the built IFW source lock and
-`tools/manager-source-recipes.json`. For either macOS target, cache both the
-`ifw-<revision>.tar.gz` source snapshot and the `ifw-coin-<revision>.tar.gz`
-build instructions from [WPILib's mirror](https://wpilib.jfrog.io/artifactory/api/download/thirdparty-tooling-local/qt-installer-framework/4.11.0/bin/SOURCES.txt).
-Qt excludes `coin/` from Git archives. Extract the matching supplement at the
-root of the IFW source tree to restore the universal macOS build instructions.
-The Qt supermodule snapshot supplies its static-release configurations alongside
-the full Qt source archive. These are upstream recipes, not proof of the exact
-supplier build environment or absence of additional supplier patches.
+The resulting ZIP is in `candidate/assets/manager-sources.zip`, with a
+summary in `candidate/source-verification.json`. Use `windows-x64`,
+`macos-arm64` or `macos-x64` for the other candidates.
+The script recovers the Linux source inventories from the executable,
+uses isolated Jammy deb-src indexes authenticated by Ubuntu's archive key
+and downloads exact source packages. For historical Linux builds set
+`UBUNTU_SNAPSHOT=20261129T020000Z` for the example below, or select the
+snapshot containing your actual versions. The source cache also uses
+hash-checked common license texts from the exact Jammy base-files source.
+Runner copies of these files can differ.
 
-The resulting manifest hashes every retained input and remains explicitly
-incomplete. Native transitive attribution, .NET/NuGet source and relinking
-coverage, supplier modifications, and live source delivery still require closure.
-The [manager publisher](../deployment/manager-delivery.md) can authenticate and
-replicate the exact snapshot and source-input ZIP alongside the application.
-The assembler supports all four targets. Source kits were assembled and verified
-against every actual native build at `9bd7c9c`
-([native acceptance](https://github.com/PeterJohnson/wpilib-installer/actions/runs/46833074248)):
-116 retained inputs on Linux, 12 on Windows and eight on each macOS architecture.
-The embedded private files were independently checked against each build's BOM
-before using their source inventories. A source kit is neither license clearance
-nor a substitute for platform release acceptance. Omit `--runtime` and `--ubuntu-sources` for
-Windows/macOS; retain the exact build's `--manager-source` archive on every host.
+For separate connected collection and offline assembly, prepare a cache
+with `python -m tools.fetch_manager_sources build/cache`. Add `--target` to
+limit downloads or `--offline` to check existing inputs without downloading.
+The IFW 4.11.1 Git archive omits coin/. The fetcher exports the exact tree
+from Git in sorted order with normalized tar metadata. macOS uses the mirrored
+4.11.0 source and coin supplement. All inputs are pinned by hash. The
+collector never silently replaces a mismatched cached file.
+
+```sh
+# Linux only, in the Ubuntu builder with the appropriate deb-src indexes
+python -m tools.manager_kit inventories --application candidate/manager-application.zip \
+  --assets candidate/assets --output build/inventories
+python tools/collect_debian_sources.py \
+  --inventory build/inventories/OpenSSL-source-packages.json \
+  --inventory build/inventories/source-packages.json --output build/ubuntu
+
+# Offline. Omit --ubuntu-sources on Windows and macOS.
+python -m tools.manager_kit assemble --application candidate/manager-application.zip \
+  --assets candidate/assets --source-cache build/cache --ubuntu-sources build/ubuntu \
+  --output build/kit
+python -m tools.manager_kit verify --application candidate/manager-application.zip \
+  --assets build/kit --expected-sha256 "$TRUSTED_KIT_SHA256"
+```
+
+Assembly stages a new directory, runs the publication archive checks and
+rechecks the kit against the application, source tree, BOM, bootstrap, notice
+inventories, dependency pins and Linux source descriptors. It writes
+`verification.json` only after success. Verification uses the same version of
+the kit tooling and locks. For a first local inspection omit `--expected-sha256`.
+A local checksum alone cannot authenticate the distributor. For delivery,
+obtain the expected hash from the signed manager catalog. The older
+`prepare_manager_sources.py` command alone collects only a subset of the kit.
 
 ### Source review handoff
 
-The collected inputs make the remaining review concrete. Neither a matching
-version string nor a complete set of file hashes establishes that every linked
-component and its redistribution terms have been accounted for.
+The [accepted development builds](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674)
+at `3855cda` have [per-target evidence](manager-source-kits-3855cda.json).
+The Linux kit has 617 files besides the manifest, Windows 353 and each
+macOS architecture 341. The public application hash and source snapshot
+are specific to each build. The ZIP includes a [recipient guide](../tools/manager-kit.md)
+and a standalone relinking helper. No release signing credentials are needed.
+A [clean Ubuntu run](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741)
+fetched the Linux source inputs and produced the same kit SHA-256 as local assembly.
 
-| Input family | Retained evidence | Review still needed |
-| --- | --- | --- |
-| IFW and Qt | Actual worker commit/version, matching IFW source, full Qt 6.9.3 source, upstream build recipes and original notices/attribution records. | Establish any supplier patches or build changes beyond those published inputs, and validate the corresponding rebuild procedure. |
-| Ubuntu private libraries/fonts | Every shipped byte mapped to an exact binary/source package; 31 exact source packages with verified descriptors, archives and packaging patches for the accepted Linux build. | Review runtime attribution and the documented replacement/rebuild procedure against the delivered application. |
-| Windows compression libraries | Reported zlib 1.4, XZ 5.8.4 and bzip2 1.0.8 versions, hash-pinned sources and original notices. | Confirm the source/build correspondence for the static libraries in the supplier's worker. |
-| NativeAOT and NuGet inputs | Resolved archive/content hashes, upstream repository/commit declarations, original packaged notices and pinned source-license supplements. All 20 resolved inputs on each of the four inspected native builds have notices. | Map the actually linked native dependencies to their attributions, account for SDK packs and determine any additional source/relinking materials needed. The collected source kit does not contain complete .NET/NuGet source trees. |
-| Patched Avalonia | Source revision/archive lock, local patches and notices retained in the exact manager checkout. | Review the complete rebuilt dependency set alongside the native NuGet inputs above. |
+* The private worker reports IFW 4.11.1 at `00d280b` on Linux and Windows,
+  4.11.0 at `e60b898` on macOS and Qt 6.9.3 throughout. The kit includes
+  IFW sources, Qt sources and build recipes, notices for the six Qt modules,
+  libarchive and KD Tools, plus zlib, XZ and bzip2 inputs on Windows.
+  The worker version line can show the build host's dynamic library versions.
+  The Linux file inventories identify the actual bundled versions.
+* The kit maps the native files to their inputs and includes the source
+  revisions, license and notice records for all 19 resolved NuGet packages,
+  including build tools and cross-target assets. NativeAOT restores a separate
+  runtime pack. Its platform-specific NuGet specification, MIT license,
+  third-party notices and version file accompany the matching .NET source.
+  The pack pin is reconstructed from the target and version, outside the
+  original BOM. The Linux rebuild's cached pack matched the pin.
+* The source trees include Avalonia, its submodules, patches, TUF, graphics
+  bindings, Skia and HarfBuzz. The Linux kit also retains all 31 Ubuntu
+  source packages, including packaging patches and package copyright files.
+* Linux validation compiled a modified libXau from the kit, regenerated the
+  Qt worker with the matching binarycreator, rebuilt the client and launcher
+  offline with cached build tools, compared both embedded replacements, saw
+  the loader initialize the modified library and ran the public launcher
+  against an empty test root. This did not compile Qt itself from scratch.
+* [Native relinking CI](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956)
+  rebuilt the client and launcher on Windows and both Macs and executed a
+  new client command through each public launcher. The probe used the pinned
+  rebuild subset of the kits. The four full ZIPs were verified separately.
+  The Mac signatures in these tests were ad hoc.
 
-Resolve these items for the exact release build before marking the source/license
-gate complete. A production-signed rebuild has a different application hash and
-needs a newly bound source archive and acceptance record; fixture source archives
-must not be relabeled as production evidence.
+Both IFW revisions specify `tqtc-qt5` at `tqtc/6.9.3` in
+`coin/dependencies.yaml`. The kits include the public Qt 6.9.3 release and
+public qt5 supermodule configuration. Neither a matching version line nor
+the public recipes establish whether the supplier applied additional patches.
+For release review, match the recorded installerbase SHA-256 values to the
+supplier's Qt module revisions, build flags, patches and static link inputs.
+For prebuilt native graphics packages, compare the upstream notices and
+source pins with the supplier's native build manifest. If that evidence
+is unavailable, building from reviewed sources requires a new binary and
+a new acceptance record. Review the actual licensing terms,
+including the IFW exception and library modification rights. Repeat the
+relinking checks with the signed application and verify public access to
+the matching kit on [both replicas](../deployment/manager-delivery.md).
+The manifest deliberately records these limits. Do not reuse a development
+kit or its approval record for a different binary.
 
 ## Dependency updates
 

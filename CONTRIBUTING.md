@@ -221,6 +221,14 @@ restrictions remain enabled. Some Electron children retain their zygote argv;
 the report distinguishes those observed children from explicit renderer identities.
 Interactive system polkit authorization remains a separate manual acceptance check.
 
+## Manager source kits
+
+Follow [source collection and verification](docs/self-contained-runtime.md#manager-source-kits)
+when changing the worker, Qt, runtime or dependency locks. Verify the actual
+application and use the [recipient procedure](tools/manager-kit.md) to check
+local modifications. For focused tests run
+`python -m unittest tests.test_manager_kit tests.test_prepare_manager_sources`.
+
 ## UI text resources
 
 Keep source English readable using `T("Message")` or `F("Message {0}", value)` in

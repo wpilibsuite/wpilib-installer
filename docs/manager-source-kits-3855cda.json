@@ -1,0 +1,67 @@
+{
+  "scope": "Development applications only. No production signing, licensing approval or publication.",
+  "revision": "3855cda3a86b68ac76656844abe5789cd3d6b169",
+  "application_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674",
+  "relink_helper_sha256": "af1ca944451a1b9fc3d12490770f33f3a027e9b45f1a85748166b62661eff910",
+  "kits": [
+    {
+      "application_sha256": "aff2bfe0f3ef52d40bdc3c2f8875d6773171c116728c06afa8b71832f97dee36",
+      "files": 617,
+      "kit_sha256": "231657d335bfea0ab5d8e13bbe2ee9045632961ce9bee0a2793ab7acb7175960",
+      "native_entries": 56,
+      "nuget_packages": 19,
+      "target": "linux-x64",
+      "bytes": 2374951744,
+      "application_artifact": "full-catalog-ubuntu-24.04-manager",
+      "relinked_launcher_sha256": "730a746617db8bbef38aebd80ecaab778116f29bda1571df3b6a446353f6d00c",
+      "validation": "Local Linux. Rebuilt libXau with marker and regenerated worker, verified both embedded and observed library initialization. Public launcher list succeeded.",
+      "worker_sha256": "475033e7d94b0c42c84e8a0009643f845350f0df56da29633a21c5974061c1ce",
+      "libXau_sha256": "16fc48bcb4933b1b2ad00fb8f369a84adba09f9a04b70792085868b3a8b81128",
+      "clean_assembly_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49449013741"
+    },
+    {
+      "application_sha256": "74bf6a75e83d2a4d9ae5b0c2182a45db17e544a4f76d65e7c6128a368d33749d",
+      "files": 341,
+      "kit_sha256": "b8fcb1e88717c5e9f6e8720d7d8575a4360aa509d32aa7cc8628fbca7327b56a",
+      "native_entries": 6,
+      "nuget_packages": 19,
+      "target": "macos-arm64",
+      "bytes": 2198925148,
+      "application_artifact": "full-catalog-macos-15-manager",
+      "relinked_launcher_sha256": "bf4aa688dce7ddb7098988f5e13c147ea288f18c91d184d4488bccd5684af222",
+      "validation": "Ran the modified client through the rebuilt public launcher.",
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+    },
+    {
+      "application_sha256": "73eb30649f9618df92169f047573bb57ed480e22836b2fd7b315a8f802d8e730",
+      "files": 341,
+      "kit_sha256": "ce16441442dc79bf98b0e3a3da5383a75ecdb3a0b68d7ef88a7e1febeba8027d",
+      "native_entries": 6,
+      "nuget_packages": 19,
+      "target": "macos-x64",
+      "bytes": 2198925052,
+      "application_artifact": "full-catalog-macos-15-intel-manager",
+      "relinked_launcher_sha256": "f72727e7b55d0d8be818d18e4678b479f8929d5dcb64b95d17bf42141487d2ac",
+      "validation": "Ran the modified client through the rebuilt public launcher.",
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+    },
+    {
+      "application_sha256": "f3c9ad2883f608a308356e79fb54543a0cf5c75ffaa3c09d75cace81405aed36",
+      "files": 353,
+      "kit_sha256": "b89750312b3142df4319ed8e0d4c98e217cfc2b2d27061000667abd18dbc8fc1",
+      "native_entries": 6,
+      "nuget_packages": 19,
+      "target": "windows-x64",
+      "bytes": 2206090912,
+      "application_artifact": "full-catalog-windows-2025-manager",
+      "relinked_launcher_sha256": "81943e54a0ba9c895462a0f799eb724490df715a63f35b774b810b3318251fea",
+      "validation": "Ran the modified client through the rebuilt public launcher.",
+      "relink_run": "https://github.com/wpilibsuite/wpilib-installer/actions/runs/49447158956"
+    }
+  ],
+  "remaining": [
+    "Confirm supplier modifications and exact native transitive build inputs",
+    "Repeat native relinking acceptance for production-signed builds",
+    "Release-specific licensing review and authenticated public delivery"
+  ]
+}
