@@ -110,7 +110,10 @@ class RecipeTests(unittest.TestCase):
             zip_tree(output, root / 'application.zip')
             with zipfile.ZipFile(root / 'application.zip') as z:
                 text = z.read('WPILib-LICENSE.txt')
-            self.assertIn(b'manager-sources.zip', text[:1000])
+            offer = text.split((TOOLS.parent / 'LICENSE.md').read_bytes(), 1)[0]
+            for phrase in (b'manager-sources.zip', b'KD Tools', b'GNU Library General Public License version 2',
+                           b'GNU Lesser General Public License version 3', b'relink', b'reverse engineer'):
+                self.assertIn(phrase, offer)
             for file in ('LICENSE.md', 'client/vendor/ifw-notices/06-LICENSE.GPL3-EXCEPT.txt',
                          'client/vendor/ifw-notices/08-LICENSE.LGPL.txt',
                          'client/vendor/qt-notices/qtbase/LICENSES/LGPL-3.0-only.txt'):

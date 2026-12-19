@@ -83,5 +83,37 @@
   "remaining": [
     "Test local relinking with the final release application",
     "Verify authenticated public delivery of the matching application and source kit on both replicas"
-  ]
+  ],
+  "notice_review": {
+    "kit_revision": "830bc19985f1238d18844523d46053b7d6dd46ae",
+    "scope": "Local reassembly of the original fixture applications above. The original CI hashes remain in targets. All four revised kits passed verification and recipient unpack. All nine delivered graphics libraries and their package notices matched manager-graphics-review.json. The subsequent public KD Tools notice clarification applies to future builds.",
+    "kits": {
+      "linux-x64": {
+        "kit_sha256": "1cb116d5dc2366e33714479c42056b783d044a54183862302bb16c33478b8e73",
+        "bytes": 2406023831
+      },
+      "macos-arm64": {
+        "kit_sha256": "66cd72c6bf390083884012247b303b70d5537ccad28651d17888347144334b8e",
+        "bytes": 2254300523
+      },
+      "macos-x64": {
+        "kit_sha256": "5fb25be986b1cd2b09377d12b1ee79f05d361203742da44bd46622f5b390c81f",
+        "bytes": 2254300427
+      },
+      "windows-x64": {
+        "kit_sha256": "8461d4a040d12eea942a7136cb21e133d2967b0dd479a5fe21752d6a9add449a",
+        "bytes": 2428209053
+      }
+    },
+    "linux_relink": {
+      "scope": "Ubuntu 26.04, SDK 11.0.100, Xvfb, offline fixture media. Modified client probe printed local rebuild. Verified embedded replacement libraries and original worker. Modified zlib recorded initialization during the lifecycle.",
+      "isolation": "none-local-development",
+      "checks_passed": 68,
+      "launcher_sha256": "90e302a24633bd17cf8cf7d8b11ff0f71231df5429ed64830f2b2b9d53ff9bbb",
+      "report_sha256": "391741e419307353cdab80ccb98401dc312598ff8c6c0086f850ab2dcc773422",
+      "libXau_sha256": "183d0521e3ef2ae2bdca708ea61f68647c9ce97340a9ce23ebd04ac903127795",
+      "zlib_sha256": "074ff5bda6d1ce6dd645cd82f184e47f7bf5694b1d9fc171170c1c0e5c3c2738",
+      "zlib_initializations": 20
+    }
+  }
 }

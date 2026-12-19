@@ -1,9 +1,12 @@
 WPILib Manager source, licenses and relinking
 
 WPILib Manager includes a separate Qt Installer Framework executable
-(GNU GPL version 3 with the Qt Company exception), Qt and libraries
-covered by the GNU LGPL. Component licenses apply to their respective
-parts. The WPILib license below covers the WPILib code.
+(GNU GPL version 3 with the Qt Company exception). The worker uses Qt
+libraries covered by the GNU Lesser General Public License version 3.
+It also uses KD Tools. The GNU Library General Public License version 2
+covers KD Tools and its use in the worker. See the full texts below and
+the individual module licenses in the kit. The WPILib license covers the
+WPILib code.
 
 For published releases we offer every recipient the matching source,
 including the Qt Installer Framework, its changes, Qt sources, library
@@ -14,5 +17,6 @@ platform. For offline redistribution include that kit with the manager.
 
 See README.md in the kit for rebuilding instructions, notices/ for license
 and copyright texts and evidence/attribution.json for component mappings.
-You may modify and relink the covered libraries and reverse engineer to
-debug your modifications. Local builds require no WPILib signing key.
+You may modify the worker and covered libraries for your own use, relink
+them and reverse engineer them to debug those modifications. Local builds
+require no WPILib signing key.

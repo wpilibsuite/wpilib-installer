@@ -70,8 +70,11 @@ The public ZIP's `WPILib-LICENSE.txt` directs recipients to the adjacent
 For the release review, link **Manager source, licenses and relinking instructions**
 beside each application's download. Resolve the link to the same catalog entry's
 `source_inputs` path on each replica. Include that ZIP with any physical offline
-redistribution. Identify the Qt Installer Framework, Qt and LGPL libraries and
-point to the license texts and rebuilding directions in the kit. Verify that
+redistribution. Identify the Qt Installer Framework, Qt and KD Tools.
+For KD Tools, see [GNU Library GPL v2 section 6](https://spdx.org/licenses/LGPL-2.0-only.html)
+and `notices/ifw-notices/08-LICENSE.LGPL.txt`. Its sources are in
+`src/libs/kdtools` inside the IFW tree. Rebuild IFW and regenerate the worker
+after modifying those sources. Verify that
 access requires no extra payment or account and that the source remains
 available as long as the binary is distributed. Check distribution terms
 against [GPLv3 section 6](https://doc.qt.io/qt-6/gpl.html),

@@ -203,6 +203,14 @@ matched local assembly, and the shipped relinking helper unpacked each pair.
 | macOS ARM64 | 71 | 394 |
 | macOS Intel | 71 | 394 |
 
+The same record separates the revised local kits under `notice_review`.
+Each passed verification and recipient unpack against the original application.
+On Linux a recipient rebuild using the pinned SDK and modified libXau and
+zlib passed the launcher probe and 68 native lifecycle checks under Xvfb.
+The modified zlib logged initialization during the test. This run used
+offline media without network isolation. The original CI run used a network
+namespace.
+
 ### Source review handoff
 
 The [accepted development builds](https://github.com/wpilibsuite/wpilib-installer/actions/runs/49380423674)
