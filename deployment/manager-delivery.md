@@ -51,8 +51,11 @@ not a declaration that all source/license obligations are closed.
 Coordinated tags first compile the private worker using the
 [reviewed source inputs](../docs/self-contained-runtime.md#production-worker-provenance).
 Before approving release, check the worker build receipt and six Qt SPDX
-documents in the matching kit. Confirm the independent graphics build inputs
-against the supplier records for the exact NuGet package versions.
+documents in the matching kit. Check the [graphics attribution](../docs/manager-graphics-review.json)
+against the package versions and notices in the kit. Review changed dependencies
+for additional license terms. Test the [recipient procedure](../tools/manager-kit.md)
+on the final application for each target, including ad hoc signing on macOS.
+Record the application and kit hashes alongside the result.
 
 On coordinated production tags, the source job runs on Ubuntu after native
 acceptance, outside the signing environment. It accepts only the successful

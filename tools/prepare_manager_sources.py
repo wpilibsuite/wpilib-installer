@@ -223,8 +223,8 @@ def prepare(*, application, provenance, sbom, private, source_cache, output, run
                         'application_sha256': subjects[application.name],
                         'scope': 'Manager tree, IFW/Qt source and build recipes, platform native dependency source inputs',
                         'complete': False,
-                        'remaining': ['Native transitive attribution and source/relinking coverage for .NET and NuGet inputs',
-                                      'Supplier build modifications not established by source/version correspondence',
+                        'remaining': ['Add .NET and NuGet sources, notices, attribution and relinking tools with manager_kit assemble',
+                                      'Check Qt/IFW build provenance against the worker inventory',
                                       'Production authentication and publication of source artifacts'],
                         'upstream': upstream + selected_recipes, 'files': dict(bundle.files)}
             if relink_inputs:

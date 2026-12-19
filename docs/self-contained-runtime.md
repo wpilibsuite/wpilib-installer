@@ -280,27 +280,37 @@ and graphics archive checks. The evidence records that earlier hash separately.
   rebuild subset of the kits. The four full ZIPs were verified separately.
   The Mac signatures in these tests were ad hoc.
 
-Both IFW revisions specify `tqtc-qt5` at `tqtc/6.9.3` in
-`coin/dependencies.yaml`. The kits include the public Qt 6.9.3 release and
-public qt5 supermodule configuration. Neither a matching version line nor
-the public recipes establish whether the supplier applied additional patches.
-For release review, match the recorded installerbase SHA-256 values to the
-supplier's Qt module revisions, build flags, patches and static link inputs.
-For prebuilt native graphics packages, the
-[graphics review record](manager-graphics-review.json) identifies the seven
-NuGet archives and all nine shipped library copies in the source-worker
-fixtures. Use the original member hash to request a matching build manifest
-or link map from the supplier. On macOS the delivered hashes also reflect
-local signing. Compare the linked components and patches with the source pins
-and notices in the kit, and resolve any differences. The public attestation
-lookups did not return this evidence. If that evidence
-is unavailable, building from reviewed sources requires a new binary and
-a new acceptance record. Review the actual licensing terms,
-including the IFW exception and library modification rights. Repeat the
-relinking checks with the signed application and verify public access to
-the matching kit on [both replicas](../deployment/manager-delivery.md).
-The manifest deliberately records these limits. Do not reuse a development
-kit or its approval record for a different binary.
+### Licensing and relinking
+
+The [graphics attribution record](manager-graphics-review.json) maps seven
+NuGet archives to nine native files in the source-worker fixtures. The kit
+checks the native identities, including both slices before local macOS signing,
+and verifies the original package and supplemental notices. Retain the MIT
+notices for SkiaSharp and HarfBuzzSharp, the HarfBuzz permission notice, the
+Skia and ANGLE BSD conditions and disclaimers, and the bundled third-party
+notices. Review changes to the underlying dependencies when updating pins.
+Optional dependencies in a source tree may be absent from the binary.
+
+The private worker contains statically linked libraries. For source-built
+workers the kit includes the Qt and IFW sources, build configuration, module
+revisions, native dependencies and application-specific worker generator.
+Follow the [recipient guide](../tools/manager-kit.md) to change a library,
+rebuild the worker and embed it in a locally signed or unsigned manager.
+Recipients can also replace shared libraries in the private payload.
+The public license notice offers the matching sources and explains modification
+and debugging rights. See the bundled GPL, Qt exception and LGPL texts.
+
+Older development workers have no build receipt. Their upstream
+`coin/dependencies.yaml` identifies `tqtc-qt5` at `tqtc/6.9.3`. For those
+workers the public recipes only demonstrate a compatible rebuild. Establish
+their actual Qt patches and static inputs before redistributing those binaries.
+Coordinated tags use the source-built route above.
+
+Assembly leaves `complete` false because the release application and public
+delivery are checked separately. Test local relinking against each final
+application and verify authenticated access to the matching kit on
+[both replicas](../deployment/manager-delivery.md). Record results for the
+exact binary and kit. Historical hashes refer to the original archives.
 
 ## Dependency updates
 

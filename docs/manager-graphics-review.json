@@ -1,10 +1,8 @@
 {
   "scope": "The four fbbfeb0 fixture applications identified in manager-worker-validation.json. Recheck final signed bytes separately.",
   "checked_utc": "2026-12-15",
-  "github_lookup": "GET /repos/{repository}/attestations/sha256:{digest} for each NuGet archive and native member returned HTTP 404. No corresponding build attestations were retrieved. This does not rule out evidence elsewhere.",
   "angle_build": "https://github.com/AvaloniaUI/angle/actions/runs/24629955434",
-  "angle_artifacts_available_at_check": 0,
-  "supplier_request": "For each original native member SHA-256, provide a matching build manifest or link map identifying compiled dependencies, source revisions, patches and configuration. Include license and notice records for additional components.",
+  "redistribution": "Retain the original package licenses and third-party notices, including the Skia, HarfBuzz and ANGLE notices under notices/graphics or in the corresponding sources. Review changes to dependency versions and license terms.",
   "packages": {
     "HarfBuzzSharp.NativeAssets.Linux": {
       "version": "8.3.1.3",

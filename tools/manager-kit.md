@@ -32,7 +32,9 @@ third-party terms and package specification. Its repository revision in
 evidence/dependencies.json identifies the dotnet source archive. That file
 also maps SkiaSharp releases to their Skia submodule and HarfBuzz revisions.
 For the graphics libraries see the matching NativeAssets package notices
-and the original THIRD-PARTY-NOTICES files. Cross-target restore includes
+and the original THIRD-PARTY-NOTICES files. Keep these with the MIT
+licenses for the bindings, the HarfBuzz permission notice and the BSD
+conditions and disclaimers for Skia and ANGLE when redistributing. Cross-target restore includes
 packages for other platforms. Check native_files in evidence/attribution.json
 to see which files were actually packaged.
 
@@ -94,6 +96,20 @@ Run the result under work/local in an isolated test account. macOS builds
 use ad hoc signing. These are local builds with a new identity. Do not replace
 an installed maintenance record or expect production update signatures.
 The manager still checks package signatures.
+
+### Check a local rebuild
+
+To verify that the public launcher runs your changed client, insert this
+line at the start of `Main` in work/source/client/app/Program.cs.
+
+    if (args is ["--local-relink-test"]) { Console.WriteLine("local rebuild"); return 0; }
+
+Run the build command with `--rebuild-client`. Invoke work/local/wpilib-manager
+with `--local-relink-test` from a terminal. On Windows use WPILibManager.exe
+and on macOS use the executable inside WPILib Manager.app/Contents/MacOS.
+Check for `local rebuild` on standard output. This probe only checks the
+client and launcher. To exercise a modified worker, run a test installation
+in an isolated account with the rebuilt manager and the matching bundle.
 
 ## Replace the Qt worker
 

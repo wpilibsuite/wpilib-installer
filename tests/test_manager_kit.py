@@ -10,7 +10,7 @@ import zipfile
 
 from tools.fetch_manager_sources import inputs, normalize_gitiles, populate
 from tools.graphics_sources import check_deps
-from tools.manager_kit import TOOLS, compiler_id, package_index
+from tools.manager_kit import TOOLS, check_package_notices, compiler_id, package_index, release_checks
 from tools.prepare_manager_sources import select_recipes, upstream_name
 from tools.relink_manager import bootstrap_bytes, embedded, pack, payloads, unpack
 
@@ -28,6 +28,32 @@ def sha(data):
 
 
 class RecipeTests(unittest.TestCase):
+    def test_release_checks_only_prebuilt_workers_need_additional_provenance(self):
+        current = release_checks(True)
+        self.assertEqual(len(current), 2)
+        self.assertIn('relinking', current[0])
+        self.assertIn('both replicas', current[1])
+        legacy = release_checks(False)
+        self.assertIn('prebuilt Qt/IFW', legacy[0])
+        self.assertEqual(legacy[1:], current)
+
+    def test_kit_verifies_original_and_supplemental_notices(self):
+        package = dict(path='example/1', notice_files=['LICENSE', 'THIRD-PARTY-NOTICES.txt'],
+                       files={'LICENSE': 'abc', 'THIRD-PARTY-NOTICES.txt': 'def', 'upstream-source/LICENSE': 'ghi'},
+                       source_notices=[dict(path='upstream-source/LICENSE', sha256='ghi')])
+        files = {'notices/nuget-notices/example/1/' + name: {'sha256': digest}
+                 for name, digest in package['files'].items()}
+        check_package_notices([package], files)
+        for name in package['files']:
+            incomplete = dict(package['files'])
+            del incomplete[name]
+            with self.assertRaisesRegex(ValueError, 'notice hash'):
+                check_package_notices([dict(package, files=incomplete)], files)
+        for name in files:
+            for replacement in ({}, {'sha256': 'wrong'}):
+                with self.assertRaisesRegex(ValueError, 'notice'):
+                    check_package_notices([package], {**files, name: replacement})
+
     def test_graphics_sources_resolve_and_match_platform(self):
         sources = json.loads((TOOLS / 'manager-dependencies.json').read_bytes())['sources']
         records = {entry['revision']: entry for entry in sources}

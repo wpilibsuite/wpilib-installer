@@ -108,6 +108,15 @@ def native_index(work, target, packages, assets):
     return index
 
 
+def release_checks(source_built):
+    checks = []
+    if not source_built:
+        checks.append('Confirm changes and static link inputs for the prebuilt Qt/IFW worker')
+    checks.extend(['Test local relinking with the final release application',
+                   'Verify authenticated public delivery of the matching application and source kit on both replicas'])
+    return checks
+
+
 def add_materials(bundle, target, manifest, *, work, cache, bom):
     lock = TOOLS / 'manager-dependencies.json'
     dependencies = json.loads(lock.read_bytes())
@@ -127,11 +136,7 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
         source_built = 'source_build' in json.loads(archive.read(prefix + 'ifw-notices/inventory.json'))
         packages = json.loads(archive.read(prefix + 'nuget-notices/inventory.json'))['packages']
         resolved = package_index(bom, packages, records)
-        for package in packages:
-            for file, sha in package['files'].items():
-                path = resolved[package['id']]['notices'] + '/' + file
-                if bundle.files.get(path, {}).get('sha256') != sha:
-                    raise ValueError('Missing or modified notice: ' + path)
+        check_package_notices(packages, bundle.files)
         av = json.loads(archive.read(prefix + 'avalonia-notices/source-lock.json'))
         tuf = json.loads(archive.read(prefix + 'tuf-notices/source-lock.json'))
         if (any(c not in records for c in (av['commit'], *av['submodules'].values(), tuf['commit']))
@@ -171,10 +176,22 @@ def add_materials(bundle, target, manifest, *, work, cache, bom):
              'native_files': native_index(work, target, resolved, dependencies['native_assets'])}
     bundle.data('evidence/attribution.json', canonical(index) + b'\n')
     manifest.update(scope='Manager source, dependency sources, original notices and local relinking tools',
-                    remaining=['Confirm native graphics supplier transitive build inputs' if source_built
-                               else 'Confirm supplier modifications and exact native transitive build inputs',
-                               'Repeat native relinking acceptance for production-signed builds',
-                               'Release-specific licensing review and authenticated public delivery'])
+                    remaining=release_checks(source_built))
+
+
+def check_package_notices(packages, files):
+    """Every declared package and supplemental notice must survive kit assembly."""
+    for package in packages:
+        base = 'notices/nuget-notices/' + package['path'] + '/'
+        hashes = package['files']
+        if any(name not in hashes for name in package['notice_files']):
+            raise ValueError('Missing package notice hash: ' + base)
+        for source in package['source_notices']:
+            if hashes.get(source['path']) != source['sha256']:
+                raise ValueError('Inconsistent source notice hash: ' + base + source['path'])
+        for name, sha in hashes.items():
+            if files.get(base + name, {}).get('sha256') != sha:
+                raise ValueError('Missing or substituted package notice: ' + base + name)
 
 
 def check_materials(archive, manifest, build, bom):
@@ -248,6 +265,7 @@ def check_materials(archive, manifest, build, bom):
             require(path, sha)
     packages = read('notices/nuget-notices/inventory.json')['packages']
     index = read('evidence/attribution.json')
+    check_package_notices(packages, files)
     if package_index(bom, packages, records) != index['resolved_packages']:
         raise ValueError('Incorrect package attribution')
     if manifest['target'] == 'linux-x64':

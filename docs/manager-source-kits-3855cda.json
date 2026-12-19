@@ -72,9 +72,9 @@
     }
   ],
   "remaining": [
-    "Confirm supplier modifications and exact native transitive build inputs",
-    "Repeat native relinking acceptance for production-signed builds",
-    "Release-specific licensing review and authenticated public delivery"
+    "Confirm changes and static link inputs for the prebuilt Qt/IFW worker",
+    "Test local relinking with the final release application",
+    "Verify authenticated public delivery of the matching application and source kit on both replicas"
   ],
   "worker_helper_sha256": "227b92771dd287b5a27553c968baf0484989d9d510772815684c5b11fbba7fc2",
   "linux_worker_rebuild": {
