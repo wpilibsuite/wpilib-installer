@@ -90,6 +90,17 @@ class DocumentationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'MathJax references'): self.normalize()
         self.assertFalse((self.root / 'actual').exists())
 
+    def test_downloaded_notices_match_both_documentation_payloads(self):
+        self.definition['notice_sha256'] = {
+            name: digest(self.inputs / name) for name in self.definition.pop('texts')
+        }
+        self.save()
+        self.assertEqual(inventory(self.normalize()), inventory(self.normalized))
+        (self.inputs / 'ThirdPartyNotices.txt').write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'license differs'):
+            self.normalize('bad')
+        self.assertFalse((self.root / 'bad').exists())
+
     def test_runtime_and_license_are_verified(self):
         original = self.runtime.read_bytes(); self.runtime.write_bytes(original + b'changed')
         with self.assertRaises(ValueError): self.normalize()

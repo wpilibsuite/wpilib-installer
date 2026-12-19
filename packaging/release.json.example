@@ -3,17 +3,31 @@
   "kind": "wpilib-coordinated-release",
   "composition": "packaging/release-composition.json",
   "channel": "stable",
+  "wpilib_maven": {
+    "version": "2027.0.0-alpha-8",
+    "families": {
+      "cpp": [],
+      "docs": [],
+      "sdk": [],
+      "tools": [],
+      "training": []
+    }
+  },
+  "external_maven": {
+    "central": {},
+    "plugins": {}
+  },
   "targets": {
     "linux-x64": {
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "training": {
@@ -33,7 +47,7 @@
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "python": {
@@ -43,7 +57,7 @@
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "compiler": {
@@ -116,12 +130,12 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "training": {
@@ -141,7 +155,7 @@
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "python": {
@@ -151,7 +165,7 @@
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "compiler": {
@@ -224,12 +238,12 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "training": {
@@ -249,7 +263,7 @@
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "python": {
@@ -259,7 +273,7 @@
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "compiler": {
@@ -332,12 +346,12 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "training": {
@@ -357,7 +371,7 @@
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "python": {
@@ -367,7 +381,7 @@
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.0.0-alpha-8-producer",
           "sources": []
         },
         "compiler": {

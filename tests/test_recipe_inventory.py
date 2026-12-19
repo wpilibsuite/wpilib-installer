@@ -10,7 +10,7 @@ from installer_tooling import coordinated_release, maven_inputs
 from installer_tooling.recipe_inventory import bind, content_digest, verify_content
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = maven_inputs.REPOSITORIES[0] + 'org/example/demo/1.2/demo-1.2.jar'
+URL = maven_inputs.WPILIB + 'org/wpilib/demo/1.2/demo-1.2.jar'
 
 
 class RecipeTests(unittest.TestCase):
@@ -52,7 +52,7 @@ class RecipeTests(unittest.TestCase):
         for target in manifest['targets'].values():
             for recipe in target['recipes'].values():
                 for source in recipe.get('sources', []):
-                    if source['url'].startswith(maven_inputs.REPOSITORIES):
+                    if source['url'].startswith(maven_inputs.WPILIB):
                         self.assertIs(source['maven'], True)
                         self.assertNotIn('sha256', source)
                         self.assertNotIn('size', source)
@@ -81,13 +81,64 @@ class RecipeTests(unittest.TestCase):
 
             check(lock)
 
+    def test_generated_wpilib_closure_and_shared_external_pins(self):
+        manifest, _ = coordinated_release.definition(ROOT, 'packaging/release.json')
+        pinned = set()
+        for target, plan in manifest['targets'].items():
+            recipes = plan['recipes']
+            sdk = recipes['sdk']['sources']
+            external = {
+                (s['url'], s['size'], s['sha256'])
+                for s in sdk
+                if s['url'].startswith(tuple(maven_inputs.EXTERNAL.values()))
+            }
+            self.assertEqual(len(external), 148)
+            if pinned:
+                self.assertEqual(external, pinned)
+            pinned = external
+            for family, count in [
+                ('sdk', 108),
+                ('cpp', 53),
+                ('docs', 2),
+                ('tools', 5),
+                ('training', 25),
+            ]:
+                sources = [s for s in recipes[family]['sources'] if s.get('maven')]
+                runtime = target == 'windows-x64' and family in ('sdk', 'tools')
+                self.assertEqual(len({s['url'] for s in sources}), count + runtime)
+                self.assertEqual(
+                    any('/msvc/runtime/' in s['url'] for s in sources), runtime
+                )
+            paths = {s['destination'] for s in sdk if 'destination' in s}
+            for classifier in (maven_inputs.HOST[target], 'linuxsystemcore'):
+                self.assertTrue(
+                    any(path.endswith('-' + classifier + 'debug.zip') for path in paths)
+                )
+            self.assertTrue(
+                any('/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/' in p for p in paths)
+            )
+
+    def test_external_maven_cannot_opt_out_of_pins(self):
+        for repo, base in maven_inputs.EXTERNAL.items():
+            with self.assertRaises(ValueError):
+                coordinated_release.pin(
+                    dict(url=URL.replace(maven_inputs.WPILIB, base), maven=True)
+                )
+            path = 'org/example/demo/1.2/demo-1.2.jar'
+            with self.assertRaisesRegex(ValueError, 'require size'):
+                maven_inputs.expand(
+                    {'external_maven': {repo: {path: {'size': 12}}}},
+                    'linux-x64',
+                    {'sdk': {}},
+                )
+
     def test_require_exact_coordinates(self):
         for url in [
             URL + '?a',
             URL.replace('1.2', 'LATEST'),
             URL.replace('1.2', '1-SNAPSHOT'),
             URL.replace('demo-1.2', 'demo-1.20'),
-            URL.replace('org/example', '../example'),
+            URL.replace('org/wpilib', '../example'),
             URL.replace('frcmaven.wpi.edu', 'untrusted.example'),
         ]:
             with self.assertRaises(ValueError, msg=url):

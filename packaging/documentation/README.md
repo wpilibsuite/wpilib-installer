@@ -6,7 +6,10 @@ independent components with no SDK, compiler or JDK dependency. They own
 `documentation/cpp/` and `documentation/java/`; each entry point is `index.html`.
 
 The manifest selects platform-neutral allwpilib Maven documentation archives.
-The recipe adds the reviewed notices and local math rendering assets.
+The build fetches `LICENSE.md` and `ThirdPartyNotices.txt` from the reviewed
+allwpilib commit or reuses verified cached copies. The documentation recipe
+checks both files against `notice_sha256` and copies their original bytes into
+both API packages. The lock contains no embedded notice text.
 Changing any installed byte requires a reviewed lock and component version.
 
 The C++ snapshot referenced a floating CDN MathJax URL. Normalization replaces

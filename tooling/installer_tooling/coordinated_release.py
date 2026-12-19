@@ -238,6 +238,7 @@ def definition(root, manifest, *, tag=None):
             safe_path(config['publication_config'])
             if type(config.get('initialize', False)) is not bool:
                 raise ValueError('Publisher initialization must be an explicit boolean')
+        maven_inputs.expand(value, target, selected['recipes'])
         for family, recipe in selected['recipes'].items():
             _validate_recipe(root, target, family, recipe)
     return value, catalog
@@ -519,7 +520,8 @@ def prepare(
             spec.parent / 'release-inputs.json',
             {
                 'manifest_sha256': digest(contained(root, manifest)),
-                'manifest': release_plan,
+                'manifest': json.loads(contained(root, manifest).read_bytes()),
+                'resolved_recipes': target_plan['recipes'],
                 'maven_artifacts': maven_artifacts,
                 'normalized_sha256': package_digests,
                 'composition_sha256': digest(

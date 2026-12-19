@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+from installer_tooling import coordinated_release
 from installer_tooling.common import digest
 from installer_tooling.native_tool_packages import TOOLS, import_legacy, normalize, package_inputs, release_definition
 from installer_tooling.payload import inventory
@@ -198,7 +199,8 @@ class NativeToolsTests(unittest.TestCase):
     def test_all_five_native_tools_have_direct_archive_sources(self):
         repo = Path(__file__).resolve().parents[1]
         lock = json.loads((repo / 'packaging/wpilib-tools-lock.json').read_bytes())
-        for target, plan in json.loads((repo / 'packaging/release.json').read_bytes())['targets'].items():
+        manifest, _ = coordinated_release.definition(repo, 'packaging/release.json')
+        for target, plan in manifest['targets'].items():
             recipe = plan['recipes']['tools']
             packages = lock['releases'][recipe['release']]['targets'][target]['packages']
             self.assertEqual(len(packages), 5)

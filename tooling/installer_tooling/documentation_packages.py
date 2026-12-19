@@ -82,7 +82,11 @@ entire result against the reviewed installed-file inventory before promotion.
             raise ValueError('Producer documentation collides with the private MathJax runtime')
         for name in ('LICENSE.md', 'ThirdPartyNotices.txt'):
             data = (inputs / name).read_bytes()
-            if data.decode('utf-8') != definition['texts'][name]:
+            if 'notice_sha256' in definition:
+                matches = hashlib.sha256(data).hexdigest() == definition['notice_sha256'][name]
+            else:
+                matches = data.decode('utf-8') == definition['texts'][name]
+            if not matches:
                 raise ValueError('Producer license differs from the locked source revision')
             dest = target / ('WPILib-' + name if name == 'LICENSE.md' else name)
             if dest.exists():

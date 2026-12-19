@@ -78,9 +78,21 @@ number greater than the current authenticated feed head, including intervening
 independent dashboard releases. Reusing a component version for different bytes
 is still prohibited.
 
-Each recipe names a checkout-relative lock and an exact release selector. For
-recipes with producer inputs, `sources` maps versioned Maven inputs and pinned HTTPS objects into the raw
-input layout expected by the existing normalizer:
+Each recipe names a checkout-relative lock and an exact release selector.
+For WPILib artifacts, update `wpilib_maven.version` and review the module groups
+in `wpilib_maven.families`. Each group combines `group:artifact` names with
+filename suffixes. The build substitutes the host classifier for `{host}`.
+A group can override `version` for separately versioned libraries such as
+mrclib, restrict `target` for the Windows runtime, or set `extract_to` for an
+archive such as the API documentation. The generated URLs use the FRC Maven
+release repository. Review the expanded target records in `release-inputs.json`.
+
+Maintain `external_maven.central` and `external_maven.plugins` as shared SDK locks.
+Each key is the exact repository-relative path. Each value contains the reviewed
+size and SHA-256. Update these pins whenever the external dependency closure changes.
+
+Use target-specific `sources` for other inputs. For example, a JDK archive can
+select its installed subtree with this mapping.
 
 ```json
 {
@@ -102,9 +114,9 @@ duplicate or unsafe exclusions fail. A
 regular object instead uses `format: "file"`, `destination: "relative/path"`, and
 optional `executable: true`. File objects work for individual Maven artifacts,
 POMs, Gradle module metadata, VSIXs, licenses and archives passed to a normalizer.
-URL query strings are preserved. For Maven, use `"maven": true` and omit size and SHA-256.
-The build trusts these repositories at download time and records observed hashes.
-Other archives must match their reviewed size and SHA-256 even on cache hits. Overlapping destinations, traversal, escaping
+URL query strings are preserved for pinned downloads. Only generated WPILib
+release inputs under `org/wpilib/` use build-time hashes. Other downloads must
+match their reviewed size and SHA-256 even on cache hits. Overlapping destinations, traversal, escaping
 symlinks and unknown archive formats fail; archive scripts are never executed.
 
 | Family | Raw input layout / pinned source |

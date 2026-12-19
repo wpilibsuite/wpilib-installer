@@ -6,12 +6,17 @@ and [publication workflow](../deployment/coordinated-releases.md).
 
 ## Build-time inventories
 
-Git stores exact Maven URLs and installation paths, including classifiers, POMs,
-parents, plugin markers and transitive dependencies. Sources marked `"maven": true`
-come from the FRC release repository, Maven Central or Gradle Plugin Portal.
-Online builds fetch them fresh and trust the repository to serve the requested
-release. A replacement at the same URL can change a new build. A recorded digest
-identifies the bytes consumed and cannot establish their upstream authenticity.
+The release manifest uses two Maven input policies.
+
+* `wpilib_maven` lists the WPILib release version, modules and artifact suffixes
+  once. The build expands them into FRC Maven URLs and installed paths per target,
+  including POMs, sources and both host and Systemcore classifiers. Online builds
+  trust the WPILib release repository and fetch those artifacts fresh. A replacement
+  at the same URL can change a new build. The receipt identifies the bytes consumed.
+* `external_maven` locks each Maven Central and Gradle Plugin Portal path once
+  across all four SDK targets. Every download and cache hit must match its size
+  and SHA-256. This includes plugin markers, parent POMs and transitive artifacts.
+
 For an offline rebuild preserve both the trusted cache's `maven/` receipts and
 the corresponding SHA-256 objects. The build verifies URL, length and hash before
 reuse and fails if anything is missing. Keep the cache private to the build.
@@ -50,7 +55,7 @@ The checked-in schema 2 recipe alone cannot substitute for the expanded inventor
 The compiler, editor and dashboards normalize in their own packaging adapters.
 
 Full builds keep generated receipts in `normalized/FAMILY.json`. Each publisher's
-`release-inputs.json` records the selected manifest, observed Maven artifacts and
+`release-inputs.json` records the source manifest, expanded target recipes, observed WPILib Maven artifacts and
 normalized digests for all packages. Signed releases still bind file inventories,
 licenses and dependencies. Existing package versions remain immutable. Offline
 installer users need only the normal bundle and any required editor sidecar.
