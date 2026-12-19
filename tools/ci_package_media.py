@@ -18,9 +18,6 @@ if __package__:
 else:
     from ci_release_media import require_native
 
-SDK_LOCKS = ('cpp-lock.json', 'toolchain-lock.json', 'compiler-recipe.json',
-             'tools-lock.json', 'docs-lock.json', 'static-docs-lock.json', 'training-lock.json')
-
 
 def binding():
     # Public inputs can be reused by a failed consumer in a later attempt.
@@ -54,9 +51,9 @@ def pack(suite, fixture, output, target):
             files[name] = path
             relative[role] = name
         generated['bundles.json'] = json.dumps(relative).encode()
-        for name in SDK_LOCKS:
-            if (fixture / name).exists():
-                files[name] = fixture / name
+        files['sdk-expectations.json'] = fixture / 'sdk-expectations.json'
+        if (fixture / 'tools-lock.json').exists():
+            files['tools-lock.json'] = fixture / 'tools-lock.json'
     elif suite == 'editor':
         for name in ('client-input.json', 'bundle.zip', 'baseline.zip'):
             files[name] = fixture / name

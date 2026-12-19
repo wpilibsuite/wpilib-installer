@@ -7,6 +7,8 @@ import unittest
 
 from installer_tooling.common import atomic_json, digest
 from installer_tooling.payload import inventory
+from installer_tooling.producer_recipe import generate
+from installer_tooling.recipe_inventory import content_digest
 from installer_tooling.training_packages import import_legacy, normalize, package_inputs, release_definition
 from installer_tooling.release_archive import extract
 from installer_tooling.sdk_packages import release_tar
@@ -55,6 +57,30 @@ class TrainingPackageTests(unittest.TestCase):
         atomic_json(self.lock, {'schema': 1, 'kind': 'wpilib-training-support-lock',
             'releases': {'v1': {'source': {'fixture': True}, 'targets': {target: self.definition for target in
                 ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64')}}}})
+
+    def test_compact_recipe_generates_publishable_inventory_and_binds_observed_bytes(self):
+        recipe = json.loads(self.lock.read_bytes())
+        recipe['schema'] = 2
+        targets = recipe['releases']['v1']['targets']
+        definition = targets['linux-x64']
+        recipe['releases']['v1']['targets'] = {'linux-x64': definition}
+        for key in ('archive', 'legacy_files', 'artifacts_member'):
+            del definition[key]
+        for package in definition['packages']:
+            package.update(content_source='maven', roots=sorted(package.pop('files')))
+        for notice in definition['texts']:
+            (self.inputs / notice).unlink()
+        atomic_json(self.lock, recipe)
+        tree = self.root / 'training'
+        receipt = generate('training', self.lock, 'v1', 'linux-x64', self.inputs, tree, self.root, offline=True)
+        self.assertEqual(json.loads(self.lock.read_bytes()), recipe)
+        observed = json.loads(receipt.read_bytes())['normalized_sha256']
+        self.assertEqual(observed, {p['id']: content_digest(p['files']) for p in self.definition['packages']})
+        package_inputs(receipt, 'v1', 'linux-x64', tree, self.root / 'good', revision=1)
+        (tree / next(iter(self.definition['legacy_files']))).write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            package_inputs(receipt, 'v1', 'linux-x64', tree, self.root / 'bad', revision=1)
+        self.assertFalse((self.root / 'bad').exists())
 
     def test_legacy_producer_equivalence_and_portable_complete_core_fragment(self):
         (self.inputs / 'unselected.txt').write_text('preserved producer output')

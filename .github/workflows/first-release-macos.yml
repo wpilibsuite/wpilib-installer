@@ -10,7 +10,7 @@ on:
         required: true
       release_manifest:
         type: string
-        default: ''
+        required: true
       network_diagnostic:
         type: boolean
         default: false
@@ -60,13 +60,8 @@ jobs:
           TARGET: ${{ inputs.target }}
         run: |
           mkdir -p build/first-release-results
-          args=(--target "$TARGET")
-          script=tools/prepare_first_release.py
-          if [ -n "$RELEASE_MANIFEST" ]; then
-            script=tools/prepare_coordinated_release.py
-            args+=(--manifest "$RELEASE_MANIFEST")
-          fi
-          python -u "$script" --work "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/first-release-downloads" "${args[@]}" 2>&1 | tee build/first-release-results/prepare.log
+          args=(--manifest "$RELEASE_MANIFEST" --target "$TARGET")
+          python -u tools/prepare_coordinated_release.py --work "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/first-release-downloads" "${args[@]}" 2>&1 | tee build/first-release-results/prepare.log
           python - <<'PYTHON'
           import os, shutil
           from pathlib import Path
@@ -82,7 +77,7 @@ jobs:
         run: |
           python -u tools/build_client.py --target "$TARGET" --source "$RUNNER_TEMP/first-release-input/registry-source.json" --ifw .tools/ifw --assets build/first-release-client/assets --output build/first-release-client/download --macos-adhoc-signing 2>&1 | tee build/first-release-results/build.log
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-distribution
@@ -90,7 +85,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-gradlerio
@@ -98,7 +93,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-core
@@ -106,7 +101,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-toolchains
@@ -114,7 +109,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-vscode-wpilib
@@ -122,7 +117,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-frc-docs
@@ -130,7 +125,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-robotpy
@@ -138,7 +133,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-elastic
@@ -146,7 +141,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: publisher-${{ inputs.target }}-advantagescope
@@ -154,7 +149,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           overwrite: true
           name: release-catalog-${{ inputs.target }}

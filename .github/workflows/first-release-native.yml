@@ -16,9 +16,9 @@ on:
         type: boolean
         default: false
       release_manifest:
-        description: Pinned producer manifest; empty selects historical alpha-8 acceptance
+        description: Coordinated producer manifest
         type: string
-        default: ''
+        required: true
       target:
         type: string
         default: ''
@@ -66,7 +66,7 @@ jobs:
       - uses: ./.github/actions/build-client-images
         if: runner.os == 'Linux'
       - name: Receive verified Linux debugger
-        if: runner.os == 'Linux' && (inputs.release_manifest == '' || inputs.debugger_required)
+        if: runner.os == 'Linux' && inputs.debugger_required
         uses: actions/download-artifact@v4
         with:
           name: linux-gdb-candidate
@@ -74,7 +74,7 @@ jobs:
           run-id: ${{ inputs.debugger_run || github.run_id }}
           github-token: ${{ github.token }}
       - name: Verify debugger transfer inventory
-        if: runner.os == 'Linux' && (inputs.release_manifest == '' || inputs.debugger_required)
+        if: runner.os == 'Linux' && inputs.debugger_required
         shell: bash
         run: |
           python - <<'PYTHON'
@@ -95,16 +95,11 @@ jobs:
           DEBUGGER_REQUIRED: ${{ inputs.debugger_required }}
         run: |
           mkdir -p build/first-release-results
-          args=()
-          script=tools/prepare_first_release.py
-          if [ -n "$RELEASE_MANIFEST" ]; then
-            script=tools/prepare_coordinated_release.py
-            args+=(--manifest "$RELEASE_MANIFEST" --target "$TARGET")
-          fi
-          if [ "$RUNNER_OS" = Linux ] && { [ -z "$RELEASE_MANIFEST" ] || [ "$DEBUGGER_REQUIRED" = true ]; }; then
+          args=(--manifest "$RELEASE_MANIFEST" --target "$TARGET")
+          if [ "$RUNNER_OS" = Linux ] && [ "$DEBUGGER_REQUIRED" = true ]; then
             args+=(--debugger-inputs build/first-release-debugger-input)
           fi
-          python -u "$script" --work "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/first-release-downloads" "${args[@]}" 2>&1 | tee build/first-release-results/prepare.log
+          python -u tools/prepare_coordinated_release.py --work "$RUNNER_TEMP/first-release-input" --cache "$RUNNER_TEMP/first-release-downloads" "${args[@]}" 2>&1 | tee build/first-release-results/prepare.log
           python - <<'PYTHON'
           import os, shutil
           from pathlib import Path
@@ -118,7 +113,6 @@ jobs:
       - name: Build NativeAOT manager for the combined catalog
         shell: bash
         run: |
-          args=()
           if [ "$RUNNER_OS" = macOS ]; then args+=(--macos-adhoc-signing); fi
           python -u tools/build_client.py --source "$RUNNER_TEMP/first-release-input/registry-source.json" --ifw .tools/ifw --assets build/first-release-client/assets --output build/first-release-client/download "${args[@]}" 2>&1 | tee build/first-release-results/build.log
       - name: Prepare Linux editor acceptance libraries
@@ -156,70 +150,70 @@ jobs:
           if [ "$NETWORK_DIAGNOSTIC" = true ]; then diagnostic=(--network-diagnostic); fi
           python -u tools/check_first_release.py --app "$app" --fixture "$RUNNER_TEMP/first-release-input" --work "$RUNNER_TEMP/first-release-native" --report build/first-release-results/report.json "${diagnostic[@]}" 2>&1 | tee build/first-release-results/check.log
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-distribution
           path: ${{ runner.temp }}/first-release-input/handoffs/distribution/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-gradlerio
           path: ${{ runner.temp }}/first-release-input/handoffs/gradlerio/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-core
           path: ${{ runner.temp }}/first-release-input/handoffs/core/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-toolchains
           path: ${{ runner.temp }}/first-release-input/handoffs/toolchains/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-vscode-wpilib
           path: ${{ runner.temp }}/first-release-input/handoffs/vscode-wpilib/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-frc-docs
           path: ${{ runner.temp }}/first-release-input/handoffs/frc-docs/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-robotpy
           path: ${{ runner.temp }}/first-release-input/handoffs/robotpy/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-elastic
           path: ${{ runner.temp }}/first-release-input/handoffs/elastic/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: publisher-${{ inputs.target }}-advantagescope
           path: ${{ runner.temp }}/first-release-input/handoffs/advantagescope/release.tar
           if-no-files-found: error
           retention-days: 14
       - uses: actions/upload-artifact@v4
-        if: inputs.release_manifest != '' && !inputs.network_diagnostic
+        if: ${{ !inputs.network_diagnostic }}
         with:
           name: release-catalog-${{ inputs.target }}
           path: build/first-release-results/catalog.json

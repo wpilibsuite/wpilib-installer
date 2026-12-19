@@ -185,23 +185,14 @@ class CppPackageTests(unittest.TestCase):
             release_definition(self.lock, 'v1', 'linux-x64')
 
 
-    def test_checked_in_sdk_contracts_have_exact_dependencies_and_disjoint_files(self):
-        from installer_tooling import sdk_packages, toolchain_packages
-        from installer_tooling.payload import validate_ownership
+    def test_producer_cpp_dependencies_match_the_target_catalog(self):
         repo = Path(__file__).resolve().parents[1]
-        for target in sdk_packages.TARGETS:
-            for tag in ('v2027.0.0-alpha-7', 'v2027.0.0-alpha-8'):
-                with self.subTest(target=target, release=tag):
-                    cpp = release_definition(repo / 'packaging/wpilib-cpp-lock.json', tag, target)[1]['package']
-                    compiler_tag = 'v2027-1-gdb2' if target == 'linux-x64' else 'v2027-1'
-                    compiler = toolchain_packages.release_definition(repo / 'packaging/wpilib-toolchain-lock.json',
-                                                                     compiler_tag, target)[2]['package']
-                    sdk = sdk_packages.release_definition(repo / 'packaging/wpilib-sdk-lock.json', tag, target)[1]['packages']
-                    packages = [*sdk, cpp, compiler]
-                    versions = {package['id']:package['version'] for package in packages}
-                    for name, constraint in cpp['dependencies'].items():
-                        self.assertEqual(constraint, {'exact':versions[name]})
-                    validate_ownership([name for package in packages for name in package['files']])
+        versions = json.loads((repo / 'packaging/release-composition.json').read_bytes())['versions']
+        recipes = json.loads((repo / 'packaging/wpilib-cpp-lock.json').read_bytes())['releases']
+        for target, pins in versions.items():
+            package = recipes['v2027.0.0-alpha-8-producer']['targets'][target]['package']
+            for name, constraint in package['dependencies'].items():
+                self.assertEqual(constraint, {'exact': pins[name]})
 
 
 if __name__ == '__main__':

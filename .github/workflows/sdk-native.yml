@@ -47,7 +47,7 @@ jobs:
         if: runner.os != 'Linux'
         with:
           dotnet-version: '11.0.100'
-      - name: Free space for legacy inputs, native build images and real bundles
+      - name: Free space for producer inputs, native build images and real bundles
         if: runner.os == 'Linux'
         run: |
           sudo rm -rf /usr/local/lib/android /usr/share/dotnet
@@ -164,7 +164,7 @@ jobs:
           mkdir -p build
           args=(--tools-lock packaging/wpilib-tools-lock.json --docs-lock packaging/wpilib-docs-lock.json --static-docs-lock packaging/wpilib-static-docs-lock.json --training-lock packaging/wpilib-training-lock.json --cpp-lock packaging/wpilib-cpp-lock.json)
           if [ "$RUNNER_OS" = Linux ]; then args+=(--debugger-inputs build/gdb-inputs); fi
-          python -u tools/check_sdk_packages.py prepare "${args[@]}" --work build/sdk-check --cache build/sdk-downloads --discard-downloads 2>&1 | tee build/sdk-prepare.log
+          python -u tools/check_sdk_packages.py prepare "${args[@]}" --work build/sdk-check --cache build/sdk-downloads 2>&1 | tee build/sdk-prepare.log
       - name: Build self-contained manager with disposable SDK trust
         if: inputs.preflight_only != true
         shell: bash

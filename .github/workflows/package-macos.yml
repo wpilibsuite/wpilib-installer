@@ -64,7 +64,7 @@ jobs:
           mkdir -p build
           case "$SUITE" in
             sdk)
-              python -u tools/check_sdk_packages.py prepare --target "$TARGET" --work "$RUNNER_TEMP/package-input" --cache "$RUNNER_TEMP/package-downloads" --discard-downloads --tools-lock packaging/wpilib-tools-lock.json --docs-lock packaging/wpilib-docs-lock.json --static-docs-lock packaging/wpilib-static-docs-lock.json --training-lock packaging/wpilib-training-lock.json --cpp-lock packaging/wpilib-cpp-lock.json 2>&1 | tee build/package-prepare.log
+              python -u tools/check_sdk_packages.py prepare --target "$TARGET" --work "$RUNNER_TEMP/package-input" --cache "$RUNNER_TEMP/package-downloads" --tools-lock packaging/wpilib-tools-lock.json --docs-lock packaging/wpilib-docs-lock.json --static-docs-lock packaging/wpilib-static-docs-lock.json --training-lock packaging/wpilib-training-lock.json --cpp-lock packaging/wpilib-cpp-lock.json 2>&1 | tee build/package-prepare.log
               ;;
             editor)
               python -u tools/check_editor_recipe.py --prepare-only --target "$TARGET" --ifw .tools/ifw --client-work "$RUNNER_TEMP/package-input" --report build/editor-preparation.json 2>&1 | tee build/package-prepare.log

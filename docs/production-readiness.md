@@ -16,12 +16,10 @@ The source inventory/root-convention reference is the tracked local
 WPILibInstaller-Avalonia checkout at `a752f62048802c9e466e11d9d1fbe41f7c5b74d3`.
 Its `2027_beta1` configuration is unreleased and is not the test artifact baseline.
 **Use the released `v2027.0.0-alpha-8` artifacts as the basis for first-release
-testing**, reusing the existing hash-pinned SDK/C++/editor inputs and extending
-their locked inventory for remaining components. Keep alpha-7 as the older fixture
-for the existing alpha-7 → alpha-8 upgrade tests through the new manager. This is
-package upgrade coverage, not migration of an installation owned by the old
-installer. Preserve the approved current component scope and fixed-root rules;
-audit any differences from alpha-8 explicitly rather than silently importing
+testing**. Generate a disposable lower-version SDK cohort from current recipes
+for upgrade and obsolete-file cleanup coverage. Keep real editor, dashboard and
+Linux compiler upgrade pairs. Preserve the approved component scope and fixed-root rules.
+Audit any differences from alpha-8 explicitly rather than silently importing
 unreleased beta-1 payloads.
 
 | Included component family | First-release coverage |
@@ -149,7 +147,7 @@ is a separate manual acceptance item.
 
 ### Combined catalog acceptance
 
-`packaging/first-release.json` records all 24 exact component versions on the
+`packaging/release-composition.json` records all 24 exact component versions on the
 four supported targets, their nine publishers and seven profiles. The composition
 gate rejects missing components, changed versions, conflicting file ownership,
 unresolved dependencies and cycles before publication. All first-release recipe
@@ -159,7 +157,7 @@ macOS root and installed-tool discovery. The adapter invokes only the retained
 manager’s fixed launch commands without a shell; original VSIX archives remain
 unchanged.
 
-`tools/prepare_first_release.py` composes and signs a complete development catalog
+`tools/prepare_coordinated_release.py` composes and signs a complete development catalog
 with disposable trust. Its original Microsoft editor archive stays a separate
 verified sidecar. `coordinated-release.yml` runs the combined NativeAOT installation,
 fixed-root discovery, native editor launch, extension activation, generated offline
@@ -420,7 +418,7 @@ Windows/macOS native validation remains pending; these commits remain local.
 
 All unchecked gates below remain required before calling an installer production-ready. A successful fixture build is necessary evidence, not release approval.
 
-- [ ] **Package catalog:** all 24 components have locked alpha-8 recipes and four-target combined acceptance, with alpha-7 upgrade coverage and separate editor-version upgrades. Final-code validation and exact release-artifact acceptance remain required. RobotPy runtime/workloads remain excluded; existing Python API docs are included.
+- [ ] **Package catalog:** all 24 components have locked alpha-8 recipes and four-target combined acceptance, with generated SDK upgrade coverage and separate editor-version upgrades. Final-code validation and exact release-artifact acceptance remain required. RobotPy runtime/workloads remain excluded; existing Python API docs are included.
 - [ ] **Installation behavior:** fixed roots, legacy same-root refusal, tool/editor launch actions, reviewed process shutdown, retained maintenance and verified partial-Qt rollback are implemented. Complete storage-fault, reboot/replacement and power-loss acceptance; do not equate process-termination tests with those outcomes.
 - [ ] **Client UX:** the guided multiple-workload wizard, advanced selection, review/progress/retry, network settings, cache maintenance and administrator-authenticated AppArmor review are implemented. Complete the manual keyboard/screen-reader journeys, interactive polkit authorization and remaining OS preference checks in the [UX checklist](client-ux-acceptance.md). Preserve the automated native and minimum-size evidence for the exact release build.
 - [ ] **Trust and deployment:** provision the approved R2/Artifactory paths, production registry/publisher roots and allowlists, key custody/thresholds, protected environments and least-privilege secrets. Validate live identical publication, renewal and availability fallback; fixture trust must never enter a production bootstrap.

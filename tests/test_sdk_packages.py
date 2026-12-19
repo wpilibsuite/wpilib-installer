@@ -123,7 +123,7 @@ class SdkPackageTests(unittest.TestCase):
         with zipfile.ZipFile(gradle, 'w') as archive:
             archive.writestr('gradle-test/LICENSE', b'Gradle license')
         self.definition.update({'legacy_files': inventory(raw), 'texts': {'licenses/sdk.txt': 'license'},
-                                'gradle': {'legacy_archive': 'installUtils/gradle.zip', 'directory': 'gradle-test'},
+                                'gradle': {'archive_path': 'installUtils/gradle.zip', 'directory': 'gradle-test'},
                                 'artifacts_member': 'release/artifacts.tar.gz'})
         (self.inputs / 'gradle/distributions/gradle-test').mkdir(parents=True)
         shutil.copy2(gradle, self.inputs / 'gradle/distributions/gradle.zip')
@@ -230,17 +230,15 @@ class SdkPackageTests(unittest.TestCase):
     def test_checked_in_targets_have_complete_architecture_specific_closures(self):
         path = Path(__file__).resolve().parents[1] / 'packaging/wpilib-sdk-lock.json'
         for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
-            for alpha in (7, 8):
-                _, definition = release_definition(path, f'v2027.0.0-alpha-{alpha}', target)
-                self.assertEqual(len(definition['packages']), 5)
-                classifier = 'windowsx86-64' if target.startswith('windows') else 'osxuniversal' if target.startswith('macos') else 'linuxx86-64'
-                artifacts = definition['resolution']['artifacts']
-                self.assertTrue(any(':' + classifier + ':' in name for name in artifacts))
-                self.assertTrue(any(':linuxsystemcore:' in name for name in artifacts))
-                self.assertFalse(any('roborio' in name for name in definition['legacy_files']))
-                if target == 'windows-x64':
-                    self.assertFalse(any(r.get('executable') for p in definition['packages'] for r in p['files'].values()))
-
+            releases = json.loads(path.read_bytes())['releases']
+            definition = releases['v2027.0.0-alpha-8-producer']['targets'][target]
+            self.assertEqual(len(definition['packages']), 5)
+            classifier = 'windowsx86-64' if target.startswith('windows') else 'osxuniversal' if target.startswith('macos') else 'linuxx86-64'
+            artifacts = definition['resolution']['artifacts']
+            self.assertTrue(any(':' + classifier + ':' in name for name in artifacts))
+            self.assertTrue(any(':linuxsystemcore:' in name for name in artifacts))
+            self.assertFalse(any('roborio' in name for name in artifacts))
+            self.assertNotIn('legacy_files', definition)
 
     def test_acceptance_timeout_kills_descendants_and_retains_output(self):
         from tools.check_sdk_packages import run_bounded

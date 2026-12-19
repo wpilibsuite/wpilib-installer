@@ -2,7 +2,7 @@
 
 `wpilib-extensions-lock.json` pins the five original VSIX archives from
 `v2027.0.0-alpha-8` on Windows x64, Linux x64 and both macOS architectures. The
-shared importer/producer recipe verifies the original archives, all expanded
+producer recipe verifies the original archives, all expanded
 files, executable modes, notices, component ownership and exact editor/JDK
 requirements. Original VSIX files remain unchanged under `vsCodeExtensions/`;
 expanded installed extensions live under `extensions/`.
@@ -23,16 +23,9 @@ revision and SDK folder. The untouched original VSIX retains its upstream versio
 Existing GradleRIO projects still discover the same SDK through the manager's
 checked `~/.wpilib/2027_alpha7` compatibility alias.
 
-```sh
-python -m installer_tooling.extension_packages import-legacy \
-  --release v2027.0.0-alpha-8 --target linux-x64 --output build/extensions-inputs
-python -m installer_tooling.extension_packages package \
-  --release v2027.0.0-alpha-8 --target linux-x64 \
-  --inputs build/extensions-inputs --output build/extensions-release --revision 1
-```
+See [build-time inventories](../README.md#build-time-inventories) for the
+normalization command, cache policy and generated inputs for the packaging action.
 
-Producers normalize their locked `vsCodeExtensions/` outputs with `normalize`,
-then call the [packaging action](../../.github/actions/package-extensions/action.yml).
 The action emits two fragments. The distribution fragment requires composition
 with that publisher's full JDK/Gradle/editor snapshot; it cannot be published on
 its own. The WPILib extension fragment is its publisher's complete component set.
@@ -42,7 +35,7 @@ The native editor remains an authenticated Microsoft sidecar. No editor binary
 is included in these extension payloads. All extension license/notice files are
 preserved; primary notices are also included in the package license review.
 
-Local Linux evidence covers verified legacy import/producer equivalence, all
+Local Linux evidence covers producer packaging, all
 five real extension activations, fixed-root discovery, project creation and
 Java/C++ offline wrapper builds in a path containing spaces. Fixture tests cover
 all target recipes, corrupt inputs, publisher/ownership closure and same-version

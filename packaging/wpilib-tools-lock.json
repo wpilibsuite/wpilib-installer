@@ -1,1516 +1,23 @@
 {
-  "schema": 1,
   "kind": "wpilib-native-tools-lock",
   "releases": {
-    "v2027.0.0-alpha-7": {
-      "source": {
-        "commit": "83df3ee3ce1e892f76970ec21c8efdc00a104d4a",
-        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/83df3ee3ce1e892f76970ec21c8efdc00a104d4a/LICENSE.md",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-7",
-        "repository": "https://github.com/wpilibsuite/allwpilib"
-      },
-      "date": "2026-09-01",
-      "targets": {
-        "linux-x64": {
-          "archive": {
-            "sha256": "65378b77bf4499e80639d4506c9571af7e85e75e56b1be1667257afeb4db2ec8",
-            "size": 2850910961,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-7/WPILib_Linux-x64-2027.0.0-alpha-7.tar.gz"
-          },
-          "artifacts_member": "WPILib_Linux-x64-2027.0.0-alpha-7/WPILib_Linux-2027.0.0-alpha-7-artifacts.tar.gz",
-          "container": "tar.gz",
-          "packages": [
-            {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-7-linuxx86-64.zip",
-              "archive": {
-                "size": 45083457,
-                "sha256": "858f0265532e44a934cb3aaf563becc848c8fe02a287638c8276d2653a9012bf"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/linux/x86-64/outlineviewer": {
-                  "type": "file",
-                  "sha256": "c4839ac0a4bf7fa9010b92fc1f9c878f3dee856e2695e3f0b050dea4150d13e2",
-                  "size": 55391656,
-                  "executable": true
-                }
-              },
-              "executable": "tools/outlineviewer/linux/x86-64/outlineviewer",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/outlineviewer/LICENSE.md"
-                },
-                {
-                  "path": "tools/outlineviewer/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-7-linuxx86-64.zip",
-              "archive": {
-                "size": 67266499,
-                "sha256": "e81bb2de9bd30716eb7caf0dd599b7ddf3c030bd2bb556ed582de644818d90c8"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/linux/x86-64/glass": {
-                  "type": "file",
-                  "sha256": "76645f479ec7238411846bc0a94f5d1895560dc570f5c2ee0aacae986934897c",
-                  "size": 78392968,
-                  "executable": true
-                }
-              },
-              "executable": "tools/glass/linux/x86-64/glass",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/glass/LICENSE.md"
-                },
-                {
-                  "path": "tools/glass/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-7-linuxx86-64.zip",
-              "archive": {
-                "size": 64477277,
-                "sha256": "92b8795b75b5338b2af80bd29300b209bf0177605a931309ae699e0ebc9834eb"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/linux/x86-64/sysid": {
-                  "type": "file",
-                  "sha256": "a442a292f84b5a0fed2fdafe21de950c898909765db21aa212efcba887b97575",
-                  "size": 73825888,
-                  "executable": true
-                }
-              },
-              "executable": "tools/sysid/linux/x86-64/sysid",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/sysid/LICENSE.md"
-                },
-                {
-                  "path": "tools/sysid/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-7-linuxx86-64.zip",
-              "archive": {
-                "size": 27843430,
-                "sha256": "110085be228c9b7c93f8bdf5a30537a0c33e30f5caedeaa9c6ad0f03fa2b8401"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/linux/x86-64/datalogtool": {
-                  "type": "file",
-                  "sha256": "5cd8b672d5d7fa204d9d9a45a6733f1895380cf1c0b33978eec1fbbeb58434ec",
-                  "size": 40635272,
-                  "executable": true
-                }
-              },
-              "executable": "tools/datalogtool/linux/x86-64/datalogtool",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/datalogtool/LICENSE.md"
-                },
-                {
-                  "path": "tools/datalogtool/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-7-linuxx86-64.zip",
-              "archive": {
-                "size": 67399282,
-                "sha256": "5bcd1690feed088a8c8125fcfb285ac37b1d27251f87f0898bd756417a92683e"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/linux/x86-64/wpical": {
-                  "type": "file",
-                  "sha256": "24eeb77ea6a41af541d53f29346c0678cb6a3611831dfbb3ef996bd162277092",
-                  "size": 87884584,
-                  "executable": true
-                }
-              },
-              "executable": "tools/wpical/linux/x86-64/wpical",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/wpical/LICENSE.md"
-                },
-                {
-                  "path": "tools/wpical/ThirdPartyNotices.txt"
-                }
-              ]
-            }
-          ]
-        },
-        "macos-arm64": {
-          "archive": {
-            "sha256": "2bcdd506537dc4efea058285f2065c30d413ba2ae56fc8d5b4cbbe9286f11a2e",
-            "size": 2226660408,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-7/WPILib_macOS-Arm64-2027.0.0-alpha-7.dmg"
-          },
-          "artifacts_member": "WPILib_MacArm-2027.0.0-alpha-7-artifacts.tar.gz",
-          "container": "disk-image",
-          "packages": [
-            {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 12058402,
-                "sha256": "5e14ed7b570a7280d83708a1bbf89f31db82e56737f4fbdff9b6759727ecd185"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "f0c9ed78a7c0ad3e687a1a2d96f273883018cca3aa9238708a55f7a81d40105a",
-                  "size": 927,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer": {
-                  "type": "file",
-                  "sha256": "bc3336f34f2a185d0efc852d7af3011169c73a9230f9f6b9530b7856d39b4510",
-                  "size": 33892960,
-                  "executable": true
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Resources/ov.icns": {
-                  "type": "file",
-                  "sha256": "89bcb0a6d1a02392ba0fa900f8ddf1bef3c4418f481165a2cb948f446617dae7",
-                  "size": 320877,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "bb55f615472f30ad7f377d6e8c64bdcbdeb81460673067eaba9896e6414c7e5a",
-                  "size": 2436,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/outlineviewer/LICENSE.md"
-                },
-                {
-                  "path": "tools/outlineviewer/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 28868959,
-                "sha256": "aba5381c41ab64b9da465e01b725946a32cdaef1363dc2b824eff5f86c59b090"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "408e7046ffc8b9a516b0270acbc23b74216e8e3d3bfd4ea941c8cc5e51da3ad5",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass": {
-                  "type": "file",
-                  "sha256": "586d546d9f035397f9ed90b5f3775596210ec9319a7cc78e846dbc4f2e176b4a",
-                  "size": 52511568,
-                  "executable": true
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Resources/glass.icns": {
-                  "type": "file",
-                  "sha256": "d633a1ea3eaa8de87d28bc1919a5634d72295b0fa1abf517647c0ec71a5379ff",
-                  "size": 302705,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "2f2badbdbda71ca2bd5f7b07351c2156a5a8cfee93b66137c4736a1cd8780d0a",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/glass/LICENSE.md"
-                },
-                {
-                  "path": "tools/glass/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 10113570,
-                "sha256": "00e91ee533dd6ee6f3e1693ab61cc089fa83499cd9d03963993986c72c4a1202"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "738c5916c125cd1c961a7d835c4dfb9c5928fbd1c5c83b0039bb1ebc27069316",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid": {
-                  "type": "file",
-                  "sha256": "57fa29a2e10acc019458f251a8eacfc7751cbb1682f52207a3fc6114aba2268d",
-                  "size": 23832416,
-                  "executable": true
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Resources/sysid.icns": {
-                  "type": "file",
-                  "sha256": "0098f2532a02ffc1b7fbf1e491b90fb0d03a372a49335c3c3f4b13454c585518",
-                  "size": 378189,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "826adbda560f8f3242f82a2accb1d127911179acbd1e28928b9796af41010e7e",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/sysid/LICENSE.md"
-                },
-                {
-                  "path": "tools/sysid/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 14967014,
-                "sha256": "2ace36cbb1cc1532f796a04ae0e851b4e181bc452976b7b931c7107741fedd34"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "33b0ab121ba6d1ca30db5f38200a4650567c77e2a01815ae405476c122ba4950",
-                  "size": 928,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool": {
-                  "type": "file",
-                  "sha256": "0e639f50e2fb40e5161db3d5cc09d3499c043030ca66e873ac1890875fc6d537",
-                  "size": 37890096,
-                  "executable": true
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Resources/datalogtool.icns": {
-                  "type": "file",
-                  "sha256": "6d7d3665d6c72d72e8259e8a04b67fab9e5f87de4e185135f22f9657409d1a7f",
-                  "size": 545850,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "cbf895a37e17f9a3c945c51d96e37ea5637d2d8dbbd5b41834d5a0a137dd94a0",
-                  "size": 2454,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/datalogtool/LICENSE.md"
-                },
-                {
-                  "path": "tools/datalogtool/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 20509097,
-                "sha256": "57e59a5e5c88b660dc9b05dc92811cb1ac4367848160c6ec84c4c5e5787c2901"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "5b5410449f64208f397b04c40f678c3530b41aac16789291daa060cf8f3031b3",
-                  "size": 903,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical": {
-                  "type": "file",
-                  "sha256": "17ce11da70bbe5d46d4fd0b2510a947ae9608ae21a90c705243dc3e31ea94902",
-                  "size": 54554720,
-                  "executable": true
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Resources/wpical.icns": {
-                  "type": "file",
-                  "sha256": "5641fc70b834526ddccc3bd3651a390d4027be4d8846b71d3627a45dc595076c",
-                  "size": 19658,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "b911fc70d763f8f01207447aa73ee9c718d83e736a55fa18721063eab8d3c333",
-                  "size": 2444,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/wpical/LICENSE.md"
-                },
-                {
-                  "path": "tools/wpical/ThirdPartyNotices.txt"
-                }
-              ]
-            }
-          ],
-          "artifacts_record": {
-            "sha256": "91224049b2ea5073e86d58ef4f5d87182b0b63b09d1d44bc737a19c1f92446f8",
-            "size": 2108788068
-          }
-        },
-        "macos-x64": {
-          "archive": {
-            "sha256": "5edc92ad1b54519bff430295f30233ebcefaa30f2c97aa364dce1ad263907920",
-            "size": 2257868249,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-7/WPILib_macOS-Intel-2027.0.0-alpha-7.dmg"
-          },
-          "artifacts_member": "WPILib_Mac-2027.0.0-alpha-7-artifacts.tar.gz",
-          "container": "disk-image",
-          "packages": [
-            {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 12058402,
-                "sha256": "5e14ed7b570a7280d83708a1bbf89f31db82e56737f4fbdff9b6759727ecd185"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "f0c9ed78a7c0ad3e687a1a2d96f273883018cca3aa9238708a55f7a81d40105a",
-                  "size": 927,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer": {
-                  "type": "file",
-                  "sha256": "bc3336f34f2a185d0efc852d7af3011169c73a9230f9f6b9530b7856d39b4510",
-                  "size": 33892960,
-                  "executable": true
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Resources/ov.icns": {
-                  "type": "file",
-                  "sha256": "89bcb0a6d1a02392ba0fa900f8ddf1bef3c4418f481165a2cb948f446617dae7",
-                  "size": 320877,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "bb55f615472f30ad7f377d6e8c64bdcbdeb81460673067eaba9896e6414c7e5a",
-                  "size": 2436,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/outlineviewer/LICENSE.md"
-                },
-                {
-                  "path": "tools/outlineviewer/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 28868959,
-                "sha256": "aba5381c41ab64b9da465e01b725946a32cdaef1363dc2b824eff5f86c59b090"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "408e7046ffc8b9a516b0270acbc23b74216e8e3d3bfd4ea941c8cc5e51da3ad5",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass": {
-                  "type": "file",
-                  "sha256": "586d546d9f035397f9ed90b5f3775596210ec9319a7cc78e846dbc4f2e176b4a",
-                  "size": 52511568,
-                  "executable": true
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Resources/glass.icns": {
-                  "type": "file",
-                  "sha256": "d633a1ea3eaa8de87d28bc1919a5634d72295b0fa1abf517647c0ec71a5379ff",
-                  "size": 302705,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "2f2badbdbda71ca2bd5f7b07351c2156a5a8cfee93b66137c4736a1cd8780d0a",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/glass/LICENSE.md"
-                },
-                {
-                  "path": "tools/glass/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 10113570,
-                "sha256": "00e91ee533dd6ee6f3e1693ab61cc089fa83499cd9d03963993986c72c4a1202"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "738c5916c125cd1c961a7d835c4dfb9c5928fbd1c5c83b0039bb1ebc27069316",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid": {
-                  "type": "file",
-                  "sha256": "57fa29a2e10acc019458f251a8eacfc7751cbb1682f52207a3fc6114aba2268d",
-                  "size": 23832416,
-                  "executable": true
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Resources/sysid.icns": {
-                  "type": "file",
-                  "sha256": "0098f2532a02ffc1b7fbf1e491b90fb0d03a372a49335c3c3f4b13454c585518",
-                  "size": 378189,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "826adbda560f8f3242f82a2accb1d127911179acbd1e28928b9796af41010e7e",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/sysid/LICENSE.md"
-                },
-                {
-                  "path": "tools/sysid/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 14967014,
-                "sha256": "2ace36cbb1cc1532f796a04ae0e851b4e181bc452976b7b931c7107741fedd34"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "33b0ab121ba6d1ca30db5f38200a4650567c77e2a01815ae405476c122ba4950",
-                  "size": 928,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool": {
-                  "type": "file",
-                  "sha256": "0e639f50e2fb40e5161db3d5cc09d3499c043030ca66e873ac1890875fc6d537",
-                  "size": 37890096,
-                  "executable": true
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Resources/datalogtool.icns": {
-                  "type": "file",
-                  "sha256": "6d7d3665d6c72d72e8259e8a04b67fab9e5f87de4e185135f22f9657409d1a7f",
-                  "size": 545850,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "cbf895a37e17f9a3c945c51d96e37ea5637d2d8dbbd5b41834d5a0a137dd94a0",
-                  "size": 2454,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/datalogtool/LICENSE.md"
-                },
-                {
-                  "path": "tools/datalogtool/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-7-osxuniversal.zip",
-              "archive": {
-                "size": 20509097,
-                "sha256": "57e59a5e5c88b660dc9b05dc92811cb1ac4367848160c6ec84c4c5e5787c2901"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "5b5410449f64208f397b04c40f678c3530b41aac16789291daa060cf8f3031b3",
-                  "size": 903,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical": {
-                  "type": "file",
-                  "sha256": "17ce11da70bbe5d46d4fd0b2510a947ae9608ae21a90c705243dc3e31ea94902",
-                  "size": 54554720,
-                  "executable": true
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Resources/wpical.icns": {
-                  "type": "file",
-                  "sha256": "5641fc70b834526ddccc3bd3651a390d4027be4d8846b71d3627a45dc595076c",
-                  "size": 19658,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "b911fc70d763f8f01207447aa73ee9c718d83e736a55fa18721063eab8d3c333",
-                  "size": 2444,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/wpical/LICENSE.md"
-                },
-                {
-                  "path": "tools/wpical/ThirdPartyNotices.txt"
-                }
-              ]
-            }
-          ],
-          "artifacts_record": {
-            "sha256": "a658168f27c3ba8b1ef8bf479e14ef60fda100a91aef7d309b78312d0744c7a6",
-            "size": 2135322651
-          }
-        },
-        "windows-x64": {
-          "archive": {
-            "sha256": "05f5b3af9e2d3866b71cd8883833864d23917b5d316f8b10e2d76630e8b1a84e",
-            "size": 2417045504,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-7/WPILib_Windows-x64-2027.0.0-alpha-7.iso"
-          },
-          "artifacts_member": "WPILib_Windows-2027.0.0-alpha-7-artifacts.zip",
-          "container": "disk-image",
-          "packages": [
-            {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-7-windowsx86-64.zip",
-              "archive": {
-                "size": 15503127,
-                "sha256": "776c34bd128ffd13d9a5d8da1dfdd3036696b71f9225b6207b5395b9d7d585c2"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/outlineviewer.exe": {
-                  "type": "file",
-                  "sha256": "2aebcf54fd34781295163025e45968094b3235775025b7649885aecfe7070313",
-                  "size": 7524864,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/outlineviewer.pdb": {
-                  "type": "file",
-                  "sha256": "81433be155ad882f124853fbd1c6c432329635e3faa76151feb6a4c157fd09d3",
-                  "size": 38268928,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/windows/x86-64/outlineviewer.exe",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/outlineviewer/LICENSE.md"
-                },
-                {
-                  "path": "tools/outlineviewer/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-7-windowsx86-64.zip",
-              "archive": {
-                "size": 26744243,
-                "sha256": "adf9a788e5f671fc18e478ce2e108e4fa626237499b3a42d67b9a5c4801d0ad4"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/glass.exe": {
-                  "type": "file",
-                  "sha256": "3dcd7b9568143db2c491753d9824343ae04755c1ccf52d82ef607c6b9eb5a0ef",
-                  "size": 16481792,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/glass.pdb": {
-                  "type": "file",
-                  "sha256": "41ee93fa3ce843dd5e97a486f77c3edbdf0b6c8e1cc1fc01c92ec1456c8eb415",
-                  "size": 49483776,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/windows/x86-64/glass.exe",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/glass/LICENSE.md"
-                },
-                {
-                  "path": "tools/glass/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-7-windowsx86-64.zip",
-              "archive": {
-                "size": 28007423,
-                "sha256": "43457ed68b21323ae6188e7ca8deb4baf9810c240b9b7d8b62d54cf4a22073e1"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/sysid.exe": {
-                  "type": "file",
-                  "sha256": "49ffe17543b6dd3b3038ecfc92127926fb37a7b46e71d1cec7d0026cd9f160f0",
-                  "size": 7363584,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/sysid.pdb": {
-                  "type": "file",
-                  "sha256": "16cfb8e819cc9249ac769ad12cf42eee4e4586f73d3a5456d1082e9fb9d8eee8",
-                  "size": 163196928,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/windows/x86-64/sysid.exe",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/sysid/LICENSE.md"
-                },
-                {
-                  "path": "tools/sysid/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-7-windowsx86-64.zip",
-              "archive": {
-                "size": 17260902,
-                "sha256": "212e527df04e8697253dcd98a3c7e050ce4a80acdd6fb2504b1d1e7362045e88"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/datalogtool.exe": {
-                  "type": "file",
-                  "sha256": "b0c8aa7fb8752602fc58d0a2ebcaee40aa25db9e8557c6aa9d8315bb0fccf01e",
-                  "size": 10805760,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/datalogtool.pdb": {
-                  "type": "file",
-                  "sha256": "ec0d4a6195f60f6888f8a4a4dc63593b8cf0121180e109868a223b7b0d74b0d2",
-                  "size": 41881600,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/windows/x86-64/datalogtool.exe",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/datalogtool/LICENSE.md"
-                },
-                {
-                  "path": "tools/datalogtool/ThirdPartyNotices.txt"
-                }
-              ]
-            },
-            {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-7-windowsx86-64.zip",
-              "archive": {
-                "size": 32608074,
-                "sha256": "263ad3e7aa80f416f05ceeab01049166bf5b2bd443427c879dd44d1bd54ecba1"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/wpical.exe": {
-                  "type": "file",
-                  "sha256": "c433cbc1915f40a114fba9eb31b23a47a9419d89f4ea9f400944a7cfd79da3b6",
-                  "size": 16778752,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/wpical.pdb": {
-                  "type": "file",
-                  "sha256": "d0c8c100cb9fb2082fe4f55b9fec750c3bcc768cb3593fda0579a0c0c55e4576",
-                  "size": 136056832,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/windows/x86-64/wpical.exe",
-              "version": "2027.0.7.1",
-              "dependencies": {},
-              "release_date": "2026-09-01",
-              "license_sources": [
-                {
-                  "path": "tools/wpical/LICENSE.md"
-                },
-                {
-                  "path": "tools/wpical/ThirdPartyNotices.txt"
-                }
-              ]
-            }
-          ],
-          "artifacts_record": {
-            "sha256": "d552af4f073dbebc2ad8360966ff1e4b7e0a3f614613ac4fb7e8fc214667391d",
-            "size": 2364190825
-          },
-          "runtime_files": {
-            "tools/concrt140.dll": {
-              "type": "file",
-              "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-              "size": 374200,
-              "executable": false
-            },
-            "tools/msvcp140.dll": {
-              "type": "file",
-              "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-              "size": 643512,
-              "executable": false
-            },
-            "tools/msvcp140_1.dll": {
-              "type": "file",
-              "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-              "size": 35768,
-              "executable": false
-            },
-            "tools/msvcp140_2.dll": {
-              "type": "file",
-              "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-              "size": 274872,
-              "executable": false
-            },
-            "tools/msvcp140_atomic_wait.dll": {
-              "type": "file",
-              "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-              "size": 57792,
-              "executable": false
-            },
-            "tools/msvcp140_codecvt_ids.dll": {
-              "type": "file",
-              "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-              "size": 31160,
-              "executable": false
-            },
-            "tools/vccorlib140.dll": {
-              "type": "file",
-              "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-              "size": 350648,
-              "executable": false
-            },
-            "tools/vcruntime140.dll": {
-              "type": "file",
-              "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-              "size": 178616,
-              "executable": false
-            },
-            "tools/vcruntime140_1.dll": {
-              "type": "file",
-              "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-              "size": 50112,
-              "executable": false
-            },
-            "tools/vcruntime140_threads.dll": {
-              "type": "file",
-              "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-              "size": 38840,
-              "executable": false
-            }
-          }
-        }
-      }
-    },
     "v2027.0.0-alpha-8": {
+      "date": "2026-10-30",
       "source": {
         "commit": "4817543253e343afcf2b630537e995d74d21db62",
         "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
         "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       },
-      "date": "2026-10-30",
       "targets": {
         "linux-x64": {
-          "archive": {
-            "sha256": "000ad109bbd0bbf043cb157f0485c43969bbc52af7d82fe2c4b161af82f30341",
-            "size": 2555749176,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-8/WPILib_Linux-x64-2027.0.0-alpha-8.tar.gz"
-          },
-          "artifacts_member": "WPILib_Linux-x64-2027.0.0-alpha-8/WPILib_Linux-2027.0.0-alpha-8-artifacts.tar.gz",
-          "container": "tar.gz",
           "packages": [
             {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
               "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-linuxx86-64.zip",
-              "archive": {
-                "size": 45231620,
-                "sha256": "109fbc313a73d8a74ec8295dc760ebb241452b89bd8db772f3c83b5eeed47993"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/linux/x86-64/outlineviewer": {
-                  "type": "file",
-                  "sha256": "cd54b4618b44553af56c1fe631a1c036c9457567bc794a4592f97534a90421f7",
-                  "size": 55546528,
-                  "executable": true
-                }
-              },
-              "executable": "tools/outlineviewer/linux/x86-64/outlineviewer",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/outlineviewer/linux/x86-64/outlineviewer",
+              "id": "org.wpilib.outlineviewer",
               "license_sources": [
                 {
                   "path": "tools/outlineviewer/LICENSE.md"
@@ -1518,40 +25,20 @@
                 {
                   "path": "tools/outlineviewer/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "OutlineViewer",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/outlineviewer"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
               "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-linuxx86-64.zip",
-              "archive": {
-                "size": 67502620,
-                "sha256": "0a4951a7e2d855bf2cd36b12cdab301d60125d9fb9334bf36f008ac77da8dc09"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/linux/x86-64/glass": {
-                  "type": "file",
-                  "sha256": "532ae3b32c3be529de722c1a74c0b6b804838245d84af658e6803a0e30c51f01",
-                  "size": 78639240,
-                  "executable": true
-                }
-              },
-              "executable": "tools/glass/linux/x86-64/glass",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/glass/linux/x86-64/glass",
+              "id": "org.wpilib.glass",
               "license_sources": [
                 {
                   "path": "tools/glass/LICENSE.md"
@@ -1559,40 +46,20 @@
                 {
                   "path": "tools/glass/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "Glass",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/glass"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
               "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-linuxx86-64.zip",
-              "archive": {
-                "size": 64471618,
-                "sha256": "52b9bfa12e50b149d9137e401f3d993ccc3ed9ec2768ff34d36b1908ec144616"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/linux/x86-64/sysid": {
-                  "type": "file",
-                  "sha256": "e50097aa8b1400adc6a73078ba90c192bbffc4c6f28c868a4849b324501f0c20",
-                  "size": 73817672,
-                  "executable": true
-                }
-              },
-              "executable": "tools/sysid/linux/x86-64/sysid",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/sysid/linux/x86-64/sysid",
+              "id": "org.wpilib.sysid",
               "license_sources": [
                 {
                   "path": "tools/sysid/LICENSE.md"
@@ -1600,40 +67,20 @@
                 {
                   "path": "tools/sysid/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "SysId",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/sysid"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
               "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-linuxx86-64.zip",
-              "archive": {
-                "size": 28261650,
-                "sha256": "c7add8f64e4846b69b4df7e30e583a21e6622d50cc3bef66d9cf4d31a944b2c6"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/linux/x86-64/datalogtool": {
-                  "type": "file",
-                  "sha256": "19c065c0e9c8470b4031e624e2ba0d8673fe7a2c851fc690321568feeea91791",
-                  "size": 41058696,
-                  "executable": true
-                }
-              },
-              "executable": "tools/datalogtool/linux/x86-64/datalogtool",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/datalogtool/linux/x86-64/datalogtool",
+              "id": "org.wpilib.datalogtool",
               "license_sources": [
                 {
                   "path": "tools/datalogtool/LICENSE.md"
@@ -1641,40 +88,20 @@
                 {
                   "path": "tools/datalogtool/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "DataLogTool",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/datalogtool"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
               "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-linuxx86-64.zip",
-              "archive": {
-                "size": 67606038,
-                "sha256": "0d36a4bc3e196885c5d189b3aa7206a8fae94f292d521c07a06eedeec384bcad"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/linux/x86-64/wpical": {
-                  "type": "file",
-                  "sha256": "ab99efe7102820772e22b190df6985985374620b65d9df463bfcff10b0468aa0",
-                  "size": 88133544,
-                  "executable": true
-                }
-              },
-              "executable": "tools/wpical/linux/x86-64/wpical",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/wpical/linux/x86-64/wpical",
+              "id": "org.wpilib.wpical",
               "license_sources": [
                 {
                   "path": "tools/wpical/LICENSE.md"
@@ -1682,69 +109,24 @@
                 {
                   "path": "tools/wpical/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "wpical",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/wpical"
+              ],
+              "version": "2027.0.8.1"
             }
           ]
         },
         "macos-arm64": {
-          "archive": {
-            "sha256": "926da3d4564b4fdd8ee4b1f147b511fac0031822f18da397b15cc11d7ba82e4c",
-            "size": 2390537272,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-8/WPILib_macOS-Arm64-2027.0.0-alpha-8.dmg"
-          },
-          "artifacts_member": "WPILib_MacArm-2027.0.0-alpha-8-artifacts.tar.gz",
-          "container": "disk-image",
           "packages": [
             {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
               "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 12087312,
-                "sha256": "cf833f21f676068393004007c66b4cf51d425523a994731347ebdffe3648ca36"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "f0c9ed78a7c0ad3e687a1a2d96f273883018cca3aa9238708a55f7a81d40105a",
-                  "size": 927,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer": {
-                  "type": "file",
-                  "sha256": "2177504ba5a4aeec0f10713f400d1a29639e6b0a798bde0977fe07454537c9eb",
-                  "size": 33958048,
-                  "executable": true
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Resources/ov.icns": {
-                  "type": "file",
-                  "sha256": "89bcb0a6d1a02392ba0fa900f8ddf1bef3c4418f481165a2cb948f446617dae7",
-                  "size": 320877,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "bb55f615472f30ad7f377d6e8c64bdcbdeb81460673067eaba9896e6414c7e5a",
-                  "size": 2436,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
+              "id": "org.wpilib.outlineviewer",
               "license_sources": [
                 {
                   "path": "tools/outlineviewer/LICENSE.md"
@@ -1752,58 +134,20 @@
                 {
                   "path": "tools/outlineviewer/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "OutlineViewer",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/outlineviewer"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
               "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 28912284,
-                "sha256": "c8130116203d674b77e31a4ab790156903afd61a2c11deececabcbe6be14b9b2"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "408e7046ffc8b9a516b0270acbc23b74216e8e3d3bfd4ea941c8cc5e51da3ad5",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass": {
-                  "type": "file",
-                  "sha256": "8f1f2e9570a5aeaf512d82dffffe251955721b108861339f59bcb4c09c654ebe",
-                  "size": 52615760,
-                  "executable": true
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Resources/glass.icns": {
-                  "type": "file",
-                  "sha256": "d633a1ea3eaa8de87d28bc1919a5634d72295b0fa1abf517647c0ec71a5379ff",
-                  "size": 302705,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "2f2badbdbda71ca2bd5f7b07351c2156a5a8cfee93b66137c4736a1cd8780d0a",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
+              "id": "org.wpilib.glass",
               "license_sources": [
                 {
                   "path": "tools/glass/LICENSE.md"
@@ -1811,58 +155,20 @@
                 {
                   "path": "tools/glass/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "Glass",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/glass"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
               "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 10124610,
-                "sha256": "ca47ef15eac0f730f9753ed0e7c77bfd4ec7958f4e7ecea687607192f5432206"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "738c5916c125cd1c961a7d835c4dfb9c5928fbd1c5c83b0039bb1ebc27069316",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid": {
-                  "type": "file",
-                  "sha256": "dd51ddf54863464c88c95ce5782ba79389679cc02a8bf511ac847cb8665c5110",
-                  "size": 23834336,
-                  "executable": true
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Resources/sysid.icns": {
-                  "type": "file",
-                  "sha256": "0098f2532a02ffc1b7fbf1e491b90fb0d03a372a49335c3c3f4b13454c585518",
-                  "size": 378189,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "826adbda560f8f3242f82a2accb1d127911179acbd1e28928b9796af41010e7e",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
+              "id": "org.wpilib.sysid",
               "license_sources": [
                 {
                   "path": "tools/sysid/LICENSE.md"
@@ -1870,58 +176,20 @@
                 {
                   "path": "tools/sysid/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "SysId",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/sysid"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
               "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 14981339,
-                "sha256": "bf762cfc3d5788a96e262b28366a55e7a794110e366eeafbcdc9249a3824b972"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "33b0ab121ba6d1ca30db5f38200a4650567c77e2a01815ae405476c122ba4950",
-                  "size": 928,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool": {
-                  "type": "file",
-                  "sha256": "3fd0fc67905799887e5c177bbc70a8b674da5a60b2c21e3a4066a24f0e574c4b",
-                  "size": 37946016,
-                  "executable": true
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Resources/datalogtool.icns": {
-                  "type": "file",
-                  "sha256": "6d7d3665d6c72d72e8259e8a04b67fab9e5f87de4e185135f22f9657409d1a7f",
-                  "size": 545850,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "cbf895a37e17f9a3c945c51d96e37ea5637d2d8dbbd5b41834d5a0a137dd94a0",
-                  "size": 2454,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
+              "id": "org.wpilib.datalogtool",
               "license_sources": [
                 {
                   "path": "tools/datalogtool/LICENSE.md"
@@ -1929,58 +197,20 @@
                 {
                   "path": "tools/datalogtool/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "DataLogTool",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/datalogtool"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
               "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 20454726,
-                "sha256": "f7112c7dd27cc382cc32d075b8a8e3136db50c500a3f04985ebc8dc0253311c6"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "5b5410449f64208f397b04c40f678c3530b41aac16789291daa060cf8f3031b3",
-                  "size": 903,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical": {
-                  "type": "file",
-                  "sha256": "d8921861c198d6b7875103c2ff6d72c8b89fe96c9ccd4fd3b4639c7f7f1596c6",
-                  "size": 54398928,
-                  "executable": true
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Resources/wpical.icns": {
-                  "type": "file",
-                  "sha256": "5641fc70b834526ddccc3bd3651a390d4027be4d8846b71d3627a45dc595076c",
-                  "size": 19658,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "b911fc70d763f8f01207447aa73ee9c718d83e736a55fa18721063eab8d3c333",
-                  "size": 2444,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
+              "id": "org.wpilib.wpical",
               "license_sources": [
                 {
                   "path": "tools/wpical/LICENSE.md"
@@ -1988,73 +218,24 @@
                 {
                   "path": "tools/wpical/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "wpical",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/wpical"
+              ],
+              "version": "2027.0.8.1"
             }
-          ],
-          "artifacts_record": {
-            "sha256": "42ad9bbcfb775900c073c17ddbd7fae89928817574496715d1243756b6f0e3b2",
-            "size": 2272633712
-          }
+          ]
         },
         "macos-x64": {
-          "archive": {
-            "sha256": "e618ce45eaa98576d4dc8152038c947886fee120f0ca69c38eb4ff3fac424c12",
-            "size": 2421901116,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-8/WPILib_macOS-Intel-2027.0.0-alpha-8.dmg"
-          },
-          "artifacts_member": "WPILib_Mac-2027.0.0-alpha-8-artifacts.tar.gz",
-          "container": "disk-image",
           "packages": [
             {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
               "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 12087312,
-                "sha256": "cf833f21f676068393004007c66b4cf51d425523a994731347ebdffe3648ca36"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "f0c9ed78a7c0ad3e687a1a2d96f273883018cca3aa9238708a55f7a81d40105a",
-                  "size": 927,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer": {
-                  "type": "file",
-                  "sha256": "2177504ba5a4aeec0f10713f400d1a29639e6b0a798bde0977fe07454537c9eb",
-                  "size": 33958048,
-                  "executable": true
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/Resources/ov.icns": {
-                  "type": "file",
-                  "sha256": "89bcb0a6d1a02392ba0fa900f8ddf1bef3c4418f481165a2cb948f446617dae7",
-                  "size": 320877,
-                  "executable": false
-                },
-                "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "bb55f615472f30ad7f377d6e8c64bdcbdeb81460673067eaba9896e6414c7e5a",
-                  "size": 2436,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
+              "id": "org.wpilib.outlineviewer",
               "license_sources": [
                 {
                   "path": "tools/outlineviewer/LICENSE.md"
@@ -2062,58 +243,20 @@
                 {
                   "path": "tools/outlineviewer/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "OutlineViewer",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/outlineviewer"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
               "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 28912284,
-                "sha256": "c8130116203d674b77e31a4ab790156903afd61a2c11deececabcbe6be14b9b2"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "408e7046ffc8b9a516b0270acbc23b74216e8e3d3bfd4ea941c8cc5e51da3ad5",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass": {
-                  "type": "file",
-                  "sha256": "8f1f2e9570a5aeaf512d82dffffe251955721b108861339f59bcb4c09c654ebe",
-                  "size": 52615760,
-                  "executable": true
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/Resources/glass.icns": {
-                  "type": "file",
-                  "sha256": "d633a1ea3eaa8de87d28bc1919a5634d72295b0fa1abf517647c0ec71a5379ff",
-                  "size": 302705,
-                  "executable": false
-                },
-                "tools/glass/osx/universal/Glass.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "2f2badbdbda71ca2bd5f7b07351c2156a5a8cfee93b66137c4736a1cd8780d0a",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
+              "id": "org.wpilib.glass",
               "license_sources": [
                 {
                   "path": "tools/glass/LICENSE.md"
@@ -2121,58 +264,20 @@
                 {
                   "path": "tools/glass/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "Glass",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/glass"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
               "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 10124610,
-                "sha256": "ca47ef15eac0f730f9753ed0e7c77bfd4ec7958f4e7ecea687607192f5432206"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "738c5916c125cd1c961a7d835c4dfb9c5928fbd1c5c83b0039bb1ebc27069316",
-                  "size": 898,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid": {
-                  "type": "file",
-                  "sha256": "dd51ddf54863464c88c95ce5782ba79389679cc02a8bf511ac847cb8665c5110",
-                  "size": 23834336,
-                  "executable": true
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/Resources/sysid.icns": {
-                  "type": "file",
-                  "sha256": "0098f2532a02ffc1b7fbf1e491b90fb0d03a372a49335c3c3f4b13454c585518",
-                  "size": 378189,
-                  "executable": false
-                },
-                "tools/sysid/osx/universal/SysId.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "826adbda560f8f3242f82a2accb1d127911179acbd1e28928b9796af41010e7e",
-                  "size": 2442,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
+              "id": "org.wpilib.sysid",
               "license_sources": [
                 {
                   "path": "tools/sysid/LICENSE.md"
@@ -2180,58 +285,20 @@
                 {
                   "path": "tools/sysid/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "SysId",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/sysid"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
               "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 14981339,
-                "sha256": "bf762cfc3d5788a96e262b28366a55e7a794110e366eeafbcdc9249a3824b972"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "33b0ab121ba6d1ca30db5f38200a4650567c77e2a01815ae405476c122ba4950",
-                  "size": 928,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool": {
-                  "type": "file",
-                  "sha256": "3fd0fc67905799887e5c177bbc70a8b674da5a60b2c21e3a4066a24f0e574c4b",
-                  "size": 37946016,
-                  "executable": true
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/Resources/datalogtool.icns": {
-                  "type": "file",
-                  "sha256": "6d7d3665d6c72d72e8259e8a04b67fab9e5f87de4e185135f22f9657409d1a7f",
-                  "size": 545850,
-                  "executable": false
-                },
-                "tools/datalogtool/osx/universal/DataLogTool.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "cbf895a37e17f9a3c945c51d96e37ea5637d2d8dbbd5b41834d5a0a137dd94a0",
-                  "size": 2454,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
+              "id": "org.wpilib.datalogtool",
               "license_sources": [
                 {
                   "path": "tools/datalogtool/LICENSE.md"
@@ -2239,58 +306,20 @@
                 {
                   "path": "tools/datalogtool/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "DataLogTool",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/datalogtool"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
               "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-osxuniversal.zip",
-              "archive": {
-                "size": 20454726,
-                "sha256": "f7112c7dd27cc382cc32d075b8a8e3136db50c500a3f04985ebc8dc0253311c6"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Info.plist": {
-                  "type": "file",
-                  "sha256": "5b5410449f64208f397b04c40f678c3530b41aac16789291daa060cf8f3031b3",
-                  "size": 903,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical": {
-                  "type": "file",
-                  "sha256": "d8921861c198d6b7875103c2ff6d72c8b89fe96c9ccd4fd3b4639c7f7f1596c6",
-                  "size": 54398928,
-                  "executable": true
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/Resources/wpical.icns": {
-                  "type": "file",
-                  "sha256": "5641fc70b834526ddccc3bd3651a390d4027be4d8846b71d3627a45dc595076c",
-                  "size": 19658,
-                  "executable": false
-                },
-                "tools/wpical/osx/universal/wpical.app/Contents/_CodeSignature/CodeResources": {
-                  "type": "file",
-                  "sha256": "b911fc70d763f8f01207447aa73ee9c718d83e736a55fa18721063eab8d3c333",
-                  "size": 2444,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
+              "id": "org.wpilib.wpical",
               "license_sources": [
                 {
                   "path": "tools/wpical/LICENSE.md"
@@ -2298,121 +327,24 @@
                 {
                   "path": "tools/wpical/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "wpical",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/wpical"
+              ],
+              "version": "2027.0.8.1"
             }
-          ],
-          "artifacts_record": {
-            "sha256": "a432f2f3863215f197534199adc317bc5f424fdaacc540ee2c7bdaf0926f9f62",
-            "size": 2299309723
-          }
+          ]
         },
         "windows-x64": {
-          "archive": {
-            "sha256": "e04c56eeb449d272c3ed7ec0a76f2436bfff90fa40c79e7a3d553f302fbfa93d",
-            "size": 2177988608,
-            "url": "https://packages.wpilib.workers.dev/installer/v2027.0.0-alpha-8/WPILib_Windows-x64-2027.0.0-alpha-8.iso"
-          },
-          "artifacts_member": "WPILib_Windows-2027.0.0-alpha-8-artifacts.zip",
-          "container": "disk-image",
           "packages": [
             {
-              "id": "org.wpilib.outlineviewer",
-              "name": "OutlineViewer",
               "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-windowsx86-64.zip",
-              "archive": {
-                "size": 15782205,
-                "sha256": "bff53197ca4125865ba907a644328a62c4d6ee3b474169e920f995b88fb3e349"
-              },
-              "files": {
-                "tools/outlineviewer/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/outlineviewer/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/outlineviewer.exe": {
-                  "type": "file",
-                  "sha256": "1098aaa222ad8346f2360668e483a214bd6fa653d54355d797355c9b0a4df6c6",
-                  "size": 7565312,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/outlineviewer.pdb": {
-                  "type": "file",
-                  "sha256": "ffacaf0729805827f0037231b8b80fa536b35c4ebba80ec52716ec749db99d93",
-                  "size": 38703104,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/outlineviewer/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/outlineviewer/windows/x86-64/outlineviewer.exe",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/outlineviewer/windows/x86-64/outlineviewer.exe",
+              "id": "org.wpilib.outlineviewer",
               "license_sources": [
                 {
                   "path": "tools/outlineviewer/LICENSE.md"
@@ -2420,106 +352,20 @@
                 {
                   "path": "tools/outlineviewer/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "OutlineViewer",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/outlineviewer"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.glass",
-              "name": "Glass",
               "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-windowsx86-64.zip",
-              "archive": {
-                "size": 26876986,
-                "sha256": "f163b19c23f0fbea4814be93f13ad002d029d243dd02a4c39f6e2b16660bd6c5"
-              },
-              "files": {
-                "tools/glass/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/glass/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/glass.exe": {
-                  "type": "file",
-                  "sha256": "94ab8120eb29dbcc8de9011e6b83b2ffc5145d6979b916fb9532cc142d9feaf7",
-                  "size": 16535040,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/glass.pdb": {
-                  "type": "file",
-                  "sha256": "f29bab44f2bc6dca137672ce1edbd871af8e04e7441407874da172288b9d4c13",
-                  "size": 49991680,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/glass/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/glass/windows/x86-64/glass.exe",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/glass/windows/x86-64/glass.exe",
+              "id": "org.wpilib.glass",
               "license_sources": [
                 {
                   "path": "tools/glass/LICENSE.md"
@@ -2527,106 +373,20 @@
                 {
                   "path": "tools/glass/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "Glass",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/glass"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.sysid",
-              "name": "SysId",
               "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-windowsx86-64.zip",
-              "archive": {
-                "size": 28073328,
-                "sha256": "0dce5e93b7b410978b8700fcac47ec860b96418d9ea67823615d63e52906bbe6"
-              },
-              "files": {
-                "tools/sysid/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/sysid/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/sysid.exe": {
-                  "type": "file",
-                  "sha256": "46476c067bc2434fd44529e19f7dbc47428913af9143e72d1282f10799fe9d61",
-                  "size": 7394304,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/sysid.pdb": {
-                  "type": "file",
-                  "sha256": "e4065ae5531cc81206a5a6175097f9dd25861d25b8281a52085239386cedbfee",
-                  "size": 163385344,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/sysid/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/sysid/windows/x86-64/sysid.exe",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/sysid/windows/x86-64/sysid.exe",
+              "id": "org.wpilib.sysid",
               "license_sources": [
                 {
                   "path": "tools/sysid/LICENSE.md"
@@ -2634,106 +394,20 @@
                 {
                   "path": "tools/sysid/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "SysId",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/sysid"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.datalogtool",
-              "name": "DataLogTool",
               "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-windowsx86-64.zip",
-              "archive": {
-                "size": 17242869,
-                "sha256": "b1aba302515be3bf4114e035935de67560be0c091b3946c77a6cbf217a763aa9"
-              },
-              "files": {
-                "tools/datalogtool/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/datalogtool/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/datalogtool.exe": {
-                  "type": "file",
-                  "sha256": "0a55a6342354fbdd29b839cf0cde84c96a75b2156619c1f09b6998d2f529cb49",
-                  "size": 10836480,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/datalogtool.pdb": {
-                  "type": "file",
-                  "sha256": "37b1a7d9977878c78c29ce7c6840b239405c559023450b5ec57691941467f5eb",
-                  "size": 42127360,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/datalogtool/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                }
-              },
-              "executable": "tools/datalogtool/windows/x86-64/datalogtool.exe",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/datalogtool/windows/x86-64/datalogtool.exe",
+              "id": "org.wpilib.datalogtool",
               "license_sources": [
                 {
                   "path": "tools/datalogtool/LICENSE.md"
@@ -2741,106 +415,20 @@
                 {
                   "path": "tools/datalogtool/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "DataLogTool",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/datalogtool"
+              ],
+              "version": "2027.0.8.1"
             },
             {
-              "id": "org.wpilib.wpical",
-              "name": "wpical",
               "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-windowsx86-64.zip",
-              "archive": {
-                "size": 32572709,
-                "sha256": "86e18d50e0f0fe4ca5e084603862a3da2aa29b3fbe7c44b19d455e06acd5b804"
-              },
-              "files": {
-                "tools/wpical/LICENSE.md": {
-                  "type": "file",
-                  "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-                  "size": 1539,
-                  "executable": false
-                },
-                "tools/wpical/ThirdPartyNotices.txt": {
-                  "type": "file",
-                  "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-                  "size": 106648,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/concrt140.dll": {
-                  "type": "file",
-                  "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-                  "size": 374200,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140.dll": {
-                  "type": "file",
-                  "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-                  "size": 643512,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_1.dll": {
-                  "type": "file",
-                  "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-                  "size": 35768,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_2.dll": {
-                  "type": "file",
-                  "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-                  "size": 274872,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_atomic_wait.dll": {
-                  "type": "file",
-                  "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-                  "size": 57792,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/msvcp140_codecvt_ids.dll": {
-                  "type": "file",
-                  "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-                  "size": 31160,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vccorlib140.dll": {
-                  "type": "file",
-                  "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-                  "size": 350648,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140.dll": {
-                  "type": "file",
-                  "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-                  "size": 178616,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140_1.dll": {
-                  "type": "file",
-                  "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-                  "size": 50112,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/vcruntime140_threads.dll": {
-                  "type": "file",
-                  "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-                  "size": 38840,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/wpical.exe": {
-                  "type": "file",
-                  "sha256": "66b40cc269d36e314e6d6cfc8ad8f15b9f11e11b2f69532149a55c3fd38a3d23",
-                  "size": 16807424,
-                  "executable": false
-                },
-                "tools/wpical/windows/x86-64/wpical.pdb": {
-                  "type": "file",
-                  "sha256": "8fb440b3f23213063c5f578ab1fa115faaf17ae7d018d609a0b999e8b6e691de",
-                  "size": 136417280,
-                  "executable": false
-                }
-              },
-              "executable": "tools/wpical/windows/x86-64/wpical.exe",
-              "version": "2027.0.8.1",
+              "content_source": "maven",
               "dependencies": {},
-              "release_date": "2026-10-30",
+              "executable": "tools/wpical/windows/x86-64/wpical.exe",
+              "id": "org.wpilib.wpical",
               "license_sources": [
                 {
                   "path": "tools/wpical/LICENSE.md"
@@ -2848,77 +436,30 @@
                 {
                   "path": "tools/wpical/ThirdPartyNotices.txt"
                 }
-              ]
+              ],
+              "name": "wpical",
+              "release_date": "2026-10-30",
+              "roots": [
+                "tools/wpical"
+              ],
+              "version": "2027.0.8.1"
             }
           ],
-          "artifacts_record": {
-            "sha256": "c23c1e3fc5b8eb2ab515751a1d9601a554f096aeccd83ffb3c44103c3ae9b250",
-            "size": 2125126186
-          },
-          "runtime_files": {
-            "tools/concrt140.dll": {
-              "type": "file",
-              "sha256": "54716f0738af891f283d213b5c8d11b25896bb8ee3097d301eae718560cf974e",
-              "size": 374200,
-              "executable": false
-            },
-            "tools/msvcp140.dll": {
-              "type": "file",
-              "sha256": "7c26614e1d733892c2deac7e245ce115504b1d80592dd0a01b08e3e5a55f89ca",
-              "size": 643512,
-              "executable": false
-            },
-            "tools/msvcp140_1.dll": {
-              "type": "file",
-              "sha256": "206c931bf90fdad8816de3b5e2ef80b2bcaa9406c89ecc05fe6fddffe251e982",
-              "size": 35768,
-              "executable": false
-            },
-            "tools/msvcp140_2.dll": {
-              "type": "file",
-              "sha256": "d50d7883f20d1dc6191768d3746f52dd9cac89c346ffaed5be1f110c2f34a838",
-              "size": 274872,
-              "executable": false
-            },
-            "tools/msvcp140_atomic_wait.dll": {
-              "type": "file",
-              "sha256": "3d0cbfaa1bf3eecf5a3f4491d2960ee803cb994f30292c6adc4a07c498f60e2b",
-              "size": 57792,
-              "executable": false
-            },
-            "tools/msvcp140_codecvt_ids.dll": {
-              "type": "file",
-              "sha256": "8a65c7596ef2e6938731f5a1058e7e40145b6d97967cc649231a076b9a608d78",
-              "size": 31160,
-              "executable": false
-            },
-            "tools/vccorlib140.dll": {
-              "type": "file",
-              "sha256": "09f93d5ff96ae09767f3e1af3cdd43a5a58f2598654fc63089429bb6f9f4737f",
-              "size": 350648,
-              "executable": false
-            },
-            "tools/vcruntime140.dll": {
-              "type": "file",
-              "sha256": "d1f4225df2cd877dbf130d5668a021dce3f94118455ff5ec952061c30afc9ce7",
-              "size": 178616,
-              "executable": false
-            },
-            "tools/vcruntime140_1.dll": {
-              "type": "file",
-              "sha256": "a7146c08f89fe5b04541ab507cdb59ff7b44534d4ba3c668a426c6450a03434e",
-              "size": 50112,
-              "executable": false
-            },
-            "tools/vcruntime140_threads.dll": {
-              "type": "file",
-              "sha256": "40f39e8cee5f5a531b4010e18b807e8fe265b908dc58f959ecb7ebc6ea6cb11a",
-              "size": 38840,
-              "executable": false
-            }
-          }
+          "runtime_names": [
+            "tools/concrt140.dll",
+            "tools/msvcp140.dll",
+            "tools/msvcp140_1.dll",
+            "tools/msvcp140_2.dll",
+            "tools/msvcp140_atomic_wait.dll",
+            "tools/msvcp140_codecvt_ids.dll",
+            "tools/vccorlib140.dll",
+            "tools/vcruntime140.dll",
+            "tools/vcruntime140_1.dll",
+            "tools/vcruntime140_threads.dll"
+          ]
         }
       }
     }
-  }
+  },
+  "schema": 2
 }

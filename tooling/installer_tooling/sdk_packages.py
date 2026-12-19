@@ -215,12 +215,12 @@ def import_legacy(lock_path, release, target, output, cache, *, archive=None, of
         if inventory(tree) != selected:
             raise ValueError('Selected legacy contents differ from the reviewed inventory')
         gradle = definition['gradle']
-        archive_path = tree / gradle['legacy_archive']
+        archive_path = tree / gradle['archive_path']
         extracted = tmp / 'gradle'
         extract(archive_path, extracted)
         destination = tree / 'gradle/distributions'
         destination.mkdir(parents=True)
-        shutil.move(str(archive_path), destination / Path(gradle['legacy_archive']).name)
+        shutil.move(str(archive_path), destination / Path(gradle['archive_path']).name)
         shutil.move(str(extracted / gradle['directory']), destination / gradle['directory'])
         (tree / 'installUtils').rmdir()
         # License text is pinned along with every other installed byte. No network
@@ -235,6 +235,26 @@ def import_legacy(lock_path, release, target, output, cache, *, archive=None, of
             raise ValueError('Normalized legacy SDK differs from the installed-layout lock')
         tree.rename(output)
     return output
+
+
+def populate(definition, inputs, tree, target):
+    shutil.copytree(inputs, tree, symlinks=True)
+    gradle = definition['gradle']
+    archive = tree / str(safe_path(gradle['archive_path']))
+    unpacked = tree.parent / 'gradle'
+    extract(archive, unpacked)
+    destination = tree / 'gradle/distributions'
+    destination.mkdir(parents=True)
+    shutil.move(str(archive), destination / archive.name)
+    shutil.move(str(unpacked / str(safe_path(gradle['directory']))), destination / gradle['directory'])
+    (tree / 'installUtils').rmdir()
+    for name, text in definition['texts'].items():
+        path = tree / str(safe_path(name))
+        if path.exists() or path.is_symlink():
+            raise ValueError('SDK notice collides with an input')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding='utf-8', newline='\n')
+    normalize_modes(tree, target)
 
 
 def normalize(lock_path, release, target, inputs, output):
@@ -253,21 +273,7 @@ def normalize(lock_path, release, target, inputs, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.sdk-normalize-', dir=output.parent) as tmp:
         tree = Path(tmp) / 'tree'
-        shutil.copytree(inputs, tree, symlinks=True)
-        gradle = definition['gradle']
-        archive = tree / str(safe_path(gradle['legacy_archive']))
-        unpacked = Path(tmp) / 'gradle'
-        extract(archive, unpacked)
-        destination = tree / 'gradle/distributions'
-        destination.mkdir(parents=True)
-        shutil.move(str(archive), destination / archive.name)
-        shutil.move(str(unpacked / str(safe_path(gradle['directory']))), destination / gradle['directory'])
-        (tree / 'installUtils').rmdir()
-        for name, text in definition['texts'].items():
-            path = tree / str(safe_path(name))
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding='utf-8', newline='\n')
-        normalize_modes(tree, target)
+        populate(definition, inputs, tree, target)
         expected = {name: record for p in definition['packages'] for name, record in p['files'].items()}
         if inventory(tree) != expected:
             raise ValueError('Normalized SDK producer files differ from the installed-layout lock')

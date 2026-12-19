@@ -17,6 +17,7 @@ from .external_assets import acquire, validate_file, validate_origins, validate_
 from .package_licenses import validate as validate_licenses
 from .payload import inventory, validate_ownership, validate_records
 from .release_archive import extract
+from .recipe_inventory import verify_content
 from .sdk_packages import release_tar
 
 COMPONENT = 'org.wpilib.vscode'
@@ -40,7 +41,7 @@ def locked_bytes(base, record):
 def definition(lock_path, release, target):
     lock_path = Path(lock_path)
     lock = json.loads(lock_path.read_text())
-    if (lock.get('kind') != 'wpilib-editor-lock' or lock.get('schema') != 1
+    if (lock.get('kind') != 'wpilib-editor-lock' or lock.get('schema') not in (1, 2)
             or target not in TARGETS or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', release)):
         raise ValueError('Unsupported editor recipe or target')
     selected = lock['versions'][release]
@@ -55,7 +56,21 @@ def definition(lock_path, release, target):
         raise ValueError('Editor recipe requires direct HTTPS upstream sources')
     validate_source({key: archive[key] for key in ('url', 'download_name')}, lock)
     validate_file({key: archive[key] for key in ('size', 'sha256')})
-    files = json.loads(locked_bytes(lock_path.parent, recipe['inventory']))
+    files = None
+    if lock['schema'] == 1:
+        files = json.loads(locked_bytes(lock_path.parent, recipe['inventory']))
+        check_files(recipe, target, files)
+    elif not re.fullmatch('[0-9a-f]{64}', recipe.get('content_sha256', '')):
+        raise ValueError('Missing editor content digest')
+    for field in ('executable', 'product_manifest', 'package_manifest', 'license_source', 'third_party_notices'):
+        safe_path(recipe[field])
+    text = locked_bytes(lock_path.parent, selected['license_text']).decode('utf-8')
+    licenses = [{'name': 'Microsoft Visual Studio Code software license terms', 'text': text}]
+    validate_licenses(licenses)
+    return selected, recipe, files, licenses
+
+
+def check_files(recipe, target, files):
     if not isinstance(files, dict) or not files:
         raise ValueError('Editor inventory must not be empty')
     validate_records(files)
@@ -68,10 +83,6 @@ def definition(lock_path, release, target):
             raise ValueError(f'Editor {field} must be an owned regular file')
     if target != 'windows-x64' and not files[recipe['executable']]['executable']:
         raise ValueError('Editor native entry point must be executable')
-    text = locked_bytes(lock_path.parent, selected['license_text']).decode('utf-8')
-    licenses = [{'name': 'Microsoft Visual Studio Code software license terms', 'text': text}]
-    validate_licenses(licenses)
-    return selected, recipe, files, licenses
 
 
 def package_archive(lock_path, release, target, archive, output, *, revision,
@@ -98,8 +109,11 @@ def package_archive(lock_path, release, target, archive, output, *, revision,
         verified = acquire(source, record, tmp / 'cache', local=archive)
         tree = tmp / 'tree'
         attributes = extract(verified, tree / 'vscode')
-        if attributes or inventory(tree) != expected:
+        records = inventory(tree)
+        check_files(recipe, target, records)
+        if attributes or (expected is not None and records != expected):
             raise ValueError('Editor archive differs from the reviewed installed layout')
+        expected = records
         product = json.loads((tree / recipe['product_manifest']).read_text())
         package = json.loads((tree / recipe['package_manifest']).read_text())
         if (product.get('commit') != selected['commit'] or product.get('quality') != 'stable'
@@ -129,6 +143,8 @@ def package_archive(lock_path, release, target, archive, output, *, revision,
             apply(tree, replacements, 'vscode')
             expected = inventory(tree)
             source['text_replacements'] = replacements
+        if 'content_sha256' in recipe:
+            verify_content(dict(recipe, id=COMPONENT), expected)
         system, architecture = target.split('-')
         actual_system, architectures = binary_architectures(tree / recipe['executable'])
         if system != actual_system or architecture not in architectures:

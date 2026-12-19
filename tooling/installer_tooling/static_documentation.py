@@ -33,9 +33,10 @@ def release_definition(lock_path, release, kind):
         raise ValueError('Unsupported static documentation lock or component')
     identities = {}
     for definition in lock['releases'].values():
-        if set(definition['packages']) != set(KINDS):
+        if not set(definition['packages']) <= set(KINDS) or not definition['packages']:
             raise ValueError('Static documentation lock must define guide and Python sites')
-        safe_path(definition['artifacts_member'])
+        if 'artifacts_member' in definition:
+            safe_path(definition['artifacts_member'])
         for component, package in definition['packages'].items():
             prefix = 'documentation/' + component + '/'
             if (package['id'] != 'org.wpilib.docs.' + component or package['publisher'] != KINDS[component][0]
@@ -221,7 +222,7 @@ def package_inputs(lock_path, release, kind, target, inputs, output, *, revision
                     'archive_format': 'tar.gz', 'packages': [entry]})
         atomic_json(stage / 'provenance.json', {'recipe_sha256': digest(Path(__file__)),
                     'lock_sha256': digest(Path(lock_path)), 'release': release, 'kind': kind,
-                    'source_revision': source_revision, 'archive': definition['archive'],
+                    'source_revision': source_revision, 'archive': definition.get('archive', package.get('provenance')),
                     'notices': definition['notices'][kind], 'target': target})
         stage.rename(output)
     return output / 'spec.json'

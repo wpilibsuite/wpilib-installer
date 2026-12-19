@@ -2,19 +2,18 @@
 
 Implement the [approved component catalog, dependencies, and profiles](package-catalog-review.md) within the [first-release scope and fixed roots](production-readiness.md#first-release-milestone), agreed on 2026-11-30. Its [JSON companion](package-catalog-draft.json) is non-deployable design data. Component boundaries, publisher ownership and workload defaults are approved; symbolic constraints still require concrete release-specific versions and ABI acceptance. The first release covers the current WPILibInstaller-Avalonia Java/C++ workloads, editor, tools, training support and documentation, including existing Python API docs. RobotPy workloads and Python editor support are deferred.
 
-Build the catalog in parallel with the eventual producer integrations. During development, create real packages from the last released legacy installer and/or its published Maven and upstream artifacts. Do not require every producer to change its CI, or rebuild every project from source, before testing the new installer. In parallel, develop the shared packaging scripts and GitHub Actions interfaces that the respective repositories will invoke after their normal release builds.
-
-Systemcore is the only robot-controller target for this catalog; roboRIO support is out of scope. Legacy releases are sources for compatible inputs, not a requirement to preserve every retired controller payload. Exclude roboRIO-specific toolchains, libraries and deployment runtimes, and obtain missing Systemcore artifacts from locked Maven/upstream or producer outputs. Romi/XRP training packages remain separately selectable and are included in the first-release component scope.
-
-All 24 first-release components now have pinned recipes, including Java/C++ SDKs, the Systemcore toolchain and rebuilt Linux debugger, editor and language extensions, seven tools, training support and four documentation sets. `tools/prepare_first_release.py` composes the exact versions in [the release catalog](../packaging/first-release.json). Combined native checkpoints cover all four targets; [production readiness](production-readiness.md#established-capabilities) records their scope. Production publisher rollout and exact-release acceptance remain separate. RobotPy workloads are deferred; synthetic demo fixtures are not production packages.
+[The release manifest](../packaging/release.json) selects producer artifacts for
+all 24 components. The [composition](../packaging/release-composition.json) defines
+the exact versions, publishers and profiles. Systemcore is the controller target.
+Upstream repositories keep their current workflows.
 
 ## One package definition, multiple input sources
 
 Each component should have one reviewed definition for its stable ID, publisher, target, installed paths, dependencies, version mapping, licenses, and installation/removal operations. Source adapters obtain and normalize the inputs; the common recipe produces the package. Switching from imported release artifacts to producer build outputs must not change the component identity or installation contract.
 
 ```text
-Pinned legacy release contents ─┐
-Pinned Maven/upstream artifacts ├─> common component recipe ─> spec.json + payloads
+Versioned Maven artifacts ─────┐
+Pinned upstream archives ──────┼─> common component recipe ─> spec.json + payloads
 Producer CI build outputs ──────┘                            └─> release.tar
                                                                   │
                                                    independent publisher workflow
@@ -28,11 +27,10 @@ Do not create temporary public component IDs for imported packages. Development 
 
 ## Development inputs
 
-The selected test baseline is the released **`v2027.0.0-alpha-8`**, not the unreleased `2027_beta1` configuration in the current source checkout. Reuse the existing alpha-8 locks and extend them for remaining first-release components, recording exact source revisions, platform asset URLs, lengths and SHA-256 digests. Preserve alpha-7 as the older input for existing alpha-7 → alpha-8 package-upgrade coverage through the new manager. Baseline updates must be explicit lock changes, not floating “latest” downloads. Audit differences between alpha-8 inputs and the approved current component inventory without silently switching to unreleased payloads.
-
-Extract the released resource and artifact archives, without running the old installer to populate the packaging host. Audit the configuration and setup code at that exact legacy release tag; the current legacy checkout is useful for discovery but is not proof of a release's contents. Preserve upstream executable bytes, modes, contained symlinks, app signature metadata, licenses, and notices. Keep old installer executables and maintenance state out of the new payloads.
-
-Where the release does not contain a required artifact, or a direct artifact is a better input, use pinned Maven/upstream downloads. The lock must include Maven repository URL, group/artifact/version, classifier, extension, and digest/length for every resolved artifact, including required POMs and parent/BOM metadata. Resolve the dependency closure from the chosen release's GradleRIO/build metadata and validate it offline; copying only top-level JARs is insufficient. Freeze snapshot content if unavoidable rather than resolving mutable snapshots during repeat builds. Record the precise dependency-resolution inputs and tool versions.
+Use the released alpha-8 SDK and the [build-time inventory rules](../packaging/README.md#build-time-inventories).
+Include plugin markers, transitive artifacts and parent/BOM metadata. Verify the
+complete closure with a fresh Gradle cache offline. Preserve executable modes,
+contained links, signature metadata, licenses and notices.
 
 Download only the selected host platform's package set, plus platform-independent material and cross-compile target artifacts that those packages require. A Linux development installation can still need Systemcore-target libraries; filtering to the host classifier alone is incorrect. Use a verified download cache so repeat packaging can run without network access once inputs are present. Missing inputs must fail with their identities, not silently produce an incomplete package.
 
@@ -40,12 +38,9 @@ Do not blindly re-run the legacy installer's setup steps. Inventory them and ass
 
 ## Editor layout and activation contract
 
-The pinned Linux alpha-7/alpha-8 legacy payloads contain the WPILib, C++, Java language,
-Java debugger and Java dependency VSIX files. Their `installUtils/vscodeConfig.json`
-identifies VS Code `1.134.0` as a separate download, including its platform lengths
-and SHA-256 digests. The VSIX files alone are not the editor runtime. The two
-releases share the editor and Java extensions, while the WPILib and C++ extensions
-change. Preserve those independent version identities when constructing upgrade tests.
+The five extension archives and the separately downloaded VS Code application
+have independent version identities. Editor upgrade acceptance uses direct
+Microsoft archives for versions 1.133.0 and 1.134.0.
 
 The pinned Linux editor's `resources/app/LICENSE.rtf` contains the same restriction
 on sharing/publishing the product as Microsoft's [VS Code binary license](https://code.visualstudio.com/license)
@@ -64,7 +59,7 @@ that option for strictly offline installation. CLI bundle installs require expli
 `--download-assets`. A supplied archive or verified cache is preferred, and package
 versions stay pinned to the bundle. The [managed editor recipe](../packaging/editor/README.md)
 now locks the real Linux, Windows and universal macOS archives and emits identical
-metadata-only packages from legacy configuration or producer archives. Its native
+metadata-only packages from producer archives. Its native
 Qt gate covers initial installation and same-version maintenance. Separate native
 editor-version upgrade and full-catalog gates cover actual editor launch, extension
 activation, SDK discovery, generated offline projects and language services; exact
@@ -151,7 +146,7 @@ these sidecar flows with synthetic upstream archives; they do not establish real
 editor compatibility or redistribution rights.
 
 The historical alpha-8 WPILib VSIX (`21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4`),
-from the locked [legacy SDK input](../packaging/wpilib-sdk-lock.json), computes a
+from the [extension inputs](../packaging/release.json), computes a
 fixed `2027_alpha7` SDK location in its bundled `extension/out/extension.js`:
 
 - Windows: `%PUBLIC%/wpilib/2027_alpha7` (with `C:/Users/Public` as the fallback).

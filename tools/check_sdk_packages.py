@@ -39,7 +39,7 @@ from installer_tooling.payload import inventory, verify_installed
 from installer_tooling.qt_engine import inventory as installed_packages
 from installer_tooling.registry_updates import publish_registry, refresh
 from installer_tooling.repository import publish
-from installer_tooling.sdk_packages import import_legacy, package_inputs, release_definition, release_tar
+from installer_tooling.sdk_packages import package_inputs, release_tar
 from installer_tooling import native_tool_packages, documentation_packages, static_documentation, cpp_packages, toolchain_packages, training_packages
 from installer_tooling.release_composition import compose
 from installer_tooling.dashboard_packages import verify_app, binary_architectures
@@ -49,16 +49,11 @@ from installer_tooling.tuf_repository import demo_trust
 
 REPO = Path(__file__).resolve().parents[1]
 
-# Keep this historical upgrade regression separate from the producer release
-# built by coordinated CI. Adding another pinned recipe must not change its pair.
-ACCEPTANCE_RELEASES = ('v2027.0.0-alpha-7', 'v2027.0.0-alpha-8')
+if __package__:
+    from . import sdk_fixture
+else:
+    import sdk_fixture
 
-
-def acceptance_releases(lock):
-    missing = set(ACCEPTANCE_RELEASES) - lock['releases'].keys()
-    if missing:
-        raise ValueError('Missing SDK acceptance releases: ' + ', '.join(sorted(missing)))
-    return ACCEPTANCE_RELEASES
 
 MACOS_OFFLINE_POLICY = ('(version 1) (allow default) (deny network*) '
                         '(allow network-bind (local ip "localhost:*")) '
@@ -74,24 +69,21 @@ def prepare(args):
     target = args.target
     if work.exists():
         raise ValueError('SDK acceptance workspace must be new')
-    lock = json.loads(args.lock.read_text())
-    releases = acceptance_releases(lock)
-    _, definition = release_definition(args.lock, releases[0], target)
-    tool_definition = native_tool_packages.release_definition(args.tools_lock, releases[0], target)[1] if args.tools_lock else None
-    docs_definition = documentation_packages.release_definition(args.docs_lock, releases[0]) if args.docs_lock else None
+    outputs, tag = sdk_fixture.generate(args, work, REPO)
+    def selected(name):
+        return outputs[name][3] if name in outputs else None
+
+    definition = selected('sdk')
+    tool_definition = selected('tools')
+    docs_definition = selected('docs')
     if args.static_docs_lock and not docs_definition:
         raise ValueError('Static documentation acceptance requires the API documentation lock')
-    # These independently versioned sites use the released alpha-8 snapshot in
-    # both bundles. The SDK/API packages still exercise alpha-7 to alpha-8.
-    static_docs = {kind: static_documentation.release_definition(args.static_docs_lock, releases[-1], kind)[1]
-                   for kind in static_documentation.KINDS} if args.static_docs_lock else {}
-    catalog = definition['packages'] + (tool_definition['packages'] if tool_definition else []) + (docs_definition['packages'] if docs_definition else [])
-    catalog += list(static_docs.values())
-    training_definition = training_packages.release_definition(args.training_lock, releases[0], target)[1] if args.training_lock else None
-    if training_definition:
-        catalog += training_definition['packages']
+    static_docs = {kind: selected(kind)['packages'][kind] for kind in static_documentation.KINDS if selected(kind)}
+    training_definition = selected('training')
+    catalog = [package for group in (definition, tool_definition, docs_definition, training_definition)
+               if group for package in group['packages']] + list(static_docs.values())
     compiler_release = 'v2027-1-gdb2' if target == 'linux-x64' else 'v2027-1'
-    cpp_definition = cpp_packages.release_definition(args.cpp_lock, releases[0], target)[1] if args.cpp_lock else None
+    cpp_definition = selected('cpp')
     compiler_definition = None
     if args.debugger_inputs is not None and (not cpp_definition or target != 'linux-x64'):
         raise ValueError('Debugger inputs apply only to Linux C++ acceptance')
@@ -112,9 +104,6 @@ def prepare(args):
         registry['profiles'].update({'cpp': ['org.wpilib.cpp'],
                                      'java-and-cpp': ['org.wpilib.java', 'org.wpilib.cpp'],
                                      'compiler': ['org.wpilib.toolchain.systemcore']})
-        atomic_json(work / 'cpp-lock.json', json.loads(args.cpp_lock.read_text()))
-        atomic_json(work / 'toolchain-lock.json', json.loads(args.toolchain_lock.read_text()))
-        atomic_json(work / 'compiler-recipe.json', {'release':compiler_release})
     registry['repository_order'].extend(package['publisher'] for package in static_docs.values())
     for publisher in registry['repository_order']:
         url = (store / target / publisher).as_uri()
@@ -125,15 +114,10 @@ def prepare(args):
     if tool_definition:
         registry['profiles']['tools'] = [p['id'] for p in tool_definition['packages']]
         registry['profiles']['java-and-tools'] = ['org.wpilib.java', *registry['profiles']['tools']]
-        atomic_json(work / 'tools-lock.json', json.loads(args.tools_lock.read_text()))
     if docs_definition:
         registry['profiles']['documentation'] = [p['id'] for p in docs_definition['packages'] + list(static_docs.values())]
-        atomic_json(work / 'docs-lock.json', json.loads(args.docs_lock.read_text()))
-    if static_docs:
-        atomic_json(work / 'static-docs-lock.json', json.loads(args.static_docs_lock.read_text()))
     if training_definition:
         registry['profiles']['training'] = [p['id'] for p in training_definition['packages']]
-        atomic_json(work / 'training-lock.json', json.loads(args.training_lock.read_text()))
     source = {'kind': 'registry-source', 'schema': 1, 'registry_id': f'sdk-{target}-acceptance',
               'target': target, 'season': '2027', 'channel': 'sdk-development', 'minimum_revision': 1,
               'archive_policy': dict(INDEFINITE_POLICY), 'public_key': keygen(keys / 'registry.pem'),
@@ -156,8 +140,7 @@ def prepare(args):
         handoff.unlink()
 
     bundles = {}
-    static_inputs = {kind: static_documentation.import_legacy(args.static_docs_lock, releases[-1], kind,
-                         work / ('static-docs-' + kind), args.cache, offline=args.offline) for kind in static_docs}
+    old_package = None
     static_publishers = {package['publisher']: kind for kind, package in static_docs.items()}
     compiler_inputs = None
     registry_revision = 1
@@ -174,6 +157,8 @@ def prepare(args):
             old_view = refresh(source, work / 'cache')
             old_inputs = toolchain_packages.normalize(args.toolchain_lock, 'v2027-1', target,
                                                        work / 'old-compiler-inputs', args.cache, offline=args.offline)
+            old_package = toolchain_packages.release_definition(args.toolchain_lock, 'v2027-1', target)[2]['package']
+            old_package['files'] = inventory(old_inputs)
             old_spec = toolchain_packages.package_inputs(args.toolchain_lock, 'v2027-1', target,
                                                          old_inputs, work / 'old-compiler-release', revision=1)
             publish_handoff(old_spec, 'old-compiler', previous)
@@ -187,54 +172,34 @@ def prepare(args):
                                                        debugger_inputs=args.debugger_inputs if target == 'linux-x64' else None)
     publish_registry(registry, source, keys / 'registry.pem', registry_revision, store / target / 'registry')
     view = refresh(source, work / 'cache')
-    for revision, (release, supplied) in enumerate(zip(releases, [args.baseline_inputs, args.candidate_inputs]), 1):
-        print(f'Preparing {release}', flush=True)
-        inputs = supplied or import_legacy(args.lock, release, target, work / f'inputs-{revision}',
-                                           args.cache, offline=args.offline)
+    if compiler_inputs:
+        compiler_definition['package']['files'] = inventory(compiler_inputs)
+    sdk_fixture.expectations(work, outputs, tag, compiler_definition, old_package)
+    for revision in (1, 2):
         publication_revision = revision + registry_revision - 1
-        cpp_spec = None
-        if cpp_definition:
-            cpp_inputs = cpp_packages.import_legacy(args.cpp_lock, release, target, work / f'cpp-inputs-{revision}',
-                                                    args.cache, offline=args.offline)
-            cpp_spec = cpp_packages.package_inputs(args.cpp_lock, release, target, cpp_inputs,
-                                                   work / f'cpp-release-{revision}', revision=publication_revision)
-            shutil.rmtree(cpp_inputs)
-        tools_spec = None
-        if tool_definition:
-            tool_inputs = native_tool_packages.import_legacy(args.tools_lock, release, target, work / f'tool-inputs-{revision}', args.cache, offline=args.offline)
-            tools_spec = native_tool_packages.package_inputs(args.tools_lock, release, target, tool_inputs, work / f'tool-release-{revision}', revision=publication_revision)
-            shutil.rmtree(tool_inputs)
-        docs_spec = None
-        training_spec = None
-        if training_definition:
-            training_inputs = training_packages.import_legacy(args.training_lock, release, target,
-                               work / f'training-inputs-{revision}', args.cache, offline=args.offline)
-            training_spec = training_packages.package_inputs(args.training_lock, release, target, training_inputs,
-                               work / f'training-release-{revision}', revision=publication_revision)
-            shutil.rmtree(training_inputs)
-        if docs_definition:
-            docs_inputs = documentation_packages.import_legacy(args.docs_lock, release, work / f'docs-inputs-{revision}', args.cache, offline=args.offline)
-            docs_spec = documentation_packages.package_inputs(args.docs_lock, release, target, docs_inputs, work / f'docs-release-{revision}', revision=publication_revision)
-            shutil.rmtree(docs_inputs)
-            if args.discard_downloads:
-                imported_docs = documentation_packages.release_definition(args.docs_lock, release)
-                (args.cache / imported_docs['archive']['sha256']).unlink(missing_ok=True)
-        if supplied is None and args.discard_downloads:
-            _, imported = release_definition(args.lock, release, target)
-            (args.cache / imported['archive']['sha256']).unlink(missing_ok=True)
+        fragments = []
+        for family in ('cpp', 'tools', 'training', 'docs'):
+            if family not in outputs:
+                continue
+            lock, release, tree, _ = outputs[family]
+            module = {'cpp':cpp_packages, 'tools':native_tool_packages,
+                      'training':training_packages, 'docs':documentation_packages}[family]
+            fragments.append(module.package_inputs(lock, release, target, tree,
+                             work / f'{family}-release-{revision}', revision=publication_revision))
         for publisher in registry['repository_order']:
             out = work / f'release-{revision}' / publisher
             if publisher in static_publishers:
                 kind = static_publishers[publisher]
-                spec = static_documentation.package_inputs(args.static_docs_lock, releases[-1], kind, target,
-                         static_inputs[kind], out, revision=publication_revision, channel=registry['channel'])
+                lock, release, tree, _ = outputs[kind]
+                spec = static_documentation.package_inputs(lock, release, kind, target, tree,
+                         out, revision=publication_revision, channel=registry['channel'])
             elif publisher == 'toolchains':
                 spec = toolchain_packages.package_inputs(args.toolchain_lock, compiler_release, target,
                                                          compiler_inputs, out, revision=publication_revision)
             else:
-                spec = package_inputs(args.lock, release, target, inputs, out,
+                lock, release, tree, _ = outputs['sdk']
+                spec = package_inputs(lock, release, target, tree, out,
                                       publisher=publisher, revision=publication_revision)
-            fragments = [value for value in (tools_spec, docs_spec, cpp_spec, training_spec) if value is not None]
             if publisher == 'core' and fragments:
                 composed = work / f'composed-{revision}'
                 spec = compose([spec, *fragments], composed, registry['repositories']['core']['components'])
@@ -242,16 +207,15 @@ def prepare(args):
                 out = composed
                 for fragment in fragments:
                     shutil.rmtree(fragment.parent)
+            if revision == 1 and publisher == 'core':
+                sdk_fixture.publish_baseline(spec)
             publish_handoff(spec, f'{revision}-{publisher}', registry)
-        if supplied is None:
-            shutil.rmtree(inputs)  # The immutable repositories now own the verified bytes.
         bundle = assemble(registry, work / f'bundle-{revision}', keys / 'bundle.pem', work / 'cache',
                           registry_record=view.record, registry_evidence=view.tuf_evidence)
         bundles['baseline' if revision == 1 else 'candidate'] = str(bundle)
     if compiler_inputs:
         shutil.rmtree(compiler_inputs)
-    for inputs in static_inputs.values():
-        shutil.rmtree(inputs)
+    shutil.rmtree(work / 'normalized')
     atomic_json(work / 'bundles.json', bundles)
     # These are publisher-side download/verification copies. Client acceptance
     # starts with the bundle and its own empty cache, never this assembly cache.
@@ -397,38 +361,28 @@ def worker(args):
         print('Passed ' + name, flush=True)
         return value
 
-    lock = json.loads(args.lock.read_text())
-    releases = acceptance_releases(lock)
-    definitions = [release_definition(args.lock, tag, target)[1] for tag in releases]
+    fixture = json.loads((work / 'sdk-expectations.json').read_bytes())
+    inputs = fixture['definitions']
+    releases = [fixture['release']] * 2
+    definitions = [copy.deepcopy(inputs['sdk']) for _ in releases]
     tool_lock = work / 'tools-lock.json'
-    tool_definitions = [native_tool_packages.release_definition(tool_lock, tag, target)[1] for tag in releases] if tool_lock.exists() else []
-    for index, tools in enumerate(tool_definitions):
-        definitions[index]['packages'].extend(tools['packages'])
-    training_lock = work / 'training-lock.json'
-    training_definitions = [training_packages.release_definition(training_lock, tag, target)[1] for tag in releases] if training_lock.exists() else []
-    for index, training in enumerate(training_definitions):
-        definitions[index]['packages'].extend(training['packages'])
-
-    docs_lock = work / 'docs-lock.json'
-    docs_definitions = [documentation_packages.release_definition(docs_lock, tag) for tag in releases] if docs_lock.exists() else []
-    static_docs_lock = work / 'static-docs-lock.json'
-    static_kinds = list(static_documentation.KINDS) if static_docs_lock.exists() else []
-    for docs in docs_definitions:
-        docs['packages'].extend(static_documentation.release_definition(static_docs_lock, releases[-1], kind)[1]
-                                for kind in static_kinds)
-    for index, docs in enumerate(docs_definitions):
-        definitions[index]['packages'].extend(docs['packages'])
-
-    cpp_lock = work / 'cpp-lock.json'
-    cpp_definitions = []
-    compiler_definition = None
-    compiler_lock = work / 'toolchain-lock.json'
-    if cpp_lock.exists():
-        compiler_release = json.loads((work / 'compiler-recipe.json').read_text())['release']
-        compiler_definition = toolchain_packages.release_definition(compiler_lock, compiler_release, target)[2]
-        cpp_definitions = [cpp_packages.release_definition(cpp_lock, tag, target)[1] for tag in releases]
-        for index, cpp in enumerate(cpp_definitions):
-            definitions[index]['packages'].extend([cpp['package'], compiler_definition['package']])
+    tool_definitions, training_definitions, docs_definitions, cpp_definitions = [], [], [], []
+    static_kinds = [k for k in static_documentation.KINDS if k in inputs]
+    compiler_definition = inputs.get('compiler')
+    for definition in definitions:
+        for family, group in (('tools', tool_definitions), ('training', training_definitions),
+                              ('docs', docs_definitions), ('cpp', cpp_definitions)):
+            if family not in inputs:
+                continue
+            part = copy.deepcopy(inputs[family])
+            group.append(part)
+            if family == 'docs':
+                part['packages'].extend(inputs[k]['packages'][k] for k in static_kinds)
+            if family == 'cpp':
+                definition['packages'].extend([part['package'], compiler_definition['package']])
+            else:
+                definition['packages'].extend(part['packages'])
+    sdk_fixture.expected_baseline(definitions[0]['packages'])
 
     def installed(index):
         packages = definitions[index]['packages']
@@ -564,7 +518,7 @@ def worker(args):
         print('Passed ' + name, flush=True)
 
     if 'old-compiler' in bundles:
-        old = toolchain_packages.release_definition(compiler_lock, 'v2027-1', target)[2]['package']
+        old = inputs['old-compiler']
         cli('old-compiler-offline-install', 'install', '--bundle', media / 'old-compiler.zip',
             '--profile', 'compiler', '--accept-licenses')
         assert installed_packages(root) == {old['id']:old['version']}
@@ -741,11 +695,8 @@ def main():
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--network-diagnostic', action='store_true',
                         help='Windows GitHub runner diagnosis only; never offline release acceptance')
-    parser.add_argument('--discard-downloads', action='store_true', help='Delete each locked cache archive after import (disposable CI caches only)')
     parser.add_argument('--target', default=host_target())
     parser.add_argument('--isolation', default='none')
-    parser.add_argument('--baseline-inputs', type=Path)
-    parser.add_argument('--candidate-inputs', type=Path)
     parser.add_argument('--app', type=Path)
     args = parser.parse_args()
     if args.network_diagnostic and (os.name != 'nt' or os.environ.get('GITHUB_ACTIONS') != 'true'

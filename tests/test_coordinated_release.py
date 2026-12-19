@@ -148,7 +148,7 @@ class ProducerInputsTests(unittest.TestCase):
         (expected_tree / 'maven').mkdir()
         (expected_tree / 'maven/test.pom').write_text('<project/>')
         (expected_tree / 'NOTICE').write_bytes(b'notice\n')
-        definition = {'legacy_files': inventory(raw), 'gradle': {'legacy_archive':'installUtils/gradle.zip','directory':'gradle-1'},
+        definition = {'legacy_files': inventory(raw), 'gradle': {'archive_path':'installUtils/gradle.zip','directory':'gradle-1'},
                       'texts':{'NOTICE':'notice\n'}, 'packages':[{'files':inventory(expected_tree)}]}
         with patch.object(sdk_packages, 'release_definition', return_value=({},definition)), patch.object(sdk_packages, 'import_legacy', side_effect=AssertionError('legacy import')):
             result = sdk_packages.normalize('lock', 'v1', 'linux-x64', raw, self.root / 'result')
@@ -160,7 +160,7 @@ class CoordinatedPlanTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        catalog = json.loads((REPO / 'packaging/first-release.json').read_text())
+        catalog = json.loads((REPO / 'packaging/release-composition.json').read_text())
         catalog['kind'] = 'wpilib-release-composition'
         catalog['release'] = 'v2027.1.1'
         self.catalog = catalog
@@ -205,17 +205,17 @@ class CoordinatedPlanTests(unittest.TestCase):
             packages = []
             for family, module in (('sdk', sdk_packages), ('cpp', cpp_packages), ('extensions', extension_packages)):
                 recipe = selected['recipes'][family]
-                definition = module.release_definition(REPO/recipe['lock'], recipe['release'], target)[1]
+                definition = json.loads((REPO/recipe['lock']).read_bytes())['releases'][recipe['release']]['targets'][target]
                 packages.extend(definition.get('packages', [definition.get('package')]))
             guide = selected['recipes']['guide']
-            packages.append(static_documentation.release_definition(REPO/guide['lock'], guide['release'], 'guide')[1])
+            packages.append(json.loads((REPO/guide['lock']).read_bytes())['releases'][guide['release']]['packages']['guide'])
             for package in packages:
                 self.assertEqual(catalog['versions'][target][package['id']], package['version'])
                 for dependency, constraint in package['dependencies'].items():
                     self.assertEqual(catalog['versions'][target][dependency], constraint['exact'])
             jdk = next(p for p in packages if p['id']=='org.wpilib.jdk')
-            if target == 'linux-x64':
-                self.assertEqual(sum(r['type']=='symlink' for r in jdk['files'].values()), 205)
+            self.assertRegex(jdk['content_sha256'], r'^[0-9a-f]{64}$')
+            self.assertNotIn('files', jdk)
 
     def test_publication_requires_matching_dual_endpoints_and_bootstrap(self):
         atomic_json(self.root/'source.json',{'target':'linux-x64','season':'2027','channel':'stable'})
@@ -297,6 +297,9 @@ class CoordinatedPlanTests(unittest.TestCase):
             return Path(output)
 
         with ExitStack() as stack:
+            receipt = self.root / 'receipt.json'
+            atomic_json(receipt, {'normalized_sha256': {}})
+            stack.enter_context(patch.object(release.producer_recipe, 'generate', return_value=receipt))
             stack.enter_context(patch.object(release,'materialize',side_effect=materialize))
             for module in (release.sdk_packages, release.cpp_packages, release.training_packages,
                            release.native_tool_packages, release.documentation_packages,

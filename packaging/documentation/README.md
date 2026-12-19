@@ -1,15 +1,12 @@
 # WPILib API documentation packages
 
 The shared recipe packages `org.wpilib.docs.cpp` and `org.wpilib.docs.java` from
-**2027.0.0-alpha-7 → alpha-8** into the `core` publisher. Both are optional,
+**2027.0.0-alpha-8** into the `core` publisher. Both are optional,
 independent components with no SDK, compiler or JDK dependency. They own
 `documentation/cpp/` and `documentation/java/`; each entry point is `index.html`.
 
-The locked HTML comes from the Linux legacy distribution, used as the canonical
-platform-neutral input for all four platform feeds. This avoids producing a
-slightly different documentation snapshot for each host. The source release,
-outer archive size/hash, complete installed-file inventory, component versions
-and exact allwpilib license/notice texts are in `../wpilib-docs-lock.json`.
+The manifest selects platform-neutral allwpilib Maven documentation archives.
+The recipe adds the reviewed notices and local math rendering assets.
 Changing any installed byte requires a reviewed lock and component version.
 
 The C++ snapshot referenced a floating CDN MathJax URL. Normalization replaces
@@ -25,45 +22,10 @@ the exact source commit. Java also preserves generated Javadoc's `legal/` files;
 C++ includes MathJax's license. These texts are included in signed package license
 metadata. Preservation is not a substitute for the production redistribution review.
 
-## Legacy and producer paths
+## Producer inputs
 
-```sh
-python -m installer_tooling.documentation_packages import-legacy \
-  --release v2027.0.0-alpha-8 --output build/docs-inputs \
-  --cache build/upstream-cache
-```
-
-The importer verifies the complete pinned legacy download, selects only its two
-API documentation trees, and runs the same normalization used by producer CI.
-It does not execute the old installer. Optional `--archive` and
-`--mathjax-archive` arguments allow predownloaded files; `--offline` forbids
-missing-cache downloads. Unknown, changed, linked, conflicting or missing payload
-files fail before the normalized output is promoted.
-
-A producer supplies its generated site trees under `documentation/cpp/` and
-`documentation/java/`, together with root-level `LICENSE.md` and
-`ThirdPartyNotices.txt` from its source checkout. No legacy installer is needed:
-
-```sh
-python -m installer_tooling.documentation_packages normalize \
-  --release v2027.0.0-alpha-8 --inputs build/producer-docs \
-  --output build/docs-inputs --cache build/upstream-cache
-python -m installer_tooling.documentation_packages package \
-  --release v2027.0.0-alpha-8 --target linux-x64 --revision 2 \
-  --inputs build/docs-inputs --output build/docs-fragment
-```
-
-The [producer action](../../.github/actions/package-documentation/action.yml)
-wraps the package step and records an immutable producer source revision. Pin the
-action/tooling revision in producer repositories. A release tar can be generated
-with `--release-tar`, using the existing publisher workflow handoff format.
-
-The fragment has `requires_composition: true`; it cannot replace the core feed by
-itself. Add its `spec.json` to `installer_tooling.release_composition` alongside
-the core SDK and native tools, and add both documentation IDs to the explicit
-expected component set. All fragments must share target, season, channel and
-publisher revision. Documentation packages for the other three platform feeds
-contain the same static files.
+See [build-time inventories](../README.md#build-time-inventories) for the
+normalization command, cache policy and generated inputs for the packaging action.
 
 ## Acceptance and remaining catalog work
 
@@ -99,8 +61,5 @@ installer dependencies. The complete SDK/tools/documentation lifecycle contains
 24 checks. Browser smoke checks do not establish every search/navigation
 interaction, and a passing development feed is not a production catalog release.
 
-The guide and RobotPy documentation remain separate catalog work. The legacy
-snapshots contain hosted-site navigation and, for RobotPy, missing local links;
-copying those trees alone would not satisfy complete offline documentation.
-Their normalization, publisher recipes, license inventory and acceptance still
-need implementation. This recipe does not change those package boundaries.
+The [static documentation recipes](../static-documentation.md) handle local
+navigation, links and search assets for the guide and Python API site.

@@ -68,7 +68,8 @@ class PackageLicenseTests(unittest.TestCase):
         for release in lock['releases'].values():
             for package in release['targets']['linux-x64']['packages']:
                 self.assertTrue(package['license_sources'])
-                self.assertTrue(all(source['path'] in package['files'] for source in package['license_sources']))
+                self.assertTrue(all(any(source['path'].startswith(root + '/') for root in package['roots'])
+                                    for source in package['license_sources']))
                 self.assertGreaterEqual(int(package['version'].split('.')[-1]),
                                         1002 if package['id'] == 'org.wpilib.jdk' else 2)
 

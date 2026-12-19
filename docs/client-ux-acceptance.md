@@ -60,7 +60,7 @@ customization and return navigation, empty selection, offline prerequisites,
 review cancellation, same-root legacy rejection with unchanged files, installation
 after legacy removal, other seasonal roots left untouched, and retained
 maintenance. Use the released alpha-8 inputs for real-package testing, preserving
-alpha-7 → alpha-8 new-manager upgrade coverage. Inspect populated and minimum-size
+generated SDK upgrade coverage. Inspect populated and minimum-size
 screens and expanded text with `tools/dev_ui.py`; verify keyboard/screen-reader
 navigation, focus and step announcements, then run applicable native lifecycle
 acceptance on the final application. Do not infer wizard or fixed-root acceptance

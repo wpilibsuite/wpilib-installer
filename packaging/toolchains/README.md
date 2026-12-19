@@ -1,10 +1,9 @@
 # Systemcore toolchain packaging
 
 The shared `installer_tooling.toolchain_packages` recipe packages
-`org.wpilib.toolchain.systemcore` from OpenSDK `v2027-1` or the equivalent pinned
-legacy installer inputs. The lock covers Linux x64, Windows x64, macOS Intel and
-Apple Silicon. It pins archives, every upstream file, executable modes,
-normalization outputs and notice sources. The compiler is independent of Java,
+`org.wpilib.toolchain.systemcore` from OpenSDK `v2027-1`. The lock pins archives,
+notice sources and a normalized content digest for each target and version.
+The compiler is independent of Java,
 Gradle and the WPILib libraries; it owns `systemcore/`.
 
 The recipe is implemented; native compiler installation/upgrade checks and
@@ -14,7 +13,7 @@ the GCC 14.3.0 payload and first installer recipe revision. Linux recipe
 `v2027-1-gdb2` produces version `14.3.0.2`, replacing only GDB and adding its
 corresponding sources and build metadata. The original `v2027-1` definition
 remains intact for upgrade acceptance. Windows and both macOS targets retain
-`14.3.0.1`; both legacy alpha releases carry that same compiler.
+`14.3.0.1`.
 
 ## Runtime acceptance still required
 
@@ -35,7 +34,7 @@ inbox DLLs; native startup and debugger operation still need acceptance on each
 platform. Neither observation is a substitute for installed-client lifecycle
 tests.
 
-## Producer and legacy paths
+## Producer inputs
 
 ```sh
 python -m installer_tooling.toolchain_packages normalize \
@@ -61,13 +60,9 @@ The three replacement records pin bytes, lengths and executable modes. Missing,
 extra or modified inputs fail; a debugger cannot replace the compiler or mask a
 corrupt original archive. Rebuilding with a different builder can change bytes;
 the recipe rejects those bytes until a new reviewed package version is allocated.
-No expiring CI artifact URL is used as an upstream release identity. Producer and
-legacy paths both require the same explicit locked debugger payload.
-
-For a legacy installer, replace `normalize` with `import-legacy` and add
-`--legacy-release v2027.0.0-alpha-8`. Use `--archive PATH --offline` with a local
-archive and a verified cache containing the pinned notices. Normalization does
-not execute or mount the legacy installer. Missing, extra, duplicate or changed
+No expiring CI artifact URL is used as an upstream release identity.
+Use `--archive PATH --offline` with a local archive and verified notices.
+Missing, extra, duplicate or changed
 compiler files fail before a usable output tree is produced. Packaging rechecks
 the complete normalized inventory and native executable architecture.
 
@@ -107,8 +102,7 @@ python -m installer_tooling.toolchain_notices \
 ```
 
 Use `--source /path/to/LICENSES.txt --offline` for a predownloaded file, or
-`--offline` with a populated verified cache. The compiler recipe can use this fragment for either legacy or producer
-toolchain inputs; no installed-client runtime is involved.
+`--offline` with a populated verified cache. The compiler recipe uses this fragment during normalization.
 
 The output owns `systemcore/share/licenses/systemcore/`. It preserves the
 original aggregate byte-for-byte, writes each distinct notice text once, and

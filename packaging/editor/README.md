@@ -1,12 +1,10 @@
 # Managed VS Code recipe
 
-`../wpilib-editor-lock.json` pins VS Code **1.134.0**, the separate editor download
-named by the legacy `v2027.0.0-alpha-7` and `v2027.0.0-alpha-8` installers. The
-checked-in alpha-8 configuration is an input reference; its platform-specific VSIX
-list is not this recipe's editor or language-extension dependency definition.
+`../wpilib-editor-lock.json` pins Microsoft downloads and normalized digests for
+VS Code 1.134.0 and the 1.133.0 upgrade baseline.
 
 The lock covers Windows x64, Linux x64 and both macOS architectures. The macOS
-archive is universal and shares one file inventory. Linux preserves the archive's
+archive is universal and shares one normalized digest. Linux preserves the archive's
 `VSCode-linux-x64` directory under `vscode/`; Windows preserves the `Code.exe`
 launcher and commit-named resource directory; macOS preserves `Visual Studio
 Code.app`. No executable or upstream archive is checked into this repository.
@@ -22,19 +20,14 @@ publishing its reference. The registry authority must authorize
 `https://vscode.download.prss.microsoft.com` for the distribution publisher.
 
 ```sh
-python -m installer_tooling.editor_packages legacy \
+python -m installer_tooling.editor_packages package \
   --lock packaging/wpilib-editor-lock.json --release 1.134.0 --target linux-x64 \
-  --legacy-config packaging/editor/legacy-v2027.0.0-alpha-8.json \
   --archive /path/to/VSCode-1.134.0-Linux.tar.gz \
   --revision 1 --output build/editor-fragment
 ```
 
-Producer CI uses the same command with `package`, omits `--legacy-config`, and may
-supply `--source-revision`. The reusable
-[package-editor action](../../.github/actions/package-editor/action.yml) accepts
-these inputs and returns `spec`. Both adapters emit identical package definitions;
-provenance records their different input adapters. The legacy adapter compares
-locked editor fields rather than trusting a mutable release configuration.
+Producer CI can pass `--source-revision` to the
+[package-editor action](../../.github/actions/package-editor/action.yml).
 
 The result contains only `spec.json` and `provenance.json`. The component is
 `org.wpilib.vscode`, has no SDK dependency, and uses the editor's own version.
@@ -72,7 +65,7 @@ contract; automatic editor self-update must be addressed before production use.
 ## Acceptance and remaining work
 
 [editor-packages.yml](../../.github/workflows/editor-packages.yml) runs on Linux,
-Windows, Intel macOS and Apple Silicon macOS. It checks legacy/producer equivalence,
+Windows, Intel macOS and Apple Silicon macOS. It checks the normalized digest,
 creates a disposable TUF publisher and archival registry, assembles a bundle that
 references the direct upstream archive, and invokes the OS-isolated publication
 gate. That gate validates fresh installation, the editor-only profile, repeated

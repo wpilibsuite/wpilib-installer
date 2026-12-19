@@ -161,8 +161,14 @@ class PayloadTests(unittest.TestCase):
             return {'url': path.as_uri(), 'sha256': digest(path), 'size': path.stat().st_size}
         lock = {'schema': 1, 'publishers': {'elastic': {'repository': 'Gold872/elastic_dashboard',
             'component': 'org.wpilib.elastic', 'releases': [{'tag': 'v1.2.3', 'version': '1.2.3',
-            'assets': {'linux-x64': record(archive)}, 'license': record(license_path)}]}}}
+            'content_sha256': {'linux-x64': '0'*64}, 'assets': {'linux-x64': record(archive)}, 'license': record(license_path)}]}}}
         path = self.root / 'lock.json'
+        path.write_text(json.dumps(lock))
+        from installer_tooling.recipe_inventory import content_digest
+        with self.assertRaisesRegex(ValueError, 'Normalized content differs'):
+            package_release(path, 'elastic', 'linux-x64', 'v1.2.3', self.root / 'probe', self.root / 'cache')
+        release = lock['publishers']['elastic']['releases'][0]
+        release['content_sha256']['linux-x64'] = content_digest(inventory(self.root / 'probe/payload'))
         path.write_text(json.dumps(lock))
         spec = package_release(path, 'elastic', 'linux-x64', 'v1.2.3', self.root / 'package', self.root / 'cache')
         package = json.loads(spec.read_text())['packages'][0]

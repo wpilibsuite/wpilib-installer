@@ -1,7 +1,7 @@
 # WPILib C++ SDK packaging
 
 The shared `installer_tooling.cpp_packages` recipe packages `org.wpilib.cpp`
-from the pinned 2027 alpha-7/alpha-8 legacy releases or matching producer Maven
+from the alpha-8 Maven
 outputs. It covers Linux x64, Windows x64, Intel macOS and Apple Silicon. The
 recipe emits a **core publisher fragment**, not a complete core release.
 
@@ -21,15 +21,8 @@ requires the pinned Gradle and JDK. The Systemcore compiler/sysroot remains an
 independent `toolchains` publisher component. There are no roboRIO artifacts;
 Romi and XRP remain separate catalog work.
 
-| Platform | C++ package | GradleRIO package | Shared SDK | Systemcore toolchain |
-| --- | --- | --- | --- | --- |
-| Linux | `2027.0.7.2` | `2027.0.7.3` | `2027.0.7.2` | `14.3.0.2` |
-| Linux | `2027.0.8.2` | `2027.0.8.3` | `2027.0.8.2` | `14.3.0.2` |
-| Windows/macOS | `2027.0.7.1` | `2027.0.7.3` | `2027.0.7.2` | `14.3.0.1` |
-| Windows/macOS | `2027.0.8.1` | `2027.0.8.3` | `2027.0.8.2` | `14.3.0.1` |
-
-These initial contracts use exact versions. Both legacy releases contain the
-same compiler. Linux acceptance separately installs the original `14.3.0.1`
+The [release composition](../release-composition.json) records the exact tested versions.
+Linux acceptance separately installs the original `14.3.0.1`
 compiler from an older authenticated registry and upgrades it to `14.3.0.2`
 before adding the full SDK. The two library cohorts then share the corrected
 compiler. Windows/macOS do not claim a compiler upgrade when only libraries change. Broader compiler
@@ -40,26 +33,10 @@ notices, and adds the pinned allwpilib license and third-party notice text under
 verified files. Notice preservation does not complete redistribution/source
 compliance review.
 
-## Shared producer and legacy path
+## Producer inputs
 
-A producer supplies its Maven tree rooted at `maven/`; normalization selects only
-the locked C++ coordinates and adds the locked notice texts. Other producer
-outputs are excluded. The resulting normalized input directory must contain
-exactly the C++ component inventory when it is packaged.
-
-```sh
-python -m installer_tooling.cpp_packages normalize \
-  --release v2027.0.0-alpha-8 --target linux-x64 \
-  --inputs build/producer-output --output build/cpp-inputs
-python -m installer_tooling.cpp_packages package \
-  --release v2027.0.0-alpha-8 --target linux-x64 \
-  --inputs build/cpp-inputs --revision 1 --output build/cpp-release
-```
-
-For a legacy source, replace `normalize` with `import-legacy` and omit `--inputs`.
-Use `--archive PATH --offline` with a local locked archive. Importing neither
-mounts nor executes the old installer. Missing, duplicate, changed, resized or
-linked Maven members fail before a usable result is promoted.
+See [build-time inventories](../README.md#build-time-inventories) for the
+normalization command, cache policy and generated inputs for the packaging action.
 
 The [producer action](../../.github/actions/package-cpp/action.yml) consumes the
 same normalized tree. Pin that action to a reviewed immutable revision in the
@@ -71,8 +48,8 @@ changes; do not overwrite an existing version.
 
 ## Acceptance coverage and remaining gate
 
-Real producer normalization, legacy import, packaging and release-handoff
-equivalence checks cover both releases on all four targets. This establishes
+Real producer normalization, packaging and release-handoff
+checks use the current release on all four targets. This establishes
 input/layout equivalence, not native Windows/macOS execution.
 
 The [acceptance project](acceptance/build.gradle) exercises the C++ robot

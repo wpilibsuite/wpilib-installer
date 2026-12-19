@@ -21,27 +21,14 @@ from .repository import validate_packages
 
 def definition(path):
     value = json.loads(Path(path).read_text())
-    coordinated = value.get('kind') == 'wpilib-release-composition'
-    if coordinated:
-        from .common import safe_path
+    from .common import safe_path
 
-        if (
-            value.get('schema') != 1
-            or not value.get('release')
-            or not value.get('season')
-        ):
-            raise ValueError('Unsupported release composition')
-        folder = str(safe_path(value['wpilib_year_folder']))
-        if '/' in folder:
-            raise ValueError('Installation year folder must be a single path segment')
-    elif (
-        value.get('kind') != 'wpilib-first-release-composition'
-        or value.get('schema') != 1
-        or value.get('status') != 'development-acceptance-not-deployment'
-        or value.get('release') != 'v2027.0.0-alpha-8'
-        or value.get('wpilib_year_folder') != '2027_alpha7'
-    ):
-        raise ValueError('Unsupported first-release composition')
+    if (value.get('kind') != 'wpilib-release-composition' or value.get('schema') != 1
+            or not value.get('release') or not value.get('season')):
+        raise ValueError('Unsupported release composition')
+    folder = str(safe_path(value['wpilib_year_folder']))
+    if '/' in folder:
+        raise ValueError('Installation year folder must be a single path segment')
     ids = [name for names in value['publishers'].values() for name in names]
     if len(ids) != 24 or len(set(ids)) != 24 or len(value['publishers']) != 9:
         raise ValueError(
@@ -206,7 +193,7 @@ def compose_release(config_path, spec_paths, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        '--config', type=Path, default=Path('packaging/first-release.json')
+        '--config', type=Path, default=Path('packaging/release-composition.json')
     )
     parser.add_argument('--spec', type=Path, action='append', required=True)
     parser.add_argument('--output', type=Path, required=True)

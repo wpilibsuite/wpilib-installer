@@ -1,6 +1,57 @@
 # Package recipes
 
-Catalog recipes share pinned legacy-installer/Maven/upstream inputs and normalized producer outputs through the same publisher handoff. The [first-release catalog](first-release.json) composes all 24 alpha-8 components for Linux x64, Windows x64 and both macOS architectures, including Java/C++, tools, editor support, training support and Python API docs. RobotPy workloads are deferred. See [full build instructions](../CONTRIBUTING.md#build-the-full-first-release-catalog), the [catalog development and producer CI plan](../docs/package-catalog.md), and [native acceptance evidence](../docs/production-readiness.md#established-capabilities). Production publisher activation remains separate from recipe and development-catalog acceptance.
+[The release manifest](release.json) selects producer artifacts for all 24 components
+in the [catalog](release-composition.json). See the [full build instructions](../CONTRIBUTING.md#build-the-full-first-release-catalog)
+and [publication workflow](../deployment/coordinated-releases.md).
+
+## Build-time inventories
+
+Git stores exact Maven URLs and installation paths, including classifiers, POMs,
+parents, plugin markers and transitive dependencies. Sources marked `"maven": true`
+come from the FRC release repository, Maven Central or Gradle Plugin Portal.
+Online builds fetch them fresh and trust the repository to serve the requested
+release. A replacement at the same URL can change a new build. A recorded digest
+identifies the bytes consumed and cannot establish their upstream authenticity.
+For an offline rebuild preserve both the trusted cache's `maven/` receipts and
+the corresponding SHA-256 objects. The build verifies URL, length and hash before
+reuse and fails if anything is missing. Keep the cache private to the build.
+
+Other inputs retain reviewed archive hashes and sizes. The build normalizes each
+tree, assigns each path to exactly one package within the recipe and computes
+`content_sha256` over the canonical JSON inventory of relative paths, file hashes,
+sizes, executable flags and symlink targets. Dashboard pins are keyed by target.
+A mismatch reports the observed digest. Review the changed upstream inputs and
+output, allocate a new package version for changed content, then update that pin.
+Maven-derived packages record their digests only during the build. The Windows
+JDK digest covers its complete installed tree including the private runtime DLLs.
+
+To review one family in a fresh output directory, run from the checkout root:
+
+```sh
+python -m installer_tooling.coordinated_release normalize --manifest packaging/release.json \
+  --target linux-x64 --family training --output build/review --cache build/producer-downloads
+python -m installer_tooling.training_packages package --lock build/review/training.json \
+  --release v2027.0.0-alpha-8 --target linux-x64 --inputs build/review/training \
+  --revision 1 --output build/training-fragment
+```
+
+Use the manifest's exact release selector for each family. The same normalization
+command supports `sdk`, `cpp`, `tools`, `docs`, `guide`, `python` and `extensions`.
+Pass the generated JSON and matching tree to the family packaging action.
+The checked-in schema 2 recipe alone cannot substitute for the expanded inventory.
+The compiler, editor and dashboards normalize in their own packaging adapters.
+
+Full builds keep generated receipts in `normalized/FAMILY.json`. Each publisher's
+`release-inputs.json` records the selected manifest, observed Maven artifacts and
+normalized digests for all packages. Signed releases still bind file inventories,
+licenses and dependencies. Existing package versions remain immutable. Offline
+installer users need only the normal bundle and any required editor sidecar.
+
+SDK acceptance builds a disposable lower-version cohort from the same sources,
+including an obsolete file to test removal. This tests exact dependency checks,
+upgrades and retained maintenance within the current ABI. It provides no historical
+ABI compatibility evidence. Editor, dashboard and Linux compiler checks retain
+real upstream or rebuilt upgrade pairs.
 
 ## Real dashboard release recipes
 

@@ -193,7 +193,7 @@ class PackageSelectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             select(ownership, [], 'unknown')
 
-    def test_native_release_selection_does_not_publish_partial_or_historical_runs(self):
+    def test_native_release_selection_does_not_publish_partial_runs(self):
         with patch(
             'tools.ci_release_plan.matrix',
             return_value={
@@ -206,12 +206,12 @@ class PackageSelectionTests(unittest.TestCase):
                 'debugger': True,
             },
         ):
-            selected = release_selection('manifest', 'macos-15', False)
+            selected = release_selection('manifest', 'macos-15')
             self.assertFalse(selected['linux'])
             self.assertFalse(selected['debugger'])
             self.assertEqual(len(selected['build']['include']), 1)
-        with self.assertRaisesRegex(ValueError, 'Historical'):
-            release_selection('manifest', 'all', True, 'v1.0.0')
+            with self.assertRaisesRegex(ValueError, 'all native platforms'):
+                release_selection('manifest', 'macos-15', 'v1.0.0')
 
 
 class ProductionAcceptanceTests(unittest.TestCase):

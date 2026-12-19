@@ -15,7 +15,7 @@ Those projects do not become separate installer feeds.
 | Trigger | Build and acceptance | External publication |
 | --- | --- | --- |
 | Push/merge to `main` | Four native targets; matching development manager and offline bundle uploaded as GitHub artifacts | None |
-| Manual `coordinated-release.yml` | Selected platform(s), producer manifest or explicit historical regression; optional debugger reuse | None |
+| Manual `coordinated-release.yml` | Selected platform(s), producer manifest; optional debugger reuse | None |
 | Push an installer `v*` tag | Same preparation and all four native gates; tag must equal the composition's `release` | Registry, publisher snapshots, offline bundles and accepted production managers, through separate protected environments |
 | Manual `elastic-release.yml` or `advantagescope-release.yml` | Selected pinned release and older baseline on all four native targets | Only when dispatched at a repository tag with `publish=true` |
 
@@ -37,19 +37,18 @@ manifest and lock hashes; executable modes and symlinks survive the tar transfer
 
 The checked-in `packaging/release.json` builds the alpha-8 SDK baseline directly
 from Maven/Gradle plugin artifacts, original Gradle and Temurin archives, VSIXs,
-tool archives and documentation sites. Main has no historical-import fallback;
-missing or changed inputs fail the build. `coordinated-release.yml` with `historical=true` remains available
-for explicitly requested historical acceptance.
+tool archives and documentation sites. All workflows use the same producer recipes.
+See [build-time inventories](../packaging/README.md#build-time-inventories) for
+Maven trust, offline cache requirements and single-family build commands.
 
 Two corrections have separately allocated internal package versions. Linux
 preserves the original Temurin archive's 205 license symlinks, replacing the empty
 files produced by the old importer. JDK, Gradle, build, Java, C++ and Java editor
 support versions advance together to retain their exact dependency closure. The
-user-guide package uses the upstream ZIP captured on 2026-12-04 because Read the
+user-guide package uses the upstream ZIP captured on 2026-12-14 because Read the
 Docs replaced the alpha-8 snapshot; Python API docs still match alpha 8. The guide
 excludes only the case-colliding `2026-Game-Data.html` redirect, preserving the
-lowercase page. Historical lock definitions and upstream alpha-8 versions remain
-unchanged; `-producer` recipe selectors identify the corrected definitions.
+lowercase page. Upstream alpha-8 versions remain unchanged. `-producer` recipe selectors identify the corrected definitions.
 
 Read the Docs download URLs are mutable, although their accepted bytes are pinned
 by size and SHA-256. An upstream replacement therefore fails closed. Preserve the
@@ -63,9 +62,10 @@ For a subsequent release, update `packaging/release.json` and
 `packaging/release-composition.json` together. The corresponding `.example` files
 provide a blank template for filling new producer sources. The example deliberately has
 empty source lists instead of invented hashes; it is not a publishable release.
-Update the composition, recipe locks and exact release selectors together. A new
-producer build whose bytes differ from the alpha-8 inventories requires reviewed
-inventory/version updates, not a hash bypass.
+Update the composition, recipe locks and exact release selectors together. If the
+resulting payload differs from a published version, review the generated
+inventory and allocate a new version. Update the normalized digest for each
+changed non-Maven package.
 
 The manifest names a composition, channel and four target sections. The current
 release uses `alpha`; channel selection is explicit, not inferred from the tag.
@@ -79,7 +79,7 @@ independent dashboard releases. Reusing a component version for different bytes
 is still prohibited.
 
 Each recipe names a checkout-relative lock and an exact release selector. For
-recipes with producer inputs, `sources` maps pinned HTTPS objects into the raw
+recipes with producer inputs, `sources` maps versioned Maven inputs and pinned HTTPS objects into the raw
 input layout expected by the existing normalizer:
 
 ```json
@@ -102,13 +102,14 @@ duplicate or unsafe exclusions fail. A
 regular object instead uses `format: "file"`, `destination: "relative/path"`, and
 optional `executable: true`. File objects work for individual Maven artifacts,
 POMs, Gradle module metadata, VSIXs, licenses and archives passed to a normalizer.
-URL query strings are preserved. Every object, including a cache hit, is checked
-against its size and SHA-256. Overlapping destinations, traversal, escaping
+URL query strings are preserved. For Maven, use `"maven": true` and omit size and SHA-256.
+The build trusts these repositories at download time and records observed hashes.
+Other archives must match their reviewed size and SHA-256 even on cache hits. Overlapping destinations, traversal, escaping
 symlinks and unknown archive formats fail; archive scripts are never executed.
 
 | Family | Raw input layout / pinned source |
 | --- | --- |
-| `sdk` | Direct Maven artifacts under `maven/`, producer JDK under `jdk/`, and the original Gradle ZIP at the lock's `gradle.legacy_archive` path. The historical `legacy_files` field is an exact raw inventory; it does not require an installer download. The normalizer expands Gradle and adds locked notices. |
+| `sdk` | Direct Maven artifacts under `maven/`, producer JDK under `jdk/`, and the original Gradle ZIP at the lock's `gradle.archive_path` path. The normalizer expands Gradle and adds locked notices. |
 | `cpp`, `training` | Direct Maven artifacts at their locked paths. Normalizers add the locked notices and training definitions. |
 | `tools` | Original allwpilib tool archives with the filenames in `archive_member`; Windows runtime DLLs under `runtime/` where required. |
 | `docs` | Original allwpilib `documentation/cpp` and `documentation/java` trees, plus pinned `LICENSE.md` and `ThirdPartyNotices.txt`. The recipe acquires pinned MathJax and normalizes offline references. |
@@ -150,7 +151,7 @@ The checked-in plans are `packaging/dashboard-releases/elastic.json` and
 pairs and initially propose revision 1 on `2027/alpha`; these are preparation
 plans, not evidence that a production feed exists. Before publishing, update the
 exact tag/baseline, channel and per-target revision against the deployed feeds.
-Add new upstream release assets and license pins to `packaging/upstream-lock.json`
+Add new upstream release assets, per-target normalized content digests and license pins to `packaging/upstream-lock.json`
 and review the source/native-signature provenance before merging the plan.
 
 ```sh

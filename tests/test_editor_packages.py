@@ -183,12 +183,13 @@ class EditorRecipeTests(unittest.TestCase):
         expected = {'linux-x64': 2372, 'windows-x64': 2430, 'macos-x64': 2746, 'macos-arm64': 2746}
         for target, count in expected.items():
             selected, recipe, records, licenses = definition(lock, '1.134.0', target)
-            self.assertEqual(len(records), count)
+            self.assertIsNone(records)
+            self.assertRegex(recipe['content_sha256'], r'^[a-f0-9]{64}$')
             self.assertEqual(selected['commit'], '110a328ea54b42367b803ec53ee0bf52ef26b419')
             self.assertTrue(recipe['external_archive']['url'].startswith('https://vscode.download.prss.microsoft.com/'))
             self.assertIn('MICROSOFT SOFTWARE LICENSE TERMS', licenses[0]['text'])
             self.assertIn('share, publish, rent or lease', licenses[0]['text'])
-            self.assertIn(recipe['license_source'], records)
+            self.assertNotIn('inventory', recipe)
 
     def test_upgrade_baseline_is_a_distinct_original_release_on_every_target(self):
         lock = Path(__file__).resolve().parents[1] / 'packaging/wpilib-editor-lock.json'
@@ -197,9 +198,9 @@ class EditorRecipeTests(unittest.TestCase):
             current, next_recipe, next_records, _ = definition(lock, '1.134.0', target)
             self.assertNotEqual(old['commit'], current['commit'])
             self.assertNotEqual(recipe['external_archive']['sha256'], next_recipe['external_archive']['sha256'])
-            self.assertNotEqual(records, next_records)
+            self.assertNotEqual(recipe['content_sha256'], next_recipe['content_sha256'])
             self.assertNotIn('legacy_config', recipe)
-            self.assertEqual(records[recipe['license_source']], next_records[next_recipe['license_source']])
+            self.assertEqual(old['license_text'], current['license_text'])
 
 
 if __name__ == '__main__':

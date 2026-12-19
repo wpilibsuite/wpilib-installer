@@ -207,8 +207,12 @@ def stage_candidate(sdk, debugger, output, *, lock_path='packaging/wpilib-toolch
     sdk, debugger, output = (Path(path).resolve() for path in (sdk, debugger, output))
     if output.exists() or output.is_relative_to(sdk) or output.is_relative_to(debugger):
         raise ValueError('Debugger candidate output must be new and separate')
-    expected = release_definition(lock_path, release, 'linux-x64')[2]['package']['files']
-    if inventory(sdk) != expected:
+    from .recipe_inventory import verify_content
+    package = release_definition(lock_path, release, 'linux-x64')[2]['package']
+    expected = inventory(sdk)
+    if 'content_sha256' in package:
+        verify_content(package, expected)
+    elif expected != package['files']:
         raise ValueError('Original compiler differs from the locked package')
     payload = debugger / 'payload'
     records = inventory(payload)

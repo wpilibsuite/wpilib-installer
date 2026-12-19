@@ -17,10 +17,6 @@ on:
         description: Optional accepted debugger artifact run
         type: string
         default: ''
-      historical:
-        description: Historical alpha-8 installer-import regression instead of producer inputs
-        type: boolean
-        default: false
       network_diagnostic:
         description: Windows-only diagnosis with networking; never release acceptance
         type: boolean
@@ -58,7 +54,6 @@ jobs:
         env:
           MANIFEST: ${{ inputs.manifest || 'packaging/release.json' }}
           PLATFORM: ${{ inputs.platform || 'all' }}
-          HISTORICAL: ${{ inputs.historical }}
           NETWORK_DIAGNOSTIC: ${{ inputs.network_diagnostic }}
           EVENT: ${{ github.event_name }}
           REF_TYPE: ${{ github.ref_type }}

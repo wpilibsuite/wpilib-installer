@@ -7,7 +7,7 @@ import unittest
 from installer_tooling.common import atomic_json
 from installer_tooling.first_release import compose_release, definition, inspect
 
-CONFIG = Path(__file__).resolve().parents[1] / 'packaging/first-release.json'
+CONFIG = Path(__file__).resolve().parents[1] / 'packaging/release-composition.json'
 
 
 class FirstReleaseTests(unittest.TestCase):

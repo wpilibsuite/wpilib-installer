@@ -195,21 +195,18 @@ class NativeToolsTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Missing private Windows runtime two.dll'):
                 verify_private_runtime(exe)
 
-    def test_real_lock_contains_independent_four_platform_upgrade_pairs(self):
-        path = Path(__file__).resolve().parents[1] / 'packaging/wpilib-tools-lock.json'
-        for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
-            for alpha in (7, 8):
-                _, d = release_definition(path, f'v2027.0.0-alpha-{alpha}', target)
-                self.assertEqual(len(d['packages']), 5)
-                for package in d['packages']:
-                    self.assertEqual(package['dependencies'], {})
-                    self.assertEqual(package['version'], f'2027.0.{alpha}.1')
-                    if target.startswith('windows'):
-                        parent = Path(package['executable']).parent.as_posix()
-                        self.assertIn(parent + '/msvcp140.dll', package['files'])
-                        self.assertFalse(any(r.get('executable') for r in package['files'].values()))
-                    if target.startswith('macos'):
-                        self.assertTrue(any('/_CodeSignature/CodeResources' in p for p in package['files']))
+    def test_all_five_native_tools_have_direct_archive_sources(self):
+        repo = Path(__file__).resolve().parents[1]
+        lock = json.loads((repo / 'packaging/wpilib-tools-lock.json').read_bytes())
+        for target, plan in json.loads((repo / 'packaging/release.json').read_bytes())['targets'].items():
+            recipe = plan['recipes']['tools']
+            packages = lock['releases'][recipe['release']]['targets'][target]['packages']
+            self.assertEqual(len(packages), 5)
+            sources = {s.get('destination') for s in recipe['sources']}
+            for package in packages:
+                self.assertIn(Path(package['archive_member']).name, sources)
+                self.assertEqual(package['dependencies'], {})
+                self.assertNotIn('files', package)
 
 
 if __name__ == '__main__':

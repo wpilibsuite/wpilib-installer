@@ -72,7 +72,15 @@
     "tests/test_sdk_packages.py",
     ".github/actions/package-sdk/**",
     ".github/workflows/package-validation.yml",
-    ".github/workflows/sdk-native.yml"
+    ".github/workflows/sdk-native.yml",
+    "packaging/release.json",
+    "packaging/release-composition.json",
+    "tools/sdk_fixture.py",
+    "tests/test_recipe_inventory.py",
+    "tooling/installer_tooling/coordinated_release.py",
+    "tooling/installer_tooling/recipe_inventory.py",
+    "tooling/installer_tooling/maven_inputs.py",
+    "tooling/installer_tooling/producer_recipe.py"
   ],
   "editor": [
     "packaging/editor/**",
@@ -107,7 +115,8 @@
     "tools/bootstrap_ifw.py",
     "tools/ifw-lock.json",
     ".github/actions/package-editor/**",
-    ".github/workflows/editor-packages.yml"
+    ".github/workflows/editor-packages.yml",
+    "tooling/installer_tooling/recipe_inventory.py"
   ],
   "dashboards": [
     "tooling/installer_tooling/**",

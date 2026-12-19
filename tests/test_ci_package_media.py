@@ -37,7 +37,7 @@ class PackageMediaTests(unittest.TestCase):
             path.write_bytes(role.encode())
             bundles[role] = str(path)
         (self.fixture / 'bundles.json').write_text(json.dumps(bundles))
-        (self.fixture / 'cpp-lock.json').write_text('{"fixture":"lock"}')
+        (self.fixture / 'sdk-expectations.json').write_text('{"fixture":"lock"}')
         return bundles
 
     def test_sdk_relocates_only_unsigned_index_and_excludes_private_inputs(self):
@@ -47,6 +47,7 @@ class PackageMediaTests(unittest.TestCase):
         with patch('tools.ci_release_media.host_target', return_value='macos-x64'):
             restore('sdk', archive, output, 'macos-x64')
         bundles = json.loads((output / 'bundles.json').read_text())
+        self.assertEqual(json.loads((output / 'sdk-expectations.json').read_bytes()), {'fixture': 'lock'})
         self.assertEqual(Path(bundles['baseline']).read_bytes(), b'baseline')
         self.assertTrue(Path(bundles['candidate']).is_relative_to(output))
         self.assertEqual((output / 'registry-source.json').read_bytes(), self.source)

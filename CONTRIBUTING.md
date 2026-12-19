@@ -557,12 +557,12 @@ offline release, including for documentation-only merges, as requested.
 | `client.yml` / `client-native.yml` / `client-macos.yml` | Native fixture acceptance and Desktop/accessibility gates. Manual `suite=offline`, `online`, or `extended` selects the additional real-dashboard and destination checks. |
 | `launcher-output.yml`, `recovery-copy.yml` | Focused native launcher and recovery checks without SDK package rebuilds. Also selectable through `client.yml`. |
 | `package-validation.yml` | One entry point for SDK, editor and dashboard validation. Path selection preserves the previous ownership filters; `suite` and `platform` allow focused manual runs. |
-| `sdk-native.yml`, `editor-packages.yml`, `dashboard-releases.yml`, `package-macos.yml` | Reusable implementations of package-specific build/upgrade/lifecycle checks. They have no independent automatic triggers. SDK historical import checks remain intentional regression coverage. |
+| `sdk-native.yml`, `editor-packages.yml`, `dashboard-releases.yml`, `package-macos.yml` | Reusable implementations of package-specific build/upgrade/lifecycle checks. They have no independent automatic triggers. SDK upgrade fixtures use the current production recipes. |
 | `linux-debugger.yml` | Build pinned debugger sources and verify Python-free relocation/debugging. Main builds it once and shares the handoff; manual runs may supply `debugger_run`. |
 | `tooling.yml` | Publishing/tooling contracts and native Qt gates; includes workflow and production-provisioning contracts. |
 | `ifw-notices.yml`, `windows-user-isolation.yml` | Focused provenance and Windows test-infrastructure probes, also selectable through tooling. |
 | `desktop-real.yml` / `desktop-acceptance.yml` | Real dashboard preparation and reusable clean Ubuntu Desktop VM acceptance. Existing matching application artifacts can be retested. |
-| `coordinated-release.yml` / `first-release-native.yml` / `first-release-macos.yml` | Main development manager/bundle builds and full-catalog acceptance. Tag publication requires every platform. Manual options include platform selection, debugger reuse, historical alpha-8 import and Windows network diagnosis. |
+| `coordinated-release.yml` / `first-release-native.yml` / `first-release-macos.yml` | Main development manager/bundle builds and full-catalog acceptance. Tag publication requires every platform. Manual options include platform selection, debugger reuse and Windows network diagnosis. |
 | `elastic-release.yml`, `advantagescope-release.yml` / `dashboard-publish.yml` | Manual independent dashboard preparation/acceptance; publication requires a tag and explicit opt-in. |
 | `registry-renewal.yml`, `publisher-release.yml`, `offline-bundles.yml` | Ordered production registry/package/bundle publication, plus separately enabled operational schedules. |
 | `manager-release.yml` / `manager-macos.yml` / `client-publish.yml` | Production-trust NativeAOT manager build, Developer ID/notarization on macOS, exact final-binary offline acceptance, then identical publication to both endpoints. Windows Authenticode remains deferred. |
@@ -604,7 +604,7 @@ It does not rebuild SDK packages or establish full-catalog acceptance.
 The full-catalog gate can reuse a successful SDK run's `linux-gdb-candidate`
 artifact; the importer rechecks its exact locked inventory. Omitting
 `debugger_run` builds that candidate in the milestone run. Use a fresh private
-directory for `tools/prepare_first_release.py --work PATH`; it creates disposable
+directory for `tools/prepare_coordinated_release.py --manifest packaging/release.json --cache CACHE --work PATH`; it creates disposable
 signing keys that must never be uploaded with results. The native acceptance
 requires an otherwise empty release root. Linux orchestration uses a private
 disk-backed home in a network-disabled container; Windows/macOS host orchestration
@@ -638,7 +638,7 @@ for release acceptance.
 
 ## Installation compatibility
 
-Package IDs, `.wpilib-manager.json`, verified cache locations, Qt inventory and trust formats are compatibility contracts. Changing source layout does not change them. Development installs default to `~/wpilib-packages`; the installed manager discovers its existing root, and `--root` selects an installation explicitly. No existing installation is moved automatically. Production must preserve the [approved fixed roots](docs/production-readiness.md#fixed-installation-roots) of the current WPILibInstaller-Avalonia installer. The first release requires removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside the milestone. Release roots, conflict detection, editor/tool discovery and per-user application entries are implemented; exact-release and manual acceptance remain required. Arbitrary fixture roots do not establish fixed-root acceptance. Use released alpha-8 artifacts as the test baseline, retaining alpha-7 for existing new-manager upgrade coverage.
+Package IDs, `.wpilib-manager.json`, verified cache locations, Qt inventory and trust formats are compatibility contracts. Changing source layout does not change them. Development installs default to `~/wpilib-packages`; the installed manager discovers its existing root, and `--root` selects an installation explicitly. No existing installation is moved automatically. Production must preserve the [approved fixed roots](docs/production-readiness.md#fixed-installation-roots) of the current WPILibInstaller-Avalonia installer. The first release requires removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside the milestone. Release roots, conflict detection, editor/tool discovery and per-user application entries are implemented; exact-release and manual acceptance remain required. Arbitrary fixture roots do not establish fixed-root acceptance. Use released alpha-8 artifacts as the test baseline, generating a lower-version SDK cohort for manager upgrade coverage.
 
 The bootstrap's optional `wpilib_year_folder` selects those release defaults,
 the guided fresh-install UI and maintenance workload controls. It is required for
@@ -800,7 +800,7 @@ prepare these bundles on demand using their existing disposable keys.
 The coordinated workflow uses `first-release-native.yml` to route Mac targets to
 `first-release-macos.yml`. Both Intel and ARM catalogs, publisher handoffs and
 matching development managers are prepared on `macos-15`, with an explicit target.
-The same workflow supports the manual historical-import regression. Public bundle
+Public bundle
 and manager candidates transfer to the requested native runner for the existing
 fixed-root installation, offline Java/C++ projects, editor and retained-maintenance
 acceptance. Microsoft's editor is acquired privately from its pinned upstream URL
@@ -844,7 +844,7 @@ the native prerequisite checks and never starts an ARM package build.
 
 The SDK gate retains native offline Java/C++ builds, Maven/plugin closure checks,
 documentation rendering, tool runtime checks, upgrades and retained maintenance.
-Editor preparation retains the producer/legacy comparison; native acceptance runs
+Editor preparation verifies the direct archive and its normalized digest. Native acceptance runs
 both the original Qt recipe gate and manager upgrade/startup/maintenance gate.
 Dashboard acceptance retains native offline fresh/profile/upgrade/downgrade checks.
 The editor and dashboard scripts now support `--prepare-only --target TARGET` and

@@ -71,7 +71,8 @@ def release_definition(lock_path, release, target):
             if not name.startswith('licenses/org.wpilib.support.') or expected[name] != {
                     'type': 'file', 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest(), 'executable': False}:
                 raise ValueError('Training notice differs from the reviewed payload')
-        safe_path(definition['artifacts_member'])
+        if 'artifacts_member' in definition:
+            safe_path(definition['artifacts_member'])
     return lock['releases'][release], lock['releases'][release]['targets'][target]
 
 
@@ -89,7 +90,7 @@ def _normalize(definition, inputs, output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(text, encoding='utf-8', newline='\n')
         destination.chmod(0o644)
-    if inventory(output) != {name: record for p in definition['packages'] for name, record in p['files'].items()}:
+    if 'files' in definition['packages'][0] and inventory(output) != {name: record for p in definition['packages'] for name, record in p['files'].items()}:
         raise ValueError('Training normalization differs from reviewed layout')
 
 

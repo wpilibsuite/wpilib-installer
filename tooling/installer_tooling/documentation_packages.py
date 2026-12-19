@@ -54,7 +54,8 @@ def release_definition(lock_path, release):
         if ids != {'org.wpilib.docs.' + kind for kind in KINDS}:
             raise ValueError('Recipe must include both API documentation components')
         validate_ownership(owned)
-        safe_path(item['artifacts_member'])
+        if 'artifacts_member' in item:
+            safe_path(item['artifacts_member'])
     return lock['releases'][release]
 
 

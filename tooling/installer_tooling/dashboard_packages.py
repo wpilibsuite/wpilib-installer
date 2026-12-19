@@ -8,6 +8,8 @@ import sys
 import tarfile
 
 from .common import atomic_json, cached_file, run, safe_path, version
+from .payload import inventory
+from .recipe_inventory import verify_content
 from .release_archive import extract
 from .package_licenses import collect as collect_licenses
 from .macos_metadata import restore_script
@@ -123,6 +125,8 @@ def package_release(lock_path, publisher, target, release, output, cache, *, sea
         if sys.platform == 'darwin':
             run(['/bin/sh', script, payload], timeout=180)
     verify_app(payload, package, target)
+    verify_content({'id': package['id'], 'content_sha256': selected['content_sha256'][target]},
+                   inventory(payload))
     spec = {'publisher': publisher, 'target': target, 'season': season, 'channel': channel,
             'revision': revision, 'archive_format': 'tar.gz', 'packages': [package]}
     atomic_json(output / 'spec.json', spec)

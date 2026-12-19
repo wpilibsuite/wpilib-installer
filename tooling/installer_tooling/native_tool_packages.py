@@ -74,6 +74,25 @@ def require_file(path, record):
         raise ValueError(f'Input differs from the locked archive: {path.name}')
 
 
+def populate(definition, target, archives, tree):
+    tree.mkdir()
+    for package in definition['packages']:
+        slug = package['id'].removeprefix('org.wpilib.')
+        archive = archives / Path(package['archive_member']).name
+        require_file(archive, package['archive'])
+        attributes = extract(archive, tree / 'tools' / slug)
+        if attributes:
+            raise ValueError('Unexpected extended attributes; recipe needs a reviewed metadata adapter')
+        for name, record in definition.get('runtime_files', {}).items():
+            source = archives / 'runtime' / Path(name).name
+            require_file(source, record)
+            dest = tree / Path(package['executable']).parent / source.name
+            if dest.exists():
+                raise ValueError('Runtime file conflicts with upstream tool archive')
+            shutil.copy2(source, dest)
+    normalize_modes(tree, target)
+
+
 def normalize(definition, target, archives, destination):
     """Normalize already-built archives, without requiring a legacy installer.
 
@@ -87,22 +106,7 @@ not copied. Every installed byte is checked against the reviewed layout.
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.tools-normalize-', dir=destination.parent) as tmp:
         tree = Path(tmp) / 'tree'
-        tree.mkdir()
-        for package in definition['packages']:
-            slug = package['id'].removeprefix('org.wpilib.')
-            archive = archives / Path(package['archive_member']).name
-            require_file(archive, package['archive'])
-            attributes = extract(archive, tree / 'tools' / slug)
-            if attributes:
-                raise ValueError('Unexpected extended attributes; recipe needs a reviewed metadata adapter')
-            for name, record in definition.get('runtime_files', {}).items():
-                source = archives / 'runtime' / Path(name).name
-                require_file(source, record)
-                dest = tree / Path(package['executable']).parent / source.name
-                if dest.exists():
-                    raise ValueError('Runtime file conflicts with upstream tool archive')
-                shutil.copy2(source, dest)
-        normalize_modes(tree, target)
+        populate(definition, target, archives, tree)
         expected = {name: record for p in definition['packages'] for name, record in p['files'].items()}
         if inventory(tree) != expected:
             raise ValueError('Normalized tools differ from the reviewed installed layout')

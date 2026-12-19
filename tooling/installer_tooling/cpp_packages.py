@@ -62,7 +62,8 @@ def release_definition(lock_path, release, target):
                 raise ValueError('C++ notice differs from installed inventory')
         if not package['license_sources'] or any(source.get('path') not in files for source in package['license_sources']):
             raise ValueError('C++ review notices must come from owned files')
-        safe_path(definition['artifacts_member'])
+        if 'artifacts_member' in definition:
+            safe_path(definition['artifacts_member'])
         identity = package['version']
         if identity in identities and identities[identity] != package:
             raise ValueError('Same-version C++ metadata differs across releases')
@@ -86,7 +87,7 @@ def _normalize(definition, inputs, output):
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(text, encoding='utf-8', newline='\n')
         destination.chmod(0o644)
-    if inventory(output) != definition['package']['files']:
+    if 'files' in definition['package'] and inventory(output) != definition['package']['files']:
         raise ValueError('Normalized C++ payload differs from the lock')
 
 

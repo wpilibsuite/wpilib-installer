@@ -23,7 +23,7 @@ from installer_tooling.repository import publish
 from installer_tooling.tuf_repository import demo_trust
 
 
-def check(lock, release, legacy_config, ifw, report, client_work=None, baseline='1.133.0', cache=None, *, prepare_only=False, target=None):
+def check(lock, release, ifw, report, client_work=None, baseline='1.133.0', cache=None, *, prepare_only=False, target=None):
     target = target or host_target()
     if prepare_only and client_work is None:
         raise ValueError('Prepare-only requires a private client workspace')
@@ -43,10 +43,6 @@ def check(lock, release, legacy_config, ifw, report, client_work=None, baseline=
                           cache or root / 'private-input', online=True)
         producer = package_archive(lock, release, target, archive, root / 'producer', revision=2,
                                    channel='editor-development')
-        legacy = package_archive(lock, release, target, archive, root / 'legacy', revision=2,
-                                 legacy_config=legacy_config, channel='editor-development')
-        if json.loads(producer.read_text()) != json.loads(legacy.read_text()):
-            raise ValueError('Legacy and producer editor packages differ')
         spec = compose([producer], root / 'release', [COMPONENT])
         # This fixture's complete distribution contains only the editor. A real
         # distribution feed must compose all of its JDK/Gradle/editor components.
@@ -159,7 +155,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lock', type=Path, default=Path('packaging/wpilib-editor-lock.json'))
     parser.add_argument('--release', default='1.134.0')
-    parser.add_argument('--legacy-config', type=Path, default=Path('packaging/editor/legacy-v2027.0.0-alpha-8.json'))
     parser.add_argument('--ifw', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--client-work', type=Path, help='Export temporary inputs outside the repository for the C# manager gate')
@@ -174,7 +169,7 @@ def main():
             parser.error('--check-only requires --client-work')
         check_prepared(args.client_work, args.ifw.resolve(), args.report)
     else:
-        check(args.lock.resolve(), args.release, args.legacy_config.resolve(), args.ifw.resolve(), args.report,
+        check(args.lock.resolve(), args.release, args.ifw.resolve(), args.report,
               args.client_work, cache=args.cache, prepare_only=args.prepare_only, target=args.target)
 
 

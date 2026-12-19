@@ -1,8 +1,8 @@
 """Assemble complete publisher handoffs from reviewed, pinned producer artifacts.
 
 There is deliberately no legacy-installer import or floating dependency resolver
-in this entry point. Recipe locks validate the final installed bytes as well as
-this manifest's transport pins. Preparation never receives production secrets.
+in this entry point. Maven downloads are recorded at build time. Other inputs carry archive pins
+and reviewed normalized package digests. Preparation never receives production secrets.
 """
 
 import argparse
@@ -27,6 +27,7 @@ from . import (
     toolchain_packages,
     training_packages,
 )
+from . import maven_inputs, producer_recipe
 from .common import atomic_json, digest, safe_path
 from .payload import inventory
 from .release_archive import extract
@@ -75,6 +76,9 @@ def contained(root, name):
 
 
 def pin(value):
+    if value.get('maven') is True:
+        maven_inputs.validate(value)
+        return
     parsed = urlsplit(value['url'])
     if (
         parsed.scheme != 'https'
@@ -95,7 +99,7 @@ def pin(value):
         raise ValueError('Use producer artifacts, not a legacy installer distribution')
 
 
-def materialize(sources, output, cache, *, offline=False):
+def materialize(sources, output, cache, *, offline=False, evidence=None):
     """Map regular objects or selected archive subtrees into a recipe input tree.
 
     Each mapping is explicit. No overlay wins, archive scripts are never run, and
@@ -140,7 +144,16 @@ def materialize(sources, output, cache, *, offline=False):
 
         for index, record in enumerate(sources):
             pin(record)
-            archive = sdk_packages.verified_archive(record, cache, offline=offline)
+            if record.get('maven') is True:
+                resolved = maven_inputs.resolve(record, cache, offline=offline)
+                if evidence is not None:
+                    if evidence.setdefault(record['url'], resolved) != resolved:
+                        raise ValueError(
+                            'Maven artifact changed during build: ' + record['url']
+                        )
+                archive = Path(cache) / resolved['sha256']
+            else:
+                archive = sdk_packages.verified_archive(record, cache, offline=offline)
             if record['format'] == 'file':
                 copy(archive, record['destination'])
                 (stage / record['destination']).chmod(
@@ -355,6 +368,8 @@ def prepare(
         for publisher, config in target_plan['publishers'].items()
     }
     fragments = []
+    maven_artifacts = {}
+    package_digests = {}
     output.mkdir(parents=True)
     package_scope = {
         'season': composition['season'],
@@ -366,15 +381,22 @@ def prepare(
         package_options = {**package_scope, 'revision': 1}
         raw = (
             materialize(
-                recipe['sources'], output / 'raw' / family, cache, offline=offline
+                recipe['sources'],
+                output / 'raw' / family,
+                cache,
+                offline=offline,
+                evidence=maven_artifacts,
             )
             if recipe.get('sources')
             else None
         )
         normalized = output / 'normalized' / family
+        if family in producer_recipe.MODULES:
+            lock = producer_recipe.generate(
+                family, lock, release, target, raw, normalized, cache, offline=offline
+            )
+            package_digests.update(json.loads(lock.read_bytes())['normalized_sha256'])
         if family == 'sdk':
-            sdk_packages.normalize_modes(raw, target)
-            sdk_packages.normalize(lock, release, target, raw, normalized)
             specs = [
                 sdk_packages.package_inputs(
                     lock,
@@ -393,34 +415,23 @@ def prepare(
                 'training': training_packages,
                 'extensions': extension_packages,
             }[family]
-            module.normalize(lock, release, target, raw, normalized)
             result = module.package_inputs(
                 lock, release, target, normalized, fragment, **package_options
             )
             specs = list(result.values()) if family == 'extensions' else [result]
         elif family == 'tools':
-            _, recipe_definition = native_tool_packages.release_definition(
-                lock, release, target
-            )
-            native_tool_packages.normalize(recipe_definition, target, raw, normalized)
             specs = [
                 native_tool_packages.package_inputs(
                     lock, release, target, normalized, fragment, **package_options
                 )
             ]
         elif family == 'docs':
-            documentation_packages.normalize(
-                lock, release, raw, normalized, cache, offline=offline
-            )
             specs = [
                 documentation_packages.package_inputs(
                     lock, release, target, normalized, fragment, **package_options
                 )
             ]
         elif family in {'guide', 'python'}:
-            static_documentation.normalize(
-                lock, release, family, raw, normalized, cache, offline=offline
-            )
             specs = [
                 static_documentation.package_inputs(
                     lock,
@@ -483,6 +494,14 @@ def prepare(
             ]
         for spec in specs:
             data = json.loads(spec.read_text())
+            for package in data['packages']:
+                if package['id'] not in package_digests:
+                    records = package.get('file_records') or inventory(
+                        spec.parent / package['payload']
+                    )
+                    package_digests[package['id']] = producer_recipe.content_digest(
+                        records
+                    )
             data['revision'] = revisions[data['publisher']]
             atomic_json(spec, data)
             fragments.append(spec)
@@ -501,6 +520,8 @@ def prepare(
             {
                 'manifest_sha256': digest(contained(root, manifest)),
                 'manifest': release_plan,
+                'maven_artifacts': maven_artifacts,
+                'normalized_sha256': package_digests,
                 'composition_sha256': digest(
                     contained(root, release_plan['composition'])
                 ),
@@ -517,10 +538,11 @@ def prepare(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('matrix', 'prepare'))
+    parser.add_argument('action', choices=('matrix', 'prepare', 'normalize'))
     parser.add_argument('--root', type=Path, default=Path('.'))
     parser.add_argument('--manifest', required=True)
     parser.add_argument('--tag')
+    parser.add_argument('--family', choices=tuple(producer_recipe.MODULES))
     parser.add_argument('--target', choices=tuple(RUNNERS))
     parser.add_argument('--output', type=Path)
     parser.add_argument('--cache', type=Path, default=Path('build/upstream-cache'))
@@ -529,6 +551,33 @@ def main():
     args = parser.parse_args()
     if args.action == 'matrix':
         print(json.dumps(matrix(args.root, args.manifest, tag=args.tag)))
+    elif args.action == 'normalize':
+        if not args.family or not args.target or not args.output:
+            parser.error('normalize requires --family, --target and --output')
+        manifest, _ = definition(args.root, args.manifest, tag=args.tag)
+        recipe = manifest['targets'][args.target]['recipes'][args.family]
+        args.output.mkdir(parents=True)
+        evidence = {}
+        with tempfile.TemporaryDirectory(dir=args.output) as tmp:
+            raw = materialize(
+                recipe['sources'],
+                Path(tmp) / 'raw',
+                args.cache,
+                offline=args.offline,
+                evidence=evidence,
+            )
+            receipt = producer_recipe.generate(
+                args.family,
+                contained(args.root, recipe['lock']),
+                recipe['release'],
+                args.target,
+                raw,
+                args.output / args.family,
+                args.cache,
+                offline=args.offline,
+            )
+        atomic_json(args.output / 'maven-artifacts.json', evidence)
+        print(receipt)
     else:
         if not args.target or not args.output:
             parser.error('prepare requires --target and --output')

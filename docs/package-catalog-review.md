@@ -1,6 +1,6 @@
 # Package catalog — approved design and release scope
 
-All **24 first-release components** now have locked alpha-8 inputs and shared recipes, composed by `tools/prepare_first_release.py` from [the release catalog](../packaging/first-release.json). Combined native checkpoints cover all four supported targets; see [production readiness](production-readiness.md#established-capabilities) for exact revisions and limits. Production activation, final signed-artifact acceptance and producer rollout remain separate from recipe implementation.
+All **24 first-release components** now have locked alpha-8 inputs and shared recipes, composed by `tools/prepare_coordinated_release.py` from [the release catalog](../packaging/release-composition.json). Combined native checkpoints cover all four supported targets; see [production readiness](production-readiness.md#established-capabilities) for exact revisions and limits. Production activation, final signed-artifact acceptance and producer rollout remain separate from recipe implementation.
 
 **Status: catalog design approved on 2026-11-30; first-release recipes implemented, production release not approved.** Component boundaries, publisher ownership and profile defaults are accepted with the first-release workload refinements below. Concrete release versions and compatibility constraints come from the recipe locks and composed catalog. The [machine-readable companion](package-catalog-draft.json) retains its historical filename and remains design data, not a deployable registry or publisher specification.
 
@@ -33,9 +33,7 @@ extensions; the dashboard, JDK, Gradle, toolchain and wrapper recipes complete t
 inventory. `WPILibInstaller.Common/Utils/InstallerResources.cs` defines the approved
 root rules. See the [milestone contract](production-readiness.md#first-release-milestone)
 for exact scope and roots. The `2027_beta1` source configuration is unreleased.
-The selected testing baseline is **released `v2027.0.0-alpha-8`** using existing
-hash-pinned inputs, with alpha-7 retained for the existing new-manager package
-upgrade fixtures. Audit baseline/current-scope differences and lock any additional
+The selected testing baseline is **released `v2027.0.0-alpha-8`**. Generate the lower-version SDK cohort from current recipes. Audit baseline/current-scope differences and lock any additional
 inputs; this does not claim beta-1 artifact availability or equivalence.
 
 The earlier inspected legacy source is [`WPILibInstaller-Avalonia` at `66733df`](https://github.com/PeterJohnson/WPILibInstaller-Avalonia/tree/66733df2c2953821a29b43ee8e5b90db4331ac16). Its `scripts/versions.gradle` and `gradleriobase/build.gradle` describe a 2027 alpha/Systemcore setup. It is historical source-inventory evidence; the selected released artifact baseline is alpha-8. Import only artifacts compatible with that Systemcore release. Exclude roboRIO-specific toolchains, libraries and deployment assets; obtain missing Systemcore inputs from locked Maven/upstream or producer outputs.
@@ -194,9 +192,9 @@ Application recipes must also inventory first-run downloads (for example dashboa
 
 | Publisher | Components / eventual writer | Development source strategy |
 | --- | --- | --- |
-| `core` | Shared SDK, Java/C++, Romi/XRP, five WPILib native tools, Java/C++ API docs; allwpilib release CI | Partition locked legacy/Maven/allwpilib artifacts using the same recipes. |
+| `core` | Shared SDK, Java/C++, Romi/XRP, five WPILib native tools, Java/C++ API docs; allwpilib release CI | Partition allwpilib Maven artifacts using the same recipes. |
 | `gradlerio` | Build-support closure; GradleRIO release CI | Resolve and lock the release's actual plugin/deployment closure. |
-| `toolchains` | Controller cross compiler/sysroot package for the feed; owning toolchain release CI | Extract matching legacy payload or pinned upstream toolchain distribution. If two independent owners emerge, separate their feeds before activation. |
+| `toolchains` | Controller cross compiler/sysroot package for the feed; owning toolchain release CI | Extract the pinned upstream toolchain distribution. If two independent owners emerge, separate their feeds before activation. |
 | `distribution` | JDK, Gradle, managed VS Code, curated C++/Java/Python editor sets; distribution-maintenance CI | Locked third-party archives/VSIX sets; a complete snapshot is composed by one workflow owner. Components may update independently, but all current component definitions must remain in its publication input. |
 | `vscode-wpilib` | WPILib extension; extension release CI | Existing release VSIX initially, local build output later. |
 | `frc-docs` | User guide; docs CI | Pinned offline archive initially, versioned docs output later. |
@@ -227,4 +225,4 @@ The nine-publisher topology is approved, but its capacity still needs acceptance
 | RobotPy optional utilities, vendor support and Romi/XRP Python extensions | Resolve the chosen RobotPy baseline's supported defaults first. Add separate aggregate optional packages only when there is a useful user-facing boundary and a complete tested wheel closure. |
 | Package sizes and exact versions | Produce from the locked release inventory. No estimates are asserted in this review draft. |
 
-The testing basis is released alpha-8, with alpha-7 retained for existing new-manager upgrade fixtures. Require removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside this milestone. Remaining release inputs include final shipping version/channel and operational publisher/signing ownership; concrete ABI/dependency constraints and version mapping must be derived and validated from the locks. Fixed root rules, component boundaries, workload defaults and publisher topology are settled. Fixed-root integration, legacy conflict detection and guided installation/maintenance are implemented; final-artifact and manual acceptance remain required. RobotPy runtime choices and extras belong to a later milestone and do not block the first release. Continue shared recipe/import/producer paths and acceptance as described in the [catalog implementation plan](package-catalog.md).
+The testing basis is released alpha-8, with a generated lower-version SDK cohort for manager upgrades. Require removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside this milestone. Remaining release inputs include final shipping version/channel and operational publisher/signing ownership; concrete ABI/dependency constraints and version mapping must be derived and validated from the locks. Fixed root rules, component boundaries, workload defaults and publisher topology are settled. Fixed-root integration, legacy conflict detection and guided installation/maintenance are implemented; final-artifact and manual acceptance remain required. RobotPy runtime choices and extras belong to a later milestone and do not block the first release. Continue shared recipe/import/producer paths and acceptance as described in the [catalog implementation plan](package-catalog.md).

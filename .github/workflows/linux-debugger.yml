@@ -43,7 +43,8 @@ jobs:
           Path('build/received-debugger/inventory.json').write_text(json.dumps(records))
           stage_candidate('build/original-sdk', 'build/received-debugger', 'build/candidate-sdk')
           locked = release_definition('packaging/wpilib-toolchain-lock.json', 'v2027-1-gdb2', 'linux-x64')[2]
-          assert inventory('build/candidate-sdk') == locked['package']['files']
+          from installer_tooling.recipe_inventory import verify_content
+          verify_content(locked['package'], inventory('build/candidate-sdk'))
           PYTHON
       - name: Require relocation and CLI and MI remote debugging without host Python
         run: python -u tools/check_linux_debugger.py --sdk build/candidate-sdk/systemcore --work build/gdb-runtime-check

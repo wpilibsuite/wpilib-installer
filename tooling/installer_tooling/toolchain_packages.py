@@ -13,6 +13,7 @@ import tarfile
 import tempfile
 import zipfile
 
+from .recipe_inventory import bind, validate_pin
 from .common import atomic_json, canonical, digest, safe_path, version
 from .dashboard_packages import binary_architectures
 from .gdb_rebuild import GDB, SOURCE_BUNDLE, BUILD_INFO
@@ -29,8 +30,23 @@ FIREWALL_ARCHIVE = 'systemcore/share/wpilib/firewall-sysroot-files.tar.gz'
 
 def release_definition(lock_path, release, target):
     lock = json.loads(Path(lock_path).read_text())
-    if lock.get('kind') != 'wpilib-systemcore-toolchain-lock' or lock.get('schema') != 1 or target not in TARGETS:
+    if lock.get('kind') != 'wpilib-systemcore-toolchain-lock' or lock.get('schema') not in (1, 2) or target not in TARGETS:
         raise ValueError('Unsupported Systemcore toolchain lock or target')
+    if lock['schema'] == 2:
+        upstream = lock['releases'][release]
+        definition = upstream['targets'][target]
+        package = definition['package']
+        validate_pin(package)
+        version(package['version'])
+        if package['id'] != COMPONENT or package['dependencies'] or not package['executable'].startswith('systemcore/'):
+            raise ValueError('Invalid compiler component')
+        safe_path(package['executable'])
+        debugger = definition.get('debugger_files', {})
+        validate_records(debugger)
+        if debugger and (target != 'linux-x64' or set(debugger) != {GDB, SOURCE_BUNDLE, BUILD_INFO}
+                         or any(r['type'] != 'file' or r['executable'] != (n == GDB) for n,r in debugger.items())):
+            raise ValueError('Invalid Linux debugger replacement')
+        return lock, upstream, definition
     identities = {}
     result = None
     for tag, upstream in lock['releases'].items():
@@ -107,7 +123,7 @@ def prepare_notices(notices, output, cache, *, offline=False):
 
 
 def _copy_member(stream, size, executable, expected, destination):
-    if size != expected['size'] or executable != expected['executable']:
+    if expected is not None and (size != expected['size'] or executable != expected['executable']):
         raise ValueError('Toolchain member size/mode differs from lock')
     checksum = hashlib.sha256()
     remaining = size
@@ -119,15 +135,16 @@ def _copy_member(stream, size, executable, expected, destination):
                 raise ValueError('Toolchain member exceeds its locked size')
             checksum.update(chunk)
             out.write(chunk)
-    if remaining or checksum.hexdigest() != expected['sha256']:
+    if remaining or (expected is not None and checksum.hexdigest() != expected['sha256']):
         raise ValueError('Toolchain member content differs from lock')
     destination.chmod(0o755 if executable else 0o644)
 
 
 def _normalize_archive(archive, definition, target, destination, *, legacy=False):
     """Never extract colliding names, even on a case-sensitive packaging host."""
-    raw = definition['upstream_files']
-    archived = set(definition['archived_files'])
+    raw = definition.get('upstream_files')
+    archived = {}
+    portable = set()
     destination.mkdir()
     with tempfile.TemporaryDirectory(prefix='.toolchain-archived-', dir=destination.parent) as tmp:
         tmp = Path(tmp)
@@ -137,13 +154,20 @@ def _normalize_archive(archive, definition, target, destination, *, legacy=False
             if legacy and not name.startswith('systemcore/'):
                 return
             safe_path(name)
-            if name not in raw or name in seen:
+            if (not name.startswith('systemcore/') or name in seen
+                    or raw is not None and name not in raw):
                 raise ValueError('Unexpected or duplicate toolchain member: ' + name)
             seen.add(name)
-            # Hash-named staging preserves distinct case-colliding files on every
-            # packaging host. The portable payload owns just the resulting TAR.
-            output = tmp / raw[name]['sha256'] if name in archived else destination / name
-            _copy_member(stream, size, executable, raw[name], output)
+            # Keep case-colliding firewall headers off the destination filesystem.
+            if name.startswith(FIREWALL_PREFIXES):
+                output = tmp / str(len(archived))
+                archived[name] = (output, size, executable)
+            else:
+                if name.casefold() in portable:
+                    raise ValueError('Conflicting toolchain paths')
+                portable.add(name.casefold())
+                output = destination / name
+            _copy_member(stream, size, executable, raw[name] if raw is not None else None, output)
         if str(archive).endswith('.zip'):
             with zipfile.ZipFile(archive) as src:
                 for member in src.infolist():
@@ -162,17 +186,17 @@ def _normalize_archive(archive, definition, target, destination, *, legacy=False
                         raise ValueError('Toolchain TAR member must be a regular file')
                     with src.extractfile(member) as stream:
                         consume(member.name, member.size, target != 'windows-x64' and bool(member.mode & 0o111), stream)
-        if seen != set(raw):
+        if raw is not None and seen != set(raw):
             raise ValueError('Toolchain archive omits locked files')
         output = destination / FIREWALL_ARCHIVE
         output.parent.mkdir(parents=True, exist_ok=True)
         with output.open('xb') as out, gzip.GzipFile(filename='', mode='wb', fileobj=out, mtime=0) as zipped:
             with tarfile.open(fileobj=zipped, mode='w', format=tarfile.PAX_FORMAT) as tar:
                 for name in sorted(archived):
-                    record = raw[name]
+                    path, size, executable = archived[name]
                     info = tarfile.TarInfo(name)
-                    info.size, info.mode = record['size'], 0o755 if record['executable'] else 0o644
-                    with (tmp / record['sha256']).open('rb') as stream:
+                    info.size, info.mode = size, 0o755 if executable else 0o644
+                    with path.open('rb') as stream:
                         tar.addfile(info, stream)
 
 
@@ -186,7 +210,7 @@ def normalize(lock_path, release, target, output, cache, *, archive=None, offlin
     output = Path(output).resolve()
     if output.exists():
         raise ValueError('Normalized toolchain directory must be new')
-    legacy = definition['legacy_sources'].get(legacy_release) if legacy_release else None
+    legacy = definition.get('legacy_sources', {}).get(legacy_release) if legacy_release else None
     if legacy_release and legacy is None:
         raise ValueError('Legacy toolchain release is not locked')
     source = verified_archive((legacy or definition)['archive'], cache, archive=archive, offline=offline)
@@ -209,12 +233,16 @@ def normalize(lock_path, release, target, output, cache, *, archive=None, offlin
             shutil.copy2(notices / name, dest)
         # Validate the complete original archive before replacing its debugger;
         # a correct replacement must never hide corrupt upstream compiler bytes.
+        if debugger and (not (tree / GDB).is_file() or (tree / BUILD_INFO).exists() or (tree / SOURCE_BUNDLE).exists()):
+            raise ValueError('Unexpected original debugger layout')
         for name in debugger:
             dest = tree / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.unlink(missing_ok=True)
             shutil.copy2(Path(debugger_inputs) / name, dest)
-        if inventory(tree) != definition['package']['files']:
+        if lock['schema'] == 2:
+            bind([definition['package']], inventory(tree))
+        elif inventory(tree) != definition['package']['files']:
             raise ValueError('Normalized toolchain differs from the installed-layout lock')
         tree.rename(output)
     return output
@@ -230,7 +258,9 @@ def package_inputs(lock_path, release, target, inputs, output, *, revision, seas
     inputs, output = Path(inputs).resolve(), Path(output).resolve()
     if output.exists() or output.is_relative_to(inputs):
         raise ValueError('Package output must be new and outside inputs')
-    if inventory(inputs) != package['files']:
+    if lock['schema'] == 2:
+        bind([package], inventory(inputs))
+    elif inventory(inputs) != package['files']:
         raise ValueError('Producer toolchain inputs differ from the lock')
     system, architecture = binary_architectures(inputs / package['executable'])
     if system != target.split('-')[0] or target.split('-')[1] not in architecture:

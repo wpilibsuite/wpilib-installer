@@ -1,15 +1,12 @@
 # Native WPILib tool packages
 
-`wpilib-tools-lock.json` pins Glass, OutlineViewer, SysId, Data Log Tool and WPIcal
-from the same official **2027.0.0-alpha-7 → alpha-8** legacy releases as the Java
-SDK. Linux x64, Windows x64 and both macOS architectures have reviewed input and
-installed-file inventories. These are development packages, not a production
-release claim.
+The recipe packages Glass, OutlineViewer, SysId, Data Log Tool and WPIcal from
+alpha-8 allwpilib Maven artifacts. The build derives the archive records and
+Windows runtime hashes after download.
 
 Each `org.wpilib.<tool>` component owns `tools/<tool>/`, including the upstream
 executable layout, licenses, notices, debug files and macOS app signature files.
-The components have no SDK dependencies. Windows components include the legacy
-release's Visual C++ runtime DLLs beside their executables; packaging checks both
+The components have no SDK dependencies. Windows components include the Visual C++ runtime DLLs beside their executables; packaging checks both
 direct and delay-loaded imports and their transitive private dependencies.
 There is no global runtime installation or dependency on the JDK's copy.
 
@@ -21,44 +18,15 @@ requires its [Media Feature Pack](https://support.microsoft.com/en-us/windows/ex
 of pristine-machine graphical application functionality.
 
 Microsoft describes [application-local runtime deployment](https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=msvc-170)
-and its redistribution terms. The locked legacy DLL set carries no separate
+and its redistribution terms. The runtime DLL set carries no separate
 license document in the legacy `tools/` directory. The recipe preserves the
 tool license and third-party notices without inventing an upstream runtime
 license; the production redistribution/notice review must cover these DLLs.
 
-## Import and producer paths
+## Producer inputs
 
-The importer verifies the whole legacy download and its exact nested artifacts
-member, then reads only the five locked tool ZIPs and Windows runtime files.
-It never runs the legacy installer or ToolsUpdater. Duplicate, missing, special,
-modified or unexpectedly expanded selected inputs fail before output promotion.
-
-```sh
-python -m installer_tooling.native_tool_packages import-legacy \
-  --release v2027.0.0-alpha-8 --target linux-x64 \
-  --output build/tool-inputs --cache build/upstream-cache
-```
-
-Future allwpilib CI can supply its existing signed tool ZIPs directly. Put them
-in one input directory using the filenames in `archive_member`; on Windows add
-`runtime/` containing the DLLs pinned by `runtime_files`. The same normalization
-recipe checks the resulting installed inventory. No legacy installer download
-is required for this producer path.
-
-```sh
-python -m installer_tooling.native_tool_packages normalize \
-  --release v2027.0.0-alpha-8 --target linux-x64 \
-  --inputs build/producer-archives --output build/tool-inputs
-python -m installer_tooling.native_tool_packages package \
-  --release v2027.0.0-alpha-8 --target linux-x64 --revision 2 \
-  --inputs build/tool-inputs --output build/tool-fragment
-```
-
-The [producer action](../../.github/actions/package-native-tools/action.yml) wraps
-the second command and records the immutable producer source revision. Pin the
-action/tooling revision when integrating it into another repository. New upstream
-bytes require an explicitly reviewed lock and new component version; the initial
-versions are `2027.0.7.1` and `2027.0.8.1`.
+See [build-time inventories](../README.md#build-time-inventories) for the
+normalization command, cache policy and generated inputs for the packaging action.
 
 ## Complete core publisher composition
 

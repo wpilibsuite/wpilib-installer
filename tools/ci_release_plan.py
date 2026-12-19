@@ -6,13 +6,9 @@ from installer_tooling.coordinated_release import RUNNERS, matrix
 from installer_tooling.production_release import plan as production_plan
 
 
-def select(manifest, platform, historical, tag=None):
+def select(manifest, platform, tag=None):
     if platform not in {'all', *RUNNERS.values()}:
         raise ValueError('Unknown native platform')
-    if historical and tag:
-        raise ValueError(
-            'Historical installer imports cannot publish production releases'
-        )
     release = matrix('.', manifest, tag=tag)
     selected = [
         row for row in release['build']['include'] if platform in ('all', row['runner'])
@@ -21,7 +17,7 @@ def select(manifest, platform, historical, tag=None):
     release['build']['include'] = [
         row for row in selected if row['target'] != 'linux-x64'
     ]
-    release['debugger'] = release['linux'] and (historical or release['debugger'])
+    release['debugger'] = release['linux'] and release['debugger']
     if tag and platform != 'all':
         raise ValueError('Production requires all native platforms')
     return release
@@ -32,12 +28,11 @@ def main():
     production = (
         os.environ.get('EVENT') == 'push' and os.environ.get('REF_TYPE') == 'tag'
     )
-    historical = os.environ.get('HISTORICAL') == 'true'
     platform = os.environ.get('PLATFORM') or 'all'
     if os.environ.get('NETWORK_DIAGNOSTIC') == 'true' and platform != 'windows-2025':
         raise ValueError('Network diagnostics require selecting only windows-2025')
     tag = os.environ['REF_NAME'] if production else None
-    release = select(manifest, platform, historical, tag)
+    release = select(manifest, platform, tag)
     deployment = (
         production_plan('.', 'deployment/production-release.json', manifest)
         if production
@@ -47,7 +42,7 @@ def main():
         for item in release['publish']['include']:
             item['initialize'] = True
     outputs = {
-        'manifest': '' if historical else manifest,
+        'manifest': manifest,
         'build_matrix': release['build'],
         'publish_matrix': release['publish'],
         'linux': release['linux'],

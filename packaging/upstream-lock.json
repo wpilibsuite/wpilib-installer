@@ -35,7 +35,13 @@
             "sha256": "b5473e2bcf08d0745aec6703747e57e4bca592e04a3a06c6fb55c93a8822081d",
             "size": 1099
           },
-          "release_date": "2026-01-16"
+          "release_date": "2026-01-16",
+          "content_sha256": {
+            "linux-x64": "abeb19cbfb2053448de98542c5c7d6f4e5047267d97ec433a24584e6eec3ff6a",
+            "macos-arm64": "5960fa3c023beb6dcb325d696437f52d2a61425bf4992c5a0153f00624042fe6",
+            "macos-x64": "5960fa3c023beb6dcb325d696437f52d2a61425bf4992c5a0153f00624042fe6",
+            "windows-x64": "668b56091249db7c8237ca43571d2308cb5451ee433dab0cc0aa51ff80f8fd70"
+          }
         },
         {
           "tag": "v2026.1.2",
@@ -67,7 +73,13 @@
             "sha256": "b5473e2bcf08d0745aec6703747e57e4bca592e04a3a06c6fb55c93a8822081d",
             "size": 1099
           },
-          "release_date": "2026-03-02"
+          "release_date": "2026-03-02",
+          "content_sha256": {
+            "linux-x64": "f4884ded8f7c10c874f78ef94edbca8a7a98ff209b56a8766ba9ac148bb70b17",
+            "macos-arm64": "b22fb896cd48f45bc0f391df46e159c8455b879afd1319e21c6ecd219b2d8240",
+            "macos-x64": "b22fb896cd48f45bc0f391df46e159c8455b879afd1319e21c6ecd219b2d8240",
+            "windows-x64": "56f60a923c80db47c937da1390e0af4e9103994238fd317dc588c0df9987e5a7"
+          }
         }
       ]
     },
@@ -105,7 +117,13 @@
             "sha256": "e803095555f5a2a7198296cafdc3e691f398a8024cc75146f9e6502e48354e9a",
             "size": 1600
           },
-          "release_date": "2026-02-28"
+          "release_date": "2026-02-28",
+          "content_sha256": {
+            "linux-x64": "4dbde329515a00a9544bd927c85f6af6136687f8a477986498c22018dd121c10",
+            "macos-arm64": "bbb6fc4ef7161ddb4e9f4e605d4139abc2f4e883f6ce8681c760b975e762cb5d",
+            "macos-x64": "f67fdeceda19402ce8f12b5dbb5dc86154dcf396249e03b602eb26a809536ede",
+            "windows-x64": "696356ac5614e6cfaae90265110e025299e5976ed30f75fe22823f4c34daad74"
+          }
         },
         {
           "tag": "v26.0.2",
@@ -137,7 +155,13 @@
             "sha256": "e803095555f5a2a7198296cafdc3e691f398a8024cc75146f9e6502e48354e9a",
             "size": 1600
           },
-          "release_date": "2026-04-25"
+          "release_date": "2026-04-25",
+          "content_sha256": {
+            "linux-x64": "70ee077957ccc17ff2f5b6b2f01299cd1390eb7d90cfebc02a45c3eb8be11571",
+            "macos-arm64": "8f1e37365fe51470db540c7b1f3e1543a7283c75f9a3e58ad4b69f2dca62e595",
+            "macos-x64": "28c97eeb2b89e5046081899c05cd25d15c9706aa0b4ba91172b9ae73036af0a7",
+            "windows-x64": "bf4be99c1fa064d41b395b9d2a2312c8525fa02b6f052863af2f2d00715b94cb"
+          }
         }
       ]
     }
