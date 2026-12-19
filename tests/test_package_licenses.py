@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -5,6 +6,7 @@ import unittest
 import warnings
 import zipfile
 
+from installer_tooling.producer_recipe import bind_notices, notice_texts
 from installer_tooling.package_licenses import MAX_TEXT, collect, discover, validate
 
 
@@ -63,15 +65,50 @@ class PackageLicenseTests(unittest.TestCase):
             with self.subTest(source=source), self.assertRaises(ValueError):
                 collect(self.root, [source])
 
-    def test_real_sdk_lock_declares_notice_sources_and_new_packaging_versions(self):
-        lock = json.loads((Path(__file__).resolve().parents[1] / 'packaging/wpilib-sdk-lock.json').read_text())
-        for release in lock['releases'].values():
-            for package in release['targets']['linux-x64']['packages']:
-                self.assertTrue(package['license_sources'])
-                self.assertTrue(all(any(source['path'].startswith(root + '/') for root in package['roots'])
-                                    for source in package['license_sources']))
-                self.assertGreaterEqual(int(package['version'].split('.')[-1]),
-                                        1002 if package['id'] == 'org.wpilib.jdk' else 2)
+    def test_sdk_and_cpp_recipes_leave_license_lists_and_texts_to_the_build(self):
+        root = Path(__file__).resolve().parents[1] / 'packaging'
+        for family in ('cpp', 'sdk'):
+            lock = json.loads((root / f'wpilib-{family}-lock.json').read_bytes())
+            for release in lock['releases'].values():
+                for notice in release['notice_inputs']:
+                    self.assertRegex(notice['sha256'], r'^[0-9a-f]{64}$')
+                    self.assertGreater(notice['size'], 0)
+                for target in release['targets'].values():
+                    self.assertNotIn('texts', target)
+                    for package in target.get('packages') or [target['package']]:
+                        self.assertNotIn('license_sources', package)
+                        self.assertGreater(package['license_source_count'], 0)
+                        if family == 'sdk':
+                            minimum = 1002 if package['id'] == 'org.wpilib.jdk' else 2
+                            self.assertGreaterEqual(int(package['version'].split('.')[-1]), minimum)
+
+    def test_generated_notices_respect_ownership_encoding_and_expected_count(self):
+        archive = self.root / 'ant.jar'
+        with zipfile.ZipFile(archive, 'w') as jar:
+            jar.writestr('META-INF/LICENSE.txt', 'café'.encode('latin-1'))
+        (self.root / 'LICENSE').write_text('unowned')
+        package = {'id': 'gradle', 'files': ['ant.jar'], 'license_source_count': 1}
+        override = {'path': 'ant.jar', 'member': 'META-INF/LICENSE.txt', 'encoding': 'latin-1'}
+        bind_notices(self.root, [package], [override])
+        self.assertEqual(package['license_sources'], [override])
+        self.assertEqual(collect(self.root, package['license_sources'])[0]['text'], 'café')
+        with self.assertRaisesRegex(ValueError, 'notice inventory'):
+            bind_notices(self.root, [dict(package, license_source_count=2)], [])
+        with self.assertRaisesRegex(ValueError, 'override'):
+            bind_notices(self.root, [dict(package, license_source_count=1)], [dict(override, path='other.jar')])
+
+    def test_shared_notice_uses_verified_cached_bytes(self):
+        data = b'Example license\r\n'
+        digest = hashlib.sha256(data).hexdigest()
+        source = dict(url='https://example.org/LICENSE', sha256=digest, size=len(data),
+                      destinations=['licenses/java/LICENSE', 'licenses/common/LICENSE'])
+        path = self.root / digest
+        path.write_bytes(data)
+        self.assertEqual(notice_texts([source], self.root, offline=True),
+                         {name: data.decode() for name in source['destinations']})
+        path.write_bytes(b'!' * len(data))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            notice_texts([source], self.root, offline=True)
 
 
 if __name__ == '__main__':

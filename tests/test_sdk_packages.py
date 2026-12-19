@@ -14,6 +14,7 @@ from unittest.mock import patch
 import zipfile
 
 from installer_tooling.common import digest
+from installer_tooling.producer_recipe import expand_sdk
 from installer_tooling.payload import inventory
 from installer_tooling.release_archive import extract
 from installer_tooling.sdk_packages import import_legacy, package_inputs, release_definition, release_tar, verified_archive, extract_artifacts
@@ -231,10 +232,15 @@ class SdkPackageTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / 'packaging/wpilib-sdk-lock.json'
         for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
             releases = json.loads(path.read_bytes())['releases']
-            definition = releases['v2027.0.0-alpha-8-producer']['targets'][target]
+            release = releases['v2027.0.0-alpha-8-producer']
+            definition = release['targets'][target]
+            expand_sdk(release, definition)
+            self.assertTrue(all(p['roots'] for p in definition['packages']))
             self.assertEqual(len(definition['packages']), 5)
             classifier = 'windowsx86-64' if target.startswith('windows') else 'osxuniversal' if target.startswith('macos') else 'linuxx86-64'
             artifacts = definition['resolution']['artifacts']
+            self.assertEqual(len(set(artifacts)), 100)
+            self.assertFalse(any('{host}' in name for name in artifacts))
             self.assertTrue(any(':' + classifier + ':' in name for name in artifacts))
             self.assertTrue(any(':linuxsystemcore:' in name for name in artifacts))
             self.assertFalse(any('roborio' in name for name in artifacts))

@@ -27,8 +27,8 @@ compiler from an older authenticated registry and upgrades it to `14.3.0.2`
 before adding the full SDK. The two library cohorts then share the corrected
 compiler. Windows/macOS do not claim a compiler upgrade when only libraries change. Broader compiler
 compatibility ranges require an explicit ABI policy and acceptance evidence.
-The SDK lock preserves each Maven archive byte-for-byte, including upstream
-notices, and adds the pinned allwpilib license and third-party notice text under
+The build scans the original Maven archives for notices without changing their
+contents. It adds the pinned allwpilib license and third-party notice text under
 `licenses/org.wpilib.cpp/`. Signed review text is derived only from these owned,
 verified files. Notice preservation does not complete redistribution/source
 compliance review.

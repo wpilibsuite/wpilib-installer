@@ -32,17 +32,19 @@ Native archives retain their original headers, licenses and notices; trimming
 those upstream archives is outside this first recipe. Desktop tools, full C++
 SDK/toolchain, Romi/XRP binaries, VS Code, and user Gradle caches are excluded.
 Third-party JARs/ZIPs retain their embedded notices and associated POMs.
-The lock also explicitly selects license files and archive members for signed
-inline review. Their original bytes stay in the payload; the review copy uses
+The build discovers license files and archive members for signed inline review.
+The original bytes stay in the payload. The review copy uses
 UTF-8, with explicit Latin-1 decoding for the Ant notices. Identical texts are
 displayed once per component. These packaging revisions add that metadata.
 
 The [acceptance project](java/build.gradle) uses the pinned GradleRIO plugin and
-its dependency APIs. Each target lock records the expected buildscript, compile, runtime,
+its dependency APIs. The recipe shares one set of ownership roots and one
+expected artifact list across targets. Each target substitutes its native
+classifier for `{host}`. The list covers buildscript, compile, runtime,
 annotation processor, JUnit, Systemcore JNI, desktop JNI and simulation inputs.
 It includes the selected artifact POMs, available Gradle module metadata, required
 parent/BOM metadata, and Java sources. The manager generates local Maven metadata for dynamic versions and ranges.
-Acceptance compares the actual resolved coordinates against that target lock
+Acceptance compares the actual resolved coordinates against that expanded list
 with an empty Gradle cache and blocked external networking, using the installed
 JDK and Gradle. macOS uses universal host-native artifacts plus an architecture-
 specific JDK; Windows uses its own native classifier. Windows records have no

@@ -74,7 +74,7 @@ def read_source(root, source):
 
 
 def discover(root, names):
-    """Lock-refresh helper; package production uses the resulting explicit list."""
+    """Enumerate notice paths and archive members for an owned file inventory."""
     result = []
     for name in sorted(names):
         safe_path(name)

@@ -25,6 +25,14 @@ output, allocate a new package version for changed content, then update that pin
 Maven-derived packages record their digests only during the build. The Windows
 JDK digest covers its complete installed tree including the private runtime DLLs.
 
+The SDK and C++ builds fetch the allwpilib and GradleRIO notices named in
+`notice_inputs` at pinned commits and verify their sizes and hashes. Populate the
+cache once online before rebuilding offline with these recipes. The build scans
+owned files and JAR/ZIP members for notices and writes the exact list to the
+generated receipt. Review changes to `license_source_count` before updating it.
+The count detects additions or removals, but a substitution can leave it unchanged.
+Compare the generated lists and review texts when updating dependencies.
+
 To review one family in a fresh output directory, run from the checkout root:
 
 ```sh

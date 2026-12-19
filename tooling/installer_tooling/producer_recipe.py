@@ -9,6 +9,7 @@ from . import (
     documentation_packages,
     extension_packages,
     native_tool_packages,
+    package_licenses,
     sdk_packages,
     static_documentation,
     training_packages,
@@ -27,6 +28,58 @@ MODULES = {
     'guide': static_documentation,
     'python': static_documentation,
 }
+
+
+def expand_sdk(upstream, definition):
+    """Apply shared ownership and the reviewed Gradle closure to one host."""
+    for package in definition['packages']:
+        package['roots'] = upstream['roots'][package['id']]
+    host = definition.pop('host_classifier')
+    resolution = upstream['resolution']
+    definition['resolution'] = dict(
+        resolution,
+        artifacts=sorted(
+            name.replace('{host}', host) for name in resolution['artifacts']
+        ),
+    )
+
+
+def notice_texts(inputs, cache, *, offline):
+    texts = {}
+    for source in inputs:
+        if (
+            not source['url'].startswith('https://')
+            or not 0 < source['size'] <= package_licenses.MAX_TEXT
+        ):
+            raise ValueError('Invalid upstream notice input')
+        archive = sdk_packages.verified_archive(source, cache, offline=offline)
+        text = archive.read_bytes().decode('utf-8')
+        for name in source['destinations']:
+            safe_path(name)
+            if not name.startswith('licenses/') or name in texts:
+                raise ValueError('Unexpected or duplicate upstream notice: ' + name)
+            texts[name] = text
+    return texts
+
+
+def bind_notices(tree, packages, encodings):
+    """Discover only owned notices, preserving reviewed decoding exceptions."""
+    overrides = {
+        (item['path'], item.get('member')): item['encoding'] for item in encodings
+    }
+    for package in packages:
+        sources = package_licenses.discover(tree, package['files'])
+        if not sources or len(sources) != package.pop('license_source_count'):
+            raise ValueError(
+                f"Review changed notice inventory for {package['id']}: found {len(sources)}"
+            )
+        for source in sources:
+            key = source['path'], source.get('member')
+            if key in overrides:
+                source['encoding'] = overrides.pop(key)
+        package['license_sources'] = sources
+    if overrides:
+        raise ValueError('License encoding override has no matching notice')
 
 
 def populate(family, definition, raw, tree, target, cache, offline):
@@ -96,6 +149,12 @@ def generate(family, lock, release, target, raw, output, cache, *, offline=False
         definition = upstream['targets'][target]
     else:
         definition = upstream
+    if family == 'sdk':
+        expand_sdk(upstream, definition)
+    if family in ('sdk', 'cpp'):
+        definition['texts'] = notice_texts(
+            upstream['notice_inputs'], cache, offline=offline
+        )
     if family == 'cpp':
         packages = [definition['package']]
     elif family in ('guide', 'python'):
@@ -121,6 +180,8 @@ def generate(family, lock, release, target, raw, output, cache, *, offline=False
         tree = Path(tmp) / 'tree'
         populate(family, definition, raw, tree, target, cache, offline)
         bind(packages, inventory(tree), maven_ids=maven_ids)
+        if family in ('sdk', 'cpp'):
+            bind_notices(tree, packages, upstream.get('license_encodings', []))
         # Publisher adapters consume the same expanded records as the signed handoff.
         data.update(
             schema=1,
