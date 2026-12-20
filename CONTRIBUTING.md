@@ -26,6 +26,11 @@ On Windows use `python` and activate `.venv\Scripts\Activate.ps1`. Bootstrap IFW
 ## Signing interoperability
 
 For signing changes, run `python -m unittest -v tests.test_post_quantum`.
+For offline root storage, also run
+`python -m unittest -v tests.test_yubikey_roots tests.test_production_setup`.
+These tests simulate age and the devices. For a hardware check, use disposable
+roots and follow the [two-device handoff](deployment/yubikey-roots.md#in-person-handoff).
+
 To check the native verifier without Qt, SDK packages or a GUI:
 
 ```sh

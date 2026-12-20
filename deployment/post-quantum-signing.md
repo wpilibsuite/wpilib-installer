@@ -39,9 +39,11 @@ from HashML-DSA. TAP 21 integration remains an evolving TUF ecosystem interface.
 Archival envelopes retain the two fields `signed` and `signature`. Pure ML-DSA-87
 signs this project's canonical ASCII JSON with context `wpilib-archive-v3`.
 Unknown contexts, wrong parameter sets, invalid key lengths, altered metadata and
-insufficient root thresholds fail verification. Private keys use unencrypted
-PKCS#8 PEM. Online keys are seed-form ML-DSA PKCS#8, kept in the existing Actions
-secret names; the root files never go to release CI.
+insufficient root thresholds fail verification. Private keys use PKCS#8 PEM.
+[Optional YubiKey storage](yubikey-roots.md) encrypts offline root PEMs with
+age. This protection has its own cryptographic properties and leaves the
+signatures and public formats unchanged. Online keys are seed-form ML-DSA
+PKCS#8, kept in the existing Actions secret names. Root files never go to release CI.
 
 Signatures are randomized. Sign each publication generation once and replicate
 its exact frozen bytes to R2 and Artifactory. Recovery uploads those same bytes,

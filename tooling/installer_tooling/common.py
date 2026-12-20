@@ -15,6 +15,8 @@ from urllib.request import HTTPRedirectHandler, build_opener
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.mldsa import MLDSA87PrivateKey, MLDSA87PublicKey
 
+from .key_storage import write_private_key
+
 ARCHIVE_CONTEXT = b"wpilib-archive-v3"
 
 TARGETS = tuple(f"{os}-{arch}" for os in ("windows", "macos", "linux") for arch in ("x64", "arm64"))
@@ -60,10 +62,12 @@ def version(value):
     return parts + (0,) * (4 - len(parts))
 
 
-def keygen(path, *, root=False):
+def keygen(path, *, root=False, yubikey_identity=None):
     path = Path(path)
     if path.exists():
         raise ValueError(f"Refusing to overwrite key {path}")
+    if yubikey_identity is not None and not root:
+        raise ValueError("YubiKey storage is only available for offline root keys")
     if root:
         from .root_signing import generate_private_pem
         pem, public = generate_private_pem()
@@ -72,11 +76,7 @@ def keygen(path, *, root=False):
         pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
                                 serialization.NoEncryption())
         public = base64.b64encode(key.public_key().public_bytes_raw()).decode()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    # Set permissions at creation, including before any private bytes are written.
-    with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb") as stream:
-        stream.write(pem)
-    path.chmod(0o600)
+    write_private_key(path, pem, yubikey_identity=yubikey_identity)
     return public
 
 

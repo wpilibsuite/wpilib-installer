@@ -52,6 +52,11 @@ python tools/tuf_admin.py init --repository-id elastic-2027-stable-linux-x64 --u
 
 This creates three root keys with a two-signature threshold, one distinct key for each online role, `1.root.json`, and `trust.json`. It refuses an existing output directory. Store the root keys separately offline with recovery copies; they do not go into Actions. Demo keys use a single root signer and must never be deployed.
 
+For [YubiKey-protected roots and in-person handoffs](yubikey-roots.md), pass
+`--yubikey-identity FILE` to `init`. Specify it three times to use a separate
+device for each root. One shared identity can unlock all three. Initialization
+checks recovery once per identity and signs with the newly generated keys.
+
 Embed the complete generated `trust.json` object as `tuf` in the publisher's approved registry entry. Embed the authority's corresponding object as `tuf` in the installed registry-source bootstrap. Each object has `repository_id`, `url`, and a complete signed `root` object. Pin it through reviewed configuration, never from a downloaded unsigned URL. Keep that original bootstrap stable during ordinary root rotation; new roots are fetched through their authenticated sequence.
 
 For offline verification and bundle publication, the authority bootstrap and approved registry must contain the same archival policy:
@@ -112,7 +117,11 @@ Origin metadata is verified by signatures and hash links even if expired so CI c
 
 ## Root rotation
 
-`tools/tuf_admin.py rotate --previous 1.root.json --keys rotation-keys.json --output 2.root.json` produces the next root. Its keys file maps `root`, `targets`, `snapshot`, and `timestamp` to PEM path lists and `old_root` to the old root signers. Both old and new root thresholds must verify. The default new root threshold is two.
+`tools/tuf_admin.py rotate --previous 1.root.json --keys rotation-keys.json --output 2.root.json` produces the next root. Its keys file maps `root`, `targets`, `snapshot`, and `timestamp` to key path lists and `old_root` to the old root signers. Both old and new root thresholds must verify. The default new root threshold is two.
+
+For encrypted `root` or `old_root` entries, list their `.pem.age` paths and pass
+`--yubikey-identity FILE` once per device to `rotate`. Plaintext PEMs can be used
+alongside those entries during a transition. Online roles always use plain PEMs.
 
 Publish reviewed root files as immutable `tuf/metadata/N.root.json` through an administrative process under the same destination lock. Retain every intermediate root. Root-only key rotation can keep online role keys unchanged. To rotate online role keys without interrupting renewal, first publish a root authorizing both old and new online keys, switch CI secrets and successfully renew metadata, then publish another root removing the old online keys. Do not remove a key before the current metadata has been re-signed by its replacement. Clients follow the chain automatically. Emergency recovery after a compromised threshold requires a separately reviewed recovery process; it is not automated by daily renewal. [TUF key management](https://theupdateframework.github.io/specification/latest/#key-management-and-migration).
 

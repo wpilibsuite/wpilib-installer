@@ -6,5 +6,6 @@ __pycache__/
 build/
 .tools/
 *.pem
+*.age
 *.swp
 *.swo

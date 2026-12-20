@@ -31,9 +31,9 @@ Provisioning generates **SLH-DSA-SHA2-256s** offline root keys and **ML-DSA-87**
 online targets/snapshot/timestamp, archival and bundle keys. Root signatures use
 the WPILib SLH-DSA TUF extension; online metadata uses TAP 21 v1 ML-DSA framing.
 See [the signing protocol](post-quantum-signing.md) for encodings, compatibility
-and implementation dependencies. All private files are unencrypted PKCS#8 PEM,
-created with mode 0600 inside private directories. Keep root copies offline;
-storage and Apple credentials are unrelated to these signing keys.
+and implementation dependencies. Private files are created with mode 0600 inside
+private directories. By default they contain unencrypted PKCS#8 PEM. You can
+[protect just the offline roots with a YubiKey](yubikey-roots.md).
 
 The old installer does not supply TUF, archival, or bundle signing keys. On a
 trusted administration machine, install this checkout's tooling and run:
@@ -41,8 +41,16 @@ trusted administration machine, install this checkout's tooling and run:
 ```sh
 python -m pip install -e '.[ci]'
 python -m installer_tooling.production_setup trust \
+  --yubikey-identity /secure/location/operator.txt \
   --output /secure/location/wpilib-installer-initial-trust
 ```
+
+The optional `--yubikey-identity` takes an identity file from `age-plugin-yubikey`.
+Keep the device connected throughout provisioning. The command checks recovery
+by decrypting the first encrypted root once. It signs each authority's initial
+metadata with its freshly generated key in memory and saves 11 separate
+`root.pem.age` files. Omit the flag for plaintext `root.pem` files.
+In either case, the 44 keys destined for Actions remain ordinary PEMs.
 
 Use a new output directory outside the checkout and back it up securely. This
 step needs no storage endpoint, credentials, staging repository or manager build
@@ -63,7 +71,9 @@ Each publisher has independent archival and TUF roles. The registry, bundle sign
 and manager authority are independent; one publisher cannot authorize a manager.
 An authority's keys are shared across its four target feeds, whose repository IDs
 and scope validation remain distinct. Root keys expire after two years; retain them
-offline for reviewed root rotation. Never upload root keys to Actions.
+offline for reviewed root rotation. Never upload root keys to Actions. Make and
+verify [independent recovery copies in person](yubikey-roots.md#in-person-handoff)
+before relying on a single device.
 
 ## Configure publication storage separately
 

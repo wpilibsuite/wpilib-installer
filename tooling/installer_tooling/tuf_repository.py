@@ -64,7 +64,9 @@ def encoded(metadata):
     return metadata.to_bytes(SERIALIZER)
 
 
-def signer(path):
+def signer(path, *, yubikey_identities=()):
+    if Path(path).suffix == ".age":
+        return RootSigner(path, yubikey_identities=yubikey_identities)
     try:
         key = load_pem_private_key(Path(path).read_bytes(), None)
     except UnsupportedAlgorithm:
@@ -76,21 +78,34 @@ def authorized(root, role, metadata):
     root.signed.verify_delegate(role, metadata.signed_bytes, metadata.signatures)
 
 
-def create_root(keys, *, version=1, previous=None, days=730, root_threshold=1):
-    """Administrative operation: keys maps roles to lists of private PEM paths.
+def create_root(keys, *, version=1, previous=None, days=730, root_threshold=1,
+                yubikey_identities=()):
+    """Map roles to private key paths. Initial root keys can be fresh RootSigners.
 
-For rotation include old root signers as well as the new role's signers under
-old_root. All other role lists describe the replacement trust configuration.
-"""
+    For rotation include old signers under old_root. All other role lists
+    describe the replacement trust configuration.
+    """
     if type(root_threshold) is not int or root_threshold < 1 or type(days) is not int or days < 1:
         raise ValueError("Root threshold and lifetime must be positive integers")
     root = Metadata(Root(version=version, expires=datetime.now(timezone.utc) + timedelta(days=days)))
-    for role in ("root", *ROLES):
+    # Unlock each root once for this operation, even if it spans both thresholds.
+    roots = dict.fromkeys([*keys["root"], *keys.get("old_root", [])])
+    if yubikey_identities and not any(
+        not isinstance(key, RootSigner) and Path(key).suffix == ".age" for key in roots
+    ):
+        raise ValueError("No encrypted .age root keys were specified")
+    signers = {
+        key: key if isinstance(key, RootSigner) else signer(key, yubikey_identities=yubikey_identities)
+        for key in roots
+    }
+    for key in keys["root"]:
+        root.signed.add_key(signers[key].public_key, "root")
+    for role in ROLES:
         for key in keys[role]:
             root.signed.add_key(signer(key).public_key, role)
     root.signed.roles["root"].threshold = root_threshold
-    for key in [*keys["root"], *keys.get("old_root", [])]:
-        root.sign(signer(key), append=True)
+    for root_signer in signers.values():
+        root.sign(root_signer, append=True)
     authorized(root, "root", root)
     if previous is not None:
         previous = Metadata.from_bytes(canonical(previous))

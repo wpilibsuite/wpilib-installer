@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from installer_tooling.common import atomic_json
+from installer_tooling.root_signing import RootSigner
 from installer_tooling.production_setup import create_trust, configure
 from installer_tooling.production_release import (
     plan,
@@ -16,6 +17,7 @@ from installer_tooling.production_release import (
 )
 from tools.ci_package_plan import select
 from tools.ci_release_plan import select as release_selection
+from tests.test_yubikey_roots import FakeAge, identity
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -25,7 +27,30 @@ class ProductionSetupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)
             output = work / 'provisioned'
-            trust = create_trust(REPO, 'packaging/release.json', output)
+            device = identity(work, 'ROOT')
+            age = FakeAge()
+            with patch('installer_tooling.key_storage.subprocess.run', age):
+                trust = create_trust(REPO, 'packaging/release.json', output, yubikey_identity=device)
+            roots = list((output / 'private').glob('*/root.pem.age'))
+            self.assertEqual(len(roots), 11)
+            self.assertEqual(age.decryptions, [(output / 'private/registry-authority/root.pem.age').read_bytes()])
+            self.assertEqual({p.read_bytes() for p in roots}, set(age.keys))
+            self.assertFalse(list(output.rglob('root.pem')))
+            self.assertFalse(list(trust.rglob('*.age')))
+            # Independently reopen each file to check it matches the in-memory
+            # signer used for its authority, including the ten not test-decrypted.
+            source = json.loads((trust / 'deployment/registries/linux-x64.json').read_text())
+            registry = json.loads((trust / 'deployment/approved-registries/linux-x64.json').read_text())
+            authorities = {
+                'registry-authority': source['tuf'],
+                'client-release': source['client_updates'],
+                **{'publisher-' + p: repo['tuf'] for p, repo in registry['repositories'].items()},
+            }
+            with patch('installer_tooling.key_storage.subprocess.run', age):
+                for path in roots:
+                    key = RootSigner(path, yubikey_identities=[device]).public_key
+                    metadata = authorities[path.parent.name]['root']['signed']
+                    self.assertEqual(metadata['roles']['root']['keyids'], [key.keyid])
             public = configure(
                 REPO,
                 'packaging/release.json',
@@ -43,6 +68,7 @@ class ProductionSetupTests(unittest.TestCase):
             self.assertFalse(list(public.rglob('*.pem')))
             for item in secrets:
                 self.assertTrue((output / item['file']).is_file())
+                self.assertTrue((output / item['file']).read_bytes().startswith(b'-----BEGIN PRIVATE KEY-----'))
                 if os.name != 'nt':
                     self.assertEqual(
                         (output / item['file']).stat().st_mode & 0o777, 0o600

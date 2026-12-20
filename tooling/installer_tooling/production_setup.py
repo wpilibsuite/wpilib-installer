@@ -16,15 +16,15 @@ from .coordinated_release import contained, definition, RUNNERS
 from .publication_storage import https_origin
 from .registry import validate_registry
 from .registry_updates import validate_source
-from .tuf_repository import create_root
-from .root_signing import require_production_algorithms
+from .tuf_repository import ROLES, create_root
+from .root_signing import RootKeyBatch, require_production_algorithms
 
 PRIMARY = 'https://packages.wpilib.org/installer/'
 BACKUP = 'https://frcmaven.wpi.edu/installer/'
 MIRRORS = [{'primary': PRIMARY, 'backup': BACKUP}]
 
 
-def create_trust(root, manifest, output):
+def create_trust(root, manifest, output, *, yubikey_identity=None):
     """Create authorities and public bootstraps without any storage credentials."""
     release, composition = definition(root, manifest)
     output = Path(output).resolve()
@@ -32,27 +32,28 @@ def create_trust(root, manifest, output):
     private, public = output / 'private', output / 'public'
     private.mkdir(mode=0o700)
     secrets, roots = [], {}
+    batch = RootKeyBatch()
 
-    def key(authority, name, secret=None):
+    def key(authority, name, secret):
         directory = private / authority
         directory.mkdir(exist_ok=True, mode=0o700)
         path = directory / (name + '.pem')
-        value = keygen(path, root=name == 'root')
-        if secret:
-            secrets.append(
-                {
-                    'environment': authority,
-                    'name': secret,
-                    'file': str(path.relative_to(output)),
-                }
-            )
+        value = keygen(path)
+        secrets.append(
+            {
+                'environment': authority,
+                'name': secret,
+                'file': str(path.relative_to(output)),
+            }
+        )
         return value, path
 
     def authority(environment, prefix):
-        keys = {}
-        for role in ('root', 'targets', 'snapshot', 'timestamp'):
-            secret = None if role == 'root' else prefix + role.upper() + '_KEY'
-            _, path = key(environment, role, secret)
+        directory = private / environment
+        directory.mkdir(mode=0o700)
+        keys = {'root': [batch.generate(directory, 'root', yubikey_identity)]}
+        for role in ROLES:
+            _, path = key(environment, role, prefix + role.upper() + '_KEY')
             keys[role] = [path]
         roots[environment] = create_root(keys)
 
@@ -301,6 +302,10 @@ def main():
     trust = commands.add_parser(
         'trust', help='Generate keys and public trust without storage configuration'
     )
+    trust.add_argument(
+        '--yubikey-identity', type=Path, metavar='FILE',
+        help='Encrypt only the offline roots using this age-plugin-yubikey identity',
+    )
     storage = commands.add_parser(
         'configure', help='Create publication configuration using public trust files'
     )
@@ -320,7 +325,8 @@ def main():
     storage.add_argument('--version')
     args = parser.parse_args()
     if args.command == 'trust':
-        print(create_trust(args.root, args.manifest, args.output))
+        print(create_trust(args.root, args.manifest, args.output,
+                           yubikey_identity=args.yubikey_identity))
     else:
         print(
             configure(

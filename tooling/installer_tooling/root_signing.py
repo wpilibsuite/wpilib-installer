@@ -15,6 +15,8 @@ from slhdsa import KeyPair, PublicKey, SecretKey, sha2_256s
 from slhdsa.asn import BitString, OctetString
 from slhdsa.slhdsa import AlgorithmIdentifier, PrivateKeyInfo, PublicKeyInfo
 
+from .key_storage import read_root_pem, write_private_key, yubikey_stub
+
 KEY_TYPE = "slh-dsa"
 SCHEME = "wpilib-slh-dsa-sha2-256s/1"
 CONTEXT = b"wpilib-tuf-root-v1"
@@ -61,8 +63,8 @@ def generate_private_pem():
     return pem("PRIVATE KEY", private.dumps()), public_pem(key.pub)
 
 
-def load_private(path):
-    raw = der("PRIVATE KEY", Path(path).read_text(encoding="ascii"))
+def _parse_private(pem):
+    raw = der("PRIVATE KEY", pem.decode("ascii"))
     value = PrivateKeyInfo.loads(raw)
     if (
         value.version != 0
@@ -71,6 +73,10 @@ def load_private(path):
     ):
         raise ValueError("Expected SLH-DSA-SHA2-256s PKCS#8 root key")
     return SecretKey.from_digest(bytes(value.private_key), sha2_256s)
+
+
+def load_private(path, *, yubikey_identities=()):
+    return _parse_private(read_root_pem(path, yubikey_identities))
 
 
 class RootKey(SSlibKey):
@@ -96,13 +102,35 @@ class RootKey(SSlibKey):
             raise UnverifiedSignatureError("Invalid SLH-DSA root signature") from exc
 
 
+def _root_key(private):
+    value = {"public": public_pem(private.pubkey)}
+    return RootKey(compute_default_keyid(KEY_TYPE, SCHEME, value), KEY_TYPE, SCHEME, value)
+
+
+def copy_root(source, output, *, source_identity=None, recipient_identity, expected_keyid=None):
+    """Rewrap one offline root and verify recipient access before saving it."""
+    source, output = Path(source), Path(output)
+    if output.exists() or output.suffix != ".age":
+        raise ValueError("Root copy requires a new .age output file")
+    if (source.suffix == ".age") != (source_identity is not None):
+        raise ValueError("An encrypted .age source requires --source-identity. Omit it for plaintext PEM.")
+    if source_identity is not None and yubikey_stub(source_identity) == yubikey_stub(recipient_identity):
+        raise ValueError("Choose different sender and recipient YubiKey identities")
+    pem = read_root_pem(source, [source_identity] if source_identity is not None else [])
+    key = _root_key(_parse_private(pem))
+    if expected_keyid is not None and key.keyid != expected_keyid:
+        raise ValueError("Source does not match the expected TUF root key ID")
+    write_private_key(output, pem, yubikey_identity=recipient_identity, verify=True)
+    return key.keyid
+
+
 class RootSigner(Signer):
-    def __init__(self, path):
-        self._private = load_private(path)
-        value = {"public": public_pem(self._private.pubkey)}
-        self._public = RootKey(
-            compute_default_keyid(KEY_TYPE, SCHEME, value), KEY_TYPE, SCHEME, value
+    def __init__(self, path, *, yubikey_identities=()):
+        self._private = (
+            path if isinstance(path, SecretKey)
+            else load_private(path, yubikey_identities=yubikey_identities)
         )
+        self._public = _root_key(self._private)
 
     @property
     def public_key(self):
@@ -115,6 +143,32 @@ class RootSigner(Signer):
     @classmethod
     def from_priv_key_uri(cls, priv_key_uri, public_key, secrets_handler=None):
         raise ValueError("Root keys must be loaded from explicit offline paths")
+
+
+class RootKeyBatch:
+    """Generate initial signers, checking recovery once per identity in this run."""
+
+    def __init__(self):
+        # Only public device references survive between authorities.
+        self._verified = {}
+
+    def generate(self, directory, name, identity=None):
+        path = Path(directory) / (name + (".pem.age" if identity is not None else ".pem"))
+        if path.exists():
+            raise ValueError(f"Refusing to overwrite key {path}")
+        verify = False
+        if identity is not None:
+            identity = Path(identity)
+            stub = yubikey_stub(identity)
+            if identity in self._verified and self._verified[identity] != stub:
+                raise ValueError("YubiKey identity changed during root generation")
+            verify = stub not in self._verified.values()
+
+        pem, _ = generate_private_pem()
+        write_private_key(path, pem, yubikey_identity=identity, verify=verify)
+        if identity is not None:
+            self._verified[identity] = stub
+        return RootSigner(_parse_private(pem))
 
 
 KEY_FOR_TYPE_AND_SCHEME[(KEY_TYPE, SCHEME)] = RootKey
