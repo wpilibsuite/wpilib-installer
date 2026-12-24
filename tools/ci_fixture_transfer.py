@@ -15,6 +15,10 @@ import tarfile
 import tempfile
 import time
 
+# Main also schedules full-catalog and package jobs on the shared Mac runners.
+# The other end of a transfer can spend over 25 minutes in the queue.
+TRANSFER_TIMEOUT = 35 * 60
+
 MEMBERS = (
     'demo', 'baseline', 'candidate', 'sidecars', 'tls', 'assets', 'download',
     'online-source.json', 'online-registry.json', 'online-fixture.json',
@@ -32,7 +36,7 @@ def artifact_name(target, kind):
     return f'mac-{target}-{kind}-{os.environ["GITHUB_RUN_ATTEMPT"]}'
 
 
-def wait_artifact(name, output, *, timeout=900):
+def wait_artifact(name, output, *, timeout=TRANSFER_TIMEOUT):
     """Read only an exact artifact from this run; bound producer/consumer waits."""
     started = time.monotonic()
     repo, run = os.environ['GITHUB_REPOSITORY'], os.environ['GITHUB_RUN_ID']

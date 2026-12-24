@@ -6,6 +6,8 @@ const bounded = (promise, message) => Promise.race([
   promise, new Promise((_, reject) => setTimeout(() => reject(new Error(message)), 150000))
 ]);
 exports.run = async () => {
+  // Distinguish an editor that never started the probe from an interrupted test.
+  fs.writeFileSync(process.env.WPILIB_PROBE_REPORT, JSON.stringify({status: 'running'}));
   const report = {};
   try {
     const phase = process.env.WPILIB_PROBE_PHASE;

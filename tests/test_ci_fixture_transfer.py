@@ -12,7 +12,7 @@ import unittest
 import zipfile
 from unittest.mock import patch
 
-from tools.ci_fixture_transfer import pack, unpack, receiver, seal, receive, wait_artifact
+from tools.ci_fixture_transfer import TRANSFER_TIMEOUT, pack, unpack, receiver, seal, receive, wait_artifact
 
 BINDING = {'GITHUB_REPOSITORY': 'example/installer', 'GITHUB_RUN_ID': '42',
            'GITHUB_RUN_ATTEMPT': '1', 'GITHUB_SHA': 'a' * 40}
@@ -144,8 +144,24 @@ class FixtureTransferTests(unittest.TestCase):
                 receive(archive, first / 'identity.txt', self.root / 'tampered', 'macos-x64')
             self.assertFalse((self.root / 'tampered').exists())
 
+    def test_receives_artifact_after_mac_runner_queue_delay(self):
+        def github(command, **kwargs):
+            if command[1] == 'api':
+                return subprocess.CompletedProcess(command, 0, '{"artifacts":[{"name":"fixture","expired":false}]}')
+            Path(command[command.index('--dir') + 1]).mkdir()
+            return subprocess.CompletedProcess(command, 0)
+
+        output = self.root / 'received'
+        with patch.dict(os.environ, BINDING), \
+                patch('tools.ci_fixture_transfer.time.monotonic', side_effect=[0, 25 * 60]), \
+                patch('tools.ci_fixture_transfer.subprocess.run', side_effect=github):
+            wait_artifact('fixture', output)
+        self.assertTrue(output.is_dir())
+
     def test_missing_artifact_wait_is_bounded(self):
-        with patch.dict(os.environ, BINDING), patch('tools.ci_fixture_transfer.time.monotonic', side_effect=[0, 1000]), patch('tools.ci_fixture_transfer.subprocess.run') as run:
+        with patch.dict(os.environ, BINDING), \
+                patch('tools.ci_fixture_transfer.time.monotonic', side_effect=[0, TRANSFER_TIMEOUT]), \
+                patch('tools.ci_fixture_transfer.subprocess.run') as run:
             with self.assertRaises(TimeoutError):
                 wait_artifact('missing', self.root / 'missing')
             run.assert_not_called()

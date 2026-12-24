@@ -59,6 +59,7 @@
     ".github/actions/package-native-tools/**",
     "tooling/installer_tooling/sdk_packages.py",
     "tooling/installer_tooling/package_licenses.py",
+    "tests/test_package_licenses.py",
     "tooling/installer_tooling/dependencies.py",
     "tooling/installer_tooling/payload.py",
     "tooling/installer_tooling/repository.py",

@@ -56,6 +56,14 @@ def windows_resources():
     return resource_snapshot(fixed_root(), Path.cwd(), Path.home())
 
 
+def prepare_windows_profile(work):
+    # Use the runner's work volume for the disposable public profile. The
+    # manager, VS Code and GradleRIO must all discover the same default root.
+    public = work / 'Public'
+    public.mkdir()
+    os.environ['PUBLIC'] = str(public)
+
+
 def stop_editor(pid, owned=None):
     if os.name == 'nt':
         assert owned is not None and owned.pid == pid
@@ -88,14 +96,36 @@ def stop_editor(pid, owned=None):
             time.sleep(.1)
 
 
+def run_editor_probe(arguments, env, work, output):
+    # On a cold Intel Mac, Code can exit successfully before the extension
+    # host starts. The probe marks its report before doing any work.
+    output.unlink(missing_ok=True)
+    for attempt in range(2):
+        result = run_bounded(arguments, env=env, cwd=work, timeout=240)
+        log = output.with_suffix('.log')
+        log.write_text(result.stdout + result.stderr, encoding='utf-8')
+        if result.returncode:
+            raise AssertionError(f'{output.stem} exited with {result.returncode}, see {log}')
+        if output.exists():
+            report = json.loads(output.read_text(encoding='utf-8'))
+            if report.get('status') != 'passed':
+                raise AssertionError(f'{output.stem} did not pass, see {output}')
+            return
+        if sys.platform != 'darwin' or attempt:
+            raise AssertionError(f'{output.stem} exited without starting the probe, see {log}')
+        log.replace(output.with_suffix('.first-launch.log'))
+        print(f'Retrying {output.stem} after Code exited before probe startup', flush=True)
+
+
 def exercise(args):
     diagnostic = args.network_diagnostic
     if not diagnostic:
         verify_network_isolation(macos_sandbox=False)
-    if os.name == 'nt':
-        print('Initial Windows resources: ' + json.dumps(windows_resources()), flush=True)
     work, fixture, report = args.work.resolve(), args.fixture.resolve(), args.report.resolve()
     work.mkdir(parents=True, exist_ok=False)
+    if os.name == 'nt':
+        prepare_windows_profile(work)
+        print('Initial Windows resources: ' + json.dumps(windows_resources()), flush=True)
     report.parent.mkdir(parents=True, exist_ok=True)
     config = json.loads((fixture / 'acceptance-input.json').read_text())
     catalog = json.loads((fixture / 'catalog.json').read_text())
@@ -136,7 +166,8 @@ def exercise(args):
     for name, closure in catalog['profile_closures'].items():
         plan = cli('plan-' + name, 'plan', '--operation', 'install', '--profile', name, *source)
         assert {p['id'] for p in plan['changes']} == set(closure)
-        assert plan['payload_sizes_complete'] and plan['storage']['sufficient']
+        assert plan['payload_sizes_complete'], f'Incomplete payload sizes for {name}'
+        assert plan['storage']['sufficient'], (name, plan['storage'])
     record('seven-profile-closures-and-storage')
     installed = cli('install-full', 'install', '--profile', 'full', *source, '--accept-licenses')
     assert installed['inventory'] == catalog['versions'] and Path(installed['installation']) == root
@@ -264,9 +295,7 @@ def exercise(args):
                      '--disable-updates', '--disable-workspace-trust', '--extensionDevelopmentPath=' + str(REPO / 'tools/editor_probe'),
                      '--extensionTestsPath=' + str(REPO / 'tools/editor_probe/test.js')]
         if phase in ('java', 'cpp'): arguments.append(projects / phase)
-        result = run_bounded(arguments, env=env, cwd=work, timeout=240)
-        (report.parent / ('editor-' + phase + '.log')).write_text(result.stdout + result.stderr, encoding='utf-8')
-        assert result.returncode == 0 and json.loads(output.read_text())['status'] == 'passed', phase
+        run_editor_probe(arguments, env, work, output)
         record('editor-' + phase)
     editor_probe('create')
     for language in ('java', 'cpp'):
@@ -378,7 +407,7 @@ def windows_worker(args):
                '--fixture', str(args.fixture), '--app', str(args.app),
                '--work', str(args.work / 'acceptance'), '--report', str(args.report)]
     windows_offline(command, cwd=REPO, read_paths=[REPO, args.fixture, args.app.parent],
-                    write_paths=[args.work, args.report.parent, fixed_root().parent],
+                    write_paths=[args.work, args.report.parent],
                     report=args.report.parent.parent / 'first-release-isolation' / 'report.json', timeout=3600)
 
 

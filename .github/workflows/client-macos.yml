@@ -15,7 +15,8 @@ jobs:
   build:
     name: ARM build (${{ inputs.runner }})
     runs-on: macos-15
-    timeout-minutes: 30
+    # Budget the bounded fixture wait separately from compilation and upload.
+    timeout-minutes: 60
     env:
       TARGET: ${{ inputs.runner == 'macos-15-intel' && 'macos-x64' || 'macos-arm64' }}
       RID: ${{ inputs.runner == 'macos-15-intel' && 'osx-x64' || 'osx-arm64' }}
@@ -93,7 +94,7 @@ jobs:
   online:
     name: Native online (${{ inputs.runner }})
     runs-on: ${{ inputs.runner }}
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       TARGET: ${{ inputs.runner == 'macos-15-intel' && 'macos-x64' || 'macos-arm64' }}
       GH_TOKEN: ${{ github.token }}

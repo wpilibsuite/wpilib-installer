@@ -6,6 +6,7 @@ import unittest
 import warnings
 import zipfile
 
+from installer_tooling.common import version
 from installer_tooling.producer_recipe import bind_notices, notice_texts
 from installer_tooling.package_licenses import MAX_TEXT, collect, discover, validate
 
@@ -67,6 +68,15 @@ class PackageLicenseTests(unittest.TestCase):
 
     def test_sdk_and_cpp_recipes_leave_license_lists_and_texts_to_the_build(self):
         root = Path(__file__).resolve().parents[1] / 'packaging'
+        # First SDK packages with reviewed notices. A new upstream version
+        # can restart the packaging revision, so compare all four parts.
+        minimum_versions = {
+            'org.wpilib.jdk': '25.0.4.1002',
+            'org.wpilib.gradle': '9.4.1.2',
+            'org.wpilib.build': '2027.0.7.2',
+            'org.wpilib.sdk.common': '2027.0.7.2',
+            'org.wpilib.java': '2027.0.7.2',
+        }
         for family in ('cpp', 'sdk'):
             lock = json.loads((root / f'wpilib-{family}-lock.json').read_bytes())
             for release in lock['releases'].values():
@@ -79,8 +89,8 @@ class PackageLicenseTests(unittest.TestCase):
                         self.assertNotIn('license_sources', package)
                         self.assertGreater(package['license_source_count'], 0)
                         if family == 'sdk':
-                            minimum = 1002 if package['id'] == 'org.wpilib.jdk' else 2
-                            self.assertGreaterEqual(int(package['version'].split('.')[-1]), minimum)
+                            minimum = minimum_versions[package['id']]
+                            self.assertGreaterEqual(version(package['version']), version(minimum), package['id'])
 
     def test_generated_notices_respect_ownership_encoding_and_expected_count(self):
         archive = self.root / 'ant.jar'

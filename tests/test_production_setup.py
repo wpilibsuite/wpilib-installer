@@ -208,7 +208,8 @@ class PackageSelectionTests(unittest.TestCase):
         self.assertFalse(select(ownership, ['client/app/Program.cs'])['sdk'])
         self.assertTrue(select(ownership, ['client/core/Request.cs'])['sdk'])
         self.assertTrue(select(ownership, ['tools/check_editor_client.py'])['editor'])
-        for path in ('tools/check_maven_resolution.py', 'tools/check_maven_plugins.py'):
+        for path in ('tools/check_maven_resolution.py', 'tools/check_maven_plugins.py',
+                     'tests/test_package_licenses.py'):
             self.assertEqual(select(ownership, [path]),
                              {'sdk': True, 'editor': False, 'dashboards': False})
         self.assertTrue(
