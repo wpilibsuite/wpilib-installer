@@ -1,7 +1,7 @@
 """Prepare real SDK bundles and check the installed client without network access.
 
 Linux checks use Ubuntu 26.04 containers; macOS/Windows checks use native OS
-network isolation. The installer itself has broader support than this alpha SDK.
+network isolation. The installer itself has broader support than this beta SDK.
 An explicit Windows network diagnostic never qualifies as offline acceptance.
 """
 import argparse
@@ -82,7 +82,7 @@ def prepare(args):
     training_definition = selected('training')
     catalog = [package for group in (definition, tool_definition, docs_definition, training_definition)
                if group for package in group['packages']] + list(static_docs.values())
-    compiler_release = 'v2027-1-gdb2' if target == 'linux-x64' else 'v2027-1'
+    compiler_release = 'v2027-6-gdb2' if target == 'linux-x64' else 'v2027-6'
     cpp_definition = selected('cpp')
     compiler_definition = None
     if args.debugger_inputs is not None and (not cpp_definition or target != 'linux-x64'):
@@ -155,11 +155,11 @@ def prepare(args):
             previous['profiles'] = {'compiler': ['org.wpilib.toolchain.systemcore']}
             publish_registry(previous, source, keys / 'registry.pem', 1, store / target / 'registry')
             old_view = refresh(source, work / 'cache')
-            old_inputs = toolchain_packages.normalize(args.toolchain_lock, 'v2027-1', target,
+            old_inputs = toolchain_packages.normalize(args.toolchain_lock, 'v2027-6', target,
                                                        work / 'old-compiler-inputs', args.cache, offline=args.offline)
-            old_package = toolchain_packages.release_definition(args.toolchain_lock, 'v2027-1', target)[2]['package']
+            old_package = toolchain_packages.release_definition(args.toolchain_lock, 'v2027-6', target)[2]['package']
             old_package['files'] = inventory(old_inputs)
-            old_spec = toolchain_packages.package_inputs(args.toolchain_lock, 'v2027-1', target,
+            old_spec = toolchain_packages.package_inputs(args.toolchain_lock, 'v2027-6', target,
                                                          old_inputs, work / 'old-compiler-release', revision=1)
             publish_handoff(old_spec, 'old-compiler', previous)
             shutil.rmtree(old_inputs)
@@ -459,7 +459,7 @@ def worker(args):
         shutil.copytree(REPO / 'packaging/sdk/java', project,
                         ignore=shutil.ignore_patterns('build', '.gradle', 'closure.json'))
         gradle = root / 'gradle/distributions' / definitions[releases.index(tag)]['gradle']['directory']
-        java = root / ('jdk/bin/java.exe' if os.name == 'nt' else 'jdk/bin/java')
+        java = root / ('jdk/25/bin/java.exe' if os.name == 'nt' else 'jdk/25/bin/java')
         java_options = {}
         if __package__:
             from .training_acceptance import prepare_project
@@ -478,7 +478,7 @@ def worker(args):
                       f'-javaagent:{gradle / "lib/agents/gradle-instrumentation-agent-9.4.1.jar"}',
                       '-Dorg.gradle.appname=gradle', '-jar', gradle / 'lib/gradle-gradle-cli-main-9.4.1.jar',
                       '-p', project, '--offline', '--no-daemon', 'test', 'sdkClosure'],
-                     {'SDK_ROOT': str(root), 'SDK_VERSION': tag[1:], 'JAVA_HOME': str(root / 'jdk'),
+                     {'SDK_ROOT': str(root), 'SDK_VERSION': tag[1:], 'JAVA_HOME': str(root / 'jdk/25'),
                       'GRADLE_USER_HOME': str(project / 'gradle-home'), **java_options}, timeout=300)
         (state / (name + '.log')).write_text(result.stdout + result.stderr, encoding='utf-8')
         if result.returncode:
@@ -684,7 +684,7 @@ def main():
     parser.add_argument('--lock', type=Path, default=REPO / 'packaging/wpilib-sdk-lock.json')
     parser.add_argument('--tools-lock', type=Path, help='Compose all five native tools into the same core publisher and test their lifecycle')
     parser.add_argument('--docs-lock', type=Path, help='Compose the two API documentation packages and test offline rendering through maintenance')
-    parser.add_argument('--static-docs-lock', type=Path, help='Include alpha-8 user guide and Python API documentation as independent publishers')
+    parser.add_argument('--static-docs-lock', type=Path, help='Include beta 1 user guide and Python API documentation as independent publishers')
     parser.add_argument('--training-lock', type=Path, help='Include Romi/XRP support and exercise the vendor APIs in offline Java/C++ builds')
     parser.add_argument('--cpp-lock', type=Path, help='Include C++ libraries and the Systemcore compiler in native acceptance')
     parser.add_argument('--toolchain-lock', type=Path, default=REPO / 'packaging/wpilib-toolchain-lock.json')

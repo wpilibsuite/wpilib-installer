@@ -77,7 +77,7 @@ def verify_app(root, package, target):
             'codesign_verified': system == 'macos' and sys.platform == 'darwin'}
 
 
-def package_release(lock_path, publisher, target, release, output, cache, *, season='2026', channel='real-packages', revision=None):
+def package_release(lock_path, publisher, target, release, output, cache, *, season='2027', channel='real-packages', revision=None):
     lock = json.loads(Path(lock_path).read_text())
     if lock['schema'] != 1 or publisher not in RECIPES:
         raise ValueError('Unsupported dashboard recipe or lock schema')
@@ -142,7 +142,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cache', type=Path, default=Path('build/upstream-cache'))
     parser.add_argument('--revision', type=int, help='Publisher repository revision; defaults to position in lock')
-    parser.add_argument('--season', default='2026')
+    parser.add_argument('--season', default='2027')
     parser.add_argument('--channel', default='real-packages')
     parser.add_argument('--release-tar', type=Path, help='Optional publisher workflow input artifact')
     args = parser.parse_args()

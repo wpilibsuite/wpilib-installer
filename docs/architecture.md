@@ -92,8 +92,8 @@ The assembler reads the registry and selects the latest compatible publisher rev
 Profiles are registry data. The first-release wizard offers independent Java,
 C++ and Tools workloads, all selected initially; maintenance initializes the same
 controls from installed inventory. Advanced selection exposes individual packages
-and additional profiles. All 24 first-release components have locked alpha-8
-recipes and combined native acceptance checkpoints. RobotPy runtime/workloads and
+and additional profiles. All 24 first-release components have locked beta 1
+recipes. Combined native acceptance must be repeated for each release. RobotPy runtime/workloads and
 Python editor support are deferred; existing Python API docs are included. See the
 [catalog contract](package-catalog-review.md) and [exact acceptance scope](production-readiness.md#established-capabilities).
 
@@ -119,8 +119,8 @@ Windows Authenticode signing is deferred beyond the first milestone; macOS signi
 uses the established WPILibInstaller-Avalonia GitHub Actions secret convention.
 That repository already dual-publishes its build outputs to Artifactory and R2 and
 provides the release-infrastructure reference for this integration.
-Released `v2027.0.0-alpha-8` is the testing baseline; the current source's
-`2027_beta1` configuration is unreleased. Existing same-root legacy installations
+Released `v2027.1-1.0-beta` uses the `2027` installation folder.
+Existing same-root legacy installations
 must be removed before fresh installation, so in-place legacy migration is outside
 the first milestone. Existing new-manager upgrades and maintenance remain required.
 Fixed roots and legacy conflict detection, verified rollback, reviewed application

@@ -10,8 +10,8 @@ class FirstReleaseRuntimeTests(unittest.TestCase):
     def test_release_year_folder_keeps_fixed_platform_parent(self):
         for platform in ('linux', 'darwin'):
             with patch.object(acceptance.sys, 'platform', platform):
-                old = acceptance.fixed_root()
-                new = acceptance.fixed_root('2027')
+                old = acceptance.fixed_root('2027_alpha7')
+                new = acceptance.fixed_root()
                 self.assertEqual(new.parent, old.parent)
                 self.assertEqual(new.name, '2027')
         for folder in ('../2027', 'wpilib/2027', '/2027'):
@@ -19,7 +19,7 @@ class FirstReleaseRuntimeTests(unittest.TestCase):
                 acceptance.fixed_root(folder)
 
     def test_windows_account_gets_a_dedicated_workspace_not_the_runner_parent(self):
-        root = Path('/public/wpilib/2027_alpha7')
+        root = Path('/public/wpilib/2027')
         args = SimpleNamespace(work=Path('/runner-temp/catalog-work'), fixture=Path('/runner-temp/fixture'),
                                app=Path('/build/download/manager.exe'), report=Path('/results/report.json'))
         with patch.object(acceptance, 'windows_offline') as controller, patch.object(acceptance, 'fixed_root', return_value=root):

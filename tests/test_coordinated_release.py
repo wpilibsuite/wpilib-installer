@@ -200,15 +200,37 @@ class CoordinatedPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Supply --debugger-inputs'):
             release.prepare(REPO, 'packaging/release.json', 'linux-x64', self.root/'missing', self.root/'cache')
         self.assertFalse((self.root/'missing').exists())
-        from installer_tooling import cpp_packages, extension_packages, static_documentation
+        self.assertEqual(catalog['release'], 'v2027.1-1.0-beta')
+        self.assertEqual(catalog['wpilib_year_folder'], '2027')
+        self.assertEqual(manifest['channel'], 'beta')
+        self.assertEqual(manifest['wpilib_maven']['version'], catalog['release'].removeprefix('v'))
         for target, selected in manifest['targets'].items():
             packages = []
-            for family, module in (('sdk', sdk_packages), ('cpp', cpp_packages), ('extensions', extension_packages)):
-                recipe = selected['recipes'][family]
-                definition = json.loads((REPO/recipe['lock']).read_bytes())['releases'][recipe['release']]['targets'][target]
-                packages.extend(definition.get('packages', [definition.get('package')]))
-            guide = selected['recipes']['guide']
-            packages.append(json.loads((REPO/guide['lock']).read_bytes())['releases'][guide['release']]['packages']['guide'])
+            for family, recipe in selected['recipes'].items():
+                lock = json.loads((REPO / recipe['lock']).read_bytes())
+                selector = recipe['release']
+                if family == 'editor':
+                    self.assertEqual(catalog['editor_release'], selector)
+                    self.assertIn(target, lock['versions'][selector]['targets'])
+                    packages.append(dict(id='org.wpilib.vscode', version=selector, dependencies={}))
+                elif family in ('elastic', 'advantagescope'):
+                    publisher = lock['publishers'][family]
+                    current = publisher['releases'][-1]
+                    self.assertEqual(current['tag'], selector)
+                    self.assertIn(target, current['assets'])
+                    packages.append(dict(id=publisher['component'], version=current['version'], dependencies={}))
+                else:
+                    if family != 'compiler':
+                        self.assertEqual(selector, catalog['release'])
+                    upstream = lock['releases'][selector]
+                    definition = upstream['targets'][target] if 'targets' in upstream else upstream
+                    if family in ('guide', 'python'):
+                        packages.append(definition['packages'][family])
+                    elif family in ('compiler', 'cpp'):
+                        packages.append(definition['package'])
+                    else:
+                        packages.extend(definition['packages'])
+            self.assertCountEqual([p['id'] for p in packages], catalog['versions'][target])
             for package in packages:
                 self.assertEqual(catalog['versions'][target][package['id']], package['version'])
                 for dependency, constraint in package['dependencies'].items():

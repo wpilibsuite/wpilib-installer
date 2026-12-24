@@ -58,7 +58,7 @@ class ProductionSetupTests(unittest.TestCase):
                 work / 'configured',
                 r2_endpoint='https://account.r2.cloudflarestorage.com',
                 staging_repository='installer-staging',
-                bundle_version='2027.0.8',
+                bundle_version='2027.1.1',
             )
             secrets = json.loads((output / 'private/secrets.json').read_text())
             self.assertEqual(
@@ -79,12 +79,14 @@ class ProductionSetupTests(unittest.TestCase):
             approved = plan(
                 public, 'deployment/production-release.json', 'packaging/release.json'
             )
+            production = json.loads((public / 'deployment/production-release.json').read_text())
+            self.assertEqual(production['version'], '2027.1-1.0-beta')
             self.assertEqual(len(approved['matrix']['include']), 4)
             sources = [
                 json.loads((public / row['source']).read_text())
                 for row in approved['matrix']['include']
             ]
-            self.assertTrue(all(source['channel'] == 'alpha' for source in sources))
+            self.assertTrue(all(source['channel'] == 'beta' for source in sources))
             for source in sources:
                 self.assertFalse(
                     set(source['tuf']['root']['signed']['keys'])
@@ -97,7 +99,7 @@ class ProductionSetupTests(unittest.TestCase):
             config = json.loads(path.read_text())
             config['replica_storage']['public_url'] = config['replica_storage'][
                 'public_url'
-            ].replace('/alpha/', '/stable/')
+            ].replace('/beta/', '/stable/')
             atomic_json(path, config)
             with self.assertRaisesRegex(ValueError, 'destinations'):
                 plan(
@@ -117,7 +119,7 @@ class ProductionSetupTests(unittest.TestCase):
                     output,
                     r2_endpoint='https://account.r2.cloudflarestorage.com',
                     staging_repository='installer',
-                    bundle_version='2027.0.8',
+                    bundle_version='2027.1.1',
                 )
             self.assertFalse(output.exists())
 
@@ -146,7 +148,7 @@ class ProductionSetupTests(unittest.TestCase):
                         work / account,
                         r2_endpoint=f'https://{account}.r2.cloudflarestorage.com',
                         staging_repository='installer-staging',
-                        bundle_version='2027.0.8',
+                        bundle_version='2027.1.1',
                     )
                     for relative, value in original.items():
                         self.assertEqual((output / relative).read_bytes(), value)
@@ -168,7 +170,7 @@ class ProductionSetupTests(unittest.TestCase):
                         work / 'first',
                         r2_endpoint='https://first.r2.cloudflarestorage.com',
                         staging_repository='installer-staging',
-                        bundle_version='2027.0.8',
+                        bundle_version='2027.1.1',
                     )
             self.assertEqual(
                 {p.relative_to(trust): p.read_bytes() for p in trust.rglob('*.json')},
@@ -191,7 +193,7 @@ class ProductionSetupTests(unittest.TestCase):
                     work / 'configuration',
                     r2_endpoint='https://account.r2.cloudflarestorage.com',
                     staging_repository='installer-staging',
-                    bundle_version='2027.0.8',
+                    bundle_version='2027.1.1',
                 )
             self.assertFalse((work / 'configuration').exists())
 
@@ -272,8 +274,8 @@ class ProductionAcceptanceTests(unittest.TestCase):
             source = {
                 'target': 'linux-x64',
                 'season': '2027',
-                'channel': 'alpha',
-                'wpilib_year_folder': '2027_alpha7',
+                'channel': 'beta',
+                'wpilib_year_folder': '2027',
             }
             catalog = {
                 **source,

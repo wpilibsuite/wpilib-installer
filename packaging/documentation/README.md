@@ -1,7 +1,7 @@
 # WPILib API documentation packages
 
 The shared recipe packages `org.wpilib.docs.cpp` and `org.wpilib.docs.java` from
-**2027.0.0-alpha-8** into the `core` publisher. Both are optional,
+**2027.1-1.0-beta** into the `core` publisher. Both are optional,
 independent components with no SDK, compiler or JDK dependency. They own
 `documentation/cpp/` and `documentation/java/`; each entry point is `index.html`.
 

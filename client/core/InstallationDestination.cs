@@ -56,6 +56,7 @@ public static class InstallationDestination
         [
             "installUtils",
             "jdk",
+            "toolchain",
             "tools",
             "maven",
             "vscode",

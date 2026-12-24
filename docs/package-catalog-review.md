@@ -1,6 +1,6 @@
 # Package catalog — approved design and release scope
 
-All **24 first-release components** now have locked alpha-8 inputs and shared recipes, composed by `tools/prepare_coordinated_release.py` from [the release catalog](../packaging/release-composition.json). Combined native checkpoints cover all four supported targets; see [production readiness](production-readiness.md#established-capabilities) for exact revisions and limits. Production activation, final signed-artifact acceptance and producer rollout remain separate from recipe implementation.
+All **24 first-release components** now have locked beta 1 inputs and shared recipes, composed by `tools/prepare_coordinated_release.py` from [the release catalog](../packaging/release-composition.json). Combined native checkpoints cover all four supported targets; see [production readiness](production-readiness.md#established-capabilities) for exact revisions and limits. Production activation, final signed-artifact acceptance and producer rollout remain separate from recipe implementation.
 
 **Status: catalog design approved on 2026-11-30; first-release recipes implemented, production release not approved.** Component boundaries, publisher ownership and profile defaults are accepted with the first-release workload refinements below. Concrete release versions and compatibility constraints come from the recipe locks and composed catalog. The [machine-readable companion](package-catalog-draft.json) retains its historical filename and remains design data, not a deployable registry or publisher specification.
 
@@ -25,20 +25,13 @@ Implement importers and producer actions against these approved boundaries. Conc
 
 ## Scope and evidence
 
-The first-release component and fixed-root reference is the tracked current local
-WPILibInstaller-Avalonia source at `a752f62048802c9e466e11d9d1fbe41f7c5b74d3`
-(`2027_beta1`). `scripts/maven.gradle` includes the five native tools, Romi/XRP and
-the four documentation sets; `scripts/vscode.gradle` includes WPILib, C++ and Java
-extensions; the dashboard, JDK, Gradle, toolchain and wrapper recipes complete the
-inventory. `WPILibInstaller.Common/Utils/InstallerResources.cs` defines the approved
-root rules. See the [milestone contract](production-readiness.md#first-release-milestone)
-for exact scope and roots. The `2027_beta1` source configuration is unreleased.
-The selected testing baseline is **released `v2027.0.0-alpha-8`**. Generate the lower-version SDK cohort from current recipes. Audit baseline/current-scope differences and lock any additional
-inputs; this does not claim beta-1 artifact availability or equivalence.
-
-The earlier inspected legacy source is [`WPILibInstaller-Avalonia` at `66733df`](https://github.com/PeterJohnson/WPILibInstaller-Avalonia/tree/66733df2c2953821a29b43ee8e5b90db4331ac16). Its `scripts/versions.gradle` and `gradleriobase/build.gradle` describe a 2027 alpha/Systemcore setup. It is historical source-inventory evidence; the selected released artifact baseline is alpha-8. Import only artifacts compatible with that Systemcore release. Exclude roboRIO-specific toolchains, libraries and deployment assets; obtain missing Systemcore inputs from locked Maven/upstream or producer outputs.
-
-Relevant source inventory includes [`scripts/maven.gradle`](https://github.com/PeterJohnson/WPILibInstaller-Avalonia/blob/66733df2c2953821a29b43ee8e5b90db4331ac16/scripts/maven.gradle), [`scripts/vscode.gradle`](https://github.com/PeterJohnson/WPILibInstaller-Avalonia/blob/66733df2c2953821a29b43ee8e5b90db4331ac16/scripts/vscode.gradle), `scripts/{jdk,toolchain,gradlew,tools,vars}.gradle`, `gradleriobase/build.gradle`, and the archive/tool/editor/shortcut services. This identifies the five native WPILib tools, two independent dashboards, build closure, editor extensions and setup operations; final release locks remain authoritative for exact contents.
+The [`v2027.1-1.0-beta` installer](https://github.com/wpilibsuite/WPILibInstaller-Avalonia/tree/8b5904d6e2fad1b09ee2babb33b8e90213bce3ee)
+defines the `2027` year folder and producer versions. Its `scripts/maven.gradle`,
+`scripts/vscode.gradle`, dashboard, JDK, Gradle and toolchain recipes define the
+inputs for the approved [first-release scope](production-readiness.md#first-release-milestone).
+The SDK includes Commands v2 and v3, AprilTag, CameraServer, OpenCV, Romi and
+XRP support. The controller target is Systemcore. Generate the lower-version
+SDK upgrade fixture from the selected release recipes.
 
 The official [installation guide](https://docs.wpilib.org/en/latest/docs/zero-to-robot/step-2/wpilib-setup.html) corroborates the current seven-tool selection and separates native desktop simulation prerequisites from the robot cross toolchain. The draft deliberately changes the legacy tools-only JDK default to explicit runtime dependencies. The [WPILib extension manifest](https://raw.githubusercontent.com/wpilibsuite/vscode-wpilib/main/vscode-wpilib/package.json) declares a VS Code engine requirement; recipe locks must inspect the actual selected VSIX and all extension dependencies. These moving references were consulted on 2026-11-27, not pinned as release inputs.
 
@@ -70,13 +63,13 @@ included. The JSON companion records each entry's `release_scope`.
 
 | Package ID / name | Contents and proposed ownership | Direct dependencies | Publisher / development input |
 | --- | --- | --- | --- |
-| `org.wpilib.jdk`<br>Java JDK | Full pinned JDK, including compiler and runtime; used by Java and Gradle-based C++ builds.<br>**Paths:** `jdk/ (versioned physical backing recommended)` | None | `distribution`<br>Legacy JDK payload or locked vendor archive |
+| `org.wpilib.jdk`<br>Java JDK | Full pinned JDK, including compiler and runtime; used by Java and Gradle-based C++ builds.<br>**Paths:** `jdk/25/` | None | `distribution`<br>Legacy JDK payload or locked vendor archive |
 | `org.wpilib.gradle`<br>Gradle distribution | Pinned Gradle distribution plus wrapper bootstrap archive/cache seed; not project build outputs or user caches.<br>**Paths:** `gradle/distributions/; managed wrapper seed` | `org.wpilib.jdk` (tested-compatible) | `distribution`<br>Legacy Gradle ZIP or locked upstream distribution |
 | `org.wpilib.build`<br>GradleRIO build support | GradleRIO, plugin markers, build/deploy plugins and transitive Maven/POM closure; owns coordinates also used by SDK packages when shared.<br>**Paths:** `maven/<explicit build-support coordinates>/; build-support/` | `org.wpilib.gradle` (tested-compatible) | `gradlerio`<br>Legacy build closure or locked GradleRIO/Maven artifacts |
 | `org.wpilib.sdk.common`<br>Shared WPILib SDK data | Shared SDK Maven coordinates, native/JNI and simulation dependencies used by both languages, common vendor descriptors and season data; excludes build-owned coordinates and tool executables.<br>**Paths:** `maven/<explicit common coordinates>/; vendordeps/<core descriptors>/; sdk/common/` | `org.wpilib.build` (tested-sdk-build-pair) | `core`<br>Legacy Maven/resources or locked allwpilib/Maven closure |
 | `org.wpilib.java`<br>WPILib Java SDK | Java API artifacts, annotation processing, test dependencies, language-specific examples/template inputs and sources/Javadocs used by the IDE; full selected-host/controller closure, including controller JVM deployment assets if required by the selected release deployment model.<br>**Paths:** `maven/<explicit Java-only coordinates>/; sdk/java/` | `org.wpilib.sdk.common` (same-sdk-release) | `core`<br>Legacy payload or allwpilib/Maven Java outputs |
 | `org.wpilib.cpp`<br>WPILib C++ SDK | C++ headers/libraries, sources, native test dependencies, example/template inputs, host simulation and controller build variants.<br>**Paths:** `maven/<explicit C++-only coordinates>/; sdk/cpp/` | `org.wpilib.sdk.common` (same-sdk-release)<br>`org.wpilib.toolchain.systemcore` (tested-controller-abi) | `core`<br>Legacy payload or allwpilib/Maven C++ outputs |
-| `org.wpilib.toolchain.systemcore`<br>Systemcore cross toolchain | Host-executed compiler, linker, debugger and sysroot for the selected Systemcore release; not a desktop compiler.<br>**Paths:** `toolchains/systemcore/ (legacy layout compatibility mapping required)` | None | `toolchains`<br>Pinned legacy toolchain or matching opensdk release |
+| `org.wpilib.toolchain.systemcore`<br>Systemcore cross toolchain | Host-executed compiler, linker, debugger and sysroot for the selected Systemcore release; not a desktop compiler.<br>**Paths:** `toolchain/2027-6/systemcore/` | None | `toolchains`<br>Pinned legacy toolchain or matching opensdk release |
 
 ### Optional training support
 
@@ -225,4 +218,4 @@ The nine-publisher topology is approved, but its capacity still needs acceptance
 | RobotPy optional utilities, vendor support and Romi/XRP Python extensions | Resolve the chosen RobotPy baseline's supported defaults first. Add separate aggregate optional packages only when there is a useful user-facing boundary and a complete tested wheel closure. |
 | Package sizes and exact versions | Produce from the locked release inventory. No estimates are asserted in this review draft. |
 
-The testing basis is released alpha-8, with a generated lower-version SDK cohort for manager upgrades. Require removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside this milestone. Remaining release inputs include final shipping version/channel and operational publisher/signing ownership; concrete ABI/dependency constraints and version mapping must be derived and validated from the locks. Fixed root rules, component boundaries, workload defaults and publisher topology are settled. Fixed-root integration, legacy conflict detection and guided installation/maintenance are implemented; final-artifact and manual acceptance remain required. RobotPy runtime choices and extras belong to a later milestone and do not block the first release. Continue shared recipe/import/producer paths and acceptance as described in the [catalog implementation plan](package-catalog.md).
+The testing basis is released `2027.1-1.0-beta`, with a generated lower-version SDK cohort for manager upgrades. Require removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside this milestone. Remaining release inputs include final shipping version/channel and operational publisher/signing ownership; concrete ABI/dependency constraints and version mapping must be derived and validated from the locks. Fixed root rules, component boundaries, workload defaults and publisher topology are settled. Fixed-root integration, legacy conflict detection and guided installation/maintenance are implemented; final-artifact and manual acceptance remain required. RobotPy runtime choices and extras belong to a later milestone and do not block the first release. Continue shared recipe/import/producer paths and acceptance as described in the [catalog implementation plan](package-catalog.md).

@@ -1,7 +1,7 @@
-# Alpha-8 language extensions
+# Beta 1 language extensions
 
 `wpilib-extensions-lock.json` pins the five original VSIX archives from
-`v2027.0.0-alpha-8` on Windows x64, Linux x64 and both macOS architectures. The
+`v2027.1-1.0-beta` on Windows x64, Linux x64 and both macOS architectures. The
 producer recipe verifies the original archives, all expanded
 files, executable modes, notices, component ownership and exact editor/JDK
 requirements. Original VSIX files remain unchanged under `vsCodeExtensions/`;
@@ -15,13 +15,16 @@ Three components preserve the approved publisher split:
 | `org.wpilib.vscode.cpp` | `distribution` | Microsoft C/C++ |
 | `org.wpilib.vscode.java` | `distribution` | Red Hat Java, Java debugger, Java dependency viewer |
 
-The WPILib expanded extension is explicitly versioned
-`2027.0.0-alpha-8.installer.1`. Its two reviewed macOS path expressions (SDK
-lookup and newly generated Gradle settings) use `~/wpilib/2027_alpha7`. A
-`wpilibInstallerIntegration` manifest marker records the source version, adapter
-revision and SDK folder. The untouched original VSIX retains its upstream version.
-Existing GradleRIO projects still discover the same SDK through the manager's
-checked `~/.wpilib/2027_alpha7` compatibility alias.
+The WPILib extension ships as `2027.1.1-beta-1`. Its expanded version is
+`2027.1.1-beta-1.installer.3`. The adapter changes the macOS SDK lookup to
+`~/wpilib/2027` and checks that the upstream project template already uses that
+location. The `wpilibInstallerIntegration` manifest marker records the source
+version, adapter revision and SDK folder. The original VSIX stays unchanged.
+
+Beta 1 removed the upstream tool launcher. The managed extension contributes
+**WPILib: Start Tool** to the command palette in trusted workspaces. It lists
+installed tools from the manager inventory and runs the selected tool through
+the retained manager using a fixed command and separate arguments.
 
 See [build-time inventories](../README.md#build-time-inventories) for the
 normalization command, cache policy and generated inputs for the packaging action.

@@ -22,7 +22,7 @@ internal static class ShellIntegration
                     new(
                         "wpilibvars" + year + ".bat",
                         Encoding.UTF8.GetBytes(
-                            "@echo off\r\nfor %%I in (\"%~dp0..\\jdk\") do set \"JAVA_HOME=%%~fI\"\r\nset \"PATH=%JAVA_HOME%\\bin;%PATH%\"\r\n"
+                            "@echo off\r\nfor %%I in (\"%~dp0..\\jdk\\25\") do set \"JAVA_HOME=%%~fI\"\r\nset \"PATH=%JAVA_HOME%\\bin;%PATH%\"\r\n"
                         )
                     )
                 );
@@ -30,7 +30,7 @@ internal static class ShellIntegration
                     new(
                         "wpilibvars" + year + ".ps1",
                         Encoding.UTF8.GetBytes(
-                            "$env:JAVA_HOME = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../jdk'))\n$env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH\n"
+                            "$env:JAVA_HOME = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../jdk/25'))\n$env:PATH = (Join-Path $env:JAVA_HOME 'bin') + ';' + $env:PATH\n"
                         )
                     )
                 );
@@ -40,7 +40,7 @@ internal static class ShellIntegration
                     new(
                         "wpilibvars" + year + ".sh",
                         Encoding.UTF8.GetBytes(
-                            "# Source this file from bash.\nexport JAVA_HOME=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")/../jdk\" && pwd -P)\"\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\n"
+                            "# Source this file from bash.\nexport JAVA_HOME=\"$(cd -- \"$(dirname -- \"${BASH_SOURCE[0]}\")/../jdk/25\" && pwd -P)\"\nexport PATH=\"$JAVA_HOME/bin:$PATH\"\n"
                         )
                     )
                 );

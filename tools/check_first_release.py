@@ -42,7 +42,7 @@ def manager(root):
                    'WPILib Manager.app/Contents/MacOS/wpilib-manager' if sys.platform == 'darwin' else 'wpilib-manager')
 
 
-def fixed_root(year_folder='2027_alpha7'):
+def fixed_root(year_folder='2027'):
     if '/' in str(safe_path(year_folder)):
         raise ValueError('Expected one installation year folder')
     if os.name == 'nt':
@@ -253,7 +253,7 @@ def exercise(args):
     projects = work / 'projects with spaces'; projects.mkdir()
     executable = root / ('vscode/Code.exe' if os.name == 'nt' else
                          'vscode/Visual Studio Code.app/Contents/MacOS/Code' if sys.platform == 'darwin' else 'vscode/VSCode-linux-x64/code')
-    editor_env = dict(os.environ, JAVA_HOME=str(root / 'jdk'), GRADLE_USER_HOME=str(profile / 'gradle'))
+    editor_env = dict(os.environ, JAVA_HOME=str(root / 'jdk/25'), GRADLE_USER_HOME=str(profile / 'gradle'))
     editor_env.pop('QT_QPA_PLATFORM', None)
     editor_env.pop('LD_LIBRARY_PATH', None)
     def editor_probe(phase):

@@ -109,7 +109,7 @@ internal sealed class ManagerUpdateWindow : Window
                     {
                         ["changed"] = true,
                         ["plan_id"] = new string('a', 64),
-                        ["manager_release"] = new JsonObject { ["version"] = "2027.0.0-alpha.8" },
+                        ["manager_release"] = new JsonObject { ["version"] = "2027.1-1.0-beta" },
                     };
                 message.Text = plan["changed"]!.GetValue<bool>()
                     ? F(

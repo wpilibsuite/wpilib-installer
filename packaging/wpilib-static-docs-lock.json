@@ -1,14 +1,14 @@
 {
   "kind": "wpilib-static-documentation-lock",
   "releases": {
-    "v2027.0.0-alpha-8": {
+    "v2027.1-1.0-beta": {
       "normalization": {
         "guide": {
-          "mathjax_references": 333,
-          "online_version_links": 3330,
-          "rooted_links": 375,
+          "mathjax_references": 297,
+          "online_version_links": 2970,
+          "rooted_links": 337,
           "unavailable_source_links": 0,
-          "video_links": 19
+          "video_links": 4
         },
         "python": {
           "mathjax_references": 6,
@@ -19,6 +19,16 @@
         }
       },
       "notices": {
+        "guide": {
+          "path": "license.txt",
+          "repository": "https://github.com/wpilibsuite/wpilib-docs",
+          "snapshot": {
+            "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+            "size": 46270504,
+            "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
+          },
+          "text": "This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.\n"
+        },
         "python": {
           "commit": "02f56e10ae589e99dbea69fdbf07ecb140749e94",
           "path": "LICENSE.md",
@@ -27,6 +37,35 @@
         }
       },
       "packages": {
+        "guide": {
+          "content_sha256": "d1aa847ed7bf46109c079d3d846cd2b87187e2bd20c1d203485aaa689d0bb178",
+          "dependencies": {},
+          "entry_point": "documentation/guide/index.html",
+          "id": "org.wpilib.docs.guide",
+          "license_sources": [
+            {
+              "path": "documentation/guide/WPILib-Documentation-LICENSE.txt"
+            },
+            {
+              "path": "documentation/guide/_static/scripts/furo.js.LICENSE.txt"
+            },
+            {
+              "path": "documentation/guide/mathjax/LICENSE"
+            }
+          ],
+          "name": "WPILib User Guide",
+          "provenance": {
+            "producer_asset": {
+              "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+              "size": 46270504,
+              "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
+            },
+            "snapshot_date": "2026-12-24"
+          },
+          "publisher": "frc-docs",
+          "release_date": "2026-12-24",
+          "version": "2027.1.1.0"
+        },
         "python": {
           "content_sha256": "dab34e438c697c069fe6681d23357ed54f39b2d436c7598611670c98ebe79502",
           "dependencies": {},
@@ -54,84 +93,6 @@
           "publisher": "robotpy",
           "release_date": "2026-10-30",
           "version": "2027.0.8.1"
-        }
-      },
-      "runtimes": {
-        "mathjax3": {
-          "sha256": "1b9c0a1c44df864e915690558e72adb9cc5203360daefd385084ced3b6c64c09",
-          "size": 6132118,
-          "url": "https://registry.npmjs.org/mathjax/-/mathjax-3.2.2.tgz"
-        },
-        "mathjax4": {
-          "sha256": "b7109f516f3d842de62b95d653e35fa0976dc223706a2a77440e7f7723f0c54d",
-          "size": 5257110,
-          "url": "https://registry.npmjs.org/mathjax/-/mathjax-4.1.3.tgz"
-        },
-        "mathjax4-font": {
-          "sha256": "87d7b869c6a2a6169d9a53acc4eab6c846a9cbe11752738226461bb5070c8b88",
-          "size": 13872892,
-          "url": "https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.1.3.tgz"
-        }
-      }
-    },
-    "v2027.0.0-alpha-8-producer": {
-      "normalization": {
-        "guide": {
-          "mathjax_references": 333,
-          "online_version_links": 3330,
-          "rooted_links": 375,
-          "unavailable_source_links": 0,
-          "video_links": 19
-        },
-        "python": {
-          "mathjax_references": 6,
-          "online_version_links": 0,
-          "rooted_links": 0,
-          "unavailable_source_links": 35,
-          "video_links": 0
-        }
-      },
-      "notices": {
-        "guide": {
-          "path": "license.txt",
-          "repository": "https://github.com/wpilibsuite/wpilib-docs",
-          "snapshot": {
-            "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-            "size": 73054363,
-            "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
-          },
-          "text": "This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.\n"
-        }
-      },
-      "packages": {
-        "guide": {
-          "content_sha256": "7359c98811a01cc01dd6b99705d2d5501f86b432254b19b7372a7b6955536f0a",
-          "dependencies": {},
-          "entry_point": "documentation/guide/index.html",
-          "id": "org.wpilib.docs.guide",
-          "license_sources": [
-            {
-              "path": "documentation/guide/WPILib-Documentation-LICENSE.txt"
-            },
-            {
-              "path": "documentation/guide/_static/scripts/furo.js.LICENSE.txt"
-            },
-            {
-              "path": "documentation/guide/mathjax/LICENSE"
-            }
-          ],
-          "name": "WPILib User Guide",
-          "provenance": {
-            "producer_asset": {
-              "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-              "size": 73054363,
-              "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
-            },
-            "snapshot_date": "2026-12-14"
-          },
-          "publisher": "frc-docs",
-          "release_date": "2026-12-14",
-          "version": "2027.0.8.3"
         }
       },
       "runtimes": {

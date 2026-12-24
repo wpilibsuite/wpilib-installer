@@ -3,7 +3,7 @@
 The repository is `wpilibsuite/wpilib-installer`. Main builds downloadable
 development media. Only a pushed installer `v*` tag starts coordinated production
 publication, and its name must equal the release composition. Manual coordinated
-runs never publish. The current channel is explicitly `alpha`.
+runs never publish. The current channel is explicitly `beta`.
 
 The existing organization secrets supply storage access and Apple signing:
 
@@ -87,7 +87,7 @@ python -m installer_tooling.production_setup configure \
   --output build/production-config \
   --r2-endpoint https://YOUR_ACCOUNT.r2.cloudflarestorage.com \
   --staging-repository YOUR_EXISTING_INSTALLER_STAGING_REPOSITORY \
-  --bundle-version 2027.0.8
+  --bundle-version 2027.1.1
 ```
 
 Supply the actual Cloudflare endpoint and a **distinct existing Artifactory staging
@@ -133,7 +133,7 @@ false and advance the manager sequence/version and each publisher revision. The
 manager configuration must agree with the production plan. The workflow supplies
 the exact build commit at runtime; no self-referential SHA is committed. The
 numeric macOS bundle version is explicit and separate from the display version.
-The alpha-8 default is `2027.0.8`; review/advance it for later builds.
+Use `2027.1.1` for the numeric bundle version of `2027.1-1.0-beta`. Advance it for later builds.
 
 Validate the public configuration before committing it:
 

@@ -31,7 +31,7 @@ class ToolchainNoticesTests(unittest.TestCase):
     def normalize(self, unavailable=()):
         return normalize(self.source, self.output, self.record, expected_unavailable=unavailable)
 
-    def test_preserves_aggregate_and_deduplicates_only_identical_text(self):
+    def test_preserves_aggregate_and_deduplicates_identical_text(self):
         self.add('one', '--- COPYING ---\nShared terms')
         self.add('two', '--- LICENSE ---\nShared terms\n\n--- NOTICE ---\nDistinct notice')
         self.add('missing', '(License file not available)')
@@ -47,6 +47,29 @@ class ToolchainNoticesTests(unittest.TestCase):
         for package in index['packages']:
             for document in package['documents']:
                 self.assertTrue((self.output / document['path']).is_file())
+
+    def test_wrapped_licenses_share_review_but_keep_both_originals(self):
+        self.add('one', '--- COPYING ---\nShared terms')
+        self.add('two', '--- LICENSE ---\nShared\n  terms')
+        self.save()
+        result = self.normalize()
+        self.assertEqual([item['text'] for item in result['licenses']], ['Shared terms\n'])
+        self.assertEqual(
+            [(self.output / p['documents'][0]['path']).read_text() for p in result['index']['packages']],
+            ['Shared terms\n', 'Shared\n  terms\n'],
+        )
+
+    def test_preinstalled_package_keeps_license_url_and_embedded_notice(self):
+        self.add('Blocks', '--- LICENSE.md ---\nOriginal terms')
+        self.text = self.text.replace('PACKAGE: Blocks\n', 'PACKAGE: Blocks (preinstalled package)\n')
+        self.text = self.text.replace('invalid/Blocks\n', 'invalid/Blocks\nLICENSE URL: https://example.invalid/LICENSE.md\n')
+        self.save()
+        result = self.normalize()
+        package = result['index']['packages'][0]
+        self.assertEqual(package['name'], 'Blocks')
+        self.assertTrue(package['preinstalled'])
+        self.assertEqual(package['license_url'], 'https://example.invalid/LICENSE.md')
+        self.assertEqual(result['licenses'][0]['text'], 'Original terms\n')
 
     def test_changed_input_and_new_missing_notice_fail_atomically(self):
         self.add('missing', '(License file not available)')

@@ -13,7 +13,7 @@ def check(sdk, work, run):
     source.mkdir(parents=True)
     classes = work / 'classes'
     classes.mkdir()
-    java = sdk / ('jdk/bin/java.exe' if os.name == 'nt' else 'jdk/bin/java')
+    java = sdk / ('jdk/25/bin/java.exe' if os.name == 'nt' else 'jdk/25/bin/java')
     distribution, = (sdk / 'gradle/distributions').glob('*/lib/gradle-gradle-cli-main-*.jar')
     agent, = distribution.parent.glob('agents/gradle-instrumentation-agent-*.jar')
     gson, = (sdk / 'maven/com/google/code/gson/gson').glob('*/*.jar')
@@ -58,6 +58,8 @@ public final class VendorPlugin implements org.gradle.api.Plugin<org.gradle.api.
             + dependencies + '</dependencies></project>')
         if files:
             with zipfile.ZipFile(folder / (artifact + '-' + version + '.jar'), 'w') as jar:
+                # GradleRIO inspects the manifest of non-modular dependencies.
+                jar.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\n\r\n')
                 for name, value in files.items(): jar.writestr(name, value)
 
     module('org.example', 'vendor-library', '1.0', dependency('com.google.code.gson', 'gson', gson_version),
@@ -122,7 +124,7 @@ public class Main {
     # Both pluginManagement and project repositories contain only local trees.
     execute([str(java), '-Djava.net.preferIPv4Stack=true', '-javaagent:' + str(agent), '-jar', str(distribution),
              '-p', str(project), '--offline', '--no-daemon', 'run', 'vendorPluginProbe', 'pluginClosure'],
-            {'GRADLE_USER_HOME': str(work / 'fresh-gradle-home'), 'JAVA_HOME': str(sdk / 'jdk'),
+            {'GRADLE_USER_HOME': str(work / 'fresh-gradle-home'), 'JAVA_HOME': str(sdk / 'jdk/25'),
              'SDK_ROOT': str(sdk), 'VENDOR_REPOSITORY': str(repository)}, 'offline-build')
     log = (work / 'offline-build.log').read_text()
     assert 'VENDOR_PLUGIN_OFFLINE_OK' in log and 'SDK_VENDOR_OFFLINE_OK' in log

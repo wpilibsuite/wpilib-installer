@@ -11,7 +11,7 @@ import re
 import stat
 import zipfile
 
-from .common import canonical, digest, safe_path
+from .common import canonical, digest, safe_path, valid_manager_version
 from .publication_storage import content_info
 from .registry_updates import validate_source
 from .manager_sources import source_artifacts
@@ -68,7 +68,7 @@ def prepare(source, artifact, acceptance, *, sequence, version, revision):
     if source['target'] not in SUPPORTED or 'client_updates' not in source:
         raise ValueError('Manager delivery requires a supported target and independent update trust')
     if (type(sequence) is not int or not 1 <= sequence <= 2**53 - 1
-            or not isinstance(version, str) or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?', version)
+            or not valid_manager_version(version)
             or not re.fullmatch(r'[0-9a-f]{40}', revision)):
         raise ValueError('Explicit manager sequence, version and reviewed source revision are required')
     artifact = Path(artifact)

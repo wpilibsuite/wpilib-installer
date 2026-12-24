@@ -35,20 +35,19 @@ an arbitrary upstream Actions run or signs a PR artifact. All four native build
 jobs must pass before any publisher job starts. The handoff includes the reviewed
 manifest and lock hashes; executable modes and symlinks survive the tar transfer.
 
-The checked-in `packaging/release.json` builds the alpha-8 SDK baseline directly
+The checked-in `packaging/release.json` builds the `2027.1-1.0-beta` SDK directly
 from Maven/Gradle plugin artifacts, original Gradle and Temurin archives, VSIXs,
 tool archives and documentation sites. All workflows use the same producer recipes.
 See [build-time inventories](../packaging/README.md#build-time-inventories) for
 Maven trust, offline cache requirements and single-family build commands.
 
-Two corrections have separately allocated internal package versions. Linux
-preserves the original Temurin archive's 205 license symlinks, replacing the empty
-files produced by the old importer. JDK, Gradle, build, Java, C++ and Java editor
-support versions advance together to retain their exact dependency closure. The
-user-guide package uses the upstream ZIP captured on 2026-12-14 because Read the
-Docs replaced the alpha-8 snapshot; Python API docs still match alpha 8. The guide
-excludes only the case-colliding `2026-Game-Data.html` redirect, preserving the
-lowercase page. Upstream alpha-8 versions remain unchanged. `-producer` recipe selectors identify the corrected definitions.
+The release uses the `2027` installation folder, Temurin 25.0.5.1+2 under
+`jdk/25/` and OpenSDK `v2027-6` under `toolchain/2027-6/systemcore/`.
+The manager displays `2027.1-1.0-beta`. The coordinated SDK components use
+numeric package version `2027.1.1.0`. Separately versioned components and exact
+dependency constraints are recorded in the composition and recipe locks.
+The user guide uses the December 24, 2026 snapshot and excludes only the
+case-colliding `2026-Game-Data.html` redirect. The Python API site is unchanged.
 
 Read the Docs download URLs are mutable, although their accepted bytes are pinned
 by size and SHA-256. An upstream replacement therefore fails closed. Preserve the
@@ -68,7 +67,7 @@ inventory and allocate a new version. Update the normalized digest for each
 changed non-Maven package.
 
 The manifest names a composition, channel and four target sections. The current
-release uses `alpha`; channel selection is explicit, not inferred from the tag.
+release explicitly selects `beta`.
 Production bootstrap and publication destinations must match that channel. Each target
 must supply all 12 recipe families and revisions for all nine publishers. The
 composition retains all 24 components, seven profiles, fixed installation year
@@ -121,13 +120,13 @@ symlinks and unknown archive formats fail; archive scripts are never executed.
 
 | Family | Raw input layout / pinned source |
 | --- | --- |
-| `sdk` | Direct Maven artifacts under `maven/`, producer JDK under `jdk/`, and the original Gradle ZIP at the lock's `gradle.archive_path` path. The normalizer expands Gradle and adds locked notices. |
+| `sdk` | Direct Maven artifacts under `maven/`, producer JDK under `jdk/25/`, and the original Gradle ZIP at the lock's `gradle.archive_path` path. The normalizer expands Gradle and adds locked notices. |
 | `cpp`, `training` | Direct Maven artifacts at their locked paths. Normalizers add the locked notices and training definitions. |
 | `tools` | Original allwpilib tool archives with the filenames in `archive_member`; Windows runtime DLLs under `runtime/` where required. |
 | `docs` | Original allwpilib `documentation/cpp` and `documentation/java` trees, plus pinned `LICENSE.md` and `ThirdPartyNotices.txt`. The recipe acquires pinned MathJax and normalizes offline references. |
 | `guide`, `python` | Original generated site rooted at `index.html`. The static-doc recipe adds pinned offline MathJax, notices and link adaptations. Python API documentation only; no RobotPy workload. |
 | `extensions` | Exact upstream VSIXs at the paths in the extension lock. The normalizer applies the reviewed manager integration and checks the resulting inventory. |
-| `compiler` | Original opensdk archive and notices selected by the toolchain lock. Linux declares `debugger_source`, pinning the checkout build recipe and root license. CI builds and validates that recipe before the Linux full-catalog job; `--debugger-inputs` supplies the three output files, whose inventories must match `v2027-1-gdb2`. Optional `sources` can instead map an already published pinned debugger tree. No legacy toolchain import is used. |
+| `compiler` | Original opensdk archive and notices selected by the toolchain lock. Linux declares `debugger_source`, pinning the checkout build recipe and root license. CI builds and validates that recipe before the Linux full-catalog job; `--debugger-inputs` supplies the three output files, whose inventories must match `v2027-6-gdb2`. Optional `sources` can instead map an already published pinned debugger tree. No legacy toolchain import is used. |
 | `editor` | Direct Microsoft archive selected by the editor lock. No `sources`; the publication handoff contains its descriptor, not its bytes. |
 | `elastic`, `advantagescope` | Official archive and license selected by `upstream-lock.json` and the exact tag. No `sources`. |
 
@@ -160,7 +159,7 @@ project builds, editor integration, tools and retained maintenance.
 
 The checked-in plans are `packaging/dashboard-releases/elastic.json` and
 `packaging/dashboard-releases/advantagescope.json`. They select real locked release
-pairs and initially propose revision 1 on `2027/alpha`; these are preparation
+pairs and initially propose revision 1 on `2027/beta`; these are preparation
 plans, not evidence that a production feed exists. Before publishing, update the
 exact tag/baseline, channel and per-target revision against the deployed feeds.
 Add new upstream release assets, per-target normalized content digests and license pins to `packaging/upstream-lock.json`
@@ -170,11 +169,11 @@ and review the source/native-signature provenance before merging the plan.
 gh workflow run elastic-release.yml
 gh workflow run advantagescope-release.yml
 # Explicit publication, after reviewing the plan and configuring its feeds:
-gh workflow run elastic-release.yml --ref elastic-v2026.1.2 -f publish=true
+gh workflow run elastic-release.yml --ref elastic-v2027.0.0-beta1 -f publish=true
 ```
 
-Use an independent installer repository tag such as `elastic-v2026.1.2` or
-`advantagescope-v26.0.2` for these manual publications. Those names do not match
+Use an independent installer repository tag such as `elastic-v2027.0.0-beta1` or
+`advantagescope-v27.0.0-beta-1` for these manual publications. Those names do not match
 the coordinated `v*` tag trigger. Dispatches on branches can prepare and validate,
 but cannot publish packages, even with `publish=true`.
 

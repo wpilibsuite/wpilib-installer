@@ -1064,7 +1064,7 @@ internal sealed class ManagerWindow : Window
                     {
                         ["action"] = "remove",
                         ["name"] = "Glass",
-                        ["installed"] = "2027.0.8",
+                        ["installed"] = "2027.1.1.0",
                     }
                 ),
                 ["licenses"] = new JsonArray(),

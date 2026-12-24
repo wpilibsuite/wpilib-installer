@@ -53,6 +53,17 @@ def safe_path(value):
     return p
 
 
+def valid_manager_version(value):
+    # Manager versions are display identities. Feed ordering uses the signed sequence.
+    return (
+        isinstance(value, str)
+        and len(value) <= 120
+        and re.fullmatch(
+            r"(?:[0-9]+\.[0-9]+\.[0-9]+|[0-9]{4}\.[0-9]+-[0-9]+\.[0-9]+)(?:-[A-Za-z0-9.-]+)?", value
+        ) is not None
+    )
+
+
 def version(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}", value):
         raise ValueError(f"Expected numeric IFW version, got {value!r}")

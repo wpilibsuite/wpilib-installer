@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 namespace Wpilib.Installer;
 
 // Writable user data is separate from package-owned editor and extension files.
-// This adapter targets the pinned VS Code 1.134.0 profile schema.
+// This adapter targets the pinned VS Code 1.151.1 profile schema.
 internal static class EditorIntegration
 {
     internal static readonly Dictionary<string, string[]> Extensions = new()
@@ -129,7 +129,7 @@ internal static class EditorIntegration
         var editor = packages["org.wpilib.vscode"]?.AsObject()
             ?? throw new IOException("Install Visual Studio Code before launching it");
         Archive.Require(
-            Files.Text(editor["version"]) == "1.134.0",
+            Files.Text(editor["version"]) == "1.151.1",
             "Editor profile adapter requires the tested VS Code release"
         );
         string executable =
@@ -259,7 +259,7 @@ internal static class EditorIntegration
         };
         if (packages["org.wpilib.jdk"] is not null)
         {
-            string jdk = Path.Combine(root, "jdk");
+            string jdk = Path.Combine(root, "jdk", "25");
             defaults["java.jdt.ls.java.home"] = jdk;
             defaults["java.configuration.runtimes"] = new JsonArray(
                 new JsonObject
@@ -298,7 +298,7 @@ internal static class EditorIntegration
         )
             start.ArgumentList.Add(argument);
         if (packages["org.wpilib.jdk"] is not null)
-            start.Environment["JAVA_HOME"] = Path.Combine(root, "jdk");
+            start.Environment["JAVA_HOME"] = Path.Combine(root, "jdk", "25");
         if (packages["org.wpilib.gradle"] is not null)
             start.Environment["GRADLE_USER_HOME"] = Path.Combine(profile, "gradle");
         // The manager's private native libraries and proxy secrets are not an editor environment.

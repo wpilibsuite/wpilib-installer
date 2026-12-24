@@ -190,7 +190,7 @@ class CppPackageTests(unittest.TestCase):
         versions = json.loads((repo / 'packaging/release-composition.json').read_bytes())['versions']
         recipes = json.loads((repo / 'packaging/wpilib-cpp-lock.json').read_bytes())['releases']
         for target, pins in versions.items():
-            package = recipes['v2027.0.0-alpha-8-producer']['targets'][target]['package']
+            package = recipes['v2027.1-1.0-beta']['targets'][target]['package']
             for name, constraint in package['dependencies'].items():
                 self.assertEqual(constraint, {'exact': pins[name]})
 

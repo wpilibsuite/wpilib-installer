@@ -387,7 +387,7 @@ internal static partial class ManagerUpdates
     }
 
     [GeneratedRegex(
-        @"\A[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?\z",
+        @"\A(?:[0-9]+\.[0-9]+\.[0-9]+|[0-9]{4}\.[0-9]+-[0-9]+\.[0-9]+)(?:-[A-Za-z0-9.-]+)?\z",
         RegexOptions.CultureInvariant
     )]
     private static partial Regex VersionPattern();

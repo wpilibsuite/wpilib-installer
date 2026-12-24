@@ -1,16 +1,16 @@
 {
   "kind": "wpilib-api-documentation-lock",
   "releases": {
-    "v2027.0.0-alpha-8": {
+    "v2027.1-1.0-beta": {
       "mathjax": {
         "sha256": "7131e739848edc14aa661a5516995866b81a477fab8b039d7cc324930e71f786",
         "size": 21105225,
         "url": "https://registry.npmjs.org/mathjax/-/mathjax-2.7.9.tgz"
       },
-      "mathjax_references": 4897,
+      "mathjax_references": 4968,
       "notice_sha256": {
         "LICENSE.md": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
-        "ThirdPartyNotices.txt": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12"
+        "ThirdPartyNotices.txt": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9"
       },
       "packages": [
         {
@@ -30,11 +30,11 @@
             }
           ],
           "name": "WPILib C++ API documentation",
-          "release_date": "2026-10-30",
+          "release_date": "2026-12-19",
           "roots": [
             "documentation/cpp"
           ],
-          "version": "2027.0.8.1"
+          "version": "2027.1.1.0"
         },
         {
           "content_source": "maven",
@@ -56,16 +56,16 @@
             }
           ],
           "name": "WPILib Java API documentation",
-          "release_date": "2026-10-30",
+          "release_date": "2026-12-19",
           "roots": [
             "documentation/java"
           ],
-          "version": "2027.0.8.1"
+          "version": "2027.1.1.0"
         }
       ],
       "source": {
-        "commit": "4817543253e343afcf2b630537e995d74d21db62",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+        "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
+        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       }
     }

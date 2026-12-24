@@ -158,6 +158,8 @@ def generate(family, lock, release, target, raw, output, cache, *, offline=False
     if family == 'cpp':
         packages = [definition['package']]
     elif family in ('guide', 'python'):
+        # Only the selected site has a normalized inventory in this handoff.
+        definition['packages'] = {family: definition['packages'][family]}
         packages = [definition['packages'][family]]
     else:
         packages = definition['packages']

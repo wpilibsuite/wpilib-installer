@@ -44,7 +44,7 @@ To review one family in a fresh output directory, run from the checkout root:
 python -m installer_tooling.coordinated_release normalize --manifest packaging/release.json \
   --target linux-x64 --family training --output build/review --cache build/producer-downloads
 python -m installer_tooling.training_packages package --lock build/review/training.json \
-  --release v2027.0.0-alpha-8 --target linux-x64 --inputs build/review/training \
+  --release v2027.1-1.0-beta --target linux-x64 --inputs build/review/training \
   --revision 1 --output build/training-fragment
 ```
 
@@ -76,8 +76,8 @@ complete portable application, bundled runtimes/resources, and upstream notices;
 no upstream installer is run during packaging or installation.
 
 `upstream-lock.json` pins exact release asset URLs, sizes, SHA-256 digests, and
-project licenses. The checked-in upgrade pairs are Elastic **2026.1.1 → 2026.1.2**
-and AdvantageScope **26.0.1 → 26.0.2**. Assets and checksums were retrieved from the
+project licenses. The checked-in upgrade pairs are Elastic **2026.1.2 → 2027.0.0-beta1**
+and AdvantageScope **26.0.2 → 27.0.0-beta-1**. Assets and checksums were retrieved from the
 official GitHub release APIs. No floating `latest` URL is used. Downloads and cache
 hits are verified against the lock before extraction. Updating the lock is a
 reviewed source change; hashes alone do not independently establish publisher
@@ -95,12 +95,12 @@ identity.
 From the repository root with the project installed:
 
 ```sh
-python -m installer_tooling.dashboard_packages --publisher elastic --target linux-x64 --release v2026.1.2 --revision 2 --output build/elastic-release --release-tar build/elastic-artifact/release.tar
-python -m installer_tooling.dashboard_packages --publisher advantagescope --target linux-x64 --release v26.0.2 --revision 2 --output build/advantagescope-release --release-tar build/advantagescope-artifact/release.tar
+python -m installer_tooling.dashboard_packages --publisher elastic --target linux-x64 --release v2027.0.0-beta1 --revision 2 --output build/elastic-release --release-tar build/elastic-artifact/release.tar
+python -m installer_tooling.dashboard_packages --publisher advantagescope --target linux-x64 --release v27.0.0-beta-1 --revision 2 --output build/advantagescope-release --release-tar build/advantagescope-artifact/release.tar
 ```
 
-Use native runners for the target platform. `--season` defaults to `2026` and
-`--channel` to `real-packages`; set these to match the deployment registry. Set
+Use native runners for the target platform. `--season` defaults to `2027` and
+`--channel` to `real-packages`. Use `--channel beta` for the beta registry. Set
 `--revision` above that publisher repository's existing revision (the default is
 the release's one-based position in the lock, for the disposable acceptance feed).
 
@@ -181,6 +181,6 @@ checks and configured storage/signing workflows.
 
 The [clean Desktop real-package workflow](../.github/workflows/desktop-real.yml) also exercises the NativeAOT C#/Avalonia manager with both pinned upgrades on freshly installed Ubuntu 24.04 and 26.04. It removes the original installer and all bundle copies before cached removal/reinstallation of each dashboard, under both Wayland and X11. See [the client acceptance guide](../docs/client.md). Dashboard application startup remains outside this installer gate.
 
-The [static documentation recipe](static-documentation.md) packages the alpha-8 user guide and Python API documentation as independent publishers, with local search and equation resources. It installs no Python runtime.
+The [static documentation recipe](static-documentation.md) packages the beta 1 user guide and Python API documentation as independent publishers, with local search and equation resources. It installs no Python runtime.
 
 The [Romi/XRP training recipe](training/README.md) supplies optional vendor libraries, descriptors and XRP simulation inputs for the matching shared SDK, with offline Java/C++ functional checks.

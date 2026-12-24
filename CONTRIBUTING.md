@@ -253,8 +253,8 @@ right-to-left or locale-formatting acceptance.
 
 After prerequisite setup, use `tools/prepare_coordinated_release.py` with
 `packaging/release.json` to assemble all 24 components from direct producer inputs,
-including Java/C++, tools, editor and Python API docs. The SDK baseline is alpha 8;
-the guide is a separately pinned snapshot. RobotPy is excluded. This downloads and packages the real payloads
+including Java/C++, tools, editor and Python API docs. The SDK baseline is `2027.1-1.0-beta`.
+The guide is a separately pinned snapshot. RobotPy is excluded. This downloads and packages the real payloads
 and needs substantially more disk space and time than the synthetic fixture.
 Build on the target host; leave `--target` unset to select it automatically.
 
@@ -643,13 +643,13 @@ for release acceptance.
 
 ## Installation compatibility
 
-Package IDs, `.wpilib-manager.json`, verified cache locations, Qt inventory and trust formats are compatibility contracts. Changing source layout does not change them. Development installs default to `~/wpilib-packages`; the installed manager discovers its existing root, and `--root` selects an installation explicitly. No existing installation is moved automatically. Production must preserve the [approved fixed roots](docs/production-readiness.md#fixed-installation-roots) of the current WPILibInstaller-Avalonia installer. The first release requires removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside the milestone. Release roots, conflict detection, editor/tool discovery and per-user application entries are implemented; exact-release and manual acceptance remain required. Arbitrary fixture roots do not establish fixed-root acceptance. Use released alpha-8 artifacts as the test baseline, generating a lower-version SDK cohort for manager upgrade coverage.
+Package IDs, `.wpilib-manager.json`, verified cache locations, Qt inventory and trust formats are compatibility contracts. Changing source layout does not change them. Development installs default to `~/wpilib-packages`; the installed manager discovers its existing root, and `--root` selects an installation explicitly. No existing installation is moved automatically. Production must preserve the [approved fixed roots](docs/production-readiness.md#fixed-installation-roots) of the current WPILibInstaller-Avalonia installer. The first release requires removal of an existing same-root legacy installation before a fresh install; in-place legacy migration is outside the milestone. Release roots, conflict detection, editor/tool discovery and per-user application entries are implemented; exact-release and manual acceptance remain required. Arbitrary fixture roots do not establish fixed-root acceptance. Use released `2027.1-1.0-beta` artifacts as the test baseline, generating a lower-version SDK cohort for manager upgrade coverage.
 
 The bootstrap's optional `wpilib_year_folder` selects those release defaults,
 the guided fresh-install UI and maintenance workload controls. It is required for
 production configuration;
 omitting it retains the development interface. The fixture preparation tool sets
-it to alpha-8's actual `2027_alpha7` folder, while acceptance still passes an
+it to the beta release’s `2027` folder, while acceptance still passes an
 explicit disposable `--root`. Use `--ui-command verify,wizard-check,install` with
 the managed UI runner and a matching release-configured fixture to capture all
 workload combinations, preserved customization, source/ready/advanced screens and

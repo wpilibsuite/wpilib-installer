@@ -8,7 +8,7 @@ import zipfile
 
 from installer_tooling.common import atomic_json, digest
 from installer_tooling.extension_packages import (GROUPS, MAC_ROOT_BEFORE, MAC_ROOT_AFTER,
-    MAC_SETTINGS_BEFORE, MAC_SETTINGS_AFTER, extension_root, import_legacy, normalize, package_inputs, populate, release_definition)
+    MAC_SETTINGS, extension_root, import_legacy, normalize, package_inputs, populate, release_definition)
 from installer_tooling.payload import entry, inventory
 
 
@@ -19,30 +19,32 @@ class ExtensionPackageTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.inputs = self.root / 'inputs'
         (self.inputs / 'vsCodeExtensions').mkdir(parents=True)
-        self.definition = {'artifacts_member': 'artifacts.tar.gz', 'wpilib_year_folder': '2027_alpha7',
-                           'dependency_versions': {'org.wpilib.vscode': '1.134.0', 'org.wpilib.jdk': '25.0.4.1002'},
+        self.definition = {'artifacts_member': 'artifacts.tar.gz', 'wpilib_year_folder': '2027',
+                           'dependency_versions': {'org.wpilib.vscode': '1.151.1', 'org.wpilib.jdk': '25.0.5.1001'},
                            'legacy_files': {}, 'extensions': [], 'packages': []}
         for identity in sorted(set.union(*(value[1] for value in GROUPS.values()))):
             publisher, name = identity.split('.', 1)
             path = 'vsCodeExtensions/' + identity + '.vsix'
-            manifest = {'publisher': publisher, 'name': name, 'version': '1.0.0', 'main': './out/extension'}
+            manifest = {'publisher': publisher, 'name': name, 'version': '1.0.0', 'main': './out/extension',
+                        'contributes': {'commands': []}}
             with zipfile.ZipFile(self.inputs / path, 'w') as zipped:
                 zipped.writestr('extension/package.json', json.dumps(manifest))
                 zipped.writestr('extension/LICENSE.txt', identity + ' fixture notice')
                 zipped.writestr('extension/out/extension.js', 'function root(t,n){' + MAC_ROOT_BEFORE + '}')
-                zipped.writestr('extension/resources/gradle/shared/settings.gradle', MAC_SETTINGS_BEFORE)
+                zipped.writestr('extension/resources/gradle/shared/settings.gradle',
+                                "String wpilibYear = '2027'\n" + MAC_SETTINGS)
             self.definition['legacy_files'][path] = entry(self.inputs, path)
             self.definition['extensions'].append({'id': identity, 'version': '1.0.0',
-                'installed_version': '1.0.0.installer.2' if identity == 'wpilibsuite.vscode-wpilib' else '1.0.0',
+                'installed_version': '1.0.0.installer.3' if identity == 'wpilibsuite.vscode-wpilib' else '1.0.0',
                 'archive': path, 'executables': []})
         reviewed = self.root / 'reviewed'
         populate(self.definition, self.inputs, reviewed)
         records = inventory(reviewed)
         for component, (publisher, ids) in GROUPS.items():
             extensions = [item for item in self.definition['extensions'] if item['id'] in ids]
-            dependencies = {'org.wpilib.vscode': {'exact': '1.134.0'}}
+            dependencies = {'org.wpilib.vscode': {'exact': '1.151.1'}}
             if component.endswith('.java'):
-                dependencies['org.wpilib.jdk'] = {'exact': '25.0.4.1002'}
+                dependencies['org.wpilib.jdk'] = {'exact': '25.0.5.1001'}
             self.definition['packages'].append({'id': component, 'publisher': publisher, 'name': component,
                 'version': '1.0.0', 'release_date': '2026-11-30', 'extensions': sorted(ids), 'dependencies': dependencies,
                 'files': {name: record for name, record in records.items() if any(
@@ -77,11 +79,16 @@ class ExtensionPackageTests(unittest.TestCase):
             extension = next(item for item in self.definition['extensions'] if item['id'] == 'wpilibsuite.vscode-wpilib')
             patched = producer / extension_root(extension)
             self.assertIn(MAC_ROOT_AFTER, (patched / 'out/extension.js').read_text())
-            self.assertIn(MAC_SETTINGS_AFTER, (patched / 'resources/gradle/shared/settings.gradle').read_text())
+            self.assertEqual((patched / 'resources/gradle/shared/settings.gradle').read_text(),
+                             "String wpilibYear = '2027'\n" + MAC_SETTINGS)
             manifest = json.loads((patched / 'package.json').read_text())
-            self.assertEqual(manifest['version'], '1.0.0.installer.2')
+            self.assertEqual(manifest['version'], '1.0.0.installer.3')
             self.assertEqual(manifest['main'], './installer-integration.js')
-            self.assertEqual(manifest['wpilibInstallerIntegration']['revision'], 2)
+            self.assertEqual(manifest['wpilibInstallerIntegration']['revision'], 3)
+            self.assertEqual(manifest['contributes']['commands'], [{
+                'command': 'wpilibcore.startTool', 'category': 'WPILib',
+                'title': 'Start Tool', 'enablement': 'isWorkspaceTrusted',
+            }])
             self.assertTrue((patched / 'installer-integration.js').is_file())
             self.assertEqual((producer / extension['archive']).read_bytes(), (self.inputs / extension['archive']).read_bytes())
 

@@ -21,7 +21,7 @@ def check(args):
     shutil.copy2(args.bundle, bundle)
     application_hash = digest(app)
     checks = []
-    year = '2027_alpha7'  # Released alpha-8 fixture's actual folder setting.
+    year = '2027'  # Released beta 1 fixture's actual folder setting.
 
     def cli(name, home, command, *extra, data=None, application=None, ok=True):
         home.mkdir(parents=True, exist_ok=True)

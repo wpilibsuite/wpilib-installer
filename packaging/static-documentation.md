@@ -1,10 +1,10 @@
 # Static user guide and Python API documentation
 
-The direct producer pins the December 14, 2026 Read the Docs ZIP for guide version
-`2027.0.8.3`. The upstream URL tracks the latest build. If the bytes change, review
+The direct producer pins the December 24, 2026 Read the Docs ZIP for guide version
+`2027.1.1.0`. The upstream URL tracks the latest build. If the bytes change, review
 the ZIP, update its size and SHA-256 on every target, and regenerate the complete
-normalized file inventory under a new component version. Keep the Python API
-documentation at the alpha-8 baseline.
+normalized file inventory under a new component version. The unchanged Python API
+documentation retains package version `2027.0.8.1`.
 
 `wpilib-static-docs-lock.json` pins site provenance, notices, MathJax inputs
 and normalized content digests. The platform-neutral payloads are identical on all four
@@ -41,11 +41,11 @@ then checks local search and equations in Chromium/Edge. Invoke it inside the
 platform's offline acceptance isolation; the script does not establish isolation
 itself. The SDK native workflow includes all four documentation components in
 its independent documentation install, SDK upgrade, retained-cache removal and
-reinstallation checks. The guide/Python sites stay at their alpha-8 versions in
+reinstallation checks. The guide/Python sites retain their selected versions in
 both SDK bundles.
 
 Local recipe checks cover producer normalization and all four target specs.
-Real alpha-8 import and normalization agree byte for byte. Linux browser checks
+Historical alpha-8 import and normalization agree byte for byte. Linux browser checks
 with networking disabled cover 333 guide pages and 700 Python API pages, local
 search and representative equations. Eleven Linux native checks also pass with Docker networking disabled: independent
 installation, browser rendering, retained-cache removal/reinstallation after

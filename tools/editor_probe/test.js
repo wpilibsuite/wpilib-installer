@@ -22,8 +22,11 @@ exports.run = async () => {
           report.sdk = api.getUtilitiesAPI().getWPILibHomeDir();
           if (path.resolve(report.sdk) !== path.resolve(process.env.WPILIB_EXPECTED_SDK))
             throw new Error('Incorrect fixed SDK root: ' + report.sdk);
-          report.tools = api.getToolAPI().tools.map(item => item.label).sort();
-          const expectedTools = ['Glass', 'OutlineViewer', 'SysId', 'Data Log Tool', 'WPIcal', 'Elastic', 'AdvantageScope'].sort();
+          const commands = await vscode.commands.getCommands(true);
+          if (!commands.includes('wpilibcore.startTool')) throw new Error('Missing WPILib tool picker');
+          const prefix = 'wpilibInstaller.launch.';
+          report.tools = commands.filter(id => id.startsWith(prefix)).map(id => id.slice(prefix.length)).sort();
+          const expectedTools = ['glass', 'outlineviewer', 'sysid', 'datalogtool', 'wpical', 'elastic', 'advantagescope'].sort();
           if (JSON.stringify(report.tools) !== JSON.stringify(expectedTools))
             throw new Error('The editor did not discover every installed tool: ' + JSON.stringify(report.tools));
           const templates = api.getExampleTemplateAPI();

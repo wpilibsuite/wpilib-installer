@@ -1,7 +1,7 @@
 # Native WPILib tool packages
 
 The recipe packages Glass, OutlineViewer, SysId, Data Log Tool and WPIcal from
-alpha-8 allwpilib Maven artifacts. The build derives the archive records and
+beta 1 allwpilib Maven artifacts. The build derives the archive records and
 Windows runtime hashes after download.
 
 Each `org.wpilib.<tool>` component owns `tools/<tool>/`, including the upstream
@@ -12,7 +12,7 @@ There is no global runtime installation or dependency on the JDK's copy.
 
 The Linux/macOS binaries and app bundles are not stripped, rewritten or re-signed.
 Native macOS packaging and installed-payload checks run `codesign --verify
---deep --strict`. The alpha release platform baseline remains Ubuntu 26.04,
+--deep --strict`. The beta release platform baseline remains Ubuntu 26.04,
 Windows 11 and macOS 15. WPIcal imports Windows Media Foundation; Windows N
 requires its [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n). Hosted-runner installation checks are not proof
 of pristine-machine graphical application functionality.

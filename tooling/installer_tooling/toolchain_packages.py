@@ -38,7 +38,10 @@ def release_definition(lock_path, release, target):
         package = definition['package']
         validate_pin(package)
         version(package['version'])
-        if package['id'] != COMPONENT or package['dependencies'] or not package['executable'].startswith('systemcore/'):
+        prefix = upstream.get('install_prefix', '')
+        if prefix and not re.fullmatch(r'toolchain/[0-9]{4}-[0-9]+/', prefix):
+            raise ValueError('Invalid OpenSDK installation prefix')
+        if package['id'] != COMPONENT or package['dependencies'] or not package['executable'].startswith(prefix + 'systemcore/'):
             raise ValueError('Invalid compiler component')
         safe_path(package['executable'])
         debugger = definition.get('debugger_files', {})
@@ -241,6 +244,11 @@ def normalize(lock_path, release, target, output, cache, *, archive=None, offlin
             dest.unlink(missing_ok=True)
             shutil.copy2(Path(debugger_inputs) / name, dest)
         if lock['schema'] == 2:
+            # OpenSDK archives and the debugger handoff both start at systemcore/.
+            # GradleRIO discovers the installed tree under the OpenSDK tag.
+            if prefix := upstream.get('install_prefix'):
+                (tree / prefix).mkdir(parents=True)
+                (tree / 'systemcore').rename(tree / prefix / 'systemcore')
             bind([definition['package']], inventory(tree))
         elif inventory(tree) != definition['package']['files']:
             raise ValueError('Normalized toolchain differs from the installed-layout lock')
@@ -277,9 +285,10 @@ def package_inputs(lock_path, release, target, inputs, output, *, revision, seas
         notice_cache = Path(tmp) / 'notice-cache'
         notice_cache.mkdir()
         aggregate = lock['notices']['systemcore']['source']
-        shutil.copyfile(payload / NOTICE_PREFIX / 'UPSTREAM-NOTICES.txt', notice_cache / aggregate['sha256'])
+        installed = payload / upstream.get('install_prefix', '')
+        shutil.copyfile(installed / NOTICE_PREFIX / 'UPSTREAM-NOTICES.txt', notice_cache / aggregate['sha256'])
         for name, record in lock['notices']['supplemental'].items():
-            shutil.copyfile(payload / 'systemcore/share/licenses' / str(safe_path(name)), notice_cache / record['sha256'])
+            shutil.copyfile(installed / 'systemcore/share/licenses' / str(safe_path(name)), notice_cache / record['sha256'])
         licenses = prepare_notices(lock['notices'], Path(tmp) / 'notices', notice_cache, offline=True)
         spec = {k: package[k] for k in ('id', 'name', 'version', 'dependencies', 'release_date')}
         spec.update(description=package['name'], payload=COMPONENT, licenses=licenses,
@@ -300,7 +309,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('normalize', 'import-legacy', 'package'))
     parser.add_argument('--lock', type=Path, default=Path('packaging/wpilib-toolchain-lock.json'))
-    parser.add_argument('--release', default='v2027-1')
+    parser.add_argument('--release', default='v2027-6')
     parser.add_argument('--legacy-release')
     parser.add_argument('--target', choices=TARGETS, required=True)
     parser.add_argument('--inputs', type=Path)

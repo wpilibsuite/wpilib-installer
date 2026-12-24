@@ -94,9 +94,9 @@ TUF metadata versions are distinct counters/identities. Renewal can advance TUF
 metadata without changing any packages or executable. A publisher revision can
 reuse unchanged component versions while changing another component in its snapshot.
 
-Qt determines archive basenames. For example, the tested Elastic snapshot contains
-`org.wpilib.elastic/2026.1.2.1meta.7z` and
-`org.wpilib.elastic/2026.1.2.1tools.tar.gz`, along with other archives/checksums.
+Qt determines archive basenames. For example, the beta 1 Elastic snapshot contains
+`org.wpilib.elastic/2027.0.0.1meta.7z` and
+`org.wpilib.elastic/2027.0.0.1tools.tar.gz`, along with other archives/checksums.
 The version is concatenated directly with the archive name. Consumers must use
 `release.json`'s file records rather than assume that every component has one
 `data.7z` file. Qt compatibility checksums do not replace the signed SHA-256 records.

@@ -1,24 +1,29 @@
 {
   "kind": "wpilib-editor-extensions-lock",
   "releases": {
-    "v2027.0.0-alpha-8-producer": {
-      "date": "2026-10-30",
+    "v2027.1-1.0-beta": {
+      "date": "2026-12-19",
       "source": {
-        "commit": "4817543253e343afcf2b630537e995d74d21db62",
+        "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
+        "extension": {
+          "commit": "a12a671108b2c6d75a4ba50bde9ee5a04052b116",
+          "release": "v2027.1.1-beta-1",
+          "repository": "https://github.com/wpilibsuite/vscode-wpilib"
+        },
         "gradlerio": {
-          "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+          "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
           "repository": "https://github.com/wpilibsuite/GradleRIO"
         },
-        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       },
       "targets": {
         "linux-x64": {
           "dependency_versions": {
-            "org.wpilib.jdk": "25.0.4.1003",
-            "org.wpilib.vscode": "1.134.0"
+            "org.wpilib.jdk": "25.0.5.1001",
+            "org.wpilib.vscode": "1.151.1"
           },
           "extensions": [
             {
@@ -48,44 +53,44 @@
                 "debugAdapters/bin/libmscordbi.so"
               ],
               "id": "ms-vscode.cpptools",
-              "installed_version": "1.34.4",
-              "version": "1.34.4"
+              "installed_version": "1.35.6",
+              "version": "1.35.6"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-debug",
-              "installed_version": "0.59.0",
-              "version": "0.59.0"
+              "installed_version": "0.60.0",
+              "version": "0.60.0"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-dependency",
-              "installed_version": "0.27.6",
-              "version": "0.27.6"
+              "installed_version": "0.27.7",
+              "version": "0.27.7"
             },
             {
-              "archive": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "archive": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "executables": [],
               "id": "redhat.java",
-              "installed_version": "1.55.0",
-              "version": "1.55.0"
+              "installed_version": "1.57.0",
+              "version": "1.57.0"
             },
             {
-              "archive": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "archive": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "executables": [],
               "id": "wpilibsuite.vscode-wpilib",
-              "installed_version": "2027.0.0-alpha-8.installer.2",
-              "version": "2027.0.0-alpha-8"
+              "installed_version": "2027.1.1-beta-1.installer.3",
+              "version": "2027.1.1-beta-1"
             }
           ],
           "packages": [
             {
-              "content_sha256": "4f601ca8659c3beb7d57c7266549099fc0e85d7d241c529d5735d3287ebc9df2",
+              "content_sha256": "d95eb7e4cec69e0f0a22088eda1cebb677b5ab9b05ae30e1ae69611aad87d5b7",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -94,23 +99,23 @@
               "id": "org.wpilib.vscode.wpilib",
               "license_sources": [
                 {
-                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2/LICENSE.md"
+                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3/LICENSE.md"
                 }
               ],
               "name": "WPILib editor extension",
               "publisher": "vscode-wpilib",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2",
-                "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix"
+                "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3",
+                "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix"
               ],
-              "version": "2027.0.8.2"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "7d1f4355aeb2a48dc8f7e7eebe774f19a8bb47a4218dbed7fb63cd786f620764",
+              "content_sha256": "4274a18ffb74bf1f61961c0acc88a59abe8c20e5db69366df2c5d1ed379ca8e4",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -119,26 +124,26 @@
               "id": "org.wpilib.vscode.cpp",
               "license_sources": [
                 {
-                  "path": "extensions/ms-vscode.cpptools-1.34.4/LICENSE.txt"
+                  "path": "extensions/ms-vscode.cpptools-1.35.6/LICENSE.txt"
                 }
               ],
               "name": "C/C++ editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/ms-vscode.cpptools-1.34.4",
+                "extensions/ms-vscode.cpptools-1.35.6",
                 "vsCodeExtensions/cpptools-linux-x64.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "fafdcd57bed3ca2c44a9f705e5c04a91e61899577740be335bc666825d2247a1",
+              "content_sha256": "c83cca2994a22671914ff74e57d81e266251faf795804531b9a063476383363f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1003"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -149,35 +154,35 @@
               "id": "org.wpilib.vscode.java",
               "license_sources": [
                 {
-                  "path": "extensions/vscjava.vscode-java-debug-0.59.0/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-debug-0.60.0/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/vscjava.vscode-java-dependency-0.27.6/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-dependency-0.27.7/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/redhat.java-1.55.0/LICENSE.txt"
+                  "path": "extensions/redhat.java-1.57.0/LICENSE.txt"
                 }
               ],
               "name": "Java editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/redhat.java-1.55.0",
-                "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
-                "extensions/vscjava.vscode-java-debug-0.59.0",
-                "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
-                "extensions/vscjava.vscode-java-dependency-0.27.6",
-                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix"
+                "extensions/redhat.java-1.57.0",
+                "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
+                "extensions/vscjava.vscode-java-debug-0.60.0",
+                "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
+                "extensions/vscjava.vscode-java-dependency-0.27.7",
+                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix"
               ],
-              "version": "2027.0.8.2"
+              "version": "2027.1.1.0"
             }
           ],
-          "wpilib_year_folder": "2027_alpha7"
+          "wpilib_year_folder": "2027"
         },
         "macos-arm64": {
           "dependency_versions": {
-            "org.wpilib.jdk": "25.0.4.1002",
-            "org.wpilib.vscode": "1.134.0"
+            "org.wpilib.jdk": "25.0.5.1001",
+            "org.wpilib.vscode": "1.151.1"
           },
           "extensions": [
             {
@@ -208,44 +213,44 @@
                 "debugAdapters/lldb-mi/bin/lldb-mi"
               ],
               "id": "ms-vscode.cpptools",
-              "installed_version": "1.34.4",
-              "version": "1.34.4"
+              "installed_version": "1.35.6",
+              "version": "1.35.6"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-debug",
-              "installed_version": "0.59.0",
-              "version": "0.59.0"
+              "installed_version": "0.60.0",
+              "version": "0.60.0"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-dependency",
-              "installed_version": "0.27.6",
-              "version": "0.27.6"
+              "installed_version": "0.27.7",
+              "version": "0.27.7"
             },
             {
-              "archive": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "archive": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "executables": [],
               "id": "redhat.java",
-              "installed_version": "1.55.0",
-              "version": "1.55.0"
+              "installed_version": "1.57.0",
+              "version": "1.57.0"
             },
             {
-              "archive": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "archive": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "executables": [],
               "id": "wpilibsuite.vscode-wpilib",
-              "installed_version": "2027.0.0-alpha-8.installer.2",
-              "version": "2027.0.0-alpha-8"
+              "installed_version": "2027.1.1-beta-1.installer.3",
+              "version": "2027.1.1-beta-1"
             }
           ],
           "packages": [
             {
-              "content_sha256": "4f601ca8659c3beb7d57c7266549099fc0e85d7d241c529d5735d3287ebc9df2",
+              "content_sha256": "d95eb7e4cec69e0f0a22088eda1cebb677b5ab9b05ae30e1ae69611aad87d5b7",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -254,23 +259,23 @@
               "id": "org.wpilib.vscode.wpilib",
               "license_sources": [
                 {
-                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2/LICENSE.md"
+                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3/LICENSE.md"
                 }
               ],
               "name": "WPILib editor extension",
               "publisher": "vscode-wpilib",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2",
-                "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix"
+                "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3",
+                "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix"
               ],
-              "version": "2027.0.8.2"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "f23da07c2abadf87a41a4660ec22b3e3f4be3540a86c30087e0d6a39d433ea60",
+              "content_sha256": "1cfa4e315b9931195d81f185da21261899b6e1f3165ad514dbfe8ffd1b51c9a5",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -279,26 +284,26 @@
               "id": "org.wpilib.vscode.cpp",
               "license_sources": [
                 {
-                  "path": "extensions/ms-vscode.cpptools-1.34.4/LICENSE.txt"
+                  "path": "extensions/ms-vscode.cpptools-1.35.6/LICENSE.txt"
                 }
               ],
               "name": "C/C++ editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/ms-vscode.cpptools-1.34.4",
+                "extensions/ms-vscode.cpptools-1.35.6",
                 "vsCodeExtensions/cpptools-macOS-arm64.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "fafdcd57bed3ca2c44a9f705e5c04a91e61899577740be335bc666825d2247a1",
+              "content_sha256": "c83cca2994a22671914ff74e57d81e266251faf795804531b9a063476383363f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -309,35 +314,35 @@
               "id": "org.wpilib.vscode.java",
               "license_sources": [
                 {
-                  "path": "extensions/vscjava.vscode-java-debug-0.59.0/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-debug-0.60.0/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/vscjava.vscode-java-dependency-0.27.6/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-dependency-0.27.7/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/redhat.java-1.55.0/LICENSE.txt"
+                  "path": "extensions/redhat.java-1.57.0/LICENSE.txt"
                 }
               ],
               "name": "Java editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/redhat.java-1.55.0",
-                "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
-                "extensions/vscjava.vscode-java-debug-0.59.0",
-                "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
-                "extensions/vscjava.vscode-java-dependency-0.27.6",
-                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix"
+                "extensions/redhat.java-1.57.0",
+                "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
+                "extensions/vscjava.vscode-java-debug-0.60.0",
+                "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
+                "extensions/vscjava.vscode-java-dependency-0.27.7",
+                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ],
-          "wpilib_year_folder": "2027_alpha7"
+          "wpilib_year_folder": "2027"
         },
         "macos-x64": {
           "dependency_versions": {
-            "org.wpilib.jdk": "25.0.4.1002",
-            "org.wpilib.vscode": "1.134.0"
+            "org.wpilib.jdk": "25.0.5.1001",
+            "org.wpilib.vscode": "1.151.1"
           },
           "extensions": [
             {
@@ -373,44 +378,44 @@
                 "debugAdapters/lldb/lib/liblldb.3.8.0.dylib"
               ],
               "id": "ms-vscode.cpptools",
-              "installed_version": "1.34.4",
-              "version": "1.34.4"
+              "installed_version": "1.35.6",
+              "version": "1.35.6"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-debug",
-              "installed_version": "0.59.0",
-              "version": "0.59.0"
+              "installed_version": "0.60.0",
+              "version": "0.60.0"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-dependency",
-              "installed_version": "0.27.6",
-              "version": "0.27.6"
+              "installed_version": "0.27.7",
+              "version": "0.27.7"
             },
             {
-              "archive": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "archive": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "executables": [],
               "id": "redhat.java",
-              "installed_version": "1.55.0",
-              "version": "1.55.0"
+              "installed_version": "1.57.0",
+              "version": "1.57.0"
             },
             {
-              "archive": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "archive": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "executables": [],
               "id": "wpilibsuite.vscode-wpilib",
-              "installed_version": "2027.0.0-alpha-8.installer.2",
-              "version": "2027.0.0-alpha-8"
+              "installed_version": "2027.1.1-beta-1.installer.3",
+              "version": "2027.1.1-beta-1"
             }
           ],
           "packages": [
             {
-              "content_sha256": "4f601ca8659c3beb7d57c7266549099fc0e85d7d241c529d5735d3287ebc9df2",
+              "content_sha256": "d95eb7e4cec69e0f0a22088eda1cebb677b5ab9b05ae30e1ae69611aad87d5b7",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -419,23 +424,23 @@
               "id": "org.wpilib.vscode.wpilib",
               "license_sources": [
                 {
-                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2/LICENSE.md"
+                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3/LICENSE.md"
                 }
               ],
               "name": "WPILib editor extension",
               "publisher": "vscode-wpilib",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2",
-                "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix"
+                "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3",
+                "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix"
               ],
-              "version": "2027.0.8.2"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "824380dd1add6049cba482d89c7d08aa3f50d81a6dae5269e9554c54c0d26951",
+              "content_sha256": "bd12d7793265983a016b2ea8392a4f8647ea54d50d1e4519575f575702c10ec8",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -444,26 +449,26 @@
               "id": "org.wpilib.vscode.cpp",
               "license_sources": [
                 {
-                  "path": "extensions/ms-vscode.cpptools-1.34.4/LICENSE.txt"
+                  "path": "extensions/ms-vscode.cpptools-1.35.6/LICENSE.txt"
                 }
               ],
               "name": "C/C++ editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/ms-vscode.cpptools-1.34.4",
+                "extensions/ms-vscode.cpptools-1.35.6",
                 "vsCodeExtensions/cpptools-macOS-x64.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "fafdcd57bed3ca2c44a9f705e5c04a91e61899577740be335bc666825d2247a1",
+              "content_sha256": "c83cca2994a22671914ff74e57d81e266251faf795804531b9a063476383363f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -474,79 +479,79 @@
               "id": "org.wpilib.vscode.java",
               "license_sources": [
                 {
-                  "path": "extensions/vscjava.vscode-java-debug-0.59.0/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-debug-0.60.0/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/vscjava.vscode-java-dependency-0.27.6/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-dependency-0.27.7/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/redhat.java-1.55.0/LICENSE.txt"
+                  "path": "extensions/redhat.java-1.57.0/LICENSE.txt"
                 }
               ],
               "name": "Java editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/redhat.java-1.55.0",
-                "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
-                "extensions/vscjava.vscode-java-debug-0.59.0",
-                "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
-                "extensions/vscjava.vscode-java-dependency-0.27.6",
-                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix"
+                "extensions/redhat.java-1.57.0",
+                "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
+                "extensions/vscjava.vscode-java-debug-0.60.0",
+                "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
+                "extensions/vscjava.vscode-java-dependency-0.27.7",
+                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ],
-          "wpilib_year_folder": "2027_alpha7"
+          "wpilib_year_folder": "2027"
         },
         "windows-x64": {
           "dependency_versions": {
-            "org.wpilib.jdk": "25.0.4.1002",
-            "org.wpilib.vscode": "1.134.0"
+            "org.wpilib.jdk": "25.0.5.1001",
+            "org.wpilib.vscode": "1.151.1"
           },
           "extensions": [
             {
               "archive": "vsCodeExtensions/cpptools-windows-x64.vsix",
               "executables": [],
               "id": "ms-vscode.cpptools",
-              "installed_version": "1.34.4",
-              "version": "1.34.4"
+              "installed_version": "1.35.6",
+              "version": "1.35.6"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-debug",
-              "installed_version": "0.59.0",
-              "version": "0.59.0"
+              "installed_version": "0.60.0",
+              "version": "0.60.0"
             },
             {
-              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "archive": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "executables": [],
               "id": "vscjava.vscode-java-dependency",
-              "installed_version": "0.27.6",
-              "version": "0.27.6"
+              "installed_version": "0.27.7",
+              "version": "0.27.7"
             },
             {
-              "archive": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "archive": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "executables": [],
               "id": "redhat.java",
-              "installed_version": "1.55.0",
-              "version": "1.55.0"
+              "installed_version": "1.57.0",
+              "version": "1.57.0"
             },
             {
-              "archive": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "archive": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "executables": [],
               "id": "wpilibsuite.vscode-wpilib",
-              "installed_version": "2027.0.0-alpha-8.installer.2",
-              "version": "2027.0.0-alpha-8"
+              "installed_version": "2027.1.1-beta-1.installer.3",
+              "version": "2027.1.1-beta-1"
             }
           ],
           "packages": [
             {
-              "content_sha256": "4f601ca8659c3beb7d57c7266549099fc0e85d7d241c529d5735d3287ebc9df2",
+              "content_sha256": "d95eb7e4cec69e0f0a22088eda1cebb677b5ab9b05ae30e1ae69611aad87d5b7",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -555,23 +560,23 @@
               "id": "org.wpilib.vscode.wpilib",
               "license_sources": [
                 {
-                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2/LICENSE.md"
+                  "path": "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3/LICENSE.md"
                 }
               ],
               "name": "WPILib editor extension",
               "publisher": "vscode-wpilib",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/wpilibsuite.vscode-wpilib-2027.0.0-alpha-8.installer.2",
-                "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix"
+                "extensions/wpilibsuite.vscode-wpilib-2027.1.1-beta-1.installer.3",
+                "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix"
               ],
-              "version": "2027.0.8.2"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "a185fcc57c725c65825d320e980ae0dc0c46f5a2a613beef9e9f7f77c44ab7ab",
+              "content_sha256": "74f3e20c21590ce99424fa339431d3cd02c5005482daed81934ab9e023746e7d",
               "dependencies": {
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -580,26 +585,26 @@
               "id": "org.wpilib.vscode.cpp",
               "license_sources": [
                 {
-                  "path": "extensions/ms-vscode.cpptools-1.34.4/LICENSE.txt"
+                  "path": "extensions/ms-vscode.cpptools-1.35.6/LICENSE.txt"
                 }
               ],
               "name": "C/C++ editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/ms-vscode.cpptools-1.34.4",
+                "extensions/ms-vscode.cpptools-1.35.6",
                 "vsCodeExtensions/cpptools-windows-x64.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "content_sha256": "fafdcd57bed3ca2c44a9f705e5c04a91e61899577740be335bc666825d2247a1",
+              "content_sha256": "c83cca2994a22671914ff74e57d81e266251faf795804531b9a063476383363f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.vscode": {
-                  "exact": "1.134.0"
+                  "exact": "1.151.1"
                 }
               },
               "extensions": [
@@ -610,30 +615,30 @@
               "id": "org.wpilib.vscode.java",
               "license_sources": [
                 {
-                  "path": "extensions/vscjava.vscode-java-debug-0.59.0/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-debug-0.60.0/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/vscjava.vscode-java-dependency-0.27.6/LICENSE.txt"
+                  "path": "extensions/vscjava.vscode-java-dependency-0.27.7/LICENSE.txt"
                 },
                 {
-                  "path": "extensions/redhat.java-1.55.0/LICENSE.txt"
+                  "path": "extensions/redhat.java-1.57.0/LICENSE.txt"
                 }
               ],
               "name": "Java editor support",
               "publisher": "distribution",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
-                "extensions/redhat.java-1.55.0",
-                "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
-                "extensions/vscjava.vscode-java-debug-0.59.0",
-                "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
-                "extensions/vscjava.vscode-java-dependency-0.27.6",
-                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix"
+                "extensions/redhat.java-1.57.0",
+                "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
+                "extensions/vscjava.vscode-java-debug-0.60.0",
+                "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
+                "extensions/vscjava.vscode-java-dependency-0.27.7",
+                "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ],
-          "wpilib_year_folder": "2027_alpha7"
+          "wpilib_year_folder": "2027"
         }
       }
     }

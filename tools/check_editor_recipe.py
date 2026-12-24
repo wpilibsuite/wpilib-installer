@@ -23,7 +23,7 @@ from installer_tooling.repository import publish
 from installer_tooling.tuf_repository import demo_trust
 
 
-def check(lock, release, ifw, report, client_work=None, baseline='1.133.0', cache=None, *, prepare_only=False, target=None):
+def check(lock, release, ifw, report, client_work=None, baseline='1.134.0', cache=None, *, prepare_only=False, target=None):
     target = target or host_target()
     if prepare_only and client_work is None:
         raise ValueError('Prepare-only requires a private client workspace')
@@ -154,7 +154,7 @@ def check_prepared(client_work, ifw, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lock', type=Path, default=Path('packaging/wpilib-editor-lock.json'))
-    parser.add_argument('--release', default='1.134.0')
+    parser.add_argument('--release', default='1.151.1')
     parser.add_argument('--ifw', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--client-work', type=Path, help='Export temporary inputs outside the repository for the C# manager gate')

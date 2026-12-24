@@ -28,7 +28,7 @@ def check_releases(lock_path, ifw, work, cache, report, *, prepare_only=False, t
     if not prepare_only and target != host_target():
         raise ValueError("Dashboard acceptance requires the native target")
     keys, store = work / 'keys', work / 'store'
-    registry = {'schema': 1, 'target': target, 'season': '2026', 'channel': 'real-packages',
+    registry = {'schema': 1, 'target': target, 'season': '2027', 'channel': 'real-packages',
                 'online_trust': 'tuf', 'archive_policy': dict(INDEFINITE_POLICY), 'repositories': {},
                 'profiles': {}, 'repository_order': list(lock['publishers'])}
     for publisher, definition in lock['publishers'].items():

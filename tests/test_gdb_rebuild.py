@@ -166,17 +166,19 @@ class DebuggerRebuildTests(unittest.TestCase):
     def test_candidate_changes_only_debugger_and_never_mutates_original(self):
         debugger = self.collect()
         sdk = self.root / 'original-sdk'
-        original = sdk / GDB
+        prefix = 'toolchain/2027-6/'
+        original = sdk / prefix / GDB
         original.parent.mkdir(parents=True)
         original.write_bytes(b'original debugger')
-        (sdk / 'systemcore/compiler').write_bytes(b'original compiler')
+        (sdk / prefix / 'systemcore/compiler').write_bytes(b'original compiler')
         expected = inventory(sdk)
         with patch('installer_tooling.toolchain_packages.release_definition',
-                   return_value=(None, None, {'package':{'files':expected}})):
+                   return_value=(None, {'install_prefix': prefix}, {'package': {'files': expected}})):
             candidate = stage_candidate(sdk, debugger, self.root / 'candidate')
-            self.assertEqual(inventory(candidate), expected | inventory(debugger / 'payload'))
+            overlay = {prefix + name: record for name, record in inventory(debugger / 'payload').items()}
+            self.assertEqual(inventory(candidate), expected | overlay)
             self.assertEqual(inventory(sdk), expected)
-            self.assertEqual((candidate / GDB).read_bytes(), self.binary.read_bytes())
+            self.assertEqual((candidate / prefix / GDB).read_bytes(), self.binary.read_bytes())
             # A handoff cannot gain arbitrary compiler files, even if its local
             # inventory is rewritten to describe them.
             (debugger / 'payload/systemcore/compiler').write_bytes(b'changed compiler')
@@ -193,7 +195,7 @@ class DebuggerRebuildTests(unittest.TestCase):
         (sdk / GDB).write_bytes(b'original debugger')
         expected = inventory(sdk)
         with patch('installer_tooling.toolchain_packages.release_definition',
-                   return_value=(None, None, {'package':{'files':expected}})):
+                   return_value=(None, {}, {'package': {'files': expected}})):
             (sdk / GDB).write_bytes(b'changed debugger')
             with self.assertRaisesRegex(ValueError, 'Original compiler differs'):
                 stage_candidate(sdk, debugger, self.root / 'rejected')

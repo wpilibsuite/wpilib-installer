@@ -27,7 +27,7 @@ Do not create temporary public component IDs for imported packages. Development 
 
 ## Development inputs
 
-Use the released alpha-8 SDK and the [build-time inventory rules](../packaging/README.md#build-time-inventories).
+Use the released `2027.1-1.0-beta` SDK and the [build-time inventory rules](../packaging/README.md#build-time-inventories).
 Include plugin markers, transitive artifacts and parent/BOM metadata. Verify the
 complete closure with a fresh Gradle cache offline. Preserve executable modes,
 contained links, signature metadata, licenses and notices.
@@ -40,7 +40,7 @@ Do not blindly re-run the legacy installer's setup steps. Inventory them and ass
 
 The five extension archives and the separately downloaded VS Code application
 have independent version identities. Editor upgrade acceptance uses direct
-Microsoft archives for versions 1.133.0 and 1.134.0.
+Microsoft archives for versions 1.134.0 and 1.151.1.
 
 The pinned Linux editor's `resources/app/LICENSE.rtf` contains the same restriction
 on sharing/publishing the product as Microsoft's [VS Code binary license](https://code.visualstudio.com/license)
@@ -145,25 +145,14 @@ this recipe in the catalog. Both reference-adapter and installed-client tests co
 these sidecar flows with synthetic upstream archives; they do not establish real
 editor compatibility or redistribution rights.
 
-The historical alpha-8 WPILib VSIX (`21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4`),
-from the [extension inputs](../packaging/release.json), computes a
-fixed `2027_alpha7` SDK location in its bundled `extension/out/extension.js`:
-
-- Windows: `%PUBLIC%/wpilib/2027_alpha7` (with `C:/Users/Public` as the fallback).
-- Linux: `$XDG_DATA_HOME/wpilib/2027_alpha7` when that variable is absolute;
-  otherwise `$HOME/.local/share/wpilib/2027_alpha7`.
-- macOS: `$HOME/.wpilib/2027_alpha7`.
-
-It does not expose an SDK-root preference in its extension configuration. The
-installer's arbitrary-root CLI build checks therefore do not establish editor
-compatibility. The production decision is now to preserve the current legacy
-installer's [fixed roots](production-readiness.md#fixed-installation-roots), including
-`$HOME/wpilib/<year-folder>` on macOS. The [locked extension recipe](../packaging/editor/extensions.md)
-now supplies the explicitly versioned `2027.0.0-alpha-8.installer.1` expanded
-WPILib extension, with corrected SDK discovery and generated Gradle settings.
-The original VSIX remains unchanged. Alpha-8 GradleRIO uses the manager's checked
-historical-path alias to reach that same SDK; neither home redirection nor a
-second installation is used. Native editor/profile qualification remains required.
+The [WPILib VSIX](../packaging/release.json) for this release is
+`2027.1.1-beta-1`. Its bundled extension uses the `2027` SDK folder under
+`%PUBLIC%/wpilib` on Windows and the XDG data directory's `wpilib` folder on
+Linux. On macOS its SDK lookup still uses `$HOME/.wpilib`. The
+[expanded extension](../packaging/editor/extensions.md) changes that lookup to
+`$HOME/wpilib`, matching the generated Gradle settings and beta GradleRIO.
+The original VSIX is unchanged. Test against the
+[fixed installation roots](production-readiness.md#fixed-installation-roots).
 
 Editor acceptance must activate the installed extensions and exercise project
 creation and offline builds from the selected SDK, including a path with spaces,
@@ -213,7 +202,7 @@ SDK acceptance must also compile representative Java and C++ projects with netwo
 
 ## Producer rollout
 
-The alpha-8 catalog and recipe/acceptance entry points are implemented. Continue
+The beta 1 catalog and recipe/acceptance entry points are implemented. Continue
 producer adoption through the existing shared handoff:
 
 1. Validate each producer's output against the locked imported baseline, including installed inventories, provenance and offline functional checks.

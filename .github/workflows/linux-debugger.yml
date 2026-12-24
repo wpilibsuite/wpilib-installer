@@ -27,7 +27,7 @@ jobs:
       - name: Normalize the pinned compiler and apply only the debugger candidate
         shell: bash
         run: |
-          python -u -m installer_tooling.toolchain_packages normalize --release v2027-1 --target linux-x64 --output build/original-sdk
+          python -u -m installer_tooling.toolchain_packages normalize --release v2027-6 --target linux-x64 --output build/original-sdk
           python - <<'PYTHON'
           from pathlib import Path
           import json
@@ -42,12 +42,12 @@ jobs:
           assert inventory('build/received-debugger/payload') == records
           Path('build/received-debugger/inventory.json').write_text(json.dumps(records))
           stage_candidate('build/original-sdk', 'build/received-debugger', 'build/candidate-sdk')
-          locked = release_definition('packaging/wpilib-toolchain-lock.json', 'v2027-1-gdb2', 'linux-x64')[2]
+          locked = release_definition('packaging/wpilib-toolchain-lock.json', 'v2027-6-gdb2', 'linux-x64')[2]
           from installer_tooling.recipe_inventory import verify_content
           verify_content(locked['package'], inventory('build/candidate-sdk'))
           PYTHON
       - name: Require relocation and CLI and MI remote debugging without host Python
-        run: python -u tools/check_linux_debugger.py --sdk build/candidate-sdk/systemcore --work build/gdb-runtime-check
+        run: python -u tools/check_linux_debugger.py --sdk build/candidate-sdk/toolchain/2027-6/systemcore --work build/gdb-runtime-check
       - name: Preserve the tested candidate and corresponding sources
         uses: actions/upload-artifact@v4
         with:

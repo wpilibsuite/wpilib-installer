@@ -37,7 +37,7 @@
       "publisher": "distribution",
       "group": "Build and SDK",
       "contents": "Full pinned JDK, including compiler and runtime; used by Java and Gradle-based C++ builds.",
-      "owned_layout": "jdk/ (versioned physical backing recommended)",
+      "owned_layout": "jdk/25/",
       "requires": [],
       "development_source": "Legacy JDK payload or locked vendor archive",
       "version_policy": "JDK feature-line and tested consumer ranges",
@@ -162,7 +162,7 @@
       "publisher": "toolchains",
       "group": "Build and SDK",
       "contents": "Host-executed compiler, linker, debugger and sysroot for the selected Systemcore release; not a desktop compiler.",
-      "owned_layout": "toolchains/systemcore/ (legacy layout compatibility mapping required)",
+      "owned_layout": "toolchain/2027-6/systemcore/",
       "requires": [],
       "development_source": "Pinned legacy toolchain or matching opensdk release",
       "version_policy": "controller ABI/toolchain family",
@@ -670,12 +670,12 @@
     }
   },
   "first_release": {
-    "scope": "All current WPILibInstaller-Avalonia components, including Java/C++ workloads, seven tools, Romi/XRP support, editor integration and all four documentation components; RobotPy workloads and Python editor support are deferred.",
+    "scope": "Approved 2027 beta 1 components, including Java/C++ workloads, seven tools, Romi/XRP support, editor integration and all four documentation components; RobotPy workloads and Python editor support are deferred.",
     "source_reference": {
-      "repository": "PeterJohnson/WPILibInstaller-Avalonia",
-      "commit": "a752f62048802c9e466e11d9d1fbe41f7c5b74d3",
-      "wpilib_year_folder": "2027_beta1",
-      "note": "Tracked current local component inventory and root conventions only; its 2027_beta1 configuration is unreleased and is not the test artifact baseline."
+      "repository": "wpilibsuite/WPILibInstaller-Avalonia",
+      "commit": "8b5904d6e2fad1b09ee2babb33b8e90213bce3ee",
+      "wpilib_year_folder": "2027",
+      "note": "Released v2027.1-1.0-beta component inventory and installation roots."
     },
     "excluded_packages": [
       "org.robotpy.python",
@@ -697,7 +697,7 @@
       "linux": "$XDG_DATA_HOME/wpilib/<wpilibYearFolder> when configured; otherwise $HOME/.local/share/wpilib/<wpilibYearFolder>",
       "macos": "$HOME/wpilib/<wpilibYearFolder>",
       "compatibility": "Preserve Linux $HOME/wpilib/<wpilibYearFolder> compatibility access without replacing user data; root aliases must not evade same-root legacy conflict detection.",
-      "season_policy": "Use the selected released artifact configuration wpilibYearFolder for testing, not the unreleased source reference value or a folder name inferred from the release tag."
+      "season_policy": "Use the year folder configured by the selected installer release."
     },
     "ux": {
       "flow": "guided-wizard",
@@ -717,16 +717,16 @@
       "acceptance": "docs/client-ux-acceptance.md#first-release-guided-wizard"
     },
     "testing_baseline": {
-      "release": "v2027.0.0-alpha-8",
+      "release": "v2027.1-1.0-beta",
       "status": "released-artifacts",
       "existing_locks": [
         "packaging/wpilib-sdk-lock.json",
         "packaging/wpilib-cpp-lock.json",
         "packaging/wpilib-editor-lock.json"
       ],
-      "older_upgrade_fixture": "v2027.0.0-alpha-7",
+      "older_upgrade_fixture": "generated lower-version SDK cohort",
       "upgrade_scope": "Package upgrades through the new manager, not migration of an existing legacy installation.",
-      "inventory_policy": "Extend alpha-8 locks for remaining approved components; audit differences from current source scope without silently importing unreleased beta-1 payloads."
+      "inventory_policy": "Use the producer inputs and exact versions selected by the beta release manifest and composition."
     },
     "legacy_installation_policy": {
       "same_root": "require-removal-before-fresh-install",

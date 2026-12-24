@@ -1,8 +1,8 @@
 {
   "kind": "wpilib-java-sdk-lock",
   "releases": {
-    "v2027.0.0-alpha-8-producer": {
-      "date": "2026-10-30",
+    "v2027.1-1.0-beta": {
+      "date": "2026-12-19",
       "license_encodings": [
         {
           "encoding": "latin-1",
@@ -27,7 +27,7 @@
           ],
           "sha256": "44acc8e57e825876b7ea9f591801dc0ab638121879c9512f170ecd6508928643",
           "size": 1062,
-          "url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE"
+          "url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE"
         },
         {
           "destinations": [
@@ -36,7 +36,7 @@
           ],
           "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
           "size": 1539,
-          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
         }
       ],
       "resolution": {
@@ -46,10 +46,10 @@
           "com.googlecode.javaewah:JavaEWAH:1.2.3::jar",
           "commons-codec:commons-codec:1.19.0::jar",
           "de.undercouch:gradle-download-task:5.6.0::jar",
-          "io.avaje:avaje-json-core:3.14::jar",
-          "io.avaje:avaje-jsonb-generator:3.14::jar",
-          "io.avaje:avaje-jsonb-inject-plugin:3.14::jar",
-          "io.avaje:avaje-jsonb:3.14::jar",
+          "io.avaje:avaje-json-core:3.16::jar",
+          "io.avaje:avaje-jsonb-generator:3.16::jar",
+          "io.avaje:avaje-jsonb-inject-plugin:3.16::jar",
+          "io.avaje:avaje-jsonb:3.16::jar",
           "io.avaje:avaje-spi-core:2.17::jar",
           "io.avaje:avaje-spi-service:2.17::jar",
           "net.i2p.crypto:eddsa:0.3.0::jar",
@@ -58,14 +58,7 @@
           "org.apache.sshd:sshd-sftp:2.13.2::jar",
           "org.apiguardian:apiguardian-api:1.1.2::jar",
           "org.eclipse.jgit:org.eclipse.jgit:7.4.0.202509020913-r::jar",
-          "org.ejml:ejml-cdense:0.46.0::jar",
-          "org.ejml:ejml-core:0.46.0::jar",
-          "org.ejml:ejml-ddense:0.46.0::jar",
-          "org.ejml:ejml-dsparse:0.46.0::jar",
-          "org.ejml:ejml-fdense:0.46.0::jar",
-          "org.ejml:ejml-fsparse:0.46.0::jar",
-          "org.ejml:ejml-simple:0.46.0::jar",
-          "org.ejml:ejml-zdense:0.46.0::jar",
+          "org.ejml:ejml-java9module:0.46.0::jar",
           "org.junit.jupiter:junit-jupiter-api:5.10.1::jar",
           "org.junit.jupiter:junit-jupiter-engine:5.10.1::jar",
           "org.junit.jupiter:junit-jupiter-params:5.10.1::jar",
@@ -76,70 +69,73 @@
           "org.opentest4j:opentest4j:1.3.0::jar",
           "org.slf4j:jcl-over-slf4j:1.7.32::jar",
           "org.slf4j:slf4j-api:1.7.36::jar",
-          "org.wpilib.commandsv2:commandsv2-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.datalog:datalog-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.datalog:datalog-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.datalog:datalog-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.datalog:datalog-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.datalog:datalog-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.drivers:drivers-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.epilogue:epilogue-processor-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.epilogue:epilogue-runtime-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.fields:fields-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.hal:hal-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.hal:hal-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.hal:hal-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.hal:hal-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.hal:hal-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.halsim:halsim_ds_socket:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.halsim:halsim_ds_socket:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.halsim:halsim_gui:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.halsim:halsim_gui:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.halsim:halsim_ws_client:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.halsim:halsim_ws_client:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.halsim:halsim_ws_server:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.halsim:halsim_ws_server:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.mrclib:mrclib-cpp:2027.1.0-alpha-1-116-g5288562:{host}:zip",
-          "org.wpilib.ntcore:ntcore-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.ntcore:ntcore-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.ntcore:ntcore-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.ntcore:ntcore-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.ntcore:ntcore-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.telemetry:telemetry-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.telemetry:telemetry-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.telemetry:telemetry-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.telemetry:telemetry-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.telemetry:telemetry-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.tunables:tunables-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.tunables:tunables-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.tunables:tunables-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.tunables:tunables-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.tunables:tunables-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.wpilibj:wpilibj-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.wpimath:wpimath-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.wpimath:wpimath-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.wpimath:wpimath-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.wpimath:wpimath-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.wpimath:wpimath-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.wpinet:wpinet-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.wpinet:wpinet-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.wpinet:wpinet-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.wpinet:wpinet-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.wpinet:wpinet-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.wpiunits:wpiunits-java:2027.0.0-alpha-8::jar",
-          "org.wpilib.wpiutil:wpiutil-cpp:2027.0.0-alpha-8:linuxsystemcore:zip",
-          "org.wpilib.wpiutil:wpiutil-cpp:2027.0.0-alpha-8:linuxsystemcoredebug:zip",
-          "org.wpilib.wpiutil:wpiutil-cpp:2027.0.0-alpha-8:{host}:zip",
-          "org.wpilib.wpiutil:wpiutil-cpp:2027.0.0-alpha-8:{host}debug:zip",
-          "org.wpilib.wpiutil:wpiutil-java:2027.0.0-alpha-8::jar",
+          "org.wpilib.allwpilib:allwpilib-java:2027.1-1.0-beta::jar",
+          "org.wpilib.commandsv2:commandsv2-java:2027.1-1.0-beta::jar",
+          "org.wpilib.datalog:datalog-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.datalog:datalog-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.datalog:datalog-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.datalog:datalog-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.datalog:datalog-java:2027.1-1.0-beta::jar",
+          "org.wpilib.drivers:drivers-java:2027.1-1.0-beta::jar",
+          "org.wpilib.epilogue:epilogue-processor-java:2027.1-1.0-beta::jar",
+          "org.wpilib.epilogue:epilogue-runtime-java:2027.1-1.0-beta::jar",
+          "org.wpilib.fields:fields-java:2027.1-1.0-beta::jar",
+          "org.wpilib.hal:hal-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.hal:hal-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.hal:hal-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.hal:hal-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.hal:hal-java:2027.1-1.0-beta::jar",
+          "org.wpilib.halsim:halsim_ds_socket:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.halsim:halsim_ds_socket:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.halsim:halsim_gui:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.halsim:halsim_gui:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.halsim:halsim_ws_client:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.halsim:halsim_ws_client:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.halsim:halsim_ws_server:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.halsim:halsim_ws_server:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.mrclib:mrclib-cpp:2027.1.3:{host}:zip",
+          "org.wpilib.ntcore:ntcore-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.ntcore:ntcore-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.ntcore:ntcore-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.ntcore:ntcore-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.ntcore:ntcore-java:2027.1-1.0-beta::jar",
+          "org.wpilib.telemetry:telemetry-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.telemetry:telemetry-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.telemetry:telemetry-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.telemetry:telemetry-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.telemetry:telemetry-java:2027.1-1.0-beta::jar",
+          "org.wpilib.thirdparty:libsdl-gpu:3.4.12-6:{host}shared:zip",
+          "org.wpilib.thirdparty:libsdl-gpu:3.4.12-6:{host}shareddebug:zip",
+          "org.wpilib.tunables:tunables-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.tunables:tunables-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.tunables:tunables-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.tunables:tunables-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.tunables:tunables-java:2027.1-1.0-beta::jar",
+          "org.wpilib.wpilibj:wpilibj-java:2027.1-1.0-beta::jar",
+          "org.wpilib.wpimath:wpimath-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.wpimath:wpimath-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.wpimath:wpimath-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.wpimath:wpimath-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.wpimath:wpimath-java:2027.1-1.0-beta::jar",
+          "org.wpilib.wpinet:wpinet-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.wpinet:wpinet-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.wpinet:wpinet-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.wpinet:wpinet-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.wpinet:wpinet-java:2027.1-1.0-beta::jar",
+          "org.wpilib.wpiunits:wpiunits-java:2027.1-1.0-beta::jar",
+          "org.wpilib.wpiutil:wpiutil-cpp:2027.1-1.0-beta:linuxsystemcore:zip",
+          "org.wpilib.wpiutil:wpiutil-cpp:2027.1-1.0-beta:linuxsystemcoredebug:zip",
+          "org.wpilib.wpiutil:wpiutil-cpp:2027.1-1.0-beta:{host}:zip",
+          "org.wpilib.wpiutil:wpiutil-cpp:2027.1-1.0-beta:{host}debug:zip",
+          "org.wpilib.wpiutil:wpiutil-java:2027.1-1.0-beta::jar",
           "org.wpilib:DeployUtils:2027.2.0::jar",
-          "org.wpilib:GradleRIO:2027.0.0-alpha-8::jar",
-          "org.wpilib:ToolchainPlugin:2027.14.3::jar",
-          "org.wpilib:annotations-java:2027.0.0-alpha-8::jar",
-          "org.wpilib:commandsv3-java:2027.0.0-alpha-8::jar",
-          "org.wpilib:gradle-cpp-vscode:2027.0.0::jar",
-          "org.wpilib:javac-plugin-java:2027.0.0-alpha-8::jar",
-          "org.wpilib:native-utils:2027.14.3::jar",
+          "org.wpilib:GradleRIO:2027.1-1.0-beta::jar",
+          "org.wpilib:ToolchainPlugin:2027.16.4::jar",
+          "org.wpilib:annotations-java:2027.1-1.0-beta::jar",
+          "org.wpilib:commandsv3-java:2027.1-1.0-beta::jar",
+          "org.wpilib:gradle-cpp-vscode:2027.1.0::jar",
+          "org.wpilib:javac-plugin-java:2027.1-1.0-beta::jar",
+          "org.wpilib:native-utils:2027.16.4::jar",
           "us.hebi.quickbuf:quickbuf-runtime:1.4::jar"
         ],
         "configurations": [
@@ -157,7 +153,7 @@
           "testRuntimeClasspath"
         ],
         "gradle": "9.4.1",
-        "jdk": "25.0.4.1+1",
+        "jdk": "25.0.5.1+2",
         "project": "packaging/sdk/java"
       },
       "roots": {
@@ -189,35 +185,28 @@
           "maven/org/springframework/spring-framework-bom/5.3.28",
           "maven/org/testcontainers/testcontainers-bom/1.16.2",
           "maven/org/wpilib/DeployUtils/2027.2.0",
-          "maven/org/wpilib/GradleRIO/2027.0.0-alpha-8",
-          "maven/org/wpilib/GradleRIO/org.wpilib.GradleRIO.gradle.plugin/2027.0.0-alpha-8",
-          "maven/org/wpilib/ToolchainPlugin/2027.14.3",
-          "maven/org/wpilib/gradle-cpp-vscode/2027.0.0",
-          "maven/org/wpilib/native-utils/2027.14.3"
+          "maven/org/wpilib/GradleRIO/2027.1-1.0-beta",
+          "maven/org/wpilib/GradleRIO/org.wpilib.GradleRIO.gradle.plugin/2027.1-1.0-beta",
+          "maven/org/wpilib/ToolchainPlugin/2027.16.4",
+          "maven/org/wpilib/gradle-cpp-vscode/2027.1.0",
+          "maven/org/wpilib/native-utils/2027.16.4"
         ],
         "org.wpilib.gradle": [
           "gradle"
         ],
         "org.wpilib.java": [
           "licenses/org.wpilib.java",
-          "maven/io/avaje/avaje-json-core/3.14",
-          "maven/io/avaje/avaje-jsonb-generator/3.14",
-          "maven/io/avaje/avaje-jsonb-inject-plugin/3.14",
-          "maven/io/avaje/avaje-jsonb-parent/3.14",
-          "maven/io/avaje/avaje-jsonb/3.14",
+          "maven/io/avaje/avaje-json-core/3.16",
+          "maven/io/avaje/avaje-jsonb-generator/3.16",
+          "maven/io/avaje/avaje-jsonb-inject-plugin/3.16",
+          "maven/io/avaje/avaje-jsonb-parent/3.16",
+          "maven/io/avaje/avaje-jsonb/3.16",
           "maven/io/avaje/avaje-spi-core/2.17",
           "maven/io/avaje/avaje-spi-parent/2.17",
           "maven/io/avaje/avaje-spi-service/2.17",
           "maven/org/apiguardian/apiguardian-api/1.1.2",
           "maven/org/avaje/java11-oss/5.2",
-          "maven/org/ejml/ejml-cdense/0.46.0",
-          "maven/org/ejml/ejml-core/0.46.0",
-          "maven/org/ejml/ejml-ddense/0.46.0",
-          "maven/org/ejml/ejml-dsparse/0.46.0",
-          "maven/org/ejml/ejml-fdense/0.46.0",
-          "maven/org/ejml/ejml-fsparse/0.46.0",
-          "maven/org/ejml/ejml-simple/0.46.0",
-          "maven/org/ejml/ejml-zdense/0.46.0",
+          "maven/org/ejml/ejml-java9module/0.46.0",
           "maven/org/junit/junit-bom/5.10.1",
           "maven/org/junit/jupiter/junit-jupiter-api/5.10.1",
           "maven/org/junit/jupiter/junit-jupiter-engine/5.10.1",
@@ -227,56 +216,69 @@
           "maven/org/junit/platform/junit-platform-engine/1.10.1",
           "maven/org/junit/platform/junit-platform-launcher/1.10.1",
           "maven/org/opentest4j/opentest4j/1.3.0",
-          "maven/org/wpilib/annotations-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/commandsv2/commandsv2-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/commandsv3-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/datalog/datalog-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/drivers/drivers-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/epilogue/epilogue-processor-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/epilogue/epilogue-runtime-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/fields/fields-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/hal/hal-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/javac-plugin-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/ntcore/ntcore-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/telemetry/telemetry-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/tunables/tunables-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpilibj/wpilibj-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpimath/wpimath-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpinet/wpinet-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpiunits/wpiunits-java/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpiutil/wpiutil-java/2027.0.0-alpha-8",
+          "maven/org/wpilib/allwpilib/allwpilib-java/2027.1-1.0-beta",
+          "maven/org/wpilib/annotations-java/2027.1-1.0-beta",
+          "maven/org/wpilib/apriltag/apriltag-java/2027.1-1.0-beta",
+          "maven/org/wpilib/cameraserver/cameraserver-java/2027.1-1.0-beta",
+          "maven/org/wpilib/commandsv2/commandsv2-java/2027.1-1.0-beta",
+          "maven/org/wpilib/commandsv3-java/2027.1-1.0-beta",
+          "maven/org/wpilib/cscore/cscore-java/2027.1-1.0-beta",
+          "maven/org/wpilib/datalog/datalog-java/2027.1-1.0-beta",
+          "maven/org/wpilib/drivers/drivers-java/2027.1-1.0-beta",
+          "maven/org/wpilib/epilogue/epilogue-processor-java/2027.1-1.0-beta",
+          "maven/org/wpilib/epilogue/epilogue-runtime-java/2027.1-1.0-beta",
+          "maven/org/wpilib/fields/fields-java/2027.1-1.0-beta",
+          "maven/org/wpilib/hal/hal-java/2027.1-1.0-beta",
+          "maven/org/wpilib/javac-plugin-java/2027.1-1.0-beta",
+          "maven/org/wpilib/ntcore/ntcore-java/2027.1-1.0-beta",
+          "maven/org/wpilib/telemetry/telemetry-java/2027.1-1.0-beta",
+          "maven/org/wpilib/thirdparty/opencv/opencv-java/2027-4.13.0-4",
+          "maven/org/wpilib/tunables/tunables-java/2027.1-1.0-beta",
+          "maven/org/wpilib/wpilibj/wpilibj-java/2027.1-1.0-beta",
+          "maven/org/wpilib/wpimath/wpimath-java/2027.1-1.0-beta",
+          "maven/org/wpilib/wpinet/wpinet-java/2027.1-1.0-beta",
+          "maven/org/wpilib/wpiunits/wpiunits-java/2027.1-1.0-beta",
+          "maven/org/wpilib/wpiutil/wpiutil-java/2027.1-1.0-beta",
           "maven/us/hebi/quickbuf/quickbuf-parent/1.4",
-          "maven/us/hebi/quickbuf/quickbuf-runtime/1.4"
+          "maven/us/hebi/quickbuf/quickbuf-runtime/1.4",
+          "vendordeps/CommandsV3.json"
         ],
         "org.wpilib.jdk": [
-          "jdk"
+          "jdk/25"
         ],
         "org.wpilib.sdk.common": [
           "licenses/org.wpilib.sdk.common",
-          "maven/org/wpilib/datalog/datalog-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/hal/hal-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/halsim/halsim_ds_socket/2027.0.0-alpha-8",
-          "maven/org/wpilib/halsim/halsim_gui/2027.0.0-alpha-8",
-          "maven/org/wpilib/halsim/halsim_ws_client/2027.0.0-alpha-8",
-          "maven/org/wpilib/halsim/halsim_ws_server/2027.0.0-alpha-8",
-          "maven/org/wpilib/mrclib/mrclib-cpp/2027.1.0-alpha-1-116-g5288562",
-          "maven/org/wpilib/ntcore/ntcore-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/telemetry/telemetry-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/tunables/tunables-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpimath/wpimath-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpinet/wpinet-cpp/2027.0.0-alpha-8",
-          "maven/org/wpilib/wpiutil/wpiutil-cpp/2027.0.0-alpha-8"
+          "maven/org/wpilib/apriltag/apriltag-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/cscore/cscore-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/datalog/datalog-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/hal/hal-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/halsim/halsim_ds_socket/2027.1-1.0-beta",
+          "maven/org/wpilib/halsim/halsim_gui/2027.1-1.0-beta",
+          "maven/org/wpilib/halsim/halsim_ws_client/2027.1-1.0-beta",
+          "maven/org/wpilib/halsim/halsim_ws_server/2027.1-1.0-beta",
+          "maven/org/wpilib/mrclib/mrclib-cpp/2027.1.3",
+          "maven/org/wpilib/ntcore/ntcore-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/telemetry/telemetry-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/thirdparty/libsdl-gpu/3.4.12-6",
+          "maven/org/wpilib/thirdparty/opencv/opencv-cpp/2027-4.13.0-4",
+          "maven/org/wpilib/tunables/tunables-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/wpimath/wpimath-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/wpinet/wpinet-cpp/2027.1-1.0-beta",
+          "maven/org/wpilib/wpiutil/wpiutil-cpp/2027.1-1.0-beta",
+          "vendordeps/AprilTag.json",
+          "vendordeps/CameraServer.json",
+          "vendordeps/CommandsV2.json"
         ]
       },
       "source": {
-        "commit": "4817543253e343afcf2b630537e995d74d21db62",
+        "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
         "gradlerio": {
-          "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+          "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
           "repository": "https://github.com/wpilibsuite/GradleRIO"
         },
-        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       },
       "targets": {
@@ -288,28 +290,28 @@
           "host_classifier": "linuxx86-64",
           "packages": [
             {
-              "content_sha256": "980ac68a6a6f1b39379de4ad145e8094de682a643aeb87de22c3f87d3a8be63a",
+              "content_sha256": "ac786c6f7dffb79f78b4892792b10d53284aff2537a09628d4f5dde05ae2fa7e",
               "dependencies": {},
               "id": "org.wpilib.jdk",
               "license_source_count": 255,
               "name": "Java JDK",
               "provenance": {
                 "producer_asset": {
-                  "sha256": "dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e",
-                  "size": 141329719,
-                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+                  "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+                  "size": 141362230,
+                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
                 },
-                "upstream_version": "25.0.4.1+1"
+                "upstream_version": "25.0.5.1+2"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "25.0.4.1003"
+              "release_date": "2026-12-19",
+              "version": "25.0.5.1001"
             },
             {
               "content_sha256": "a314ea139758cbf5639309d2d046e132001fd7b1fcb2f4d806f795a7deeffb3f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1003"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.gradle",
@@ -324,100 +326,100 @@
                 "upstream_version": "9.4.1"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "9.4.1.4"
+              "release_date": "2026-12-19",
+              "version": "9.4.1.5"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.4"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1003"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.build",
               "license_source_count": 11,
               "name": "GradleRIO offline build support",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "gradlerio",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.4"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {},
               "id": "org.wpilib.sdk.common",
-              "license_source_count": 81,
+              "license_source_count": 101,
               "name": "WPILib shared native SDK (Systemcore and Linux)",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.2"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.build": {
-                  "exact": "2027.0.8.4"
+                  "exact": "2027.1.1.0"
                 },
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.4"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1003"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.sdk.common": {
-                  "exact": "2027.0.8.2"
+                  "exact": "2027.1.1.0"
                 }
               },
               "id": "org.wpilib.java",
-              "license_source_count": 34,
+              "license_source_count": 38,
               "name": "WPILib Java SDK",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.4"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             }
           ]
         },
@@ -429,28 +431,28 @@
           "host_classifier": "osxuniversal",
           "packages": [
             {
-              "content_sha256": "b8e303579ed44d0125905ce8e3f998d084cbbf39d0547effc425cefec0780b5e",
+              "content_sha256": "95a80b5fdf27815afd9028f884b1e6ca3a4b38fdf1c04e5ef3ba5b401614764f",
               "dependencies": {},
               "id": "org.wpilib.jdk",
               "license_source_count": 253,
               "name": "Java JDK",
               "provenance": {
                 "producer_asset": {
-                  "sha256": "61979887f7506a24a57439ff99adb8b3a7fc89977d9cfe3b8984f58a981b7b9d",
-                  "size": 136355078,
-                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4.1_1.tar.gz"
+                  "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+                  "size": 136452381,
+                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
                 },
-                "upstream_version": "25.0.4.1+1"
+                "upstream_version": "25.0.5.1+2"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "25.0.4.1002"
+              "release_date": "2026-12-19",
+              "version": "25.0.5.1001"
             },
             {
               "content_sha256": "a314ea139758cbf5639309d2d046e132001fd7b1fcb2f4d806f795a7deeffb3f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.gradle",
@@ -465,100 +467,100 @@
                 "upstream_version": "9.4.1"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "9.4.1.3"
+              "release_date": "2026-12-19",
+              "version": "9.4.1.5"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.build",
               "license_source_count": 11,
               "name": "GradleRIO offline build support",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "gradlerio",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {},
               "id": "org.wpilib.sdk.common",
-              "license_source_count": 81,
+              "license_source_count": 101,
               "name": "WPILib shared native SDK (Systemcore and macOS)",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.2"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.build": {
-                  "exact": "2027.0.8.3"
+                  "exact": "2027.1.1.0"
                 },
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.sdk.common": {
-                  "exact": "2027.0.8.2"
+                  "exact": "2027.1.1.0"
                 }
               },
               "id": "org.wpilib.java",
-              "license_source_count": 34,
+              "license_source_count": 38,
               "name": "WPILib Java SDK",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             }
           ]
         },
@@ -570,28 +572,28 @@
           "host_classifier": "osxuniversal",
           "packages": [
             {
-              "content_sha256": "100d4082cf3434cf93ce9133791b6bc8869fd7befc80df25fac4552471257eee",
+              "content_sha256": "f7fa648cb39e3fb03e82bb0face42bdd79e22c5e2b23218adae1b81b707aa73b",
               "dependencies": {},
               "id": "org.wpilib.jdk",
               "license_source_count": 253,
               "name": "Java JDK",
               "provenance": {
                 "producer_asset": {
-                  "sha256": "e6229d9504f7922053ab31821b9e6bee8761daf7b026a3476d1a027563009880",
-                  "size": 120256199,
-                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_mac_hotspot_25.0.4.1_1.tar.gz"
+                  "sha256": "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36",
+                  "size": 120339006,
+                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
                 },
-                "upstream_version": "25.0.4.1+1"
+                "upstream_version": "25.0.5.1+2"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "25.0.4.1002"
+              "release_date": "2026-12-19",
+              "version": "25.0.5.1001"
             },
             {
               "content_sha256": "a314ea139758cbf5639309d2d046e132001fd7b1fcb2f4d806f795a7deeffb3f",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.gradle",
@@ -606,100 +608,100 @@
                 "upstream_version": "9.4.1"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "9.4.1.3"
+              "release_date": "2026-12-19",
+              "version": "9.4.1.5"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.build",
               "license_source_count": 11,
               "name": "GradleRIO offline build support",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "gradlerio",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {},
               "id": "org.wpilib.sdk.common",
-              "license_source_count": 81,
+              "license_source_count": 101,
               "name": "WPILib shared native SDK (Systemcore and macOS)",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.2"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.build": {
-                  "exact": "2027.0.8.3"
+                  "exact": "2027.1.1.0"
                 },
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.sdk.common": {
-                  "exact": "2027.0.8.2"
+                  "exact": "2027.1.1.0"
                 }
               },
               "id": "org.wpilib.java",
-              "license_source_count": 34,
+              "license_source_count": 38,
               "name": "WPILib Java SDK",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             }
           ]
         },
@@ -711,28 +713,28 @@
           "host_classifier": "windowsx86-64",
           "packages": [
             {
-              "content_sha256": "98d43f2ed9d690ea226e23157ed6fa46dd77b37032d2d7442504cca3a4345aa6",
+              "content_sha256": "bbf9a638ed3e169fa7a1c1a844c5ecd19417fbfe6ef5447c863bb679b129dbbc",
               "dependencies": {},
               "id": "org.wpilib.jdk",
               "license_source_count": 254,
               "name": "Java JDK",
               "provenance": {
                 "producer_asset": {
-                  "sha256": "00c847d804f4a78e9f04f2683faf14fed898535b177b7fc704486cb0284e9283",
-                  "size": 141167264,
-                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4.1_1.zip"
+                  "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+                  "size": 141295462,
+                  "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
                 },
-                "upstream_version": "25.0.4.1+1"
+                "upstream_version": "25.0.5.1+2"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "25.0.4.1002"
+              "release_date": "2026-12-19",
+              "version": "25.0.5.1001"
             },
             {
               "content_sha256": "beab93dee22f6c0ae1c5e6022393e56c71214acfd5d2c2f4f7d1329847228eb0",
               "dependencies": {
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.gradle",
@@ -747,100 +749,100 @@
                 "upstream_version": "9.4.1"
               },
               "publisher": "distribution",
-              "release_date": "2026-09-01",
-              "version": "9.4.1.3"
+              "release_date": "2026-12-19",
+              "version": "9.4.1.5"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 }
               },
               "id": "org.wpilib.build",
               "license_source_count": 11,
               "name": "GradleRIO offline build support",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "gradlerio",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {},
               "id": "org.wpilib.sdk.common",
-              "license_source_count": 81,
+              "license_source_count": 101,
               "name": "WPILib shared native SDK (Systemcore and Windows)",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.2"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             },
             {
               "content_source": "maven",
               "dependencies": {
                 "org.wpilib.build": {
-                  "exact": "2027.0.8.3"
+                  "exact": "2027.1.1.0"
                 },
                 "org.wpilib.gradle": {
-                  "exact": "9.4.1.3"
+                  "exact": "9.4.1.5"
                 },
                 "org.wpilib.jdk": {
-                  "exact": "25.0.4.1002"
+                  "exact": "25.0.5.1001"
                 },
                 "org.wpilib.sdk.common": {
-                  "exact": "2027.0.8.2"
+                  "exact": "2027.1.1.0"
                 }
               },
               "id": "org.wpilib.java",
-              "license_source_count": 34,
+              "license_source_count": 38,
               "name": "WPILib Java SDK",
               "provenance": {
-                "release": "v2027.0.0-alpha-8",
+                "release": "v2027.1-1.0-beta",
                 "source": {
-                  "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                  "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                   "gradlerio": {
-                    "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                    "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                    "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                     "repository": "https://github.com/wpilibsuite/GradleRIO"
                   },
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                  "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                   "repository": "https://github.com/wpilibsuite/allwpilib"
                 }
               },
               "publisher": "core",
-              "release_date": "2026-10-30",
-              "version": "2027.0.8.3"
+              "release_date": "2026-12-19",
+              "version": "2027.1.1.0"
             }
           ]
         }

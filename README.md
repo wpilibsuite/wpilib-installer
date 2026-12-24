@@ -55,7 +55,7 @@ Build from the repository root on the target platform; the build script does not
 | Windows x64 | .NET SDK 11.0.100 and MSVC build tools. |
 | macOS Intel/ARM | .NET SDK 11.0.100, Xcode command-line tools and `sevenzip`. |
 
-See [prerequisite setup](CONTRIBUTING.md#prerequisites) for details. For the **complete first-release installer using real alpha-8 packages**, follow [Build the full first-release catalog](CONTRIBUTING.md#build-the-full-first-release-catalog). For quick development with small **synthetic test packages**, use this Linux example:
+See [prerequisite setup](CONTRIBUTING.md#prerequisites) for details. For the **complete first-release installer using real 2027.1-1.0-beta packages**, follow [Build the full first-release catalog](CONTRIBUTING.md#build-the-full-first-release-catalog). For quick development with small **synthetic test packages**, use this Linux example:
 
 ```sh
 python3 -m venv .venv

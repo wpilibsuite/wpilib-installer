@@ -11,7 +11,7 @@ import re
 import shutil
 
 from .archival import INDEFINITE_POLICY
-from .common import atomic_json, keygen
+from .common import atomic_json, keygen, valid_manager_version
 from .coordinated_release import contained, definition, RUNNERS
 from .publication_storage import https_origin
 from .registry import validate_registry
@@ -163,7 +163,7 @@ def configure(
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', bundle_version):
         raise ValueError('Supply a numeric three-part macOS bundle version')
     version = version or composition['release'].removeprefix('v')
-    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?', version):
+    if not valid_manager_version(version):
         raise ValueError('Invalid manager release version')
 
     # Validate the existing public documents before creating any output. Copy only

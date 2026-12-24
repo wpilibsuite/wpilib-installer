@@ -7,7 +7,7 @@ repositories.clear()
 repositories { maven { url = uri(System.getenv('SDK_ROOT') + '/maven') } }
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             team = 0
             artifacts { wpilibCpp(getArtifactTypeClass('WPILibNativeArtifact')) {} }
         }

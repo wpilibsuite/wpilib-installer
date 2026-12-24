@@ -15,7 +15,7 @@ repositories {
 
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             team = 0
             artifacts {
                 wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {

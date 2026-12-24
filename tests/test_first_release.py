@@ -43,7 +43,7 @@ class FirstReleaseTests(unittest.TestCase):
         catalog = json.loads(result.read_text())
         self.assertEqual(len(catalog['versions']), 24)
         self.assertEqual(len(catalog['profiles']), 7)
-        self.assertEqual(catalog['wpilib_year_folder'], '2027_alpha7')
+        self.assertEqual(catalog['wpilib_year_folder'], '2027')
         self.assertEqual(set(catalog['profiles']['full']), set(catalog['versions']))
         self.assertIn('org.wpilib.docs.python', catalog['versions'])
         self.assertFalse(any(name.startswith('org.robotpy.') for name in catalog['versions']))

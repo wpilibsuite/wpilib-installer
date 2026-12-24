@@ -33,7 +33,7 @@ internal static class GradleDaemonProbe
             );
         string java = Path.Combine(
             root,
-            "jdk/bin/" + (OperatingSystem.IsWindows() ? "java.exe" : "java")
+            "jdk/25/bin/" + (OperatingSystem.IsWindows() ? "java.exe" : "java")
         );
         async Task Invoke(params string[] tail)
         {
@@ -53,7 +53,7 @@ internal static class GradleDaemonProbe
                 }.Concat(tail)
             )
                 start.ArgumentList.Add(arg);
-            start.Environment["JAVA_HOME"] = Path.Combine(root, "jdk");
+            start.Environment["JAVA_HOME"] = Path.Combine(root, "jdk", "25");
             using var process = Process.Start(start)!;
             await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(90));
             Archive.Require(process.ExitCode == 0, "Native Gradle command failed");

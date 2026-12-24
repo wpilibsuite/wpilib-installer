@@ -27,131 +27,132 @@
         "git_blob": "a635a38ef9405fdfcfe97f3a435393c1e9cae971",
         "sha256": "fb5a425bd3b3cd6071a3a9aff9909a859e7c1158d54d32e07658398cd67eb6a0",
         "size": 496,
-        "source": "https://github.com/raspberrypi/linux/blob/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/COPYING",
-        "url": "https://raw.githubusercontent.com/raspberrypi/linux/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/COPYING"
+        "source": "https://github.com/raspberrypi/linux/blob/776da841060dc075462efd05e9a7fdbcdddd1997/COPYING",
+        "url": "https://raw.githubusercontent.com/raspberrypi/linux/776da841060dc075462efd05e9a7fdbcdddd1997/COPYING"
       },
       "kernel/LICENSES/exceptions/Linux-syscall-note": {
         "git_blob": "9abdad71fafdf29de61157bfa9a31e244a32f5b8",
         "sha256": "8e378ab93586eb55135d3bc119cce787f7324f48394777d00c34fa3d0be3303f",
         "size": 1258,
-        "source": "https://github.com/raspberrypi/linux/blob/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/LICENSES/exceptions/Linux-syscall-note",
-        "url": "https://raw.githubusercontent.com/raspberrypi/linux/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/LICENSES/exceptions/Linux-syscall-note"
+        "source": "https://github.com/raspberrypi/linux/blob/776da841060dc075462efd05e9a7fdbcdddd1997/LICENSES/exceptions/Linux-syscall-note",
+        "url": "https://raw.githubusercontent.com/raspberrypi/linux/776da841060dc075462efd05e9a7fdbcdddd1997/LICENSES/exceptions/Linux-syscall-note"
       },
       "kernel/LICENSES/preferred/GPL-2.0": {
         "git_blob": "ff0812fd89cc41fc1b1ed6732a621057d30ed2ad",
         "sha256": "f6b78c087c3ebdf0f3c13415070dd480a3f35d8fc76f3d02180a407c1c812f79",
         "size": 18729,
-        "source": "https://github.com/raspberrypi/linux/blob/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/LICENSES/preferred/GPL-2.0",
-        "url": "https://raw.githubusercontent.com/raspberrypi/linux/78bd1e7b99b8ee5143e0d7d736cb18bf5f63b3b3/LICENSES/preferred/GPL-2.0"
+        "source": "https://github.com/raspberrypi/linux/blob/776da841060dc075462efd05e9a7fdbcdddd1997/LICENSES/preferred/GPL-2.0",
+        "url": "https://raw.githubusercontent.com/raspberrypi/linux/776da841060dc075462efd05e9a7fdbcdddd1997/LICENSES/preferred/GPL-2.0"
       },
       "opensdk/COPYING": {
         "git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
         "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
         "size": 35149,
-        "source": "https://github.com/wpilibsuite/opensdk/blob/fa37698adc65d104d0aa46924d2d9c0055986cba/COPYING",
-        "url": "https://raw.githubusercontent.com/wpilibsuite/opensdk/fa37698adc65d104d0aa46924d2d9c0055986cba/COPYING"
+        "source": "https://github.com/wpilibsuite/opensdk/blob/810f3dc0a8afec55ee6ae21fa06380f6198d93b7/COPYING",
+        "url": "https://raw.githubusercontent.com/wpilibsuite/opensdk/810f3dc0a8afec55ee6ae21fa06380f6198d93b7/COPYING"
       }
     },
     "systemcore": {
       "expected_unavailable": [
         "linux-headers",
-        "llcodeserver",
         "quiccomm"
       ],
       "kind": "systemcore-toolchain-notices-lock",
       "schema": 1,
       "source": {
-        "sha256": "d0bfe67ba7a3c2c4fbcd9462837ce2834a748d67e2186d67366ea0c0b7c7ff01",
-        "size": 3350985,
-        "url": "https://github.com/LimelightVision/systemcore-os-public/releases/download/limelightosr-release-10/LICENSES.txt"
+        "sha256": "0b1d4e0ed0b3eb65864c2340d05c77a1b70b460e84a0788c539429b592ae3bbd",
+        "size": 3806019,
+        "url": "https://github.com/LimelightVision/systemcore-os-public/releases/download/limelightosr-2027.1.0-beta-release-270/LICENSES.txt"
       }
     }
   },
   "releases": {
-    "v2027-1": {
+    "v2027-6": {
+      "install_prefix": "toolchain/2027-6/",
       "source": {
-        "commit": "fa37698adc65d104d0aa46924d2d9c0055986cba",
+        "commit": "810f3dc0a8afec55ee6ae21fa06380f6198d93b7",
         "repository": "https://github.com/wpilibsuite/opensdk"
       },
       "targets": {
         "linux-x64": {
           "archive": {
-            "sha256": "992d4f2037762588c062f5b22f282b92b9143a2e8cb39a2027e67249c8ed5bea",
-            "size": 340693894,
-            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-1/arm64-systemcore-2027-x86_64-linux-gnu-Toolchain-14.3.0.tgz"
+            "sha256": "75779e7c566a8244286022012a7e327aea1137f6f39e09ba91a33e52fe6b0f6b",
+            "size": 203469362,
+            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-6/arm64-systemcore-2027-x86_64-linux-gnu-Toolchain-14.3.0.tgz"
           },
           "package": {
-            "content_sha256": "a8c0fe398d5f2f506c8ae6ef6708e83e65196bb38b8fd7aa82b16f759886613a",
+            "content_sha256": "9a3b8854df02dd5dfd49959959ddcf0f17769503d5d3d46eedb2051846da8efa",
             "dependencies": {},
-            "executable": "systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
+            "executable": "toolchain/2027-6/systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
             "id": "org.wpilib.toolchain.systemcore",
             "name": "Systemcore C++ toolchain",
-            "release_date": "2026-11-28",
-            "version": "14.3.0.1"
+            "release_date": "2026-12-13",
+            "version": "14.3.0.3"
           }
         },
         "macos-arm64": {
           "archive": {
-            "sha256": "12a3b4feaf48b6567b1b85274b856b423103035c297cd50b31b31e1b74a275c8",
-            "size": 303318071,
-            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-1/arm64-systemcore-2027-arm64-apple-darwin-Toolchain-14.3.0.tgz"
+            "sha256": "ab97924c35d9df4be1d6a88e735b2d9ec63469d5b2d06122702d67684577edcf",
+            "size": 165984106,
+            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-6/arm64-systemcore-2027-arm64-apple-darwin-Toolchain-14.3.0.tgz"
           },
           "package": {
-            "content_sha256": "1e578aa7b6040524016f17b9fe62f809847aa94508d7a075290e98fe97f54dba",
+            "content_sha256": "c34490bb375f84c03cbf3e9df0308b9e58fcadbe3909a8679ea8f4b683036e5f",
             "dependencies": {},
-            "executable": "systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
+            "executable": "toolchain/2027-6/systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
             "id": "org.wpilib.toolchain.systemcore",
             "name": "Systemcore C++ toolchain",
-            "release_date": "2026-11-28",
-            "version": "14.3.0.1"
+            "release_date": "2026-12-13",
+            "version": "14.3.0.3"
           }
         },
         "macos-x64": {
           "archive": {
-            "sha256": "b63b5b2165ea81686c05e2abe483b02293a98bfd6ce72690d74c864833028dbc",
-            "size": 312416785,
-            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-1/arm64-systemcore-2027-x86_64-apple-darwin-Toolchain-14.3.0.tgz"
+            "sha256": "b411090bb560ad02c43ed2c0e4964b7fa64ac642c295eac5bdf621b3514d7319",
+            "size": 175094913,
+            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-6/arm64-systemcore-2027-x86_64-apple-darwin-Toolchain-14.3.0.tgz"
           },
           "package": {
-            "content_sha256": "f1535a2462aafd098a536d005b664ee3fbabf52a5e9f161f30d47f9b8d3da237",
+            "content_sha256": "64b0d56a4ba6018ad89458ab32866c45412fbecac2c511adab4f04ae4b150076",
             "dependencies": {},
-            "executable": "systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
+            "executable": "toolchain/2027-6/systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
             "id": "org.wpilib.toolchain.systemcore",
             "name": "Systemcore C++ toolchain",
-            "release_date": "2026-11-28",
-            "version": "14.3.0.1"
+            "release_date": "2026-12-13",
+            "version": "14.3.0.3"
           }
         },
         "windows-x64": {
           "archive": {
-            "sha256": "337f0bc3d1d0ecc7cfdb859c0994cbba05456b8344e67aaf56cabbe324fab4aa",
-            "size": 310935953,
-            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-1/arm64-systemcore-2027-x86_64-w64-mingw32-Toolchain-14.3.0.tgz"
+            "sha256": "7b81ea5103a5c06619c0303fd8bd2947f8fa0f5b42274c58eb6d3b862db0a9da",
+            "size": 173712209,
+            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-6/arm64-systemcore-2027-x86_64-w64-mingw32-Toolchain-14.3.0.tgz"
           },
           "package": {
-            "content_sha256": "92b09980a9cb488437d28c2f3c3c2c27b92a1fa96fe6377575033a31bcba0f54",
+            "content_sha256": "c25aff25789cef8a918e7bba4a7a616a2c10df56f8183df4e4a84c13a467ab72",
             "dependencies": {},
-            "executable": "systemcore/bin/aarch64-systemcore2027-linux-gnu-g++.exe",
+            "executable": "toolchain/2027-6/systemcore/bin/aarch64-systemcore2027-linux-gnu-g++.exe",
             "id": "org.wpilib.toolchain.systemcore",
             "name": "Systemcore C++ toolchain",
-            "release_date": "2026-11-28",
-            "version": "14.3.0.1"
+            "release_date": "2026-12-13",
+            "version": "14.3.0.3"
           }
         }
       }
     },
-    "v2027-1-gdb2": {
+    "v2027-6-gdb2": {
+      "install_prefix": "toolchain/2027-6/",
       "source": {
-        "commit": "fa37698adc65d104d0aa46924d2d9c0055986cba",
+        "commit": "810f3dc0a8afec55ee6ae21fa06380f6198d93b7",
         "repository": "https://github.com/wpilibsuite/opensdk",
-        "tag": "v2027-1"
+        "tag": "v2027-6"
       },
       "targets": {
         "linux-x64": {
           "archive": {
-            "sha256": "992d4f2037762588c062f5b22f282b92b9143a2e8cb39a2027e67249c8ed5bea",
-            "size": 340693894,
-            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-1/arm64-systemcore-2027-x86_64-linux-gnu-Toolchain-14.3.0.tgz"
+            "sha256": "75779e7c566a8244286022012a7e327aea1137f6f39e09ba91a33e52fe6b0f6b",
+            "size": 203469362,
+            "url": "https://github.com/wpilibsuite/opensdk/releases/download/v2027-6/arm64-systemcore-2027-x86_64-linux-gnu-Toolchain-14.3.0.tgz"
           },
           "debugger_files": {
             "systemcore/bin/aarch64-systemcore2027-linux-gnu-gdb": {
@@ -174,13 +175,13 @@
             }
           },
           "package": {
-            "content_sha256": "feb9bfe6e153abbfe439d470e763e092ccd099c5e207a88b3f9e33fe4efdc16e",
+            "content_sha256": "b0bd17e759aa56eabb194533c4615ee47ecd7bfc43883b2a1e219cd13ad1b682",
             "dependencies": {},
-            "executable": "systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
+            "executable": "toolchain/2027-6/systemcore/bin/aarch64-systemcore2027-linux-gnu-g++",
             "id": "org.wpilib.toolchain.systemcore",
             "name": "Systemcore C++ toolchain",
-            "release_date": "2026-11-28",
-            "version": "14.3.0.2"
+            "release_date": "2026-12-13",
+            "version": "14.3.0.4"
           }
         }
       }

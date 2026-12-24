@@ -1,7 +1,7 @@
 # WPILib C++ SDK packaging
 
 The shared `installer_tooling.cpp_packages` recipe packages `org.wpilib.cpp`
-from the alpha-8 Maven
+from the beta 1 Maven
 outputs. It covers Linux x64, Windows x64, Intel macOS and Apple Silicon. The
 recipe emits a **core publisher fragment**, not a complete core release.
 
@@ -19,11 +19,11 @@ Every Maven file has exactly one owner. The existing shared SDK supplies its
 native archives; the GradleRIO package supplies build plugins and transitively
 requires the pinned Gradle and JDK. The Systemcore compiler/sysroot remains an
 independent `toolchains` publisher component. There are no roboRIO artifacts;
-Romi and XRP remain separate catalog work.
+Romi and XRP are separate components.
 
 The [release composition](../release-composition.json) records the exact tested versions.
-Linux acceptance separately installs the original `14.3.0.1`
-compiler from an older authenticated registry and upgrades it to `14.3.0.2`
+Linux acceptance separately installs the original `14.3.0.3`
+compiler from an older authenticated registry and upgrades it to `14.3.0.4`
 before adding the full SDK. The two library cohorts then share the corrected
 compiler. Windows/macOS do not claim a compiler upgrade when only libraries change. Broader compiler
 compatibility ranges require an explicit ABI policy and acceptance evidence.

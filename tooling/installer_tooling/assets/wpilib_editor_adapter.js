@@ -1,8 +1,9 @@
-// Adapter for the pinned alpha-8 extension and the retained WPILib manager.
+// Adapter for the pinned beta 1 extension and the retained WPILib manager.
 // Package-owned files remain immutable; tool settings belong to the manager's
 // per-user profiles. Use execFile so spaces and shell metacharacters stay data.
 'use strict';
 const upstream = require('./out/extension.js');
+const vscode = require('vscode');
 const fs = require('fs').promises;
 const path = require('path');
 const childProcess = require('child_process');
@@ -14,6 +15,18 @@ const tools = [
 exports.activate = async context => {
   const api = await upstream.activate(context);
   const root = api.getUtilitiesAPI().getWPILibHomeDir();
+  // Beta 1 removed the upstream tool API. Keep the manager's picker available
+  // through the command palette, even when the tools workload isn't installed.
+  const choices = [];
+  context.subscriptions.push(vscode.commands.registerCommand('wpilibcore.startTool', async () => {
+    if (!choices.length) {
+      vscode.window.showInformationMessage('Open WPILib Manager to install or verify your tools.');
+      return;
+    }
+    const selected = await vscode.window.showQuickPick(choices, {placeHolder: 'Select a WPILib tool'});
+    if (selected && !await vscode.commands.executeCommand(selected.command))
+      vscode.window.showErrorMessage('WPILib Manager could not start ' + selected.label + '.');
+  }));
   const statePath = path.join(root, '.wpilib-manager.json');
   let packages;
   try {
@@ -32,18 +45,16 @@ exports.activate = async context => {
     : process.platform === 'darwin' ? 'WPILib Manager.app/Contents/MacOS/wpilib-manager' : 'wpilib-manager');
   for (const [name, title] of tools) {
     if (!Object.prototype.hasOwnProperty.call(packages, 'org.wpilib.' + name)) continue;
-    api.getToolAPI().addTool({
-      getDisplayName: () => title,
-      getDescription: () => 'Installed WPILib tool',
-      runTool: () => new Promise(resolve => {
-        childProcess.execFile(manager, ['--command', 'launch-' + name, '--root', root],
-          {timeout: 120000, maxBuffer: 1024 * 1024, windowsHide: true}, (error, stdout) => {
-            if (error) return resolve(false);
-            try { resolve(JSON.parse(stdout).status === 'ok'); }
-            catch { resolve(false); }
-          });
-      })
-    });
+    const command = 'wpilibInstaller.launch.' + name;
+    choices.push({label: title, command});
+    context.subscriptions.push(vscode.commands.registerCommand(command, () => new Promise(resolve => {
+      childProcess.execFile(manager, ['--command', 'launch-' + name, '--root', root],
+        {timeout: 120000, maxBuffer: 1024 * 1024, windowsHide: true}, (error, stdout) => {
+          if (error) return resolve(false);
+          try { resolve(JSON.parse(stdout).status === 'ok'); }
+          catch { resolve(false); }
+        });
+    })));
   }
   return api;
 };

@@ -92,13 +92,13 @@ class RecipeTests(unittest.TestCase):
                 for s in sdk
                 if s['url'].startswith(tuple(maven_inputs.EXTERNAL.values()))
             }
-            self.assertEqual(len(external), 148)
+            self.assertEqual(len(external), 120)
             if pinned:
                 self.assertEqual(external, pinned)
             pinned = external
             for family, count in [
-                ('sdk', 108),
-                ('cpp', 53),
+                ('sdk', 141),
+                ('cpp', 66),
                 ('docs', 2),
                 ('tools', 5),
                 ('training', 25),
@@ -114,9 +114,22 @@ class RecipeTests(unittest.TestCase):
                 self.assertTrue(
                     any(path.endswith('-' + classifier + 'debug.zip') for path in paths)
                 )
-            self.assertTrue(
-                any('/mrclib-cpp/2027.1.0-alpha-1-116-g5288562/' in p for p in paths)
+            self.assertTrue(any('/mrclib-cpp/2027.1.3/' in p for p in paths))
+            self.assertEqual(
+                {p for p in paths if p.startswith('vendordeps/')},
+                {
+                    'vendordeps/CommandsV2.json',
+                    'vendordeps/CommandsV3.json',
+                    'vendordeps/CameraServer.json',
+                    'vendordeps/AprilTag.json',
+                },
             )
+            for module in ('apriltag', 'cscore', 'opencv'):
+                for classifier in (maven_inputs.HOST[target], 'linuxsystemcore'):
+                    self.assertTrue(any(
+                        f'/{module}-cpp/' in p and p.endswith(f'-{classifier}.zip')
+                        for p in paths
+                    ))
 
     def test_external_maven_cannot_opt_out_of_pins(self):
         for repo, base in maven_inputs.EXTERNAL.items():

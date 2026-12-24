@@ -8,6 +8,8 @@ import unittest
 
 from installer_tooling.common import atomic_json, digest
 from installer_tooling.payload import inventory
+from installer_tooling.producer_recipe import generate
+from installer_tooling.recipe_inventory import content_digest
 from installer_tooling.static_documentation import (KINDS, MATHJAX, _normalize,
     normalize, import_legacy, package_inputs, release_definition)
 from tools.check_static_documentation import audit
@@ -75,6 +77,23 @@ class StaticDocumentationTests(unittest.TestCase):
     def normalize(self, kind='guide'):
         return normalize(self.lock, 'v1', kind, self.root / ('inputs-' + kind), self.root / ('actual-' + kind),
                          self.root / 'cache', runtimes=self.runtimes, offline=True)
+
+    def test_shared_release_expands_only_the_requested_site(self):
+        cache = self.root / 'cache'
+        cache.mkdir()
+        for runtime in self.runtimes.values():
+            (cache / digest(runtime)).write_bytes(runtime.read_bytes())
+        for package in self.definition['packages'].values():
+            package['content_sha256'] = content_digest(package.pop('files'))
+        atomic_json(self.lock, {'schema': 2, 'kind': 'wpilib-static-documentation-lock',
+                                'releases': {'v1': self.definition}})
+        for kind in KINDS:
+            output = self.root / ('actual-' + kind)
+            receipt = generate(kind, self.lock, 'v1', 'linux-x64', self.root / ('inputs-' + kind),
+                               output, cache, offline=True)
+            definition, package = release_definition(receipt, 'v1', kind)
+            self.assertEqual(set(definition['packages']), {kind})
+            self.assertEqual(package['files'], inventory(output))
 
     def test_legacy_producer_equivalence_and_independent_publishers_on_every_target(self):
         for kind, (publisher, _) in KINDS.items():

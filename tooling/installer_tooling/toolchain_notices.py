@@ -18,7 +18,11 @@ from .common import atomic_json
 from .package_licenses import validate
 
 SEPARATOR = '=' * 80
-HEADER = re.compile(r'([^\n]+)\n(?:VERSION: ([^\n]+)\n)?LICENSE: ([^\n]+)\n(?:SOURCE:  ([^\n]+)\n)?')
+HEADER = re.compile(
+    r'([A-Za-z0-9_.+-]+)( \(preinstalled package\))?\n'
+    r'(?:VERSION: ([^\n]+)\n)?LICENSE: ([^\n]+)\n(?:SOURCE:  ([^\n]+)\n)?'
+    r'(?:LICENSE URL: (https://\S+)\n)?'
+)
 PREFIX = 'systemcore/share/licenses/systemcore'
 
 
@@ -45,17 +49,21 @@ The result is a notice fragment, not a publishable toolchain package.
     if not sections[0].startswith('LIMELIGHT SYSTEMCORE') or not 1 < len(sections) <= 257:
         raise ValueError('Unrecognized Systemcore aggregate notice format')
     packages, documents, review, unavailable = [], {}, [], []
-    names = set()
+    names, reviewed = set(), set()
     for section in sections[1:]:
         header, separator, body = section.partition(SEPARATOR + '\n')
         match = HEADER.fullmatch(header)
         if not separator or match is None:
             raise ValueError('Invalid Systemcore notice header')
-        name, version, license_name, url = match.groups()
-        if name in names or not re.fullmatch(r'[A-Za-z0-9_.+-]+', name):
+        name, preinstalled, version, license_name, url, license_url = match.groups()
+        if name in names:
             raise ValueError('Duplicate or invalid Systemcore notice package')
         names.add(name)
         package = dict(name=name, version=version, license=license_name, source=url, documents=[])
+        if preinstalled:
+            package['preinstalled'] = True
+        if license_url:
+            package['license_url'] = license_url
         body = body.strip()
         if body == '(License file not available)':
             unavailable.append(name)
@@ -73,6 +81,11 @@ The result is a notice fragment, not a publishable toolchain package.
                 path = f'{PREFIX}/texts/{checksum}.txt'
                 if checksum not in documents:
                     documents[checksum] = content
+                # The OS repeats licenses with different line wrapping. Preserve each
+                # indexed text and show the first original formatting in the review.
+                words = ' '.join(content.split())
+                if words not in reviewed:
+                    reviewed.add(words)
                     review.append(item)
                 package['documents'].append({'name': title, 'path': path})
         packages.append(package)

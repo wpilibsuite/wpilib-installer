@@ -1,19 +1,19 @@
 {
   "kind": "wpilib-native-tools-lock",
   "releases": {
-    "v2027.0.0-alpha-8": {
-      "date": "2026-10-30",
+    "v2027.1-1.0-beta": {
+      "date": "2026-12-19",
       "source": {
-        "commit": "4817543253e343afcf2b630537e995d74d21db62",
-        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+        "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
+        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       },
       "targets": {
         "linux-x64": {
           "packages": [
             {
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-linuxx86-64.zip",
+              "archive_member": "tools/artifacts/OutlineViewer-2027.1-1.0-beta-linuxx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/outlineviewer/linux/x86-64/outlineviewer",
@@ -27,14 +27,14 @@
                 }
               ],
               "name": "OutlineViewer",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/outlineviewer"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-linuxx86-64.zip",
+              "archive_member": "tools/artifacts/Glass-2027.1-1.0-beta-linuxx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/glass/linux/x86-64/glass",
@@ -48,14 +48,14 @@
                 }
               ],
               "name": "Glass",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/glass"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-linuxx86-64.zip",
+              "archive_member": "tools/artifacts/SysId-2027.1-1.0-beta-linuxx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/sysid/linux/x86-64/sysid",
@@ -69,14 +69,14 @@
                 }
               ],
               "name": "SysId",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/sysid"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-linuxx86-64.zip",
+              "archive_member": "tools/artifacts/DataLogTool-2027.1-1.0-beta-linuxx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/datalogtool/linux/x86-64/datalogtool",
@@ -90,14 +90,14 @@
                 }
               ],
               "name": "DataLogTool",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/datalogtool"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-linuxx86-64.zip",
+              "archive_member": "tools/artifacts/wpical-2027.1-1.0-beta-linuxx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/wpical/linux/x86-64/wpical",
@@ -111,18 +111,18 @@
                 }
               ],
               "name": "wpical",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/wpical"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ]
         },
         "macos-arm64": {
           "packages": [
             {
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/OutlineViewer-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
@@ -136,14 +136,14 @@
                 }
               ],
               "name": "OutlineViewer",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/outlineviewer"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/Glass-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
@@ -157,14 +157,14 @@
                 }
               ],
               "name": "Glass",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/glass"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/SysId-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
@@ -178,14 +178,14 @@
                 }
               ],
               "name": "SysId",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/sysid"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/DataLogTool-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
@@ -199,14 +199,14 @@
                 }
               ],
               "name": "DataLogTool",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/datalogtool"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/wpical-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
@@ -220,18 +220,18 @@
                 }
               ],
               "name": "wpical",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/wpical"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ]
         },
         "macos-x64": {
           "packages": [
             {
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/OutlineViewer-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/outlineviewer/osx/universal/OutlineViewer.app/Contents/MacOS/outlineviewer",
@@ -245,14 +245,14 @@
                 }
               ],
               "name": "OutlineViewer",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/outlineviewer"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/Glass-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/glass/osx/universal/Glass.app/Contents/MacOS/glass",
@@ -266,14 +266,14 @@
                 }
               ],
               "name": "Glass",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/glass"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/SysId-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/sysid/osx/universal/SysId.app/Contents/MacOS/sysid",
@@ -287,14 +287,14 @@
                 }
               ],
               "name": "SysId",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/sysid"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/DataLogTool-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/datalogtool/osx/universal/DataLogTool.app/Contents/MacOS/datalogtool",
@@ -308,14 +308,14 @@
                 }
               ],
               "name": "DataLogTool",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/datalogtool"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-osxuniversal.zip",
+              "archive_member": "tools/artifacts/wpical-2027.1-1.0-beta-osxuniversal.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/wpical/osx/universal/wpical.app/Contents/MacOS/wpical",
@@ -329,18 +329,18 @@
                 }
               ],
               "name": "wpical",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/wpical"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ]
         },
         "windows-x64": {
           "packages": [
             {
-              "archive_member": "tools/artifacts/OutlineViewer-2027.0.0-alpha-8-windowsx86-64.zip",
+              "archive_member": "tools/artifacts/OutlineViewer-2027.1-1.0-beta-windowsx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/outlineviewer/windows/x86-64/outlineviewer.exe",
@@ -354,14 +354,14 @@
                 }
               ],
               "name": "OutlineViewer",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/outlineviewer"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/Glass-2027.0.0-alpha-8-windowsx86-64.zip",
+              "archive_member": "tools/artifacts/Glass-2027.1-1.0-beta-windowsx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/glass/windows/x86-64/glass.exe",
@@ -375,14 +375,14 @@
                 }
               ],
               "name": "Glass",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/glass"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/SysId-2027.0.0-alpha-8-windowsx86-64.zip",
+              "archive_member": "tools/artifacts/SysId-2027.1-1.0-beta-windowsx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/sysid/windows/x86-64/sysid.exe",
@@ -396,14 +396,14 @@
                 }
               ],
               "name": "SysId",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/sysid"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/DataLogTool-2027.0.0-alpha-8-windowsx86-64.zip",
+              "archive_member": "tools/artifacts/DataLogTool-2027.1-1.0-beta-windowsx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/datalogtool/windows/x86-64/datalogtool.exe",
@@ -417,14 +417,14 @@
                 }
               ],
               "name": "DataLogTool",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/datalogtool"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             },
             {
-              "archive_member": "tools/artifacts/wpical-2027.0.0-alpha-8-windowsx86-64.zip",
+              "archive_member": "tools/artifacts/wpical-2027.1-1.0-beta-windowsx86-64.zip",
               "content_source": "maven",
               "dependencies": {},
               "executable": "tools/wpical/windows/x86-64/wpical.exe",
@@ -438,11 +438,11 @@
                 }
               ],
               "name": "wpical",
-              "release_date": "2026-10-30",
+              "release_date": "2026-12-19",
               "roots": [
                 "tools/wpical"
               ],
-              "version": "2027.0.8.1"
+              "version": "2027.1.1.0"
             }
           ],
           "runtime_names": [

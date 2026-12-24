@@ -232,14 +232,17 @@ class SdkPackageTests(unittest.TestCase):
         path = Path(__file__).resolve().parents[1] / 'packaging/wpilib-sdk-lock.json'
         for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
             releases = json.loads(path.read_bytes())['releases']
-            release = releases['v2027.0.0-alpha-8-producer']
+            release = releases['v2027.1-1.0-beta']
             definition = release['targets'][target]
             expand_sdk(release, definition)
             self.assertTrue(all(p['roots'] for p in definition['packages']))
             self.assertEqual(len(definition['packages']), 5)
             classifier = 'windowsx86-64' if target.startswith('windows') else 'osxuniversal' if target.startswith('macos') else 'linuxx86-64'
             artifacts = definition['resolution']['artifacts']
-            self.assertEqual(len(set(artifacts)), 100)
+            self.assertEqual(len(set(artifacts)), 96)
+            self.assertIn('org.ejml:ejml-java9module:0.46.0::jar', artifacts)
+            self.assertIn('org.wpilib.allwpilib:allwpilib-java:2027.1-1.0-beta::jar', artifacts)
+            self.assertIn(f'org.wpilib.thirdparty:libsdl-gpu:3.4.12-6:{classifier}shared:zip', artifacts)
             self.assertFalse(any('{host}' in name for name in artifacts))
             self.assertTrue(any(':' + classifier + ':' in name for name in artifacts))
             self.assertTrue(any(':linuxsystemcore:' in name for name in artifacts))

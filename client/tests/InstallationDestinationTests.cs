@@ -16,7 +16,7 @@ internal static class InstallationDestinationTests
         using var work = new Workspace();
         var home = Path.Combine(work.Path, "home");
         var data = Path.Combine(work.Path, "data");
-        const string year = "2027_alpha7"; // alpha-8's actual wpilibYearFolder
+        const string year = "2027";
         foreach (var blank in new string?[] { null, "", "  " })
         {
             Require(
@@ -154,6 +154,7 @@ internal static class InstallationDestinationTests
                     ".dat",
                     "network.xml",
                     "installerResources",
+                    "toolchain",
                     "wpilib-manager",
                     "WPILibManager.exe",
                     "WPILib Manager.app",

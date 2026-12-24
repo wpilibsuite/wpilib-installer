@@ -50,7 +50,7 @@ internal static class EditorIntegrationTests
             }
             throw new Exception("Invalid editor integration accepted");
         }
-        var editor = Package("org.wpilib.vscode", "1.134.0");
+        var editor = Package("org.wpilib.vscode", "1.151.1");
         string exe =
             OperatingSystem.IsWindows() ? "vscode/Code.exe"
             : OperatingSystem.IsMacOS() ? "vscode/Visual Studio Code.app/Contents/MacOS/Code"
@@ -60,23 +60,23 @@ internal static class EditorIntegrationTests
         {
             editor["upstream"] = new JsonObject
             {
-                ["linux_desktop_id"] = "org.wpilib.vscode-2027-1.134.0",
+                ["linux_desktop_id"] = "org.wpilib.vscode-2027-1.151.1",
             };
             FileRecord(
                 editor,
                 "vscode/VSCode-linux-x64/resources/app/package.json",
-                "{\"desktopName\":\"org.wpilib.vscode-2027-1.134.0.desktop\"}"
+                "{\"desktopName\":\"org.wpilib.vscode-2027-1.151.1.desktop\"}"
             );
             var launch = EditorIntegration.Prepare(root, packages, profile);
             Require(
-                launch.Environment["CHROME_DESKTOP"] == "org.wpilib.vscode-2027-1.134.0.desktop",
+                launch.Environment["CHROME_DESKTOP"] == "org.wpilib.vscode-2027-1.151.1.desktop",
                 "Lost editor desktop identity"
             );
             editor["upstream"]!["linux_desktop_id"] = "../../foreign";
             Reject(() => EditorIntegration.Prepare(root, packages, profile));
-            editor["upstream"]!["linux_desktop_id"] = "org.wpilib.vscode-2027-1.134.0";
+            editor["upstream"]!["linux_desktop_id"] = "org.wpilib.vscode-2027-1.151.1";
         }
-        Package("org.wpilib.jdk", "25.0.4.1002");
+        Package("org.wpilib.jdk", "25.0.5.1001");
         var gradle = Package("org.wpilib.gradle", "9.4.1");
         FileRecord(
             gradle,
@@ -85,7 +85,7 @@ internal static class EditorIntegrationTests
         );
         foreach (var (component, extensions) in EditorIntegration.Extensions)
         {
-            var package = Package(component, "2027.0.8.1");
+            var package = Package(component, "2027.1.1.0");
             foreach (var id in extensions)
             {
                 string[] parts = id.Split('.');
@@ -151,7 +151,7 @@ internal static class EditorIntegrationTests
             "Wrong launch contract"
         );
         Require(
-            start.Environment["JAVA_HOME"] == Path.Combine(root, "jdk"),
+            start.Environment["JAVA_HOME"] == Path.Combine(root, "jdk", "25"),
             "Missing installed JDK"
         );
         Require(
@@ -170,7 +170,7 @@ internal static class EditorIntegrationTests
         );
         Require(File.ReadAllText(seed) == "verified distribution fixture", "Wrong cache seed");
         string shellHome = Path.Combine(work.Path, "shell-home");
-        ShellIntegration.Refresh(root, packages, "2027_alpha7", shellHome);
+        ShellIntegration.Refresh(root, packages, "2027", shellHome);
         foreach (string kind in new[] { "wrapper", "permwrapper" })
             Require(
                 File.ReadAllText(
@@ -188,10 +188,13 @@ internal static class EditorIntegrationTests
         string helper = Path.Combine(
             root,
             "wpilibcode",
-            "wpilibvars2027_alpha7" + (OperatingSystem.IsWindows() ? ".bat" : ".sh")
+            "wpilibvars2027" + (OperatingSystem.IsWindows() ? ".bat" : ".sh")
         );
-        Require(File.Exists(helper), "Missing command-line environment helper");
-        ShellIntegration.Refresh(root, new JsonObject(), "2027_alpha7", shellHome);
+        Require(
+            File.ReadAllText(helper).Replace('\\', '/').Contains("../jdk/25"),
+            "Shell helper must use the versioned JDK"
+        );
+        ShellIntegration.Refresh(root, new JsonObject(), "2027", shellHome);
         Require(!File.Exists(helper), "Retained removed JDK helper");
         string list = Path.Combine(profile, "extensions/extensions.json");
         var entries = JsonNode.Parse(File.ReadAllText(list))!.AsArray();

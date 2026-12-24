@@ -15,6 +15,7 @@ import zipfile
 from installer_tooling.common import digest
 from installer_tooling.gdb_rebuild import GDB, SOURCE_BUNDLE, BUILD_INFO
 from installer_tooling.payload import inventory
+from installer_tooling.recipe_inventory import content_digest
 from installer_tooling.toolchain_notices import SEPARATOR
 from installer_tooling.toolchain_packages import (
     COMPONENT, FIREWALL_ARCHIVE, FIREWALL_PREFIXES, _normalize_archive,
@@ -112,6 +113,28 @@ class ToolchainPackageTests(unittest.TestCase):
         self.assertEqual(data['packages'][0]['dependencies'], {})
         self.assertEqual(len(data['packages'][0]['licenses']), 2)
         self.assertEqual(inventory(spec.parent / COMPONENT), inventory(output))
+
+    def test_versioned_installation_prefix_includes_compiler_and_notices(self):
+        prefix = 'toolchain/2027-6/'
+        files = release_definition(self.lock_path, 'v1', 'linux-x64')[2]['package']['files']
+        expected = {prefix + name: record for name, record in files.items()}
+        self.lock['schema'] = 2
+        upstream = self.lock['releases']['v1']
+        upstream['install_prefix'] = prefix
+        self.definition['package'].update(
+            executable=prefix + self.compiler, content_sha256=content_digest(expected)
+        )
+        self.save()
+        output = normalize(self.lock_path, 'v1', 'linux-x64', self.root / 'normalized',
+                           self.cache, offline=True)
+        spec = package_inputs(self.lock_path, 'v1', 'linux-x64', output, self.root / 'release', revision=1)
+        self.assertEqual(inventory(spec.parent / COMPONENT), expected)
+        self.assertEqual(len(json.loads(spec.read_text())['packages'][0]['licenses']), 2)
+        for invalid in ('../', 'toolchain/2027-6', 'toolchain/2027-6/../'):
+            upstream['install_prefix'] = invalid
+            self.save()
+            with self.subTest(prefix=invalid), self.assertRaisesRegex(ValueError, 'prefix'):
+                release_definition(self.lock_path, 'v1', 'linux-x64')
 
     def test_unexpected_duplicate_link_missing_and_changed_members_fail(self):
         for index, args in enumerate(({'extra':'systemcore/unexpected'}, {'extra':self.compiler},

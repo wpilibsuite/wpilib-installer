@@ -37,7 +37,7 @@ internal static class GradleDaemons
             || packages["org.wpilib.jdk"] is not JsonObject jdk
         )
             return;
-        string javaName = "jdk/bin/" + (OperatingSystem.IsWindows() ? "java.exe" : "java");
+        string javaName = "jdk/25/bin/" + (OperatingSystem.IsWindows() ? "java.exe" : "java");
         var approved = active
             .Where(p => Files.Text(p!["path"]) == javaName)
             .Select(p => p!["pid"]!.GetValue<int>())
@@ -57,10 +57,8 @@ internal static class GradleDaemons
             .ToArray();
         if (launchers.Length != 1 || agents.Length != 1)
             return;
-        // Gradle loads adjacent libraries; authenticate the complete installed distribution.
-        foreach (var package in new[] { gradle, jdk })
-        foreach (var (name, record) in package["file_records"]!.AsObject())
-            Files.Verify(RecoveryFiles.Under(root, name), record!);
+        // Verify the complete distributions, including the JDK's relative license links.
+        RecoveryFiles.VerifyInstalled(root, packages, ["org.wpilib.gradle", "org.wpilib.jdk"]);
         string java = EditorIntegration.Owned(root, jdk, javaName);
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         foreach (

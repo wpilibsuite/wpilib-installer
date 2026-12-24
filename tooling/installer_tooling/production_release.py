@@ -6,7 +6,7 @@ import re
 import shutil
 
 from .bundle_publication import load_candidate
-from .common import atomic_json, digest
+from .common import atomic_json, digest, valid_manager_version
 from .coordinated_release import contained, definition, publication, RUNNERS
 from .external_assets import acquire
 from .production_setup import PRIMARY, BACKUP, MIRRORS
@@ -49,9 +49,7 @@ def plan(root, path, manifest):
         or type(config['initialize']) is not bool
         or type(config['sequence']) is not int
         or config['sequence'] < 1
-        or not re.fullmatch(
-            r'[0-9]+\.[0-9]+\.[0-9]+(?:-[A-Za-z0-9.-]+)?', config['version']
-        )
+        or not valid_manager_version(config['version'])
         or not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', config['bundle_version'])
     ):
         raise ValueError('Invalid production release plan')

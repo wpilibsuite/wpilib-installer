@@ -116,6 +116,11 @@ static class ManagerUpdateTests
                     ["artifacts"] = artifacts,
                 };
             }
+            var beta = Release();
+            beta["version"] = "2027.1-1.0-beta";
+            ManagerUpdates.Validate(source, beta);
+            beta["version"] = "2027.1-1-beta";
+            Reject(() => ManagerUpdates.Validate(source, beta), "missing software minor version");
             var release = Release();
             ManagerUpdates.Validate(source, release, release.DeepClone());
             var sourceArtifacts = release["artifacts"]!.AsObject();

@@ -3,10 +3,10 @@
   "kind": "wpilib-dashboard-release",
   "publisher": "advantagescope",
   "lock": "packaging/upstream-lock.json",
-  "release": "v26.0.2",
-  "baseline": "v26.0.1",
+  "release": "v27.0.0-beta-1",
+  "baseline": "v26.0.2",
   "season": "2027",
-  "channel": "alpha",
+  "channel": "beta",
   "targets": {
     "linux-x64": {
       "revision": 1,

@@ -1,7 +1,7 @@
 # Managed VS Code recipe
 
 `../wpilib-editor-lock.json` pins Microsoft downloads and normalized digests for
-VS Code 1.134.0 and the 1.133.0 upgrade baseline.
+VS Code 1.151.1 and the 1.134.0 upgrade baseline.
 
 The lock covers Windows x64, Linux x64 and both macOS architectures. The macOS
 archive is universal and shares one normalized digest. Linux preserves the archive's
@@ -21,8 +21,8 @@ publishing its reference. The registry authority must authorize
 
 ```sh
 python -m installer_tooling.editor_packages package \
-  --lock packaging/wpilib-editor-lock.json --release 1.134.0 --target linux-x64 \
-  --archive /path/to/VSCode-1.134.0-Linux.tar.gz \
+  --lock packaging/wpilib-editor-lock.json --release 1.151.1 --target linux-x64 \
+  --archive /path/to/VSCode-1.151.1-Linux.tar.gz \
   --revision 1 --output build/editor-fragment
 ```
 
@@ -75,8 +75,8 @@ private caches and installations are never uploaded.
 
 The second gate builds the delivered C# application with disposable editor trust.
 With external networking blocked, it checks missing/wrong browser downloads,
-GUI prerequisite and license review, installation of Microsoft's prior 1.133.0
-release, and an actual upgrade to 1.134.0. Both versions must start a native
+GUI prerequisite and license review, installation of Microsoft's prior 1.134.0
+release, and an actual upgrade to 1.151.1. Both versions must start a native
 window and report their exact version/commit. The upgrade must remove obsolete
 owned files while preserving user JSONC settings. It then deletes the original installer and all input files, uses the
 retained manager to remove and reinstall from verified cache, starts the editor
@@ -94,13 +94,10 @@ flags. This validates the contained desktop library closure and editor sandbox.
 A pristine Ubuntu host's authorization for user namespaces at a custom install
 path still needs a production integration decision and separate desktop testing.
 
-Both pinned SDK releases use 1.134.0, so the publication gate still reports
-`initial-reinstall`. The native client gate separately uses Microsoft's real
-1.133.0 archives as an acceptance-only baseline. Its direct URLs, published
-SHA-256 values, extracted inventories and commit are pinned in the lock; original
-license bytes match 1.134.0 on every platform. This older release is not selected
-by the alpha-8 catalog. The new upgrade gate requires its own successful native
-matrix before it establishes acceptance. Extension activation, offline language
+The native client gate uses Microsoft's previous editor as the upgrade
+baseline. Its direct URLs, published SHA-256 values, extracted inventories and
+commit remain pinned. Run the native matrix with the beta archives before
+claiming acceptance. Extension activation, offline language
 servers, SDK-root discovery and offline builds are covered by the combined
 first-release gate. The metadata-only recipe alone is not production profile activation. See the
 [editor layout contract](../../docs/package-catalog.md#editor-layout-and-activation-contract).

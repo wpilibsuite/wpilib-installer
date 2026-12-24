@@ -322,7 +322,7 @@ installer. The reviewed lock describes the complete tested compatibility set.
                 raise ValueError('Packaged inventory differs from the reviewed inputs')
             if package['id'] == 'org.wpilib.jdk':
                 system, arch = target.split('-')
-                java = 'jdk/bin/java.exe' if system == 'windows' else 'jdk/bin/java'
+                java = 'jdk/25/bin/java.exe' if system == 'windows' else 'jdk/25/bin/java'
                 if binary_architectures(payload / java) != (system, {arch}):
                     raise ValueError('JDK architecture differs from target')
             specs.append({key: package[key] for key in ('id', 'name', 'version', 'dependencies')}

@@ -6,44 +6,6 @@
       "component": "org.wpilib.elastic",
       "releases": [
         {
-          "tag": "v2026.1.1",
-          "version": "2026.1.1.1",
-          "assets": {
-            "windows-x64": {
-              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2026.1.1/Elastic-WPILib-Windows.zip",
-              "sha256": "02137ae1656c06ff36a44b5b093908f118fd58498b0ec29a0f1d6c4a50b4503c",
-              "size": 35137825
-            },
-            "linux-x64": {
-              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2026.1.1/Elastic-WPILib-Linux.zip",
-              "sha256": "143c64f54a2533f6559486dfcaf1e084dc0f45b25a0b667252577c788b1a140a",
-              "size": 38423343
-            },
-            "macos-x64": {
-              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2026.1.1/Elastic-WPILib-macOS.tar.gz",
-              "sha256": "a952fffc4477adb4391d44be5488ae467313d30e172e520f066b2469ac782567",
-              "size": 41515221
-            },
-            "macos-arm64": {
-              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2026.1.1/Elastic-WPILib-macOS.tar.gz",
-              "sha256": "a952fffc4477adb4391d44be5488ae467313d30e172e520f066b2469ac782567",
-              "size": 41515221
-            }
-          },
-          "license": {
-            "url": "https://raw.githubusercontent.com/Gold872/elastic_dashboard/v2026.1.1/LICENSE",
-            "sha256": "b5473e2bcf08d0745aec6703747e57e4bca592e04a3a06c6fb55c93a8822081d",
-            "size": 1099
-          },
-          "release_date": "2026-01-16",
-          "content_sha256": {
-            "linux-x64": "abeb19cbfb2053448de98542c5c7d6f4e5047267d97ec433a24584e6eec3ff6a",
-            "macos-arm64": "5960fa3c023beb6dcb325d696437f52d2a61425bf4992c5a0153f00624042fe6",
-            "macos-x64": "5960fa3c023beb6dcb325d696437f52d2a61425bf4992c5a0153f00624042fe6",
-            "windows-x64": "668b56091249db7c8237ca43571d2308cb5451ee433dab0cc0aa51ff80f8fd70"
-          }
-        },
-        {
           "tag": "v2026.1.2",
           "version": "2026.1.2.1",
           "assets": {
@@ -80,6 +42,44 @@
             "macos-x64": "b22fb896cd48f45bc0f391df46e159c8455b879afd1319e21c6ecd219b2d8240",
             "windows-x64": "56f60a923c80db47c937da1390e0af4e9103994238fd317dc588c0df9987e5a7"
           }
+        },
+        {
+          "tag": "v2027.0.0-beta1",
+          "version": "2027.0.0.1",
+          "assets": {
+            "windows-x64": {
+              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2027.0.0-beta1/Elastic-WPILib-Windows.zip",
+              "sha256": "6f0b7a7f7e74f8f4ed33db618aa09eba382aea25e23bc56d5f431eb1c1c01034",
+              "size": 46244490
+            },
+            "linux-x64": {
+              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2027.0.0-beta1/Elastic-WPILib-Linux.zip",
+              "sha256": "3a48b3e5f6fef4928d8ac09e148e12ca2eadb33ee730d9584d972fbc8f34bbc9",
+              "size": 43655165
+            },
+            "macos-x64": {
+              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2027.0.0-beta1/Elastic-WPILib-macOS.tar.gz",
+              "sha256": "2acb799470f3712128815c3087809b8787073447f536d12530567e689c45e67b",
+              "size": 57506399
+            },
+            "macos-arm64": {
+              "url": "https://github.com/Gold872/elastic_dashboard/releases/download/v2027.0.0-beta1/Elastic-WPILib-macOS.tar.gz",
+              "sha256": "2acb799470f3712128815c3087809b8787073447f536d12530567e689c45e67b",
+              "size": 57506399
+            }
+          },
+          "license": {
+            "url": "https://raw.githubusercontent.com/Gold872/elastic_dashboard/v2027.0.0-beta1/LICENSE",
+            "sha256": "b5473e2bcf08d0745aec6703747e57e4bca592e04a3a06c6fb55c93a8822081d",
+            "size": 1099
+          },
+          "release_date": "2026-12-18",
+          "content_sha256": {
+            "linux-x64": "6162cc59e571a4118f1dfd8eae16e9d323f45dc75e3853813feb6557f53969ea",
+            "macos-arm64": "283f618e507c62946254e192137e7432aaf3d66f6238b4b1c305f78dffaa66cd",
+            "macos-x64": "283f618e507c62946254e192137e7432aaf3d66f6238b4b1c305f78dffaa66cd",
+            "windows-x64": "4f0d6b0dfadeaf49a53e4fdd582dddaad6a284bf41441f2413c4df7566feabbc"
+          }
         }
       ]
     },
@@ -87,44 +87,6 @@
       "repository": "Mechanical-Advantage/AdvantageScope",
       "component": "org.wpilib.advantagescope",
       "releases": [
-        {
-          "tag": "v26.0.1",
-          "version": "26.0.1.1",
-          "assets": {
-            "windows-x64": {
-              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v26.0.1/advantagescope-wpilib-win-x64.zip",
-              "sha256": "0ee2993734bd93af5a7fc3f27e87e8b6aea673f3935429ff893b245f806da086",
-              "size": 211949832
-            },
-            "linux-x64": {
-              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v26.0.1/advantagescope-wpilib-linux-x64.zip",
-              "sha256": "7945c042624191b56c1bc559017d108d5d0b5533c1eb72359dfd13a92f70b2bf",
-              "size": 173731546
-            },
-            "macos-x64": {
-              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v26.0.1/advantagescope-wpilib-mac-x64.tar.gz",
-              "sha256": "0ed717dd287c7fd05183b4b74d08d9fe30fc095e0eabc3ccc8808673eb3f425d",
-              "size": 217288271
-            },
-            "macos-arm64": {
-              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v26.0.1/advantagescope-wpilib-mac-arm64.tar.gz",
-              "sha256": "d2bee335a5d7adbb71dad1394c269ccb8aa170ac0e68d013aa370221a68392ac",
-              "size": 210651293
-            }
-          },
-          "license": {
-            "url": "https://raw.githubusercontent.com/Mechanical-Advantage/AdvantageScope/v26.0.1/LICENSE",
-            "sha256": "e803095555f5a2a7198296cafdc3e691f398a8024cc75146f9e6502e48354e9a",
-            "size": 1600
-          },
-          "release_date": "2026-02-28",
-          "content_sha256": {
-            "linux-x64": "4dbde329515a00a9544bd927c85f6af6136687f8a477986498c22018dd121c10",
-            "macos-arm64": "bbb6fc4ef7161ddb4e9f4e605d4139abc2f4e883f6ce8681c760b975e762cb5d",
-            "macos-x64": "f67fdeceda19402ce8f12b5dbb5dc86154dcf396249e03b602eb26a809536ede",
-            "windows-x64": "696356ac5614e6cfaae90265110e025299e5976ed30f75fe22823f4c34daad74"
-          }
-        },
         {
           "tag": "v26.0.2",
           "version": "26.0.2.1",
@@ -161,6 +123,44 @@
             "macos-arm64": "8f1e37365fe51470db540c7b1f3e1543a7283c75f9a3e58ad4b69f2dca62e595",
             "macos-x64": "28c97eeb2b89e5046081899c05cd25d15c9706aa0b4ba91172b9ae73036af0a7",
             "windows-x64": "bf4be99c1fa064d41b395b9d2a2312c8525fa02b6f052863af2f2d00715b94cb"
+          }
+        },
+        {
+          "tag": "v27.0.0-beta-1",
+          "version": "27.0.0.1",
+          "assets": {
+            "windows-x64": {
+              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v27.0.0-beta-1/advantagescope-wpilib-win-x64.zip",
+              "sha256": "937e51bfaabceebf327ea015783de10777741f35ca4bfa3ff37a783149cc71d3",
+              "size": 223096080
+            },
+            "linux-x64": {
+              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v27.0.0-beta-1/advantagescope-wpilib-linux-x64.zip",
+              "sha256": "34852949d9cf5fe062068f2f53a944b1594ab749a2a0a7b41bc62248b57ff08b",
+              "size": 174726597
+            },
+            "macos-x64": {
+              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v27.0.0-beta-1/advantagescope-wpilib-mac-x64.tar.gz",
+              "sha256": "b7756e54ff709a6da0fc8562ba10be183d97711c88001e265c0c6987b0945f1d",
+              "size": 216807703
+            },
+            "macos-arm64": {
+              "url": "https://github.com/Mechanical-Advantage/AdvantageScope/releases/download/v27.0.0-beta-1/advantagescope-wpilib-mac-arm64.tar.gz",
+              "sha256": "d54ca9bd1ef1cff2e942f43eb7712fca13286e170f3665c5711c13da9e71bae1",
+              "size": 209410480
+            }
+          },
+          "license": {
+            "url": "https://raw.githubusercontent.com/Mechanical-Advantage/AdvantageScope/v27.0.0-beta-1/LICENSE",
+            "sha256": "e803095555f5a2a7198296cafdc3e691f398a8024cc75146f9e6502e48354e9a",
+            "size": 1600
+          },
+          "release_date": "2026-11-25",
+          "content_sha256": {
+            "linux-x64": "2dd41a09db6e920c674db394df7b8a36cd8f7a879983f20e2c2490ded7ae870c",
+            "macos-arm64": "d40e51489cc8a47e68cc3e46ea7373866f769115aa8ebb7a55457f5663031369",
+            "macos-x64": "f269c0d45df8bc08640ebacba6af974533720b869b8a403db040ad9ade4cb7f4",
+            "windows-x64": "a0c9c9d711a08438f0a195c229cdc8eac6396b3f4bbb5a14fb9a3dffd24a01a6"
           }
         }
       ]

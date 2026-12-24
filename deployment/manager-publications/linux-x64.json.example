@@ -19,7 +19,7 @@
   },
   "release": {
     "sequence": 1,
-    "version": "2027.0.0-alpha.8",
+    "version": "2027.1-1.0-beta",
     "source_revision": "REVIEWED_40_CHARACTER_BUILD_SHA"
   }
 }

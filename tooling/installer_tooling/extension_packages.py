@@ -1,4 +1,4 @@
-"""Pinned alpha-8 editor extension fragments with a versioned fixed-root adapter."""
+"""Pinned beta 1 editor extension fragments with a versioned fixed-root adapter."""
 import argparse
 import hashlib
 import json
@@ -21,10 +21,9 @@ GROUPS = {
     'org.wpilib.vscode.cpp': ('distribution', {'ms-vscode.cpptools'}),
     'org.wpilib.vscode.java': ('distribution', {'redhat.java', 'vscjava.vscode-java-debug', 'vscjava.vscode-java-dependency'}),
 }
-MAC_ROOT_BEFORE = 'return i.join(t,".wpilib",n)'
-MAC_ROOT_AFTER = 'return i.join(t,"wpilib",n)'
-MAC_SETTINGS_BEFORE = 'def homeRoot = new File(userFolder, ".wpilib")'
-MAC_SETTINGS_AFTER = 'def homeRoot = new File(userFolder, "wpilib")'
+MAC_ROOT_BEFORE = 'return path.join(homeDir, ".wpilib", year);'
+MAC_ROOT_AFTER = 'return path.join(homeDir, "wpilib", year);'
+MAC_SETTINGS = 'def homeRoot = new File(userFolder, "wpilib")'
 EDITOR_ADAPTER = Path(__file__).with_name('assets') / 'wpilib_editor_adapter.js'
 
 
@@ -39,8 +38,8 @@ def release_definition(lock_path, release, target):
     identities = {}
     for upstream in lock['releases'].values():
         definition = upstream['targets'][target]
-        if definition['wpilib_year_folder'] != '2027_alpha7':
-            raise ValueError('The alpha-8 root adapter requires its reviewed release folder')
+        if definition['wpilib_year_folder'] != '2027':
+            raise ValueError('The beta 1 root adapter requires its reviewed release folder')
         validate_records(definition['legacy_files'])
         extensions = {}
         for extension in definition['extensions']:
@@ -123,21 +122,26 @@ def populate(definition, inputs, output):
                 raise ValueError('Extension identity or dependency closure changed')
             if extension['id'] == 'wpilibsuite.vscode-wpilib':
                 if manifest.get('main') != './out/extension':
-                    raise ValueError('WPILib activation entry differs from the reviewed alpha-8 extension')
+                    raise ValueError('WPILib activation entry differs from the reviewed beta 1 extension')
                 script = source / 'out/extension.js'
                 text = script.read_text(encoding='utf-8')
                 if text.count(MAC_ROOT_BEFORE) != 1:
-                    raise ValueError('WPILib root adapter no longer matches the reviewed alpha-8 extension')
+                    raise ValueError('WPILib root adapter no longer matches the reviewed beta 1 extension')
                 script.write_text(text.replace(MAC_ROOT_BEFORE, MAC_ROOT_AFTER), encoding='utf-8', newline='')
                 settings = source / 'resources/gradle/shared/settings.gradle'
                 text = settings.read_text(encoding='utf-8')
-                if text.count(MAC_SETTINGS_BEFORE) != 1:
+                # Beta 1's Gradle template already uses the public macOS root.
+                if text.count(MAC_SETTINGS) != 1 or "String wpilibYear = '2027'" not in text:
                     raise ValueError('WPILib project template no longer matches the reviewed root adapter')
-                settings.write_text(text.replace(MAC_SETTINGS_BEFORE, MAC_SETTINGS_AFTER), encoding='utf-8', newline='')
                 manifest['version'] = extension['installed_version']
                 manifest['main'] = './installer-integration.js'
+                commands = manifest['contributes']['commands']
+                if any(item['command'] == 'wpilibcore.startTool' for item in commands):
+                    raise ValueError('WPILib already contributes the managed tool command')
+                commands.append({'command': 'wpilibcore.startTool', 'category': 'WPILib',
+                                 'title': 'Start Tool', 'enablement': 'isWorkspaceTrusted'})
                 (source / 'installer-integration.js').write_bytes(EDITOR_ADAPTER.read_bytes())
-                manifest['wpilibInstallerIntegration'] = {'revision': 2, 'sourceVersion': extension['version'],
+                manifest['wpilibInstallerIntegration'] = {'revision': 3, 'sourceVersion': extension['version'],
                                                           'sdkFolder': definition['wpilib_year_folder']}
                 manifest_path.write_bytes(canonical(manifest))
             elif extension['installed_version'] != extension['version']:

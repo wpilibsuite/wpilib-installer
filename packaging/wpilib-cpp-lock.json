@@ -1,7 +1,7 @@
 {
   "kind": "wpilib-cpp-sdk-lock",
   "releases": {
-    "v2027.0.0-alpha-8-producer": {
+    "v2027.1-1.0-beta": {
       "notice_inputs": [
         {
           "destinations": [
@@ -9,26 +9,26 @@
           ],
           "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
           "size": 1539,
-          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
         },
         {
           "destinations": [
             "licenses/org.wpilib.cpp/ThirdPartyNotices.txt"
           ],
-          "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-          "size": 106648,
-          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/ThirdPartyNotices.txt"
+          "sha256": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9",
+          "size": 113807,
+          "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/ThirdPartyNotices.txt"
         }
       ],
       "source": {
-        "commit": "4817543253e343afcf2b630537e995d74d21db62",
+        "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
         "gradlerio": {
-          "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+          "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+          "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
           "repository": "https://github.com/wpilibsuite/GradleRIO"
         },
-        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+        "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+        "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
         "repository": "https://github.com/wpilibsuite/allwpilib"
       },
       "targets": {
@@ -37,41 +37,41 @@
             "content_source": "maven",
             "dependencies": {
               "org.wpilib.build": {
-                "exact": "2027.0.8.4"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.sdk.common": {
-                "exact": "2027.0.8.2"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.toolchain.systemcore": {
-                "exact": "14.3.0.2"
+                "exact": "14.3.0.4"
               }
             },
             "id": "org.wpilib.cpp",
-            "license_source_count": 98,
+            "license_source_count": 120,
             "name": "WPILib C++ SDK",
             "provenance": {
               "recipe": "cpp-sdk-v1",
-              "release": "v2027.0.0-alpha-8",
+              "release": "v2027.1-1.0-beta",
               "source": {
-                "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                 "gradlerio": {
-                  "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                  "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                   "repository": "https://github.com/wpilibsuite/GradleRIO"
                 },
-                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                 "repository": "https://github.com/wpilibsuite/allwpilib"
               }
             },
             "publisher": "core",
-            "release_date": "2026-10-30",
-            "version": "2027.0.8.3"
+            "release_date": "2026-12-19",
+            "version": "2027.1.1.0"
           },
           "tested_dependencies": {
-            "org.wpilib.build": "2027.0.8.4",
-            "org.wpilib.sdk.common": "2027.0.8.2",
-            "org.wpilib.toolchain.systemcore": "14.3.0.2"
+            "org.wpilib.build": "2027.1.1.0",
+            "org.wpilib.sdk.common": "2027.1.1.0",
+            "org.wpilib.toolchain.systemcore": "14.3.0.4"
           }
         },
         "macos-arm64": {
@@ -79,41 +79,41 @@
             "content_source": "maven",
             "dependencies": {
               "org.wpilib.build": {
-                "exact": "2027.0.8.3"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.sdk.common": {
-                "exact": "2027.0.8.2"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.toolchain.systemcore": {
-                "exact": "14.3.0.1"
+                "exact": "14.3.0.3"
               }
             },
             "id": "org.wpilib.cpp",
-            "license_source_count": 98,
+            "license_source_count": 120,
             "name": "WPILib C++ SDK",
             "provenance": {
               "recipe": "cpp-sdk-v1",
-              "release": "v2027.0.0-alpha-8",
+              "release": "v2027.1-1.0-beta",
               "source": {
-                "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                 "gradlerio": {
-                  "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                  "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                   "repository": "https://github.com/wpilibsuite/GradleRIO"
                 },
-                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                 "repository": "https://github.com/wpilibsuite/allwpilib"
               }
             },
             "publisher": "core",
-            "release_date": "2026-10-30",
-            "version": "2027.0.8.1"
+            "release_date": "2026-12-19",
+            "version": "2027.1.1.0"
           },
           "tested_dependencies": {
-            "org.wpilib.build": "2027.0.8.3",
-            "org.wpilib.sdk.common": "2027.0.8.2",
-            "org.wpilib.toolchain.systemcore": "14.3.0.1"
+            "org.wpilib.build": "2027.1.1.0",
+            "org.wpilib.sdk.common": "2027.1.1.0",
+            "org.wpilib.toolchain.systemcore": "14.3.0.3"
           }
         },
         "macos-x64": {
@@ -121,41 +121,41 @@
             "content_source": "maven",
             "dependencies": {
               "org.wpilib.build": {
-                "exact": "2027.0.8.3"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.sdk.common": {
-                "exact": "2027.0.8.2"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.toolchain.systemcore": {
-                "exact": "14.3.0.1"
+                "exact": "14.3.0.3"
               }
             },
             "id": "org.wpilib.cpp",
-            "license_source_count": 98,
+            "license_source_count": 120,
             "name": "WPILib C++ SDK",
             "provenance": {
               "recipe": "cpp-sdk-v1",
-              "release": "v2027.0.0-alpha-8",
+              "release": "v2027.1-1.0-beta",
               "source": {
-                "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                 "gradlerio": {
-                  "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                  "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                   "repository": "https://github.com/wpilibsuite/GradleRIO"
                 },
-                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                 "repository": "https://github.com/wpilibsuite/allwpilib"
               }
             },
             "publisher": "core",
-            "release_date": "2026-10-30",
-            "version": "2027.0.8.1"
+            "release_date": "2026-12-19",
+            "version": "2027.1.1.0"
           },
           "tested_dependencies": {
-            "org.wpilib.build": "2027.0.8.3",
-            "org.wpilib.sdk.common": "2027.0.8.2",
-            "org.wpilib.toolchain.systemcore": "14.3.0.1"
+            "org.wpilib.build": "2027.1.1.0",
+            "org.wpilib.sdk.common": "2027.1.1.0",
+            "org.wpilib.toolchain.systemcore": "14.3.0.3"
           }
         },
         "windows-x64": {
@@ -163,41 +163,41 @@
             "content_source": "maven",
             "dependencies": {
               "org.wpilib.build": {
-                "exact": "2027.0.8.3"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.sdk.common": {
-                "exact": "2027.0.8.2"
+                "exact": "2027.1.1.0"
               },
               "org.wpilib.toolchain.systemcore": {
-                "exact": "14.3.0.1"
+                "exact": "14.3.0.3"
               }
             },
             "id": "org.wpilib.cpp",
-            "license_source_count": 98,
+            "license_source_count": 120,
             "name": "WPILib C++ SDK",
             "provenance": {
               "recipe": "cpp-sdk-v1",
-              "release": "v2027.0.0-alpha-8",
+              "release": "v2027.1-1.0-beta",
               "source": {
-                "commit": "4817543253e343afcf2b630537e995d74d21db62",
+                "commit": "3a04a9104501d41c2ea4faf74c307eb6f95d2d0f",
                 "gradlerio": {
-                  "commit": "56db067ed9d52b5732c9f930f234b81d3ecef3ba",
-                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/56db067ed9d52b5732c9f930f234b81d3ecef3ba/LICENSE",
+                  "commit": "9a02931d1a64de1652e98a3976d1195036091d65",
+                  "license_url": "https://raw.githubusercontent.com/wpilibsuite/GradleRIO/9a02931d1a64de1652e98a3976d1195036091d65/LICENSE",
                   "repository": "https://github.com/wpilibsuite/GradleRIO"
                 },
-                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md",
-                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.0.0-alpha-8",
+                "license_url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md",
+                "release_url": "https://github.com/wpilibsuite/allwpilib/releases/tag/v2027.1-1.0-beta",
                 "repository": "https://github.com/wpilibsuite/allwpilib"
               }
             },
             "publisher": "core",
-            "release_date": "2026-10-30",
-            "version": "2027.0.8.1"
+            "release_date": "2026-12-19",
+            "version": "2027.1.1.0"
           },
           "tested_dependencies": {
-            "org.wpilib.build": "2027.0.8.3",
-            "org.wpilib.sdk.common": "2027.0.8.2",
-            "org.wpilib.toolchain.systemcore": "14.3.0.1"
+            "org.wpilib.build": "2027.1.1.0",
+            "org.wpilib.sdk.common": "2027.1.1.0",
+            "org.wpilib.toolchain.systemcore": "14.3.0.3"
           }
         }
       }

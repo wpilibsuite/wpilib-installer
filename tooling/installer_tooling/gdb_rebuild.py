@@ -196,7 +196,7 @@ def build(work, output, cache, *, recipe=RECIPE, image='wpilib-gdb-builder:22.04
 
 
 
-def stage_candidate(sdk, debugger, output, *, lock_path='packaging/wpilib-toolchain-lock.json', release='v2027-1'):
+def stage_candidate(sdk, debugger, output, *, lock_path='packaging/wpilib-toolchain-lock.json', release='v2027-6'):
     """Overlay only the checked debugger onto an intact locked compiler candidate.
 
     This deliberately emits no publisher specification. A new package lock and
@@ -208,7 +208,9 @@ def stage_candidate(sdk, debugger, output, *, lock_path='packaging/wpilib-toolch
     if output.exists() or output.is_relative_to(sdk) or output.is_relative_to(debugger):
         raise ValueError('Debugger candidate output must be new and separate')
     from .recipe_inventory import verify_content
-    package = release_definition(lock_path, release, 'linux-x64')[2]['package']
+    _, upstream, definition = release_definition(lock_path, release, 'linux-x64')
+    prefix = upstream.get('install_prefix', '')
+    package = definition['package']
     expected = inventory(sdk)
     if 'content_sha256' in package:
         verify_content(package, expected)
@@ -227,18 +229,18 @@ def stage_candidate(sdk, debugger, output, *, lock_path='packaging/wpilib-toolch
             or manifest.get('source_bundle_sha256') != digest(payload / SOURCE_BUNDLE)
             or binary_architectures(payload / GDB) != ('linux', {'x64'})):
         raise ValueError('Debugger handoff identity differs from its manifest')
-    if SOURCE_BUNDLE in expected or BUILD_INFO in expected or GDB not in expected:
+    if prefix + SOURCE_BUNDLE in expected or prefix + BUILD_INFO in expected or prefix + GDB not in expected:
         raise ValueError('Debugger overlay conflicts with the original package')
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.gdb-candidate-', dir=output.parent) as temporary:
         tree = Path(temporary) / 'sdk'
         shutil.copytree(sdk, tree, symlinks=True)
         for name in records:
-            destination = tree / name
+            destination = tree / prefix / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.unlink(missing_ok=True)
             shutil.copy2(payload / name, destination)
-        if inventory(tree) != expected | records:
+        if inventory(tree) != expected | {prefix + name: record for name, record in records.items()}:
             raise ValueError('Compiler candidate changed outside the debugger overlay')
         tree.rename(output)
     return output

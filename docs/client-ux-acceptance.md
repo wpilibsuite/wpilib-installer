@@ -59,7 +59,7 @@ the all-selected initial state, duplicate dependency elimination, advanced
 customization and return navigation, empty selection, offline prerequisites,
 review cancellation, same-root legacy rejection with unchanged files, installation
 after legacy removal, other seasonal roots left untouched, and retained
-maintenance. Use the released alpha-8 inputs for real-package testing, preserving
+maintenance. Use the released `2027.1-1.0-beta` inputs for real-package testing, preserving
 generated SDK upgrade coverage. Inspect populated and minimum-size
 screens and expanded text with `tools/dev_ui.py`; verify keyboard/screen-reader
 navigation, focus and step announcements, then run applicable native lifecycle

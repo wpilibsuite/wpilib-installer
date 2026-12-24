@@ -1,5 +1,5 @@
 {
-  "channel": "alpha",
+  "channel": "beta",
   "composition": "packaging/release-composition.json",
   "external_maven": {
     "central": {
@@ -55,56 +55,56 @@
         "sha256": "46a30190c68b63d01e80a4044097c250bbbc3209a45f0dc5a4d0e2a1ed5b80a7",
         "size": 1700
       },
-      "io/avaje/avaje-json-core/3.14/avaje-json-core-3.14-sources.jar": {
-        "sha256": "e14a54c0fdfae27503119316dfef45755f49f4ed6950cb0482029f7b2ab75938",
-        "size": 83377
+      "io/avaje/avaje-json-core/3.16/avaje-json-core-3.16-sources.jar": {
+        "sha256": "ee043aeb5d31987daa6b7c51c41e3c2c68eb955a3cef316f389e78837f81ba6a",
+        "size": 83405
       },
-      "io/avaje/avaje-json-core/3.14/avaje-json-core-3.14.jar": {
-        "sha256": "2d7420e261f45625e0077c2ac108e0af81e347e76d6c511ca318f6bedf608582",
-        "size": 130744
+      "io/avaje/avaje-json-core/3.16/avaje-json-core-3.16.jar": {
+        "sha256": "4d284ff6b12d5c19596ba68a6d3da1955adc26581f6796a6a9c8ffbd7ebda329",
+        "size": 129873
       },
-      "io/avaje/avaje-json-core/3.14/avaje-json-core-3.14.pom": {
-        "sha256": "8215676c9c725bceabde2f7e8e57195a7dc7dd953e88a98419e1d30b1fddc6db",
+      "io/avaje/avaje-json-core/3.16/avaje-json-core-3.16.pom": {
+        "sha256": "29640e5a70cec16136a9addc6c078cca14b9110d6f121afa9fa9934bd56ab8d4",
         "size": 2624
       },
-      "io/avaje/avaje-jsonb-generator/3.14/avaje-jsonb-generator-3.14-sources.jar": {
-        "sha256": "3985953a391f2dbb7c3307e054f55718a7b2cf3f716ad3198f70e3adcc015e08",
-        "size": 127736
+      "io/avaje/avaje-jsonb-generator/3.16/avaje-jsonb-generator-3.16-sources.jar": {
+        "sha256": "c6e4e95d385991cd5cc5c7db90ce474e4cd756db0dc2fb9f01d2c0da30966332",
+        "size": 128852
       },
-      "io/avaje/avaje-jsonb-generator/3.14/avaje-jsonb-generator-3.14.jar": {
-        "sha256": "7357d83e0a30f65df1ac7c40265559f540485dabf5d04bdd0687d39220614300",
-        "size": 260695
+      "io/avaje/avaje-jsonb-generator/3.16/avaje-jsonb-generator-3.16.jar": {
+        "sha256": "a55ad8de2b3e25a647bf0695881e4c391c44369904590f21471d73eea9f8df61",
+        "size": 262923
       },
-      "io/avaje/avaje-jsonb-generator/3.14/avaje-jsonb-generator-3.14.pom": {
-        "sha256": "737abaf86744e2ac62d9b96f690c1a38a49cbf554ed251f1b2b33171fbeb9035",
+      "io/avaje/avaje-jsonb-generator/3.16/avaje-jsonb-generator-3.16.pom": {
+        "sha256": "37bf99272075ea5fbd62d302f99912c7158e77707a3ee0b4570c49630bb4a497",
         "size": 2438
       },
-      "io/avaje/avaje-jsonb-inject-plugin/3.14/avaje-jsonb-inject-plugin-3.14-sources.jar": {
-        "sha256": "e2bd24e2dcd22f705dea7fb60b2374488c148b4eaf8b3cfc39fda66386574ce7",
-        "size": 3275
+      "io/avaje/avaje-jsonb-inject-plugin/3.16/avaje-jsonb-inject-plugin-3.16-sources.jar": {
+        "sha256": "6b43af3c30baf80a14f5c0f86cc019f93b25f877f78521c1fdcbdb53d9bdbf76",
+        "size": 3281
       },
-      "io/avaje/avaje-jsonb-inject-plugin/3.14/avaje-jsonb-inject-plugin-3.14.jar": {
-        "sha256": "714dc5a50e9ec884d795191b6abe7790339ef9272cc3452994e13f4604967bb1",
-        "size": 3049
+      "io/avaje/avaje-jsonb-inject-plugin/3.16/avaje-jsonb-inject-plugin-3.16.jar": {
+        "sha256": "78dfd3f0c296010abd9c4f83e77e2022d0720de80f356fba70cb538685d8aa01",
+        "size": 3051
       },
-      "io/avaje/avaje-jsonb-inject-plugin/3.14/avaje-jsonb-inject-plugin-3.14.pom": {
-        "sha256": "05ae8fa6b25241c73247713ec73ddde1cf08beb2bdaf31e8b8dcf15c88eb208e",
+      "io/avaje/avaje-jsonb-inject-plugin/3.16/avaje-jsonb-inject-plugin-3.16.pom": {
+        "sha256": "df1639cd038caffa15c3410d7b1a41b18ee871bff6694ac3a190ce8c0e63e91e",
         "size": 1389
       },
-      "io/avaje/avaje-jsonb-parent/3.14/avaje-jsonb-parent-3.14.pom": {
-        "sha256": "19ff4a0b254c8d6faa1cb38d8f7f326662d47a9a3aa19f0e977b514040ff56c3",
-        "size": 1796
+      "io/avaje/avaje-jsonb-parent/3.16/avaje-jsonb-parent-3.16.pom": {
+        "sha256": "09e241f5cac3caaf4c0b5049d81474413f93338c59cfd734e1a69ed243083d01",
+        "size": 1838
       },
-      "io/avaje/avaje-jsonb/3.14/avaje-jsonb-3.14-sources.jar": {
-        "sha256": "c5fc7f52e26a5e199a83613100459b4def6aa85513b78a3559707f6db2dddd4b",
-        "size": 45739
+      "io/avaje/avaje-jsonb/3.16/avaje-jsonb-3.16-sources.jar": {
+        "sha256": "4e163512a6e86522944c3d6e512dccf6716f940e33fb3de3cab87af90cfa3420",
+        "size": 45788
       },
-      "io/avaje/avaje-jsonb/3.14/avaje-jsonb-3.14.jar": {
-        "sha256": "893c40343e9c8420eb5cdda6e0789a450ee020093c5415a5617dc441e2198f77",
-        "size": 127015
+      "io/avaje/avaje-jsonb/3.16/avaje-jsonb-3.16.jar": {
+        "sha256": "f4c2567cfd501273ac1f1b660132c39b55b0fb0a9f2a10186aed0516f879cbdc",
+        "size": 127337
       },
-      "io/avaje/avaje-jsonb/3.14/avaje-jsonb-3.14.pom": {
-        "sha256": "790fd00d96e516bcb73f13c5a321c8e1ca5585ecf6bd173a888130202d3d60df",
+      "io/avaje/avaje-jsonb/3.16/avaje-jsonb-3.16.pom": {
+        "sha256": "9027b71338992acb982192fb32d0ea6f78a5f82e8ff0cdec343faddb83cd4ea2",
         "size": 1515
       },
       "io/avaje/avaje-spi-core/2.17/avaje-spi-core-2.17-sources.jar": {
@@ -215,133 +215,21 @@
         "sha256": "5f0c0e2cdbd6d788302fa84b28d0c538a06334ba0812fc64252050907222d30b",
         "size": 7669
       },
-      "org/ejml/ejml-cdense/0.46.0/ejml-cdense-0.46.0-sources.jar": {
-        "sha256": "bd1f02b086dd542cdc9087fad38abe6a8b62add59f72b05540cb317c2c604f98",
-        "size": 77528
+      "org/ejml/ejml-java9module/0.46.0/ejml-java9module-0.46.0-sources.jar": {
+        "sha256": "6fb8498f13040c19a4df4d7c6933783cbc3a083ad212abcfc2b6d7388532b941",
+        "size": 1448578
       },
-      "org/ejml/ejml-cdense/0.46.0/ejml-cdense-0.46.0.jar": {
-        "sha256": "bcae1ca55fc546b9f13e21042467281458f04b11d8e21015f248c6aebb9b2ab3",
-        "size": 86865
+      "org/ejml/ejml-java9module/0.46.0/ejml-java9module-0.46.0.jar": {
+        "sha256": "88315ebaef7941a6f79b665c354461219f44830fa5441924026614a96889abba",
+        "size": 1729975
       },
-      "org/ejml/ejml-cdense/0.46.0/ejml-cdense-0.46.0.module": {
-        "sha256": "1c35828c30dc3eff94f150dee6040da72a8b95f775b6575773e544fa46f4ee6a",
-        "size": 3848
+      "org/ejml/ejml-java9module/0.46.0/ejml-java9module-0.46.0.module": {
+        "sha256": "5a378d133094930605b209d43375cb6b49e187e474c9a77138f1c29b849c5ccc",
+        "size": 3529
       },
-      "org/ejml/ejml-cdense/0.46.0/ejml-cdense-0.46.0.pom": {
-        "sha256": "7f8da9329d67afbe6740d18999b71de189b480124fe97387039c4abb9abcea01",
-        "size": 1707
-      },
-      "org/ejml/ejml-core/0.46.0/ejml-core-0.46.0-sources.jar": {
-        "sha256": "0be56c178fdc82552e49ce1fea3455ab2de70baaa75d2daf04fb04b57484e1c8",
-        "size": 260098
-      },
-      "org/ejml/ejml-core/0.46.0/ejml-core-0.46.0.jar": {
-        "sha256": "b22ec8685ecfb53b23635d11d50b99eaccce7f71e294f6c0a378658bc6779369",
-        "size": 288876
-      },
-      "org/ejml/ejml-core/0.46.0/ejml-core-0.46.0.module": {
-        "sha256": "5fda037a6cd92dd3203cf3056cde76915f3d5d821b165d96157e3629a9e4943a",
-        "size": 3463
-      },
-      "org/ejml/ejml-core/0.46.0/ejml-core-0.46.0.pom": {
-        "sha256": "23b2781c4dc16049d80e97ed2f2ea701b21214ef725bb187af77fb38f2886814",
-        "size": 1499
-      },
-      "org/ejml/ejml-ddense/0.46.0/ejml-ddense-0.46.0-sources.jar": {
-        "sha256": "d7f0a25f56d084e9bd1f13b693c1b70aa9a314e7127750360b7060a05481c580",
-        "size": 392525
-      },
-      "org/ejml/ejml-ddense/0.46.0/ejml-ddense-0.46.0.jar": {
-        "sha256": "5e056bb27c1f39e612e8d05b3467bf1f05d0dc6c73f6b73a85fddf73127f901f",
-        "size": 436872
-      },
-      "org/ejml/ejml-ddense/0.46.0/ejml-ddense-0.46.0.module": {
-        "sha256": "bf17b34707398b82d4aec686025bac0bb56418f6a97532f3cece02206b968086",
-        "size": 3851
-      },
-      "org/ejml/ejml-ddense/0.46.0/ejml-ddense-0.46.0.pom": {
-        "sha256": "a7a6bc51f8113d6d1761bedf7c83eb44497a38ac84508f4037c1a9bf761b26fe",
-        "size": 1707
-      },
-      "org/ejml/ejml-dsparse/0.46.0/ejml-dsparse-0.46.0-sources.jar": {
-        "sha256": "bad2e7885dcdabdfd2f74320295ea513ab6877d0631048ecf6027831702adc8e",
-        "size": 82167
-      },
-      "org/ejml/ejml-dsparse/0.46.0/ejml-dsparse-0.46.0.jar": {
-        "sha256": "3d3679e89895c5b9abc78ab7407c5b9218b247d38de5fa5ad8395c1b4d1ee30b",
-        "size": 96242
-      },
-      "org/ejml/ejml-dsparse/0.46.0/ejml-dsparse-0.46.0.module": {
-        "sha256": "ec8ef1b3e10b1505b0c48a301d087acf920334fee93c8ea89dd0235a863df1cb",
-        "size": 4167
-      },
-      "org/ejml/ejml-dsparse/0.46.0/ejml-dsparse-0.46.0.pom": {
-        "sha256": "ce153ed2009ae564a2c377663249c3c4cc9dd2adb2389b0e958d23ba7b187d9b",
-        "size": 1881
-      },
-      "org/ejml/ejml-fdense/0.46.0/ejml-fdense-0.46.0-sources.jar": {
-        "sha256": "dba7e844d7469daa7b64b5f49a0ff52d1949ce8c723e6f3f26d1101588f362f0",
-        "size": 396316
-      },
-      "org/ejml/ejml-fdense/0.46.0/ejml-fdense-0.46.0.jar": {
-        "sha256": "cfb01f81014f53cfb1def140b76150541123bfe886589d4b9043fc0d0125b688",
-        "size": 435342
-      },
-      "org/ejml/ejml-fdense/0.46.0/ejml-fdense-0.46.0.module": {
-        "sha256": "bbd18b2aac5622c5843794dc6e8987cbf42b9f64a224971ca83cd0d1ce3d478d",
-        "size": 3851
-      },
-      "org/ejml/ejml-fdense/0.46.0/ejml-fdense-0.46.0.pom": {
-        "sha256": "40773f6793f0e1195fc848b07fe94192c107c78afced1b48387ffa6d51b249f4",
-        "size": 1707
-      },
-      "org/ejml/ejml-fsparse/0.46.0/ejml-fsparse-0.46.0-sources.jar": {
-        "sha256": "e869d4b9b2d10c936ed94c5b1278a9e20d3178df00a4ae9c33bf2db2405fd904",
-        "size": 81924
-      },
-      "org/ejml/ejml-fsparse/0.46.0/ejml-fsparse-0.46.0.jar": {
-        "sha256": "b834c5851ecdf65390af5cc487ef3167baf8ed4bd84463d42cc21591369b49aa",
-        "size": 95481
-      },
-      "org/ejml/ejml-fsparse/0.46.0/ejml-fsparse-0.46.0.module": {
-        "sha256": "a10ae960fff47d36b2fa92fc4e2e68850bc106286ae613b8edbf86088db35672",
-        "size": 4167
-      },
-      "org/ejml/ejml-fsparse/0.46.0/ejml-fsparse-0.46.0.pom": {
-        "sha256": "a740878422b7d1f36a992e70fb8c05efb0bfae05bdffdcee6ce0e2b2c2aeaec4",
-        "size": 1881
-      },
-      "org/ejml/ejml-simple/0.46.0/ejml-simple-0.46.0-sources.jar": {
-        "sha256": "9f9e683bbb8e2b7afb2114a59993656b784a8a98b1cf08f696c06d927ed5a99c",
-        "size": 94255
-      },
-      "org/ejml/ejml-simple/0.46.0/ejml-simple-0.46.0.jar": {
-        "sha256": "9f5dc17cde87c00570278aae3d9b2efcdd5b5e058728d6929ae892816c419f25",
-        "size": 214577
-      },
-      "org/ejml/ejml-simple/0.46.0/ejml-simple-0.46.0.module": {
-        "sha256": "3d1190905f0d6a8278fd9001bcca92444d9d375441ba22324b349b91edea3299",
-        "size": 5714
-      },
-      "org/ejml/ejml-simple/0.46.0/ejml-simple-0.46.0.pom": {
-        "sha256": "1f61b72110b51de71981eda87aed52c3ad20e18a30a8fe41210d8c0c79728bdf",
-        "size": 2747
-      },
-      "org/ejml/ejml-zdense/0.46.0/ejml-zdense-0.46.0-sources.jar": {
-        "sha256": "b5994d5983c9d5994b0d6c5c22ed3f127a1ad453e2c0d5ff696e3de72fb2bcda",
-        "size": 76496
-      },
-      "org/ejml/ejml-zdense/0.46.0/ejml-zdense-0.46.0.jar": {
-        "sha256": "6c0b124b7cdcec8387aa608f5e46304385ad0536dc7b790f5b0eab988c2e5dbc",
-        "size": 87328
-      },
-      "org/ejml/ejml-zdense/0.46.0/ejml-zdense-0.46.0.module": {
-        "sha256": "b2ec80baed226c83446fbe5ae20a9539f3ee8c64b3276f0198728649d7002d85",
-        "size": 3848
-      },
-      "org/ejml/ejml-zdense/0.46.0/ejml-zdense-0.46.0.pom": {
-        "sha256": "b8eea0e196a9bae99b0cee55317e78f13a1c5407c87cb400dab251bac7a27bf7",
-        "size": 1707
+      "org/ejml/ejml-java9module/0.46.0/ejml-java9module-0.46.0.pom": {
+        "sha256": "d15fb76f60369acc115813fdf5c332d78f93372b8865a28bd9c5573920551994",
+        "size": 1506
       },
       "org/junit/junit-bom/5.10.1/junit-bom-5.10.1.pom": {
         "sha256": "21c4b0286f4b20069577ff4b20978a85c100ac8a46b6f1c8672fbaab337bc3f2",
@@ -545,56 +433,56 @@
         "sha256": "328db4fa90b5499caf78420fd18597925dfea0ca60df985f31466d528afe297d",
         "size": 1495
       },
-      "org/wpilib/GradleRIO/2027.0.0-alpha-8/GradleRIO-2027.0.0-alpha-8.jar": {
-        "sha256": "bb76f5c6384a1c7166053d14cd6586157a6cf8a6ce1fdd3f266e229d6b906f13",
-        "size": 149992
+      "org/wpilib/GradleRIO/2027.1-1.0-beta/GradleRIO-2027.1-1.0-beta.jar": {
+        "sha256": "5ec3690f2ae86c716f630661fb218f726ee8305517f1dadb896a373972f40242",
+        "size": 156326
       },
-      "org/wpilib/GradleRIO/2027.0.0-alpha-8/GradleRIO-2027.0.0-alpha-8.module": {
-        "sha256": "060a4f254cbc8ca645343465e6d3482fcb70748fd6a858c4c22d34a4ee848473",
-        "size": 4596
+      "org/wpilib/GradleRIO/2027.1-1.0-beta/GradleRIO-2027.1-1.0-beta.module": {
+        "sha256": "ab5098892a0a8a70813baf3bd759e9cec5e1ac367c3824d026b6c6d1dad43f87",
+        "size": 4587
       },
-      "org/wpilib/GradleRIO/2027.0.0-alpha-8/GradleRIO-2027.0.0-alpha-8.pom": {
-        "sha256": "0172ec75e6b5d2086f1e32d09f018a42c376c2557524d23d036975afb4d8489d",
-        "size": 1339
+      "org/wpilib/GradleRIO/2027.1-1.0-beta/GradleRIO-2027.1-1.0-beta.pom": {
+        "sha256": "d23c784aef73f3c19533c5aba61250f574870266e32a62f2519c8ab2a18d8619",
+        "size": 1338
       },
-      "org/wpilib/GradleRIO/org.wpilib.GradleRIO.gradle.plugin/2027.0.0-alpha-8/org.wpilib.GradleRIO.gradle.plugin-2027.0.0-alpha-8.pom": {
-        "sha256": "2928f176097bf2b4ee2eaba4343c3935a01c8b5ec9a7ea7cf076da8b89f2e561",
-        "size": 664
+      "org/wpilib/GradleRIO/org.wpilib.GradleRIO.gradle.plugin/2027.1-1.0-beta/org.wpilib.GradleRIO.gradle.plugin-2027.1-1.0-beta.pom": {
+        "sha256": "21f0157b2fef50f1703594aa82d11f6c85e68ca791683d9f3e11a95a448db385",
+        "size": 662
       },
-      "org/wpilib/ToolchainPlugin/2027.14.3/ToolchainPlugin-2027.14.3.jar": {
-        "sha256": "1243bafb72e5d9639fa18546ae76c0b8a66ae5e8a77405239401ba94d6735205",
-        "size": 58629
+      "org/wpilib/ToolchainPlugin/2027.16.4/ToolchainPlugin-2027.16.4.jar": {
+        "sha256": "1dbc1ec2f94e514350794d8952e7f09dd8c5364541b1adec49856852a0ed8655",
+        "size": 58921
       },
-      "org/wpilib/ToolchainPlugin/2027.14.3/ToolchainPlugin-2027.14.3.module": {
-        "sha256": "38844b550f2bb5caf152bc4297aec4379d73d915be753f6aeec72944f42aa9d6",
+      "org/wpilib/ToolchainPlugin/2027.16.4/ToolchainPlugin-2027.16.4.module": {
+        "sha256": "638975a1f244f984d5ab0dbbf83996c3dd730dfdd585ebf5c8ff97e69f1417a8",
         "size": 4260
       },
-      "org/wpilib/ToolchainPlugin/2027.14.3/ToolchainPlugin-2027.14.3.pom": {
-        "sha256": "487df436d3e744aacfa28ca75b829696918dcc36a0717efcf7f2a047d8c702c6",
+      "org/wpilib/ToolchainPlugin/2027.16.4/ToolchainPlugin-2027.16.4.pom": {
+        "sha256": "9c1b4e4799f723af0d5c8a810d19dfbbad5812e3d938b947c088917ef73ebc4f",
         "size": 1158
       },
-      "org/wpilib/gradle-cpp-vscode/2027.0.0/gradle-cpp-vscode-2027.0.0.jar": {
-        "sha256": "23fb35fe7c4dbf491d801ba82a0dacad02d8d39667428171befdf5d9903ea30f",
-        "size": 44418
+      "org/wpilib/gradle-cpp-vscode/2027.1.0/gradle-cpp-vscode-2027.1.0.jar": {
+        "sha256": "41d22f2cd63abe3b6ab52e6944d31895d777fb4c3745168b53d19165f2be10fb",
+        "size": 45727
       },
-      "org/wpilib/gradle-cpp-vscode/2027.0.0/gradle-cpp-vscode-2027.0.0.module": {
-        "sha256": "860e9a8708a40fb909adc3ec6b99a054ec7bdc057b0d79b1fb90c7e836510fe9",
+      "org/wpilib/gradle-cpp-vscode/2027.1.0/gradle-cpp-vscode-2027.1.0.module": {
+        "sha256": "1a4c9d6ace3ec78ecc65024472bc52566e08bf7746938917db09e6a5edf2e298",
         "size": 3933
       },
-      "org/wpilib/gradle-cpp-vscode/2027.0.0/gradle-cpp-vscode-2027.0.0.pom": {
-        "sha256": "6a0773e885dfe10e3aa304ac5b15dd20fdc780193c53f409c8ec86a59ac1dba0",
+      "org/wpilib/gradle-cpp-vscode/2027.1.0/gradle-cpp-vscode-2027.1.0.pom": {
+        "sha256": "6598854e54c528a99be3903013916549f13e4afb1c2e0c7d5a0ac6a630002b7f",
         "size": 973
       },
-      "org/wpilib/native-utils/2027.14.3/native-utils-2027.14.3.jar": {
-        "sha256": "4b83614cbd6a1fdcda25282a17b4fd38d9091218d5342874bd46b86652e9dbf2",
-        "size": 843000
+      "org/wpilib/native-utils/2027.16.4/native-utils-2027.16.4.jar": {
+        "sha256": "b98342e35db5b2c34b824a709e7b30c4084b7ababcbd229fdd908840ed7a9162",
+        "size": 847842
       },
-      "org/wpilib/native-utils/2027.14.3/native-utils-2027.14.3.module": {
-        "sha256": "a387d4ee837f1b39e7da483c00ac43677f47dcec01d9d076329773f9fa71f15c",
+      "org/wpilib/native-utils/2027.16.4/native-utils-2027.16.4.module": {
+        "sha256": "880d2330d1b0bbcb3e8e4c7e6cbe75cb5d7f3e6e475f15824340cdcb7e86dc38",
         "size": 4581
       },
-      "org/wpilib/native-utils/2027.14.3/native-utils-2027.14.3.pom": {
-        "sha256": "1fe0845940d30acf671a7d6b70b434fce0ef1c66e7530a3d17118c4bebbebb44",
+      "org/wpilib/native-utils/2027.16.4/native-utils-2027.16.4.pom": {
+        "sha256": "ae7c9cc5b952e1a8cff006c2375513127aaffef0f4d81d83308ec52a81989f44",
         "size": 1534
       }
     }
@@ -653,7 +541,7 @@
       "recipes": {
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         },
         "compiler": {
           "debugger_source": {
@@ -667,84 +555,84 @@
             "recipe": "packaging/toolchains/linux-gdb"
           },
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1-gdb2"
+          "release": "v2027-6-gdb2"
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer"
+          "release": "v2027.1-1.0-beta"
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "LICENSE.md",
               "format": "file",
               "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
               "size": 1539,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
             },
             {
               "destination": "ThirdPartyNotices.txt",
               "format": "file",
-              "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-              "size": 106648,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/ThirdPartyNotices.txt"
+              "sha256": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9",
+              "size": 113807,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/ThirdPartyNotices.txt"
             }
           ]
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vsCodeExtensions/cpptools-linux-x64.vsix",
               "format": "file",
-              "sha256": "a20e25a83228d7854a5623c49f00c33737782bfdde874feff417fe2d9b52c002",
-              "size": 140980689,
-              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.34.4/cpptools-linux-x64.vsix"
+              "sha256": "858052d1c920f9448debeb336952b5f2da3d1c684c4417de819216d009942fde",
+              "size": 142263364,
+              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.35.6/cpptools-linux-x64.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "format": "file",
-              "sha256": "87627e24dbb5b01137decc0265f043cb08adad22af3c195f1ba39898dafb1588",
-              "size": 3479669,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.59.0/file/vscjava.vscode-java-debug-0.59.0.vsix"
+              "sha256": "f09ebe358a7b08b3c17b21b8d8207b0649acad120eb6f1604dc4f15379f59d66",
+              "size": 3461057,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.60.0/file/vscjava.vscode-java-debug-0.60.0.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "format": "file",
-              "sha256": "51772b9c945b796a7fee46529466f12f16b51648d12ec12e7699a4d94dc36a4a",
-              "size": 394213,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.6/file/vscjava.vscode-java-dependency-0.27.6.vsix"
+              "sha256": "da7c82e61e69f66dfe0ad66a3bb517772944ee065122b672ccf7de40dd3bb469",
+              "size": 349098,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.7/file/vscjava.vscode-java-dependency-0.27.7.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "destination": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "format": "file",
-              "sha256": "011639c3ee347b9591895bfc77d8cf28f836c053d0a49ae4a83efe9dc473a603",
-              "size": 53868079,
-              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.55.0/vscode-java-1.55.0-995.vsix"
+              "sha256": "80a6b852577aec37510b1f975e188279181e8c30ab5cae88812d941cd2d11bff",
+              "size": 54395892,
+              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.57.0/vscode-java-1.57.0-1110.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "destination": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "format": "file",
-              "sha256": "21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4",
-              "size": 879096,
-              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.0.0-alpha-8/vscode-wpilib-2027.0.0-alpha-8.vsix"
+              "sha256": "af4ce0bb1f6999323390034d45d356bf10de3746a00194c81a922977b664da7a",
+              "size": 904647,
+              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.1.1-beta-1/vscode-wpilib-2027.1.1-beta-1.vsix"
             }
           ]
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "exclude_members": [
@@ -757,15 +645,15 @@
                   "member": "frc-docs"
                 }
               ],
-              "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-              "size": 73054363,
+              "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+              "size": 46270504,
               "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
             }
           ]
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "format": "archive",
@@ -783,7 +671,7 @@
         },
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "installUtils/gradle-9.4.1-bin.zip",
@@ -796,37 +684,65 @@
               "format": "archive",
               "select": [
                 {
-                  "destination": "jdk",
-                  "member": "jdk-25.0.4.1+1"
+                  "destination": "jdk/25",
+                  "member": "jdk-25.0.5.1+2"
                 }
               ],
-              "sha256": "dbb698396d478e7fa2b1e50f4103324b2a99b90569ee27c33f2261f9215cf41e",
-              "size": 141329719,
-              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_linux_hotspot_25.0.4.1_1.tar.gz"
+              "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+              "size": 141362230,
+              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz"
+            },
+            {
+              "destination": "vendordeps/CommandsV2.json",
+              "format": "file",
+              "sha256": "ca5e908f801a6d51992680745b0bbc07ada6353561d6a1e51ffa401ccbab3e5c",
+              "size": 1117,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv2/CommandsV2.json"
+            },
+            {
+              "destination": "vendordeps/CommandsV3.json",
+              "format": "file",
+              "sha256": "76261931f7d9c04accf9d98bed37b319f304e73ca17ab621461a3e7fe85b7a5a",
+              "size": 634,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv3/CommandsV3.json"
+            },
+            {
+              "destination": "vendordeps/CameraServer.json",
+              "format": "file",
+              "sha256": "0a53bd01a00eec9e6f337993809aa6330a8caaf18bb86a0f5c75035d99574304",
+              "size": 2898,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/cameraserver/CameraServer.json"
+            },
+            {
+              "destination": "vendordeps/AprilTag.json",
+              "format": "file",
+              "sha256": "d476deb6308b85753fed7d78052cc3a808acaf64af3e2b8a282a19b71030a5fb",
+              "size": 2291,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/apriltag/AprilTag.json"
             }
           ]
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8"
+          "release": "v2027.1-1.0-beta"
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vendordeps/RomiVendordep.json",
               "format": "file",
-              "sha256": "d3968b3e0de2ac36484e45843dacce52a6ad5f331c78e8229dc5276ce91d36ce",
+              "sha256": "b1a7f29083350fbc56c3dd9c57f12bba4910a7ff1ecb1525579f82424b9e7e3e",
               "size": 884,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/romiVendordep/RomiVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/romiVendordep/RomiVendordep.json"
             },
             {
               "destination": "vendordeps/XRPVendordep.json",
               "format": "file",
-              "sha256": "60a0d231c4e2f609c3063149f08f1ea0b5368512e1e510dd961eda966339adc5",
+              "sha256": "e070e9d18f1ace3200e7de7f1cceaf42a77c2cdf4cd1e9697828d95a46e41d83",
               "size": 877,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/xrpVendordep/XRPVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/xrpVendordep/XRPVendordep.json"
             }
           ]
         }
@@ -883,88 +799,88 @@
       "recipes": {
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1"
+          "release": "v2027-6"
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer"
+          "release": "v2027.1-1.0-beta"
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "LICENSE.md",
               "format": "file",
               "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
               "size": 1539,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
             },
             {
               "destination": "ThirdPartyNotices.txt",
               "format": "file",
-              "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-              "size": 106648,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/ThirdPartyNotices.txt"
+              "sha256": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9",
+              "size": 113807,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/ThirdPartyNotices.txt"
             }
           ]
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vsCodeExtensions/cpptools-macOS-arm64.vsix",
               "format": "file",
-              "sha256": "ca2360ae4ebeaa74aa013c7de03d78385952b488079c5dcd5e2c0bfc063d62ea",
-              "size": 92588464,
-              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.34.4/cpptools-macOS-arm64.vsix"
+              "sha256": "34d28ec78819bf086e463b4f3f0199c04e4d2f389f632005aea99906045ecf0a",
+              "size": 93903849,
+              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.35.6/cpptools-macOS-arm64.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "format": "file",
-              "sha256": "87627e24dbb5b01137decc0265f043cb08adad22af3c195f1ba39898dafb1588",
-              "size": 3479669,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.59.0/file/vscjava.vscode-java-debug-0.59.0.vsix"
+              "sha256": "f09ebe358a7b08b3c17b21b8d8207b0649acad120eb6f1604dc4f15379f59d66",
+              "size": 3461057,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.60.0/file/vscjava.vscode-java-debug-0.60.0.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "format": "file",
-              "sha256": "51772b9c945b796a7fee46529466f12f16b51648d12ec12e7699a4d94dc36a4a",
-              "size": 394213,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.6/file/vscjava.vscode-java-dependency-0.27.6.vsix"
+              "sha256": "da7c82e61e69f66dfe0ad66a3bb517772944ee065122b672ccf7de40dd3bb469",
+              "size": 349098,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.7/file/vscjava.vscode-java-dependency-0.27.7.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "destination": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "format": "file",
-              "sha256": "011639c3ee347b9591895bfc77d8cf28f836c053d0a49ae4a83efe9dc473a603",
-              "size": 53868079,
-              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.55.0/vscode-java-1.55.0-995.vsix"
+              "sha256": "80a6b852577aec37510b1f975e188279181e8c30ab5cae88812d941cd2d11bff",
+              "size": 54395892,
+              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.57.0/vscode-java-1.57.0-1110.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "destination": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "format": "file",
-              "sha256": "21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4",
-              "size": 879096,
-              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.0.0-alpha-8/vscode-wpilib-2027.0.0-alpha-8.vsix"
+              "sha256": "af4ce0bb1f6999323390034d45d356bf10de3746a00194c81a922977b664da7a",
+              "size": 904647,
+              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.1.1-beta-1/vscode-wpilib-2027.1.1-beta-1.vsix"
             }
           ]
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "exclude_members": [
@@ -977,15 +893,15 @@
                   "member": "frc-docs"
                 }
               ],
-              "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-              "size": 73054363,
+              "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+              "size": 46270504,
               "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
             }
           ]
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "format": "archive",
@@ -1003,7 +919,7 @@
         },
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "installUtils/gradle-9.4.1-bin.zip",
@@ -1016,37 +932,65 @@
               "format": "archive",
               "select": [
                 {
-                  "destination": "jdk",
-                  "member": "jdk-25.0.4.1+1/Contents/Home"
+                  "destination": "jdk/25",
+                  "member": "jdk-25.0.5.1+2/Contents/Home"
                 }
               ],
-              "sha256": "61979887f7506a24a57439ff99adb8b3a7fc89977d9cfe3b8984f58a981b7b9d",
-              "size": 136355078,
-              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.4.1_1.tar.gz"
+              "sha256": "248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b",
+              "size": 136452381,
+              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz"
+            },
+            {
+              "destination": "vendordeps/CommandsV2.json",
+              "format": "file",
+              "sha256": "ca5e908f801a6d51992680745b0bbc07ada6353561d6a1e51ffa401ccbab3e5c",
+              "size": 1117,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv2/CommandsV2.json"
+            },
+            {
+              "destination": "vendordeps/CommandsV3.json",
+              "format": "file",
+              "sha256": "76261931f7d9c04accf9d98bed37b319f304e73ca17ab621461a3e7fe85b7a5a",
+              "size": 634,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv3/CommandsV3.json"
+            },
+            {
+              "destination": "vendordeps/CameraServer.json",
+              "format": "file",
+              "sha256": "0a53bd01a00eec9e6f337993809aa6330a8caaf18bb86a0f5c75035d99574304",
+              "size": 2898,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/cameraserver/CameraServer.json"
+            },
+            {
+              "destination": "vendordeps/AprilTag.json",
+              "format": "file",
+              "sha256": "d476deb6308b85753fed7d78052cc3a808acaf64af3e2b8a282a19b71030a5fb",
+              "size": 2291,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/apriltag/AprilTag.json"
             }
           ]
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8"
+          "release": "v2027.1-1.0-beta"
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vendordeps/RomiVendordep.json",
               "format": "file",
-              "sha256": "d3968b3e0de2ac36484e45843dacce52a6ad5f331c78e8229dc5276ce91d36ce",
+              "sha256": "b1a7f29083350fbc56c3dd9c57f12bba4910a7ff1ecb1525579f82424b9e7e3e",
               "size": 884,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/romiVendordep/RomiVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/romiVendordep/RomiVendordep.json"
             },
             {
               "destination": "vendordeps/XRPVendordep.json",
               "format": "file",
-              "sha256": "60a0d231c4e2f609c3063149f08f1ea0b5368512e1e510dd961eda966339adc5",
+              "sha256": "e070e9d18f1ace3200e7de7f1cceaf42a77c2cdf4cd1e9697828d95a46e41d83",
               "size": 877,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/xrpVendordep/XRPVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/xrpVendordep/XRPVendordep.json"
             }
           ]
         }
@@ -1103,88 +1047,88 @@
       "recipes": {
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1"
+          "release": "v2027-6"
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer"
+          "release": "v2027.1-1.0-beta"
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "LICENSE.md",
               "format": "file",
               "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
               "size": 1539,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
             },
             {
               "destination": "ThirdPartyNotices.txt",
               "format": "file",
-              "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-              "size": 106648,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/ThirdPartyNotices.txt"
+              "sha256": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9",
+              "size": 113807,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/ThirdPartyNotices.txt"
             }
           ]
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vsCodeExtensions/cpptools-macOS-x64.vsix",
               "format": "file",
-              "sha256": "292d4b547f2d75449d8c93f345b682e4d9eb226f7fc272b0a6799f4d98c67c1c",
-              "size": 118231899,
-              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.34.4/cpptools-macOS-x64.vsix"
+              "sha256": "687263dab867b8a37a879c3a62ce836cef410ffacac8c178d47e00f5021f632b",
+              "size": 119685670,
+              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.35.6/cpptools-macOS-x64.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "format": "file",
-              "sha256": "87627e24dbb5b01137decc0265f043cb08adad22af3c195f1ba39898dafb1588",
-              "size": 3479669,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.59.0/file/vscjava.vscode-java-debug-0.59.0.vsix"
+              "sha256": "f09ebe358a7b08b3c17b21b8d8207b0649acad120eb6f1604dc4f15379f59d66",
+              "size": 3461057,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.60.0/file/vscjava.vscode-java-debug-0.60.0.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "format": "file",
-              "sha256": "51772b9c945b796a7fee46529466f12f16b51648d12ec12e7699a4d94dc36a4a",
-              "size": 394213,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.6/file/vscjava.vscode-java-dependency-0.27.6.vsix"
+              "sha256": "da7c82e61e69f66dfe0ad66a3bb517772944ee065122b672ccf7de40dd3bb469",
+              "size": 349098,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.7/file/vscjava.vscode-java-dependency-0.27.7.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "destination": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "format": "file",
-              "sha256": "011639c3ee347b9591895bfc77d8cf28f836c053d0a49ae4a83efe9dc473a603",
-              "size": 53868079,
-              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.55.0/vscode-java-1.55.0-995.vsix"
+              "sha256": "80a6b852577aec37510b1f975e188279181e8c30ab5cae88812d941cd2d11bff",
+              "size": 54395892,
+              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.57.0/vscode-java-1.57.0-1110.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "destination": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "format": "file",
-              "sha256": "21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4",
-              "size": 879096,
-              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.0.0-alpha-8/vscode-wpilib-2027.0.0-alpha-8.vsix"
+              "sha256": "af4ce0bb1f6999323390034d45d356bf10de3746a00194c81a922977b664da7a",
+              "size": 904647,
+              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.1.1-beta-1/vscode-wpilib-2027.1.1-beta-1.vsix"
             }
           ]
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "exclude_members": [
@@ -1197,15 +1141,15 @@
                   "member": "frc-docs"
                 }
               ],
-              "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-              "size": 73054363,
+              "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+              "size": 46270504,
               "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
             }
           ]
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "format": "archive",
@@ -1223,7 +1167,7 @@
         },
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "installUtils/gradle-9.4.1-bin.zip",
@@ -1236,37 +1180,65 @@
               "format": "archive",
               "select": [
                 {
-                  "destination": "jdk",
-                  "member": "jdk-25.0.4.1+1/Contents/Home"
+                  "destination": "jdk/25",
+                  "member": "jdk-25.0.5.1+2/Contents/Home"
                 }
               ],
-              "sha256": "e6229d9504f7922053ab31821b9e6bee8761daf7b026a3476d1a027563009880",
-              "size": 120256199,
-              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_mac_hotspot_25.0.4.1_1.tar.gz"
+              "sha256": "b4b96fb7b9babd1b4faab1238e1835d0d7dd77b0690d220643c749a9ac00db36",
+              "size": 120339006,
+              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_mac_hotspot_25.0.5.1_2.tar.gz"
+            },
+            {
+              "destination": "vendordeps/CommandsV2.json",
+              "format": "file",
+              "sha256": "ca5e908f801a6d51992680745b0bbc07ada6353561d6a1e51ffa401ccbab3e5c",
+              "size": 1117,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv2/CommandsV2.json"
+            },
+            {
+              "destination": "vendordeps/CommandsV3.json",
+              "format": "file",
+              "sha256": "76261931f7d9c04accf9d98bed37b319f304e73ca17ab621461a3e7fe85b7a5a",
+              "size": 634,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv3/CommandsV3.json"
+            },
+            {
+              "destination": "vendordeps/CameraServer.json",
+              "format": "file",
+              "sha256": "0a53bd01a00eec9e6f337993809aa6330a8caaf18bb86a0f5c75035d99574304",
+              "size": 2898,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/cameraserver/CameraServer.json"
+            },
+            {
+              "destination": "vendordeps/AprilTag.json",
+              "format": "file",
+              "sha256": "d476deb6308b85753fed7d78052cc3a808acaf64af3e2b8a282a19b71030a5fb",
+              "size": 2291,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/apriltag/AprilTag.json"
             }
           ]
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8"
+          "release": "v2027.1-1.0-beta"
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vendordeps/RomiVendordep.json",
               "format": "file",
-              "sha256": "d3968b3e0de2ac36484e45843dacce52a6ad5f331c78e8229dc5276ce91d36ce",
+              "sha256": "b1a7f29083350fbc56c3dd9c57f12bba4910a7ff1ecb1525579f82424b9e7e3e",
               "size": 884,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/romiVendordep/RomiVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/romiVendordep/RomiVendordep.json"
             },
             {
               "destination": "vendordeps/XRPVendordep.json",
               "format": "file",
-              "sha256": "60a0d231c4e2f609c3063149f08f1ea0b5368512e1e510dd961eda966339adc5",
+              "sha256": "e070e9d18f1ace3200e7de7f1cceaf42a77c2cdf4cd1e9697828d95a46e41d83",
               "size": 877,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/xrpVendordep/XRPVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/xrpVendordep/XRPVendordep.json"
             }
           ]
         }
@@ -1323,88 +1295,88 @@
       "recipes": {
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1"
+          "release": "v2027-6"
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer"
+          "release": "v2027.1-1.0-beta"
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "LICENSE.md",
               "format": "file",
               "sha256": "fb89d94504564dc7c78694c5f4291e23cda05ecfe45a003ca4911d493009115d",
               "size": 1539,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/LICENSE.md"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/LICENSE.md"
             },
             {
               "destination": "ThirdPartyNotices.txt",
               "format": "file",
-              "sha256": "1db0b7aedfaa4d881628f4e71d9ff4fb358e142ec27b40434ae13c13c2b08c12",
-              "size": 106648,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/ThirdPartyNotices.txt"
+              "sha256": "d035990dd40a979d0fdc29c18d61f9bbfe4927a0f04cf99c5c8b6e5cf36b68a9",
+              "size": 113807,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/ThirdPartyNotices.txt"
             }
           ]
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vsCodeExtensions/cpptools-windows-x64.vsix",
               "format": "file",
-              "sha256": "6e199cda39c0ad14cce93eb02fb3d95ec5b7661cef7744b1c04f73320c77f96e",
-              "size": 106365327,
-              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.34.4/cpptools-windows-x64.vsix"
+              "sha256": "5821e3d884792f02ba0da1ffb198770d241e82a441ccf364a043b6fbad8c80eb",
+              "size": 106875312,
+              "url": "https://github.com/microsoft/vscode-cpptools/releases/download/v1.35.6/cpptools-windows-x64.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.59.0.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-debug-0.60.0.vsix",
               "format": "file",
-              "sha256": "87627e24dbb5b01137decc0265f043cb08adad22af3c195f1ba39898dafb1588",
-              "size": 3479669,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.59.0/file/vscjava.vscode-java-debug-0.59.0.vsix"
+              "sha256": "f09ebe358a7b08b3c17b21b8d8207b0649acad120eb6f1604dc4f15379f59d66",
+              "size": 3461057,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-debug/0.60.0/file/vscjava.vscode-java-debug-0.60.0.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.6.vsix",
+              "destination": "vsCodeExtensions/vscjava.vscode-java-dependency-0.27.7.vsix",
               "format": "file",
-              "sha256": "51772b9c945b796a7fee46529466f12f16b51648d12ec12e7699a4d94dc36a4a",
-              "size": 394213,
-              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.6/file/vscjava.vscode-java-dependency-0.27.6.vsix"
+              "sha256": "da7c82e61e69f66dfe0ad66a3bb517772944ee065122b672ccf7de40dd3bb469",
+              "size": 349098,
+              "url": "https://open-vsx.org/api/vscjava/vscode-java-dependency/0.27.7/file/vscjava.vscode-java-dependency-0.27.7.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-java-1.55.0-995.vsix",
+              "destination": "vsCodeExtensions/vscode-java-1.57.0-1110.vsix",
               "format": "file",
-              "sha256": "011639c3ee347b9591895bfc77d8cf28f836c053d0a49ae4a83efe9dc473a603",
-              "size": 53868079,
-              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.55.0/vscode-java-1.55.0-995.vsix"
+              "sha256": "80a6b852577aec37510b1f975e188279181e8c30ab5cae88812d941cd2d11bff",
+              "size": 54395892,
+              "url": "https://github.com/redhat-developer/vscode-java/releases/download/v1.57.0/vscode-java-1.57.0-1110.vsix"
             },
             {
-              "destination": "vsCodeExtensions/vscode-wpilib-2027.0.0-alpha-8.vsix",
+              "destination": "vsCodeExtensions/vscode-wpilib-2027.1.1-beta-1.vsix",
               "format": "file",
-              "sha256": "21f0f21418ffad867c763d6b3bf2ac299f9a4b7a8d41c18a9cafe324fdedeac4",
-              "size": 879096,
-              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.0.0-alpha-8/vscode-wpilib-2027.0.0-alpha-8.vsix"
+              "sha256": "af4ce0bb1f6999323390034d45d356bf10de3746a00194c81a922977b664da7a",
+              "size": 904647,
+              "url": "https://github.com/wpilibsuite/vscode-wpilib/releases/download/v2027.1.1-beta-1/vscode-wpilib-2027.1.1-beta-1.vsix"
             }
           ]
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "exclude_members": [
@@ -1417,15 +1389,15 @@
                   "member": "frc-docs"
                 }
               ],
-              "sha256": "7b26ecd6d3bd3562afe11b6fab4525aae7141cc0a01b69bd7271932e64ae4008",
-              "size": 73054363,
+              "sha256": "5cab5f2f16bf7b89bec22feeb3470a096514bfda0ee1dbe37c3eb7b8cf7b9dfc",
+              "size": 46270504,
               "url": "https://buildmedia.readthedocs.org/media/htmlzip/frc-docs/latest/frc-docs.zip"
             }
           ]
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "format": "archive",
@@ -1443,7 +1415,7 @@
         },
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "installUtils/gradle-9.4.1-bin.zip",
@@ -1456,7 +1428,7 @@
               "format": "archive",
               "select": [
                 {
-                  "destination": "jdk",
+                  "destination": "jdk/25",
                   "files": [
                     "NOTICE",
                     "bin/api-ms-win-core-console-l1-1-0.dll",
@@ -1887,36 +1859,64 @@
                     "lib/tzmappings",
                     "release"
                   ],
-                  "member": "jdk-25.0.4.1+1"
+                  "member": "jdk-25.0.5.1+2"
                 }
               ],
-              "sha256": "00c847d804f4a78e9f04f2683faf14fed898535b177b7fc704486cb0284e9283",
-              "size": 141167264,
-              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.4.1%2B1/OpenJDK25U-jdk_x64_windows_hotspot_25.0.4.1_1.zip"
+              "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b",
+              "size": 141295462,
+              "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip"
+            },
+            {
+              "destination": "vendordeps/CommandsV2.json",
+              "format": "file",
+              "sha256": "ca5e908f801a6d51992680745b0bbc07ada6353561d6a1e51ffa401ccbab3e5c",
+              "size": 1117,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv2/CommandsV2.json"
+            },
+            {
+              "destination": "vendordeps/CommandsV3.json",
+              "format": "file",
+              "sha256": "76261931f7d9c04accf9d98bed37b319f304e73ca17ab621461a3e7fe85b7a5a",
+              "size": 634,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/commandsv3/CommandsV3.json"
+            },
+            {
+              "destination": "vendordeps/CameraServer.json",
+              "format": "file",
+              "sha256": "0a53bd01a00eec9e6f337993809aa6330a8caaf18bb86a0f5c75035d99574304",
+              "size": 2898,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/cameraserver/CameraServer.json"
+            },
+            {
+              "destination": "vendordeps/AprilTag.json",
+              "format": "file",
+              "sha256": "d476deb6308b85753fed7d78052cc3a808acaf64af3e2b8a282a19b71030a5fb",
+              "size": 2291,
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/apriltag/AprilTag.json"
             }
           ]
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8"
+          "release": "v2027.1-1.0-beta"
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": [
             {
               "destination": "vendordeps/RomiVendordep.json",
               "format": "file",
-              "sha256": "d3968b3e0de2ac36484e45843dacce52a6ad5f331c78e8229dc5276ce91d36ce",
+              "sha256": "b1a7f29083350fbc56c3dd9c57f12bba4910a7ff1ecb1525579f82424b9e7e3e",
               "size": 884,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/romiVendordep/RomiVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/romiVendordep/RomiVendordep.json"
             },
             {
               "destination": "vendordeps/XRPVendordep.json",
               "format": "file",
-              "sha256": "60a0d231c4e2f609c3063149f08f1ea0b5368512e1e510dd961eda966339adc5",
+              "sha256": "e070e9d18f1ace3200e7de7f1cceaf42a77c2cdf4cd1e9697828d95a46e41d83",
               "size": 877,
-              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/4817543253e343afcf2b630537e995d74d21db62/xrpVendordep/XRPVendordep.json"
+              "url": "https://raw.githubusercontent.com/wpilibsuite/allwpilib/3a04a9104501d41c2ea4faf74c307eb6f95d2d0f/xrpVendordep/XRPVendordep.json"
             }
           ]
         }
@@ -1928,6 +1928,7 @@
       "cpp": [
         {
           "modules": [
+            "org.wpilib.cameraserver:cameraserver-cpp",
             "org.wpilib.commandsv2:commandsv2-cpp",
             "org.wpilib.drivers:drivers-cpp",
             "org.wpilib.fields:fields-cpp",
@@ -1945,6 +1946,8 @@
         },
         {
           "modules": [
+            "org.wpilib.apriltag:apriltag-cpp",
+            "org.wpilib.cscore:cscore-cpp",
             "org.wpilib.datalog:datalog-cpp",
             "org.wpilib.hal:hal-cpp",
             "org.wpilib.ntcore:ntcore-cpp",
@@ -1967,7 +1970,7 @@
             "-headers.zip",
             "-linuxsystemcore.zip"
           ],
-          "version": "2027.1.0-alpha-1-116-g5288562"
+          "version": "2027.1.3"
         },
         {
           "modules": [
@@ -1982,6 +1985,16 @@
             "-sources.zip",
             ".pom"
           ]
+        },
+        {
+          "modules": [
+            "org.wpilib.thirdparty.opencv:opencv-cpp"
+          ],
+          "suffixes": [
+            "-headers.zip",
+            "-sources.zip"
+          ],
+          "version": "2027-4.13.0-4"
         }
       ],
       "docs": [
@@ -2007,16 +2020,17 @@
       "sdk": [
         {
           "modules": [
-            "org.wpilib:annotations-java",
+            "org.wpilib.allwpilib:allwpilib-java",
+            "org.wpilib.apriltag:apriltag-java",
+            "org.wpilib.cameraserver:cameraserver-java",
             "org.wpilib.commandsv2:commandsv2-java",
-            "org.wpilib:commandsv3-java",
+            "org.wpilib.cscore:cscore-java",
             "org.wpilib.datalog:datalog-java",
             "org.wpilib.drivers:drivers-java",
             "org.wpilib.epilogue:epilogue-processor-java",
             "org.wpilib.epilogue:epilogue-runtime-java",
             "org.wpilib.fields:fields-java",
             "org.wpilib.hal:hal-java",
-            "org.wpilib:javac-plugin-java",
             "org.wpilib.ntcore:ntcore-java",
             "org.wpilib.telemetry:telemetry-java",
             "org.wpilib.tunables:tunables-java",
@@ -2024,7 +2038,10 @@
             "org.wpilib.wpimath:wpimath-java",
             "org.wpilib.wpinet:wpinet-java",
             "org.wpilib.wpiunits:wpiunits-java",
-            "org.wpilib.wpiutil:wpiutil-java"
+            "org.wpilib.wpiutil:wpiutil-java",
+            "org.wpilib:annotations-java",
+            "org.wpilib:commandsv3-java",
+            "org.wpilib:javac-plugin-java"
           ],
           "suffixes": [
             "-sources.jar",
@@ -2034,6 +2051,8 @@
         },
         {
           "modules": [
+            "org.wpilib.apriltag:apriltag-cpp",
+            "org.wpilib.cscore:cscore-cpp",
             "org.wpilib.datalog:datalog-cpp",
             "org.wpilib.hal:hal-cpp",
             "org.wpilib.ntcore:ntcore-cpp",
@@ -2072,10 +2091,10 @@
             "-{host}.zip",
             ".pom"
           ],
-          "version": "2027.1.0-alpha-1-116-g5288562"
+          "version": "2027.1.3"
         },
         {
-          "extract_to": "jdk/bin",
+          "extract_to": "jdk/25/bin",
           "modules": [
             "org.wpilib.msvc:runtime"
           ],
@@ -2083,6 +2102,41 @@
             "-x64.zip"
           ],
           "target": "windows-x64"
+        },
+        {
+          "modules": [
+            "org.wpilib.thirdparty.opencv:opencv-java"
+          ],
+          "suffixes": [
+            "-sources.jar",
+            ".jar",
+            ".pom"
+          ],
+          "version": "2027-4.13.0-4"
+        },
+        {
+          "modules": [
+            "org.wpilib.thirdparty.opencv:opencv-cpp"
+          ],
+          "suffixes": [
+            "-linuxsystemcore.zip",
+            "-linuxsystemcoredebug.zip",
+            "-{host}.zip",
+            "-{host}debug.zip",
+            ".pom"
+          ],
+          "version": "2027-4.13.0-4"
+        },
+        {
+          "modules": [
+            "org.wpilib.thirdparty:libsdl-gpu"
+          ],
+          "suffixes": [
+            "-{host}shared.zip",
+            "-{host}shareddebug.zip",
+            ".pom"
+          ],
+          "version": "3.4.12-6"
         }
       ],
       "tools": [
@@ -2149,6 +2203,6 @@
         }
       ]
     },
-    "version": "2027.0.0-alpha-8"
+    "version": "2027.1-1.0-beta"
   }
 }

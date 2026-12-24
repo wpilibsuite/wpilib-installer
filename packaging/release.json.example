@@ -2,9 +2,9 @@
   "schema": 1,
   "kind": "wpilib-coordinated-release",
   "composition": "packaging/release-composition.json",
-  "channel": "stable",
+  "channel": "beta",
   "wpilib_maven": {
-    "version": "2027.0.0-alpha-8",
+    "version": "2027.1-1.0-beta",
     "families": {
       "cpp": [],
       "docs": [],
@@ -22,60 +22,60 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1-gdb2",
+          "release": "v2027-6-gdb2",
           "sources": []
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         }
       },
       "publishers": {
@@ -130,60 +130,60 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1",
+          "release": "v2027-6",
           "sources": []
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         }
       },
       "publishers": {
@@ -238,60 +238,60 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1",
+          "release": "v2027-6",
           "sources": []
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         }
       },
       "publishers": {
@@ -346,60 +346,60 @@
       "recipes": {
         "sdk": {
           "lock": "packaging/wpilib-sdk-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "cpp": {
           "lock": "packaging/wpilib-cpp-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "training": {
           "lock": "packaging/wpilib-training-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "tools": {
           "lock": "packaging/wpilib-tools-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "docs": {
           "lock": "packaging/wpilib-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "guide": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "python": {
           "lock": "packaging/wpilib-static-docs-lock.json",
-          "release": "v2027.0.0-alpha-8",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "extensions": {
           "lock": "packaging/wpilib-extensions-lock.json",
-          "release": "v2027.0.0-alpha-8-producer",
+          "release": "v2027.1-1.0-beta",
           "sources": []
         },
         "compiler": {
           "lock": "packaging/wpilib-toolchain-lock.json",
-          "release": "v2027-1",
+          "release": "v2027-6",
           "sources": []
         },
         "editor": {
           "lock": "packaging/wpilib-editor-lock.json",
-          "release": "1.134.0"
+          "release": "1.151.1"
         },
         "elastic": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v2026.1.2"
+          "release": "v2027.0.0-beta1"
         },
         "advantagescope": {
           "lock": "packaging/upstream-lock.json",
-          "release": "v26.0.2"
+          "release": "v27.0.0-beta-1"
         }
       },
       "publishers": {

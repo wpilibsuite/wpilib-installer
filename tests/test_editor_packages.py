@@ -180,12 +180,11 @@ class EditorRecipeTests(unittest.TestCase):
 
     def test_real_lock_covers_four_targets_with_original_archive_and_license_identities(self):
         lock = Path(__file__).resolve().parents[1] / 'packaging/wpilib-editor-lock.json'
-        expected = {'linux-x64': 2372, 'windows-x64': 2430, 'macos-x64': 2746, 'macos-arm64': 2746}
-        for target, count in expected.items():
-            selected, recipe, records, licenses = definition(lock, '1.134.0', target)
+        for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
+            selected, recipe, records, licenses = definition(lock, '1.151.1', target)
             self.assertIsNone(records)
             self.assertRegex(recipe['content_sha256'], r'^[a-f0-9]{64}$')
-            self.assertEqual(selected['commit'], '110a328ea54b42367b803ec53ee0bf52ef26b419')
+            self.assertEqual(selected['commit'], '5333c1dd678257d8b3d71cbd683e0923ad2d3d0d')
             self.assertTrue(recipe['external_archive']['url'].startswith('https://vscode.download.prss.microsoft.com/'))
             self.assertIn('MICROSOFT SOFTWARE LICENSE TERMS', licenses[0]['text'])
             self.assertIn('share, publish, rent or lease', licenses[0]['text'])
@@ -194,8 +193,8 @@ class EditorRecipeTests(unittest.TestCase):
     def test_upgrade_baseline_is_a_distinct_original_release_on_every_target(self):
         lock = Path(__file__).resolve().parents[1] / 'packaging/wpilib-editor-lock.json'
         for target in ('linux-x64', 'windows-x64', 'macos-x64', 'macos-arm64'):
-            old, recipe, records, _ = definition(lock, '1.133.0', target)
-            current, next_recipe, next_records, _ = definition(lock, '1.134.0', target)
+            old, recipe, records, _ = definition(lock, '1.134.0', target)
+            current, next_recipe, next_records, _ = definition(lock, '1.151.1', target)
             self.assertNotEqual(old['commit'], current['commit'])
             self.assertNotEqual(recipe['external_archive']['sha256'], next_recipe['external_archive']['sha256'])
             self.assertNotEqual(recipe['content_sha256'], next_recipe['content_sha256'])

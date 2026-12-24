@@ -12,15 +12,12 @@ boundaries, publisher ownership and profile defaults are accepted, subject to th
 workload-selection behavior below; exact artifact locks and native acceptance
 remain required.
 
-The source inventory/root-convention reference is the tracked local
-WPILibInstaller-Avalonia checkout at `a752f62048802c9e466e11d9d1fbe41f7c5b74d3`.
-Its `2027_beta1` configuration is unreleased and is not the test artifact baseline.
-**Use the released `v2027.0.0-alpha-8` artifacts as the basis for first-release
-testing**. Generate a disposable lower-version SDK cohort from current recipes
-for upgrade and obsolete-file cleanup coverage. Keep real editor, dashboard and
-Linux compiler upgrade pairs. Preserve the approved component scope and fixed-root rules.
-Audit any differences from alpha-8 explicitly rather than silently importing
-unreleased beta-1 payloads.
+Use the [released `v2027.1-1.0-beta` installer configuration](https://github.com/wpilibsuite/WPILibInstaller-Avalonia/tree/8b5904d6e2fad1b09ee2babb33b8e90213bce3ee)
+for the component inventory, installation roots and producer versions.
+Generate a disposable lower-version SDK cohort from the current recipes for
+upgrade and obsolete-file cleanup coverage. Keep real editor, dashboard and
+Linux compiler upgrade pairs. Earlier acceptance evidence applies to the
+specific builds tested. The beta requires its own native release matrix.
 
 | Included component family | First-release coverage |
 | --- | --- |
@@ -41,7 +38,8 @@ Intel/ARM64; this component-scope decision does not enable Windows/Linux ARM.
 ### Fixed installation roots
 
 Use the current installer's `InstallerResources.GetDefaultInstallDirectory`
-contract, with `<year-folder>` taken from the selected release's `wpilibYearFolder`:
+contract. The selected release defines the installation year shown as
+`<year-folder>` below.
 
 | Host | Installation root |
 | --- | --- |
@@ -49,10 +47,8 @@ contract, with `<year-folder>` taken from the selected release's `wpilibYearFold
 | Linux | `$XDG_DATA_HOME/wpilib/<year-folder>` when configured; otherwise `$HOME/.local/share/wpilib/<year-folder>`. |
 | macOS | `$HOME/wpilib/<year-folder>`. |
 
-Use the selected release's actual folder configuration for tests, not the
-unreleased current checkout's `2027_beta1` value or a name inferred from its tag.
-The `v2027.0.0-alpha-8:scripts/versions.gradle` configuration explicitly sets
-`wpilibYearFolder = '2027_alpha7'`, despite its displayed `2027_alpha8` year.
+The `v2027.1-1.0-beta` installer sets `wpilibYear = '2027'` in
+`scripts/versions.gradle`. Use `2027` on each platform.
 The client now accepts this exact value through the bootstrap's
 `wpilib_year_folder` field and derives the platform default above. Focused
 contracts cover the root rules and the same-root removal guard. Fourteen local
@@ -63,8 +59,7 @@ only after successful package installation, without replacing existing files or
 links. An existing link to that exact root is reused. The link remains after
 package uninstall because the manager and its verified maintenance cache remain.
 The same journal contract publishes `$HOME/.wpilib/<year-folder>` on macOS as an
-alias to the approved `$HOME/wpilib/<year-folder>` root. Alpha-8 GradleRIO still
-uses that historical path; there is only one installed SDK. Foreign aliases are
+alias to the approved `$HOME/wpilib/<year-folder>` root. Beta 1 GradleRIO uses the approved root directly. The alias preserves compatibility with older clients. Foreign aliases are
 rejected before mutation, and interrupted publication is recoverable. Portable
 contracts and the extended native macOS alias gates on Intel and Apple Silicon
 pass; the final release matrix remains pending. Developer `--root` overrides and disposable fixture roots remain
@@ -214,8 +209,9 @@ all 44 checks with networking enabled; its report remains explicitly diagnostic
 and does not establish offline acceptance. These results validate their recorded
 source revisions and artifact hashes, not a production-signed release.
 
-The editor lifecycle gate now installs Microsoft's actual 1.133.0 release and
-upgrades it to alpha-8's 1.134.0. Both CLI identities and native windows are checked,
+The beta editor gate upgrades Microsoft VS Code 1.134.0 to 1.151.1.
+The following results cover the previous upgrade from 1.133.0 to 1.134.0.
+Both CLI identities and native windows are checked,
 along with removal of obsolete owned files, unchanged user JSONC settings,
 original-media removal, cache-only reinstall and final uninstall. All 20 local
 Linux native checks pass with networking disabled using the `1e7a1d8` application
@@ -381,7 +377,7 @@ input/composition/publication contracts and workflow lint also passed (the linte
 does not yet recognize GitHub's existing `concurrency.queue` field).
 
 These workflows remain local and have not run on Windows/macOS CI. The checked-in
-alpha-8 producer manifest now supplies the direct inputs; main no longer falls
+beta 1 producer manifest now supplies the direct inputs; main no longer falls
 back to the historical installer. Linux retains real JDK license links with
 versioned dependency updates, and the guide is a separately versioned current
 snapshot. Read the Docs snapshot retention remains necessary for durable
@@ -389,7 +385,7 @@ cold-cache builds because its source URLs are mutable. Production
 configuration, keys, identical live-endpoint publication and authority activation
 remain open. See [coordinated releases](../deployment/coordinated-releases.md).
 
-The direct-producer checkpoint `435db55` passed 55 focused recipe/composition
+The earlier alpha-8 direct-producer checkpoint `435db55` passed 55 focused recipe/composition
 contracts and workflow lint. All 32 SDK/C++/training/tool/documentation/extension
 payload checks (eight families on four targets) matched their reviewed normalized
 inventories on the Linux packaging host. The rebuilt Linux debugger matched all
@@ -418,7 +414,7 @@ Windows/macOS native validation remains pending; these commits remain local.
 
 All unchecked gates below remain required before calling an installer production-ready. A successful fixture build is necessary evidence, not release approval.
 
-- [ ] **Package catalog:** all 24 components have locked alpha-8 recipes and four-target combined acceptance, with generated SDK upgrade coverage and separate editor-version upgrades. Final-code validation and exact release-artifact acceptance remain required. RobotPy runtime/workloads remain excluded; existing Python API docs are included.
+- [ ] **Package catalog:** all 24 components have locked beta 1 recipes and four-target combined acceptance, with generated SDK upgrade coverage and separate editor-version upgrades. Final-code validation and exact release-artifact acceptance remain required. RobotPy runtime/workloads remain excluded; existing Python API docs are included.
 - [ ] **Installation behavior:** fixed roots, legacy same-root refusal, tool/editor launch actions, reviewed process shutdown, retained maintenance and verified partial-Qt rollback are implemented. Complete storage-fault, reboot/replacement and power-loss acceptance; do not equate process-termination tests with those outcomes.
 - [ ] **Client UX:** the guided multiple-workload wizard, advanced selection, review/progress/retry, network settings, cache maintenance and administrator-authenticated AppArmor review are implemented. Complete the manual keyboard/screen-reader journeys, interactive polkit authorization and remaining OS preference checks in the [UX checklist](client-ux-acceptance.md). Preserve the automated native and minimum-size evidence for the exact release build.
 - [ ] **Trust and deployment:** provision the approved R2/Artifactory paths, production registry/publisher roots and allowlists, key custody/thresholds, protected environments and least-privilege secrets. Validate live identical publication, renewal and availability fallback; fixture trust must never enter a production bootstrap.

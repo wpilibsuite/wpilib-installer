@@ -36,11 +36,11 @@ def _build_cpp(root, project, target, release, definition, run, gradle_home):
     training = prepare_project(root, project, 'cpp')
     (project / 'home').mkdir()
     gradle = root / 'gradle/distributions' / definition['gradle']['directory']
-    java = root / ('jdk/bin/java.exe' if os.name == 'nt' else 'jdk/bin/java')
+    java = root / ('jdk/25/bin/java.exe' if os.name == 'nt' else 'jdk/25/bin/java')
     path = '/usr/bin:/bin' if sys.platform == 'linux' else os.environ['PATH']
-    values = {'SDK_ROOT':str(root), 'SDK_VERSION':release[1:], 'JAVA_HOME':str(root / 'jdk'),
+    values = {'SDK_ROOT':str(root), 'SDK_VERSION':release[1:], 'JAVA_HOME':str(root / 'jdk/25'),
               'GRADLE_USER_HOME':str(gradle_home),
-              'PATH':str(root / 'systemcore/bin') + os.pathsep + path}
+              'PATH':str(root / 'toolchain/2027-6/systemcore/bin') + os.pathsep + path}
     if training:
         values['TRAINING_SUPPORT'] = '1'
     if sys.platform == 'darwin':
@@ -115,9 +115,9 @@ def check_debugger(root, work, target, run):
             from .check_linux_debugger import DebuggerCheck
         else:
             from check_linux_debugger import DebuggerCheck
-        return DebuggerCheck(root / 'systemcore', work, 'wpilib-gdb-runtime:26.04').check()
+        return DebuggerCheck(root / 'toolchain/2027-6/systemcore', work, 'wpilib-gdb-runtime:26.04').check()
     work.mkdir()
-    executable = root / 'systemcore/bin' / ('aarch64-systemcore2027-linux-gnu-gdb.exe'
+    executable = root / 'toolchain/2027-6/systemcore/bin' / ('aarch64-systemcore2027-linux-gnu-gdb.exe'
                                            if os.name == 'nt' else 'aarch64-systemcore2027-linux-gnu-gdb')
     result = run([executable, '--nx', '--nh', '--configuration'], timeout=60)
     (work / 'configuration.log').write_text(result.stdout + result.stderr, encoding='utf-8')
@@ -128,7 +128,7 @@ def check_debugger(root, work, target, run):
     # GDB uses forward slashes on Windows as well as Unix. Accept its escaped
     # backslash spelling too, without accepting the original /tmp/frc prefix.
     paths = result.stdout.replace('\\\\', '/').replace('\\', '/')
-    expected = str(root / 'systemcore').replace('\\', '/')
+    expected = str(root / 'toolchain/2027-6/systemcore').replace('\\', '/')
     if os.name == 'nt':
         paths, expected = paths.casefold(), expected.casefold()
     if result.returncode or expected + '/aarch64-linux-gnu/sysroot' not in paths or expected + '/share/gdb' not in paths:

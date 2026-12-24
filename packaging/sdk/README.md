@@ -2,13 +2,13 @@
 
 The implemented slice is **Java development for Systemcore on Linux x64, Windows x64,
 macOS Intel and macOS Apple Silicon**, using
-WPILib **2027.0.0-alpha-8**. These are development feeds,
+WPILib **2027.1-1.0-beta**. These are development feeds,
 not a complete production catalog. The checked-in lock deliberately rejects
 targets outside that matrix. The [C++ recipe](../cpp/README.md) and
 [Systemcore compiler recipe](../toolchains/README.md) extend the shared SDK through
 the same native acceptance workflow. Editor integration, additional vendor
 dependencies, and physical Systemcore deployment remain work to do.
-The pinned alpha SDK requires Ubuntu 26.04, Windows 11 or macOS 15; its baseline
+The pinned beta SDK requires Ubuntu 26.04, Windows 11 or macOS 15; its baseline
 is separate from the manager's broader runtime support.
 
 ## Sources and package boundaries
@@ -20,7 +20,7 @@ the installed inventory after unpacking Gradle and adding notices.
 
 | Component | Publisher | Owned content | Dependencies |
 | --- | --- | --- | --- |
-| `org.wpilib.jdk` | distribution | Platform-specific Temurin 25.0.4.1+1 runtime/compiler, legal notices and links in `jdk/`; private runtime DLLs on Windows | None |
+| `org.wpilib.jdk` | distribution | Platform-specific Temurin 25.0.5.1+2 runtime/compiler, legal notices and links in `jdk/25/`; private runtime DLLs on Windows | None |
 | `org.wpilib.gradle` | distribution | Gradle 9.4.1 ZIP and expanded distribution in `gradle/distributions/` | JDK |
 | `org.wpilib.build` | gradlerio | GradleRIO, plugin marker, plugin dependency closure, required parent POMs and license | Gradle, JDK |
 | `org.wpilib.sdk.common` | core | Shared Maven native archives, JNI libraries and simulation dependencies for the selected host and Systemcore; upstream notices | None |
@@ -50,7 +50,11 @@ JDK and Gradle. macOS uses universal host-native artifacts plus an architecture-
 specific JDK; Windows uses its own native classifier. Windows records have no
 POSIX execute bits, including when normalized on a Linux packaging host.
 
-SDK versions are allocated in the [release composition](../release-composition.json).
+The [release composition](../release-composition.json) assigns numeric version
+`2027.1.1.0` to the coordinated SDK components for `2027.1-1.0-beta`. The
+public version stays intact in Maven coordinates. The SDK also provides the
+Commands v2, Commands v3, AprilTag and CameraServer descriptors in `vendordeps/`
+and their offline dependencies, including OpenCV.
 
 The recipe rejects same-version definition changes, including provenance or
 release-date changes. Run-specific provenance is recorded in `provenance.json`
@@ -158,7 +162,7 @@ build infrastructure. Every resolved C++ Maven artifact must match an owned,
 locked file.
 
 On Linux, the workflow first calls the debugger source/runtime gate, receives
-its TAR handoff, and verifies it against the exact compiler `14.3.0.2` lock.
+its TAR handoff, and verifies it against the exact compiler `14.3.0.4` lock.
 Local preparation additionally needs `--debugger-inputs build/gdb-release/payload`
 from the [source recipe](../toolchains/linux-gdb/README.md). Build
 `tools/containers/cpp-build.Dockerfile` as `wpilib-cpp-build:26.04` and
@@ -171,7 +175,7 @@ command-scheduler tests; Linux runtime execution uses a base container without
 the development compiler. Compiler startup/relocation is checked natively, and
 Linux also exercises remote CLI and GDB/MI debugging against an emulated
 AArch64 target. A separate Linux compiler-only installation upgrades the original
-`14.3.0.1` payload to `14.3.0.2` while moving from an older authenticated registry
+`14.3.0.3` payload to `14.3.0.4` while moving from an older authenticated registry
 to the full SDK registry. Windows/macOS retain the same compiler across the two
 library releases and do not claim a compiler upgrade.
 

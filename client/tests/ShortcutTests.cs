@@ -111,7 +111,7 @@ static class ShortcutTests
             if (OperatingSystem.IsLinux())
                 packages["org.wpilib.vscode"]!["upstream"] = new JsonObject
                 {
-                    ["linux_desktop_id"] = "org.wpilib.vscode-2027-1.134.0",
+                    ["linux_desktop_id"] = "org.wpilib.vscode-2027-1.151.1",
                 };
             string root = Path.Combine(work, "sdk with spaces");
             if (OperatingSystem.IsMacOS())
@@ -122,7 +122,7 @@ static class ShortcutTests
             var refreshed = ShortcutIntegration.Refresh(
                 root,
                 packages,
-                "2027_alpha7",
+                "2027",
                 home,
                 Path.Combine(work, "data"),
                 Path.Combine(work, "programs")
@@ -145,10 +145,10 @@ static class ShortcutTests
             if (OperatingSystem.IsLinux())
             {
                 string entry = File.ReadAllText(
-                    Path.Combine(published, "org.wpilib.vscode-2027-1.134.0.desktop")
+                    Path.Combine(published, "org.wpilib.vscode-2027-1.151.1.desktop")
                 );
                 Require(
-                    entry.Contains("StartupWMClass=org.wpilib.vscode-2027-1.134.0"),
+                    entry.Contains("StartupWMClass=org.wpilib.vscode-2027-1.151.1"),
                     "Editor window and desktop entry differ"
                 );
             }
@@ -219,7 +219,7 @@ static class ShortcutTests
             var emptied = ShortcutIntegration.Refresh(
                 root,
                 new JsonObject(),
-                "2027_alpha7",
+                "2027",
                 home,
                 Path.Combine(work, "data"),
                 Path.Combine(work, "programs")
@@ -230,7 +230,7 @@ static class ShortcutTests
                 "Platform shortcut removal"
             );
             string text = Encoding.UTF8.GetString(
-                ShortcutIntegration.Desktop(root, "glass", "Glass", "2027_alpha7")
+                ShortcutIntegration.Desktop(root, "glass", "Glass", "2027")
             );
             Require(
                 text.Contains("\"--command\" \"launch-glass\" \"--root\""),
@@ -258,7 +258,7 @@ static class ShortcutTests
                 string desktop = Path.Combine(work, "launch.desktop");
                 File.WriteAllBytes(
                     desktop,
-                    ShortcutIntegration.Desktop(trickyRoot, "glass", "Glass", "2027_alpha7")
+                    ShortcutIntegration.Desktop(trickyRoot, "glass", "Glass", "2027")
                 );
                 var start = new System.Diagnostics.ProcessStartInfo("/usr/bin/gio")
                 {

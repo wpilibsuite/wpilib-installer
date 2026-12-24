@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the build environment used for the locked v2027-1-gdb2 payload.
+# Reproduce the build environment used for the locked v2027-6-gdb2 payload.
 # Preserve the upstream recipe in the corresponding-source archive. Only the
 # Ubuntu package origin is fixed here, before its first apt-get invocation.
 set -euo pipefail

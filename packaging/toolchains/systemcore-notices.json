@@ -2,13 +2,12 @@
   "kind": "systemcore-toolchain-notices-lock",
   "schema": 1,
   "source": {
-    "url": "https://github.com/LimelightVision/systemcore-os-public/releases/download/limelightosr-release-10/LICENSES.txt",
-    "size": 3350985,
-    "sha256": "d0bfe67ba7a3c2c4fbcd9462837ce2834a748d67e2186d67366ea0c0b7c7ff01"
+    "url": "https://github.com/LimelightVision/systemcore-os-public/releases/download/limelightosr-2027.1.0-beta-release-270/LICENSES.txt",
+    "size": 3806019,
+    "sha256": "0b1d4e0ed0b3eb65864c2340d05c77a1b70b460e84a0788c539429b592ae3bbd"
   },
   "expected_unavailable": [
     "linux-headers",
-    "llcodeserver",
     "quiccomm"
   ]
 }

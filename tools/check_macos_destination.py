@@ -26,7 +26,7 @@ def check(args):
     bundle = work / 'media.zip'
     shutil.copy2(args.bundle, bundle)
     application_hash = digest(app)
-    year, checks = '2027_alpha7', []
+    year, checks = '2027', []
 
     def cli(name, home, command, *extra, application=None, ok=True):
         home.mkdir(parents=True, exist_ok=True)

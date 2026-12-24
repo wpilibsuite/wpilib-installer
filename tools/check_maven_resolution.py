@@ -17,12 +17,12 @@ def check(manager, tests, sdk, work, report, runner=None):
     module = root / 'maven/org/example/dynamic-demo'
     project = work / 'project'
     project.mkdir(parents=True)
-    java = sdk / ('jdk/bin/java.exe' if os.name == 'nt' else 'jdk/bin/java')
+    java = sdk / ('jdk/25/bin/java.exe' if os.name == 'nt' else 'jdk/25/bin/java')
     launcher, = sdk.glob('gradle/distributions/*/lib/gradle-gradle-cli-main-*.jar')
     agent, = sdk.glob('gradle/distributions/*/lib/agents/gradle-instrumentation-agent-*.jar')
     env = {k: v for k, v in os.environ.items() if k not in
            ('JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', '_JAVA_OPTIONS', 'GRADLE_OPTS', 'JAVA_OPTS', 'CLASSPATH')}
-    env['JAVA_HOME'] = str(sdk / 'jdk')
+    env['JAVA_HOME'] = str(sdk / 'jdk/25')
     (project / 'settings.gradle').write_text("rootProject.name = 'dynamic-offline-probe'\n")
     (project / 'build.gradle').write_text('''import groovy.json.JsonOutput
 repositories { maven { url = uri(System.getenv('MAVEN_REPOSITORY')) } }
@@ -91,7 +91,7 @@ tasks.register('resolveOffline') {
         metadata = refresh()
         command = [str(java), '-Djava.net.preferIPv4Stack=true', '-javaagent:' + str(agent), '-jar', str(launcher),
                    '-p', str(project), '--offline', '--no-daemon', 'resolveOffline']
-        result = run(command, {'JAVA_HOME': str(sdk / 'jdk'),
+        result = run(command, {'JAVA_HOME': str(sdk / 'jdk/25'),
             'GRADLE_USER_HOME': str(work / (name + '-gradle-home')),
             'MAVEN_REPOSITORY': str(root / 'maven')}, timeout=180)
         (work / (name + '.log')).write_text(result.stdout + '\n' + result.stderr)

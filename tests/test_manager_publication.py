@@ -21,7 +21,7 @@ class ManagerPublicationTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
         self.source = {'kind': 'registry-source', 'schema': 1, 'registry_id': 'test', 'season': '2027',
-                       'channel': 'alpha', 'target': 'linux-x64', 'archive_policy': {'name': 'wpilib-archive-v3', 'lifetime': 'indefinite'}, 'wpilib_year_folder': '2027_alpha7',
+                       'channel': 'beta', 'target': 'linux-x64', 'archive_policy': {'name': 'wpilib-archive-v3', 'lifetime': 'indefinite'}, 'wpilib_year_folder': '2027',
                        'url': 'https://example.org/registry/registry.json',
                        'public_key': keygen(self.root / 'archive.pem'),
                        'tuf': demo_trust(self.root / 'registry', 'registry', 'https://example.org/registry/tuf'),
@@ -55,7 +55,15 @@ class ManagerPublicationTests(unittest.TestCase):
 
     def prepare(self, **kwargs):
         return prepare(self.source, self.artifact, self.acceptance,
-                       sequence=kwargs.get('sequence', 1), version='1.0.0', revision=self.revision)
+                       sequence=kwargs.get('sequence', 1), version=kwargs.get('version', '1.0.0'), revision=self.revision)
+
+    def test_wpilib_manager_release_identity(self):
+        version = '2027.1-1.0-beta'
+        release, _ = self.prepare(version=version)
+        self.assertEqual(release['version'], version)
+        for bad in ('v' + version, '2027.1-1-beta', version + '/test', '1.2-3.4', None):
+            with self.subTest(version=bad), self.assertRaisesRegex(ValueError, 'version'):
+                self.prepare(version=bad)
 
     def source_inputs(self):
         snapshot = self.assets / 'manager-source.tar'

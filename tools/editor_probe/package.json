@@ -1,1 +1,1 @@
-{"name":"wpilib-installer-acceptance","publisher":"wpilib-installer-tests","version":"1.0.0","engines":{"vscode":"^1.134.0"},"main":"./extension.js"}
+{"name":"wpilib-installer-acceptance","publisher":"wpilib-installer-tests","version":"1.0.0","engines":{"vscode":"^1.151.1"},"main":"./extension.js"}

@@ -15,8 +15,8 @@ def prepare(ifw, work, *, target=None):
     registry = create(work / 'demo', target, ifw, enable_tuf=True, mac_metadata=True, maven_fixture=True)
     source = json.loads((work / 'demo/registry-source.json').read_text())
     # Exercise release destinations and the guided first-install flow. This is
-    # alpha-8's actual folder setting; all acceptance operations override the root.
-    source['wpilib_year_folder'] = '2027_alpha7'
+    # beta 1's actual folder setting; all acceptance operations override the root.
+    source['wpilib_year_folder'] = '2027'
     (work / 'demo/registry-source.json').write_text(json.dumps(source, indent=2) + '\n')
     view = refresh(source, work / 'cache')
     # refresh returns a registry envelope plus evidence; preserve the signed pin.
