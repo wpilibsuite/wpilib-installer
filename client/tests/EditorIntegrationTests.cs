@@ -198,7 +198,7 @@ internal static class EditorIntegrationTests
         Require(!File.Exists(helper), "Retained removed JDK helper");
         string list = Path.Combine(profile, "extensions/extensions.json");
         var entries = JsonNode.Parse(File.ReadAllText(list))!.AsArray();
-        Require(entries.Count == 5, "Missing language extensions");
+        Require(entries.Count == 8, "Missing language extensions");
         Require(
             Files.Text(entries[0]!["location"]!["path"]).Contains("spaces % and é"),
             "Profile URI must be unescaped"
@@ -222,7 +222,7 @@ internal static class EditorIntegrationTests
         EditorIntegration.Prepare(root, packages, profile);
         entries = JsonNode.Parse(File.ReadAllText(list))!.AsArray();
         Require(
-            entries.Count == 5
+            entries.Count == 8
                 && entries.Any(p => Files.Text(p!["identifier"]!["id"]) == "user.custom"),
             "Lost user extension"
         );

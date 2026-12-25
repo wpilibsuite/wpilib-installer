@@ -142,6 +142,51 @@ See [architecture](../docs/architecture.md), [acceptance and limitations](../doc
 
 Choosing **Offline bundle** requires a ZIP path even when the last successful installation used online repositories. An empty or unreadable path fails before repository access. To reuse retained media choose **Last installation source** after an offline install. Removal and uninstall remain local. After either action, the installed view recomputes available profiles and workload selections from the remaining inventory. A loaded source catalog still offers removed packages for reinstallation.
 
+## Python (RobotPy)
+
+On an installer that offers **Python (RobotPy)**, select it on its own or
+combine it with Java, C++ and Tools. For a terminal-only installation select
+**Advanced selection** and choose `python-cli`. The same profiles work with
+`--command install --profile python` and `--command install --profile python-cli`.
+The editor profile needs the verified VS Code archive when offline. The
+terminal profile includes Python, the SDK and Systemcore deployment files.
+
+Use the helper under the installation folder. These examples start there.
+
+```sh
+robotpy="$PWD/robotpy/sdk/robotpy"
+"$robotpy" new "$HOME/My Robot"
+cd "$HOME/My Robot"
+"$robotpy" test
+"$robotpy" sim
+```
+
+In Windows PowerShell use the command file.
+
+```powershell
+$robotpy = (Resolve-Path .\robotpy\sdk\robotpy.cmd).Path
+& $robotpy new "$HOME\My Robot"
+Set-Location "$HOME\My Robot"
+& $robotpy test
+& $robotpy sim
+```
+
+In WPILib VS Code, use **WPILib: New RobotPy Project** and choose a new
+folder. Open the project and use **WPILib: Select Python Interpreter** to
+choose its `.venv` if needed. The WPILib test, simulation and debug commands
+use this project environment. The helper creates it from the installed,
+hash-checked wheels. For an existing compatible project run `setup` from the
+project directory. Use `setup --recreate` to move an older environment to a
+backup beside the new one. Uninstalling the SDK preserves your projects and
+environments. They may need the SDK reinstalled to run.
+
+Run `check-deploy` to verify the local target cache without contacting a
+controller. Only when ready to upload, use `deploy --team 1234` with your
+team number, or **WPILib: Deploy RobotPy Project**. The beta 1 offline set
+covers the starter, commands2, simulation and Systemcore. Additional packages
+and other controller targets require a separate setup. The Linux x64
+baseline is Ubuntu 26.04. Physical deployment qualification is pending.
+
 ## Download cache cleanup
 
 Use `--command plan --operation clean-cache --root PATH` to review downloaded

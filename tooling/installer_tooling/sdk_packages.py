@@ -289,7 +289,16 @@ A publisher needs only its own files, not another publisher's outputs or the old
 installer. The reviewed lock describes the complete tested compatibility set.
 """
     upstream, definition = release_definition(lock_path, release, target)
-    if publisher not in PUBLISHERS or type(revision) is not int or revision < 1:
+    if publisher not in PUBLISHERS:
+        raise ValueError('Unknown publisher or invalid publication revision')
+    return package_validated(lock_path, release, target, inputs, output, upstream, definition,
+                             publisher=publisher, revision=revision, season=season,
+                             channel=channel, source_revision=source_revision)
+
+
+def package_validated(lock_path, release, target, inputs, output, upstream, definition, *,
+                      publisher, revision, season, channel, source_revision):
+    if type(revision) is not int or revision < 1:
         raise ValueError('Unknown publisher or invalid publication revision')
     if source_revision is not None and not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', source_revision):
         raise ValueError('Producer source revision must be an immutable commit digest')

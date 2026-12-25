@@ -17,6 +17,7 @@ def prepare(ifw, work, *, target=None):
     # Exercise release destinations and the guided first-install flow. This is
     # beta 1's actual folder setting; all acceptance operations override the root.
     source['wpilib_year_folder'] = '2027'
+    source['robotpy_workload'] = True
     (work / 'demo/registry-source.json').write_text(json.dumps(source, indent=2) + '\n')
     view = refresh(source, work / 'cache')
     # refresh returns a registry envelope plus evidence; preserve the signed pin.

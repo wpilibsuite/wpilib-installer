@@ -130,7 +130,9 @@ def exercise(args):
     config = json.loads((fixture / 'acceptance-input.json').read_text())
     catalog = json.loads((fixture / 'catalog.json').read_text())
     assert config['kind'] == 'first-release-acceptance-input' and config['target'] == host_target()
-    assert len(catalog['versions']) == 24 and len(catalog['publishers']) == 9 and len(catalog['profiles']) == 7
+    robotpy = 'python' in catalog['profiles']
+    assert len(catalog['publishers']) == 9
+    assert (len(catalog['versions']), len(catalog['profiles'])) == ((28, 9) if robotpy else (24, 7))
     root = fixed_root(catalog['wpilib_year_folder'])
     if root.exists():
         raise ValueError('Fixed-root acceptance requires a pristine disposable user: ' + str(root))
@@ -168,61 +170,27 @@ def exercise(args):
         assert {p['id'] for p in plan['changes']} == set(closure)
         assert plan['payload_sizes_complete'], f'Incomplete payload sizes for {name}'
         assert plan['storage']['sufficient'], (name, plan['storage'])
-    record('seven-profile-closures-and-storage')
-    installed = cli('install-full', 'install', '--profile', 'full', *source, '--accept-licenses')
-    assert installed['inventory'] == catalog['versions'] and Path(installed['installation']) == root
-    state = json.loads((root / '.wpilib-manager.json').read_text())
-    for package in state['packages'].values():
-        verify_installed(root, package)
-    record('all-24-owned-payloads-at-fixed-root', state_bytes=(root / '.wpilib-manager.json').stat().st_size)
-    if sys.platform == 'linux':
-        state_hash = digest(root / '.wpilib-manager.json')
-        policy = cli('linux-sandbox-policy', 'linux-sandbox-policy')
-        assert policy['applied'] is False and policy['administrator_required_to_apply'] is True
-        assert {app['executable'] for app in policy['applications']} == {
-            str(root / 'vscode/VSCode-linux-x64/code'),
-            str(root / 'tools/advantagescope/advantagescope-wpilib')}
-        assert hashlib.sha256(policy['policy'].encode()).hexdigest() == policy['sha256']
-        assert digest(root / '.wpilib-manager.json') == state_hash
-        (report.parent / 'linux-sandbox.apparmor').write_text(policy['policy'], encoding='utf-8')
-        record('reviewable-linux-sandbox-policy', policy_sha256=policy['sha256'], applied=False)
-    shortcuts = cli('refresh-user-shortcuts', 'refresh-shortcuts')['shortcuts']
-    assert shortcuts['status'] == 'ok', shortcuts
-    shortcut_directory = Path(shortcuts['directory'])
-    shortcut_identity = hashlib.sha256(str(root).encode()).hexdigest()[:24]
-    if sys.platform == 'darwin':
-        entry = shortcut_directory / ('WPILib Manager ' + catalog['wpilib_year_folder'] + ' ' + shortcut_identity + '.app')
-        assert entry.is_symlink() and entry.resolve() == manager(root).parents[2]
-    elif os.name == 'nt':
-        entries = list(shortcut_directory.glob('*.lnk'))
-        expected = {'WPILib Manager', 'WPILib VS Code', 'WPILib Documentation',
-                    'Glass', 'OutlineViewer', 'SysId', 'Data Log Tool', 'WPIcal',
-                    'Elastic (WPILib)', 'AdvantageScope (WPILib)'}
-        assert {p.stem for p in entries} == expected, [p.name for p in entries]
-        script = work / 'inspect-shortcut.ps1'
-        script.write_text('param([string]$Path)\n$s=(New-Object -ComObject WScript.Shell).CreateShortcut($Path)\n'
-                          '@{target=$s.TargetPath; arguments=$s.Arguments}|ConvertTo-Json -Compress\n')
-        details = run_bounded(['powershell.exe', '-NoProfile', '-File', script, shortcut_directory / 'Glass.lnk'], timeout=30)
-        assert details.returncode == 0, details.stderr
-        link = json.loads(details.stdout)
-        assert Path(link['target']) == manager(root) and '"launch-glass"' in link['arguments'] and str(root) in link['arguments']
-    else:
-        entries = list(shortcut_directory.glob('org.wpilib.manager-' + shortcut_identity + '-*.desktop'))
-        expected = {'manager', 'documentation', 'glass', 'outlineviewer', 'sysid',
-                    'datalogtool', 'wpical', 'elastic', 'advantagescope'}
-        assert {p.name for p in entries} == {
-            'org.wpilib.manager-' + shortcut_identity + '-' + name + '.desktop' for name in expected
-        }, [p.name for p in entries]
-        editor_id = state['packages']['org.wpilib.vscode']['upstream']['linux_desktop_id']
-        entries.append(shortcut_directory / (editor_id + '.desktop'))
-        for entry in entries:
-            text = entry.read_text()
-            assert str(manager(root)) in text and 'Icon=' in text and '--bundle' not in text
-    record('owned-user-shortcuts-from-committed-inventory')
-    if sys.platform != 'win32':
-        alias = Path.home() / ('.wpilib' if sys.platform == 'darwin' else 'wpilib') / catalog['wpilib_year_folder']
-        assert alias.is_symlink() and alias.resolve() == root.resolve()
-        record('fixed-root-compatibility-alias')
+    record('nine-profile-closures-and-storage' if robotpy else 'seven-profile-closures-and-storage')
+    profile = Path.home() / '.wpilib-manager/editor' / hashlib.sha256(str(root).encode()).hexdigest()[:24]
+    projects = work / 'projects with spaces'; projects.mkdir()
+    executable = root / ('vscode/Code.exe' if os.name == 'nt' else
+                         'vscode/Visual Studio Code.app/Contents/MacOS/Code' if sys.platform == 'darwin' else 'vscode/VSCode-linux-x64/code')
+    editor_env = dict(os.environ)
+    editor_env.pop('JAVA_HOME', None)
+    editor_env.pop('GRADLE_USER_HOME', None)
+    editor_env.pop('QT_QPA_PLATFORM', None)
+    editor_env.pop('LD_LIBRARY_PATH', None)
+    def editor_probe(phase):
+        output = report.parent / ('editor-' + phase + '.json')
+        env = dict(editor_env, WPILIB_PROBE_PHASE=phase, WPILIB_PROBE_REPORT=str(output),
+                   WPILIB_PROBE_PROJECTS=str(projects), WPILIB_EXPECTED_SDK=str(root))
+        arguments = [executable, '--user-data-dir', profile / 'user-data', '--extensions-dir', profile / 'extensions',
+                     '--disable-updates', '--disable-workspace-trust', '--extensionDevelopmentPath=' + str(REPO / 'tools/editor_probe'),
+                     '--extensionTestsPath=' + str(REPO / 'tools/editor_probe/test.js')]
+        if phase in ('java', 'cpp'): arguments.append(projects / phase)
+        if phase in ('python', 'python-mixed'): arguments.append(projects / 'Python Robot')
+        run_editor_probe(arguments, env, work, output)
+        record('editor-' + phase)
     def launch_window(name, command):
         launch = cli('managed-' + name + '-launch', command)
         closed_by_manager = False
@@ -276,27 +244,80 @@ def exercise(args):
             finally:
                 if owned is not None:
                     owned.close()
+    if robotpy:
+        python_only = cli('install-python', 'install', '--profile', 'python', *source, '--accept-licenses')
+        assert set(python_only['inventory']) == set(catalog['profile_closures']['python'])
+        assert len(python_only['inventory']) == 8
+        launch_window('python-editor', 'launch-editor')
+        editor_probe('python-create')
+        editor_probe('python')
+        helper = root / 'robotpy/sdk' / ('robotpy.cmd' if os.name == 'nt' else 'robotpy')
+        result = run_bounded([helper, 'check-deploy'], cwd=projects / 'Python Robot', env=editor_env, timeout=120)
+        assert result.returncode == 0, result.stderr
+        record('python-only-project-and-deployment-cache')
+    editor_env.update(JAVA_HOME=str(root / 'jdk/25'), GRADLE_USER_HOME=str(profile / 'gradle'))
+    installed = cli('install-full', 'install', '--profile', 'full', *source, '--accept-licenses')
+    assert installed['inventory'] == catalog['versions'] and Path(installed['installation']) == root
+    state = json.loads((root / '.wpilib-manager.json').read_text())
+    for package in state['packages'].values():
+        verify_installed(root, package)
+    record('all-28-owned-payloads-at-fixed-root' if robotpy else 'all-24-owned-payloads-at-fixed-root', state_bytes=(root / '.wpilib-manager.json').stat().st_size)
+    if sys.platform == 'linux':
+        state_hash = digest(root / '.wpilib-manager.json')
+        policy = cli('linux-sandbox-policy', 'linux-sandbox-policy')
+        assert policy['applied'] is False and policy['administrator_required_to_apply'] is True
+        assert {app['executable'] for app in policy['applications']} == {
+            str(root / 'vscode/VSCode-linux-x64/code'),
+            str(root / 'tools/advantagescope/advantagescope-wpilib')}
+        assert hashlib.sha256(policy['policy'].encode()).hexdigest() == policy['sha256']
+        assert digest(root / '.wpilib-manager.json') == state_hash
+        (report.parent / 'linux-sandbox.apparmor').write_text(policy['policy'], encoding='utf-8')
+        record('reviewable-linux-sandbox-policy', policy_sha256=policy['sha256'], applied=False)
+    shortcuts = cli('refresh-user-shortcuts', 'refresh-shortcuts')['shortcuts']
+    assert shortcuts['status'] == 'ok', shortcuts
+    shortcut_directory = Path(shortcuts['directory'])
+    shortcut_identity = hashlib.sha256(str(root).encode()).hexdigest()[:24]
+    if sys.platform == 'darwin':
+        entry = shortcut_directory / ('WPILib Manager ' + catalog['wpilib_year_folder'] + ' ' + shortcut_identity + '.app')
+        assert entry.is_symlink() and entry.resolve() == manager(root).parents[2]
+    elif os.name == 'nt':
+        entries = list(shortcut_directory.glob('*.lnk'))
+        expected = {'WPILib Manager', 'WPILib VS Code', 'WPILib Documentation',
+                    'Glass', 'OutlineViewer', 'SysId', 'Data Log Tool', 'WPIcal',
+                    'Elastic (WPILib)', 'AdvantageScope (WPILib)'}
+        assert {p.stem for p in entries} == expected, [p.name for p in entries]
+        script = work / 'inspect-shortcut.ps1'
+        script.write_text('param([string]$Path)\n$s=(New-Object -ComObject WScript.Shell).CreateShortcut($Path)\n'
+                          '@{target=$s.TargetPath; arguments=$s.Arguments}|ConvertTo-Json -Compress\n')
+        details = run_bounded(['powershell.exe', '-NoProfile', '-File', script, shortcut_directory / 'Glass.lnk'], timeout=30)
+        assert details.returncode == 0, details.stderr
+        link = json.loads(details.stdout)
+        assert Path(link['target']) == manager(root) and '"launch-glass"' in link['arguments'] and str(root) in link['arguments']
+    else:
+        entries = list(shortcut_directory.glob('org.wpilib.manager-' + shortcut_identity + '-*.desktop'))
+        expected = {'manager', 'documentation', 'glass', 'outlineviewer', 'sysid',
+                    'datalogtool', 'wpical', 'elastic', 'advantagescope'}
+        assert {p.name for p in entries} == {
+            'org.wpilib.manager-' + shortcut_identity + '-' + name + '.desktop' for name in expected
+        }, [p.name for p in entries]
+        editor_id = state['packages']['org.wpilib.vscode']['upstream']['linux_desktop_id']
+        entries.append(shortcut_directory / (editor_id + '.desktop'))
+        for entry in entries:
+            text = entry.read_text()
+            assert str(manager(root)) in text and 'Icon=' in text and '--bundle' not in text
+    record('owned-user-shortcuts-from-committed-inventory')
+    if sys.platform != 'win32':
+        alias = Path.home() / ('.wpilib' if sys.platform == 'darwin' else 'wpilib') / catalog['wpilib_year_folder']
+        assert alias.is_symlink() and alias.resolve() == root.resolve()
+        record('fixed-root-compatibility-alias')
     for name in ('glass', 'outlineviewer', 'sysid', 'datalogtool', 'wpical', 'elastic', 'advantagescope'):
         launch_window(name, 'launch-' + name)
         verify_installed(root, state['packages']['org.wpilib.' + name])
     launch_window('editor', 'launch-editor')
-    profile = Path.home() / '.wpilib-manager/editor' / hashlib.sha256(str(root).encode()).hexdigest()[:24]
-    projects = work / 'projects with spaces'; projects.mkdir()
-    executable = root / ('vscode/Code.exe' if os.name == 'nt' else
-                         'vscode/Visual Studio Code.app/Contents/MacOS/Code' if sys.platform == 'darwin' else 'vscode/VSCode-linux-x64/code')
-    editor_env = dict(os.environ, JAVA_HOME=str(root / 'jdk/25'), GRADLE_USER_HOME=str(profile / 'gradle'))
-    editor_env.pop('QT_QPA_PLATFORM', None)
-    editor_env.pop('LD_LIBRARY_PATH', None)
-    def editor_probe(phase):
-        output = report.parent / ('editor-' + phase + '.json')
-        env = dict(editor_env, WPILIB_PROBE_PHASE=phase, WPILIB_PROBE_REPORT=str(output),
-                   WPILIB_PROBE_PROJECTS=str(projects), WPILIB_EXPECTED_SDK=str(root))
-        arguments = [executable, '--user-data-dir', profile / 'user-data', '--extensions-dir', profile / 'extensions',
-                     '--disable-updates', '--disable-workspace-trust', '--extensionDevelopmentPath=' + str(REPO / 'tools/editor_probe'),
-                     '--extensionTestsPath=' + str(REPO / 'tools/editor_probe/test.js')]
-        if phase in ('java', 'cpp'): arguments.append(projects / phase)
-        run_editor_probe(arguments, env, work, output)
-        record('editor-' + phase)
+    if robotpy:
+        editor_probe('python-mixed')
+        for component in ('org.robotpy.python', 'org.robotpy.sdk', 'org.robotpy.deploy'):
+            verify_installed(root, state['packages'][component])
     editor_probe('create')
     for language in ('java', 'cpp'):
         command = [projects / language / ('gradlew.bat' if os.name == 'nt' else 'gradlew'),

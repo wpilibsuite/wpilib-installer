@@ -82,7 +82,7 @@ def discover(root, names):
             raise ValueError('License discovery input escapes its payload')
         if is_notice(name):
             result.append({'path': name})
-        elif name.endswith(('.jar', '.zip')):
+        elif name.endswith(('.jar', '.zip', '.whl')):
             with zipfile.ZipFile(Path(root) / name) as archive:
                 for member in sorted(archive.namelist()):
                     if not member.endswith('/') and is_notice(member):

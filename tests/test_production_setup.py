@@ -208,16 +208,18 @@ class PackageSelectionTests(unittest.TestCase):
         self.assertFalse(select(ownership, ['client/app/Program.cs'])['sdk'])
         self.assertTrue(select(ownership, ['client/core/Request.cs'])['sdk'])
         self.assertTrue(select(ownership, ['tools/check_editor_client.py'])['editor'])
+        self.assertTrue(select(ownership, ['tooling/installer_tooling/assets/robotpy/robotpy_project.py'])['robotpy'])
+        self.assertTrue(select(ownership, ['packaging/release-robotpy.json'])['robotpy'])
         for path in ('tools/check_maven_resolution.py', 'tools/check_maven_plugins.py',
                      'tests/test_package_licenses.py'):
             self.assertEqual(select(ownership, [path]),
-                             {'sdk': True, 'editor': False, 'dashboards': False})
+                             {'sdk': True, 'editor': False, 'dashboards': False, 'robotpy': False})
         self.assertTrue(
             all(select(ownership, ['.github/package-checks.json']).values())
         )
         self.assertEqual(
             select(ownership, [], 'editor'),
-            {'sdk': False, 'editor': True, 'dashboards': False},
+            {'sdk': False, 'editor': True, 'dashboards': False, 'robotpy': False},
         )
         with self.assertRaises(ValueError):
             select(ownership, [], 'unknown')

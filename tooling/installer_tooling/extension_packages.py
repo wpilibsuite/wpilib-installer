@@ -21,6 +21,20 @@ GROUPS = {
     'org.wpilib.vscode.cpp': ('distribution', {'ms-vscode.cpptools'}),
     'org.wpilib.vscode.java': ('distribution', {'redhat.java', 'vscjava.vscode-java-debug', 'vscjava.vscode-java-dependency'}),
 }
+PYTHON_EXTENSIONS = {
+    'ms-python.python': '2026.14.0',
+    'ms-python.debugpy': '2026.6.0',
+    'detachhead.basedpyright': '1.40.3',
+}
+PYTHON_COMMANDS = {
+    'new': 'New RobotPy Project',
+    'setup': 'Set Up RobotPy Environment',
+    'interpreter': 'Select Python Interpreter',
+    'test': 'Test RobotPy Project',
+    'sim': 'Simulate RobotPy Project',
+    'debug': 'Debug RobotPy Simulation',
+    'deploy': 'Deploy RobotPy Project',
+}
 MAC_ROOT_BEFORE = 'return path.join(homeDir, ".wpilib", year);'
 MAC_ROOT_AFTER = 'return path.join(homeDir, "wpilib", year);'
 MAC_SETTINGS = 'def homeRoot = new File(userFolder, "wpilib")'
@@ -40,11 +54,14 @@ def release_definition(lock_path, release, target):
         definition = upstream['targets'][target]
         if definition['wpilib_year_folder'] != '2027':
             raise ValueError('The beta 1 root adapter requires its reviewed release folder')
+        groups = dict(GROUPS)
+        if definition.get('robotpy'):
+            groups['org.wpilib.vscode.python'] = ('distribution', set(PYTHON_EXTENSIONS))
         validate_records(definition['legacy_files'])
         extensions = {}
         for extension in definition['extensions']:
             identity = extension['id']
-            if identity in extensions or identity not in set.union(*(value[1] for value in GROUPS.values())):
+            if identity in extensions or identity not in set.union(*(value[1] for value in groups.values())):
                 raise ValueError('Unexpected or duplicate editor extension')
             safe_path(extension_root(extension))
             archive = extension['archive']
@@ -61,10 +78,10 @@ def release_definition(lock_path, release, target):
         all_files, components = {}, set()
         for package in definition['packages']:
             component = package['id']
-            if component not in GROUPS or component in components:
+            if component not in groups or component in components:
                 raise ValueError('Invalid extension component')
             components.add(component)
-            publisher, expected_ids = GROUPS[component]
+            publisher, expected_ids = groups[component]
             if package['publisher'] != publisher or set(package['extensions']) != expected_ids:
                 raise ValueError('Wrong extension publisher or incomplete extension set')
             version(package['version'])
@@ -89,8 +106,8 @@ def release_definition(lock_path, release, target):
             if identity in identities and identities[identity] != package:
                 raise ValueError('Same-version extension metadata differs across releases')
             identities[identity] = package
-        if components != set(GROUPS):
-            raise ValueError('Extension recipe must define all three components')
+        if components != set(groups) or set(extensions) != set.union(*(v[1] for v in groups.values())):
+            raise ValueError('Extension recipe must define all components for this scope')
         validate_ownership(all_files)
     return lock['releases'][release], lock['releases'][release]['targets'][target]
 
@@ -116,9 +133,21 @@ def populate(definition, inputs, output):
                 raise ValueError('Extension payload contains a link')
             manifest_path = source / 'package.json'
             manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+            if extension['id'] in PYTHON_EXTENSIONS:
+                if not definition.get('robotpy') or extension['version'] != PYTHON_EXTENSIONS[extension['id']]:
+                    raise ValueError('Unexpected Python editor release')
+                if extension['id'] == 'ms-python.python':
+                    # Keep the original VSIX. Do not ask the editor to acquire optional
+                    # extensions online. The offline package supplies its own providers.
+                    if manifest.pop('extensionPack', None) != [
+                        'ms-python.vscode-pylance', 'ms-python.debugpy', 'ms-python.vscode-python-envs'
+                    ]:
+                        raise ValueError('Python extension pack changed')
+                    manifest_path.write_bytes(canonical(manifest))
+            expected_dependencies = ['ms-python.python'] if extension['id'] == 'ms-python.debugpy' else []
             if (manifest['publisher'] + '.' + manifest['name'] != extension['id']
                     or manifest['version'] != extension['version']
-                    or manifest.get('extensionDependencies') or manifest.get('extensionPack')):
+                    or manifest.get('extensionDependencies', []) != expected_dependencies or manifest.get('extensionPack')):
                 raise ValueError('Extension identity or dependency closure changed')
             if extension['id'] == 'wpilibsuite.vscode-wpilib':
                 if manifest.get('main') != './out/extension':
@@ -140,8 +169,19 @@ def populate(definition, inputs, output):
                     raise ValueError('WPILib already contributes the managed tool command')
                 commands.append({'command': 'wpilibcore.startTool', 'category': 'WPILib',
                                  'title': 'Start Tool', 'enablement': 'isWorkspaceTrusted'})
-                (source / 'installer-integration.js').write_bytes(EDITOR_ADAPTER.read_bytes())
-                manifest['wpilibInstallerIntegration'] = {'revision': 3, 'sourceVersion': extension['version'],
+                adapter = EDITOR_ADAPTER.read_bytes()
+                if definition.get('robotpy'):
+                    commands.extend({
+                        'command': 'wpilibcore.robotpy.' + action, 'category': 'WPILib',
+                        'title': title, 'enablement': 'isWorkspaceTrusted',
+                    } for action, title in PYTHON_COMMANDS.items())
+                    hook = b'  const manager = path.join(root,'
+                    if adapter.count(hook) != 1:
+                        raise ValueError('Unexpected WPILib editor adapter')
+                    adapter = adapter.replace(hook, b"  require('./robotpy.js')(context, root, packages);\n" + hook)
+                    (source / 'robotpy.js').write_bytes(EDITOR_ADAPTER.with_name('robotpy_editor_adapter.js').read_bytes())
+                (source / 'installer-integration.js').write_bytes(adapter)
+                manifest['wpilibInstallerIntegration'] = {'revision': 4 if definition.get('robotpy') else 3, 'sourceVersion': extension['version'],
                                                           'sdkFolder': definition['wpilib_year_folder']}
                 manifest_path.write_bytes(canonical(manifest))
             elif extension['installed_version'] != extension['version']:

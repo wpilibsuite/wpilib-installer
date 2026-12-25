@@ -1,0 +1,256 @@
+{
+  "editor_release": "1.151.1",
+  "kind": "wpilib-release-composition",
+  "profiles": {
+    "cpp": [
+      "org.wpilib.cpp",
+      "org.wpilib.vscode.wpilib",
+      "org.wpilib.vscode.cpp",
+      "org.wpilib.docs.guide",
+      "org.wpilib.docs.cpp"
+    ],
+    "cpp-cli": [
+      "org.wpilib.cpp"
+    ],
+    "documentation": [
+      "org.wpilib.docs.guide",
+      "org.wpilib.docs.java",
+      "org.wpilib.docs.cpp",
+      "org.wpilib.docs.python"
+    ],
+    "full": [
+      "org.wpilib.jdk",
+      "org.wpilib.gradle",
+      "org.wpilib.build",
+      "org.wpilib.sdk.common",
+      "org.wpilib.java",
+      "org.wpilib.cpp",
+      "org.wpilib.toolchain.systemcore",
+      "org.wpilib.support.romi",
+      "org.wpilib.support.xrp",
+      "org.wpilib.vscode",
+      "org.wpilib.vscode.wpilib",
+      "org.wpilib.vscode.cpp",
+      "org.wpilib.vscode.java",
+      "org.wpilib.glass",
+      "org.wpilib.outlineviewer",
+      "org.wpilib.sysid",
+      "org.wpilib.datalogtool",
+      "org.wpilib.wpical",
+      "org.wpilib.elastic",
+      "org.wpilib.advantagescope",
+      "org.wpilib.docs.guide",
+      "org.wpilib.docs.java",
+      "org.wpilib.docs.cpp",
+      "org.wpilib.docs.python",
+      "org.robotpy.python",
+      "org.robotpy.sdk",
+      "org.robotpy.deploy",
+      "org.wpilib.vscode.python"
+    ],
+    "java": [
+      "org.wpilib.java",
+      "org.wpilib.vscode.wpilib",
+      "org.wpilib.vscode.java",
+      "org.wpilib.docs.guide",
+      "org.wpilib.docs.java"
+    ],
+    "java-cli": [
+      "org.wpilib.java"
+    ],
+    "python": [
+      "org.robotpy.deploy",
+      "org.wpilib.vscode.wpilib",
+      "org.wpilib.vscode.python",
+      "org.wpilib.docs.guide",
+      "org.wpilib.docs.python"
+    ],
+    "python-cli": [
+      "org.robotpy.deploy"
+    ],
+    "tools": [
+      "org.wpilib.glass",
+      "org.wpilib.outlineviewer",
+      "org.wpilib.sysid",
+      "org.wpilib.datalogtool",
+      "org.wpilib.wpical",
+      "org.wpilib.elastic",
+      "org.wpilib.advantagescope"
+    ]
+  },
+  "publishers": {
+    "advantagescope": [
+      "org.wpilib.advantagescope"
+    ],
+    "core": [
+      "org.wpilib.sdk.common",
+      "org.wpilib.java",
+      "org.wpilib.cpp",
+      "org.wpilib.support.romi",
+      "org.wpilib.support.xrp",
+      "org.wpilib.glass",
+      "org.wpilib.outlineviewer",
+      "org.wpilib.sysid",
+      "org.wpilib.datalogtool",
+      "org.wpilib.wpical",
+      "org.wpilib.docs.java",
+      "org.wpilib.docs.cpp"
+    ],
+    "distribution": [
+      "org.wpilib.jdk",
+      "org.wpilib.gradle",
+      "org.wpilib.vscode",
+      "org.wpilib.vscode.cpp",
+      "org.wpilib.vscode.java",
+      "org.wpilib.vscode.python"
+    ],
+    "elastic": [
+      "org.wpilib.elastic"
+    ],
+    "frc-docs": [
+      "org.wpilib.docs.guide"
+    ],
+    "gradlerio": [
+      "org.wpilib.build"
+    ],
+    "robotpy": [
+      "org.wpilib.docs.python",
+      "org.robotpy.python",
+      "org.robotpy.sdk",
+      "org.robotpy.deploy"
+    ],
+    "toolchains": [
+      "org.wpilib.toolchain.systemcore"
+    ],
+    "vscode-wpilib": [
+      "org.wpilib.vscode.wpilib"
+    ]
+  },
+  "release": "v2027.1-1.0-beta",
+  "schema": 1,
+  "scope": "robotpy",
+  "season": "2027",
+  "versions": {
+    "linux-x64": {
+      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.python": "3.15.3.1",
+      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.wpilib.advantagescope": "27.0.0.1",
+      "org.wpilib.build": "2027.1.1.0",
+      "org.wpilib.cpp": "2027.1.1.0",
+      "org.wpilib.datalogtool": "2027.1.1.0",
+      "org.wpilib.docs.cpp": "2027.1.1.0",
+      "org.wpilib.docs.guide": "2027.1.1.0",
+      "org.wpilib.docs.java": "2027.1.1.0",
+      "org.wpilib.docs.python": "2027.1.0.2001",
+      "org.wpilib.elastic": "2027.0.0.1",
+      "org.wpilib.glass": "2027.1.1.0",
+      "org.wpilib.gradle": "9.4.1.5",
+      "org.wpilib.java": "2027.1.1.0",
+      "org.wpilib.jdk": "25.0.5.1001",
+      "org.wpilib.outlineviewer": "2027.1.1.0",
+      "org.wpilib.sdk.common": "2027.1.1.0",
+      "org.wpilib.support.romi": "2027.1.1.0",
+      "org.wpilib.support.xrp": "2027.1.1.0",
+      "org.wpilib.sysid": "2027.1.1.0",
+      "org.wpilib.toolchain.systemcore": "14.3.0.4",
+      "org.wpilib.vscode": "1.151.1",
+      "org.wpilib.vscode.cpp": "2027.1.1.0",
+      "org.wpilib.vscode.java": "2027.1.1.0",
+      "org.wpilib.vscode.python": "2027.1.0.2001",
+      "org.wpilib.vscode.wpilib": "2027.1.1.1",
+      "org.wpilib.wpical": "2027.1.1.0"
+    },
+    "macos-arm64": {
+      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.python": "3.15.3.1",
+      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.wpilib.advantagescope": "27.0.0.1",
+      "org.wpilib.build": "2027.1.1.0",
+      "org.wpilib.cpp": "2027.1.1.0",
+      "org.wpilib.datalogtool": "2027.1.1.0",
+      "org.wpilib.docs.cpp": "2027.1.1.0",
+      "org.wpilib.docs.guide": "2027.1.1.0",
+      "org.wpilib.docs.java": "2027.1.1.0",
+      "org.wpilib.docs.python": "2027.1.0.2001",
+      "org.wpilib.elastic": "2027.0.0.1",
+      "org.wpilib.glass": "2027.1.1.0",
+      "org.wpilib.gradle": "9.4.1.5",
+      "org.wpilib.java": "2027.1.1.0",
+      "org.wpilib.jdk": "25.0.5.1001",
+      "org.wpilib.outlineviewer": "2027.1.1.0",
+      "org.wpilib.sdk.common": "2027.1.1.0",
+      "org.wpilib.support.romi": "2027.1.1.0",
+      "org.wpilib.support.xrp": "2027.1.1.0",
+      "org.wpilib.sysid": "2027.1.1.0",
+      "org.wpilib.toolchain.systemcore": "14.3.0.3",
+      "org.wpilib.vscode": "1.151.1",
+      "org.wpilib.vscode.cpp": "2027.1.1.0",
+      "org.wpilib.vscode.java": "2027.1.1.0",
+      "org.wpilib.vscode.python": "2027.1.0.2001",
+      "org.wpilib.vscode.wpilib": "2027.1.1.1",
+      "org.wpilib.wpical": "2027.1.1.0"
+    },
+    "macos-x64": {
+      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.python": "3.15.3.1",
+      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.wpilib.advantagescope": "27.0.0.1",
+      "org.wpilib.build": "2027.1.1.0",
+      "org.wpilib.cpp": "2027.1.1.0",
+      "org.wpilib.datalogtool": "2027.1.1.0",
+      "org.wpilib.docs.cpp": "2027.1.1.0",
+      "org.wpilib.docs.guide": "2027.1.1.0",
+      "org.wpilib.docs.java": "2027.1.1.0",
+      "org.wpilib.docs.python": "2027.1.0.2001",
+      "org.wpilib.elastic": "2027.0.0.1",
+      "org.wpilib.glass": "2027.1.1.0",
+      "org.wpilib.gradle": "9.4.1.5",
+      "org.wpilib.java": "2027.1.1.0",
+      "org.wpilib.jdk": "25.0.5.1001",
+      "org.wpilib.outlineviewer": "2027.1.1.0",
+      "org.wpilib.sdk.common": "2027.1.1.0",
+      "org.wpilib.support.romi": "2027.1.1.0",
+      "org.wpilib.support.xrp": "2027.1.1.0",
+      "org.wpilib.sysid": "2027.1.1.0",
+      "org.wpilib.toolchain.systemcore": "14.3.0.3",
+      "org.wpilib.vscode": "1.151.1",
+      "org.wpilib.vscode.cpp": "2027.1.1.0",
+      "org.wpilib.vscode.java": "2027.1.1.0",
+      "org.wpilib.vscode.python": "2027.1.0.2001",
+      "org.wpilib.vscode.wpilib": "2027.1.1.1",
+      "org.wpilib.wpical": "2027.1.1.0"
+    },
+    "windows-x64": {
+      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.python": "3.15.3.1",
+      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.wpilib.advantagescope": "27.0.0.1",
+      "org.wpilib.build": "2027.1.1.0",
+      "org.wpilib.cpp": "2027.1.1.0",
+      "org.wpilib.datalogtool": "2027.1.1.0",
+      "org.wpilib.docs.cpp": "2027.1.1.0",
+      "org.wpilib.docs.guide": "2027.1.1.0",
+      "org.wpilib.docs.java": "2027.1.1.0",
+      "org.wpilib.docs.python": "2027.1.0.2001",
+      "org.wpilib.elastic": "2027.0.0.1",
+      "org.wpilib.glass": "2027.1.1.0",
+      "org.wpilib.gradle": "9.4.1.5",
+      "org.wpilib.java": "2027.1.1.0",
+      "org.wpilib.jdk": "25.0.5.1001",
+      "org.wpilib.outlineviewer": "2027.1.1.0",
+      "org.wpilib.sdk.common": "2027.1.1.0",
+      "org.wpilib.support.romi": "2027.1.1.0",
+      "org.wpilib.support.xrp": "2027.1.1.0",
+      "org.wpilib.sysid": "2027.1.1.0",
+      "org.wpilib.toolchain.systemcore": "14.3.0.3",
+      "org.wpilib.vscode": "1.151.1",
+      "org.wpilib.vscode.cpp": "2027.1.1.0",
+      "org.wpilib.vscode.java": "2027.1.1.0",
+      "org.wpilib.vscode.python": "2027.1.0.2001",
+      "org.wpilib.vscode.wpilib": "2027.1.1.1",
+      "org.wpilib.wpical": "2027.1.1.0"
+    }
+  },
+  "wpilib_year_folder": "2027"
+}

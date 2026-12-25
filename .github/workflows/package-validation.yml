@@ -17,7 +17,7 @@ on:
       suite:
         type: choice
         default: all
-        options: [all, sdk, editor, dashboards]
+        options: [all, sdk, editor, dashboards, robotpy]
       platform:
         type: choice
         default: all
@@ -67,6 +67,7 @@ jobs:
       sdk: ${{ steps.plan.outputs.sdk }}
       editor: ${{ steps.plan.outputs.editor }}
       dashboards: ${{ steps.plan.outputs.dashboards }}
+      robotpy: ${{ steps.plan.outputs.robotpy }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -115,5 +116,11 @@ jobs:
     needs: plan
     if: needs.plan.outputs.dashboards == 'true' && !inputs.preflight_only && !inputs.network_diagnostic
     uses: ./.github/workflows/dashboard-releases.yml
+    with:
+      platform: ${{ inputs.platform || 'all' }}
+  robotpy:
+    needs: plan
+    if: needs.plan.outputs.robotpy == 'true' && !inputs.preflight_only && !inputs.network_diagnostic
+    uses: ./.github/workflows/robotpy-packages.yml
     with:
       platform: ${{ inputs.platform || 'all' }}

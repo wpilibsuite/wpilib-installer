@@ -10,6 +10,7 @@ from . import (
     extension_packages,
     native_tool_packages,
     package_licenses,
+    robotpy_packages,
     sdk_packages,
     static_documentation,
     training_packages,
@@ -24,6 +25,7 @@ MODULES = {
     'extensions': extension_packages,
     'tools': native_tool_packages,
     'sdk': sdk_packages,
+    'robotpy': robotpy_packages,
     'docs': documentation_packages,
     'guide': static_documentation,
     'python': static_documentation,
@@ -140,6 +142,8 @@ def populate(family, definition, raw, tree, target, cache, offline):
 
 def generate(family, lock, release, target, raw, output, cache, *, offline=False):
     """Only promote the tree after ownership, content, license and dependency checks."""
+    if family == 'robotpy':
+        return generate_robotpy(lock, release, target, output, cache, offline=offline)
     data = json.loads(Path(lock).read_bytes())
     if data['schema'] != 2:
         raise ValueError('Expected compact producer recipe')
@@ -198,6 +202,34 @@ def generate(family, lock, release, target, raw, output, cache, *, offline=False
             else (family if family in ('guide', 'python') else target,)
         )
         MODULES[family].release_definition(staged, release, *args)
+        staged.replace(receipt)
+        tree.rename(output)
+    return receipt
+
+
+def generate_robotpy(lock, release, target, output, cache, *, offline):
+    inputs = robotpy_packages.definition(lock, release)
+    packages = robotpy_packages.packages(inputs, target)
+    output = Path(output)
+    receipt = output.with_suffix('.json')
+    if output.exists() or receipt.exists():
+        raise ValueError('Expected a fresh RobotPy output directory and receipt')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        tree = Path(tmp) / 'tree'
+        robotpy_packages.populate(inputs, target, tree, cache, offline=offline)
+        bind(packages, inventory(tree))
+        bind_notices(tree, packages, [])
+        for package in packages:
+            if not package_licenses.collect(tree, package['license_sources']):
+                raise ValueError('Missing RobotPy package notices')
+        staged = Path(tmp) / 'inventory.json'
+        atomic_json(staged, {
+            'kind': 'wpilib-robotpy-receipt', 'schema': 1, 'inputs': inputs, 'target': target,
+            'packages': packages,
+            'normalized_sha256': {p['id']: content_digest(p['files']) for p in packages},
+        })
+        robotpy_packages.release_definition(staged, release, target)
         staged.replace(receipt)
         tree.rename(output)
     return receipt

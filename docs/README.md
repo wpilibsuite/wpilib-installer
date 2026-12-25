@@ -9,6 +9,7 @@
 - [Development](../CONTRIBUTING.md): dependencies, build commands and CI responsibilities.
 - [Self-contained runtime](self-contained-runtime.md): dependency isolation, supported baselines and acceptance limits.
 - [Approved package catalog design](package-catalog-review.md): first-release and deferred components, dependencies, workload/profile defaults, ownership and remaining release inputs.
+- [Python (RobotPy) workload](robotpy-workload.md) covers beta 1 offline dependency checks, Linux compatibility, and the plan for installation and Systemcore deployment.
 - [Package dependencies](package-dependencies.md): exact versions, ranges, partial upgrades and private Qt execution.
 - [Package licenses](package-licenses.md): signed offline review texts and archival compatibility.
 - [Package catalog development](package-catalog.md): legacy/Maven imports and producer CI recipes.

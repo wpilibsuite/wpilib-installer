@@ -7,7 +7,7 @@ name = "wpilib-installer-tooling"
 version = "0.1.0.dev0"
 description = "WPILib package publication, offline assembly, and acceptance tooling"
 requires-python = ">=3.11"
-dependencies = ["cryptography>=48,<51", "tuf==7.0.1", "securesystemslib[crypto]==1.6.0", "SLH-DSA==0.2.5"]
+dependencies = ["cryptography>=48,<51", "packaging>=24.2", "tuf==7.0.1", "securesystemslib[crypto]==1.6.0", "SLH-DSA==0.2.5"]
 
 [project.optional-dependencies]
 ci = ["boto3>=1.40,<2", "PyYAML>=6.0.2,<7"]
@@ -20,4 +20,4 @@ where = ["tooling"]
 include = ["installer_tooling*"]
 
 [tool.setuptools.package-data]
-installer_tooling = ["assets/*"]
+installer_tooling = ["assets/*", "assets/robotpy/*", "assets/robotpy/starter/*.py", "assets/robotpy/starter/tests/*.py"]

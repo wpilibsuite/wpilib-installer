@@ -1,0 +1,68 @@
+{
+  "kind": "wpilib-static-documentation-lock",
+  "releases": {
+    "v2027.1-1.0-beta": {
+      "normalization": {
+        "python": {
+          "mathjax_references": 6,
+          "online_version_links": 0,
+          "rooted_links": 0,
+          "unavailable_source_links": 21,
+          "video_links": 0
+        }
+      },
+      "notices": {
+        "python": {
+          "commit": "fefe7a8e6f01fa1f90ffd3b12b1d18142edb1cc1",
+          "path": "LICENSE.md",
+          "repository": "https://github.com/robotpy/mostrobotpy",
+          "text": "Copyright (c) 2009-2023 FIRST and other WPILib contributors\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n   * Redistributions of source code must retain the above copyright\n     notice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above copyright\n     notice, this list of conditions and the following disclaimer in the\n     documentation and/or other materials provided with the distribution.\n   * Neither the name of FIRST, WPILib, nor the names of other WPILib\n     contributors may be used to endorse or promote products derived from\n     this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY FIRST AND OTHER WPILIB CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY NONINFRINGEMENT AND FITNESS FOR A PARTICULAR\nPURPOSE ARE DISCLAIMED. IN NO EVENT SHALL FIRST OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND\nON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+        }
+      },
+      "packages": {
+        "python": {
+          "content_sha256": "eab154d82b495c217f469c6603a682b85e49b62633525a854a758fefbae98cac",
+          "dependencies": {},
+          "entry_point": "documentation/python/index.html",
+          "id": "org.wpilib.docs.python",
+          "license_sources": [
+            {
+              "path": "documentation/python/WPILib-Documentation-LICENSE.txt"
+            },
+            {
+              "path": "documentation/python/mathjax-font/LICENSE"
+            },
+            {
+              "path": "documentation/python/mathjax/LICENSE"
+            }
+          ],
+          "name": "Python API Reference",
+          "provenance": {
+            "producer_asset": {
+              "sha256": "31480c0c0ddce730240b67e7e44d435611acd973d9dca6b5a12e85e427bf510f",
+              "size": 6863381,
+              "url": "https://robotpy.readthedocs.io/_/downloads/robotpy/en/2027.1.0b1/htmlzip/"
+            },
+            "robotpy_version": "2027.1.0b1"
+          },
+          "publisher": "robotpy",
+          "release_date": "2026-12-21",
+          "version": "2027.1.0.2001"
+        }
+      },
+      "runtimes": {
+        "mathjax4": {
+          "sha256": "b7109f516f3d842de62b95d653e35fa0976dc223706a2a77440e7f7723f0c54d",
+          "size": 5257110,
+          "url": "https://registry.npmjs.org/mathjax/-/mathjax-4.1.3.tgz"
+        },
+        "mathjax4-font": {
+          "sha256": "87d7b869c6a2a6169d9a53acc4eab6c846a9cbe11752738226461bb5070c8b88",
+          "size": 13872892,
+          "url": "https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.1.3.tgz"
+        }
+      }
+    }
+  },
+  "schema": 2
+}

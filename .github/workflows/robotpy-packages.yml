@@ -1,0 +1,73 @@
+name: RobotPy offline installation
+on:
+  workflow_call:
+    inputs:
+      platform:
+        type: string
+        default: all
+permissions:
+  contents: read
+jobs:
+  robotpy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.platform && inputs.platform != 'all' && format('["{0}"]', inputs.platform) || '["ubuntu-24.04","windows-2025","macos-15-intel","macos-15"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - uses: actions/setup-dotnet@v4
+        if: runner.os != 'Linux'
+        with:
+          dotnet-version: '11.0.100'
+      - uses: ./.github/actions/cache-build-tools
+      - run: python -m pip install .
+      - run: python -m unittest -v tests.test_robotpy_packages tests.test_first_release
+      - if: runner.os == 'Linux'
+        run: bash .github/scripts/install-linux-dependencies.sh
+      - if: runner.os == 'macOS'
+        run: brew install sevenzip
+      - run: python tools/bootstrap_ifw.py
+      - uses: ./.github/actions/build-client-images
+        if: runner.os == 'Linux'
+      - name: Prepare signed three-component development bundle
+        run: python -u tools/check_robotpy_install.py --work build/robotpy-media
+      - name: Build matching native manager
+        run: python -u tools/build_client.py --source build/robotpy-media/registry-source.json --assets build/robotpy-client/assets --ifw .tools/ifw --output build/robotpy-client/download
+      - name: Verify the Ubuntu 26.04 baseline and offline simulator
+        if: runner.os == 'Linux'
+        run: |
+          docker build -f tools/containers/native-tools.Dockerfile -t wpilib-native-tools-runtime:26.04 .
+          python -u tools/check_robotpy.py --offline --work build/robotpy-baseline
+          docker build -f tools/containers/editor-runtime.Dockerfile -t wpilib-editor-runtime:26.04 .
+      - name: Install, run the starter and maintain the retained installation
+        shell: bash
+        run: |
+          case "$RUNNER_OS" in
+            Linux)
+              docker run --rm --init --network none --user "$(id -u):$(id -g)" \
+                -v "$PWD:$PWD:ro" -v "$PWD/build/robotpy-media:$PWD/build/robotpy-media" \
+                -e PYTHONPATH="$PWD/tooling" -e HOME=/tmp -w "$PWD" wpilib-editor-runtime:26.04 \
+                python3 tools/check_robotpy_install.py --work build/robotpy-media --app build/robotpy-client/download/wpilib-manager
+              exit ;;
+            macOS) app='WPILib Manager.app/Contents/MacOS/wpilib-manager' ;;
+            Windows) app=WPILibManager.exe ;;
+          esac
+          python -u tools/check_robotpy_install.py --work build/robotpy-media --app "build/robotpy-client/download/$app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: robotpy-${{ matrix.os }}-results
+          retention-days: 14
+          path: |
+            build/robotpy-media/report.json
+            build/robotpy-baseline/report.json
+            build/robotpy-baseline/26.04.log

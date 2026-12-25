@@ -11,7 +11,77 @@ exports.run = async () => {
   const report = {};
   try {
     const phase = process.env.WPILIB_PROBE_PHASE;
-    if (phase === 'create') {
+    if (phase === 'python-create' || phase === 'python' || phase === 'python-mixed') {
+      const root = process.env.WPILIB_EXPECTED_SDK;
+      const extension = vscode.extensions.getExtension('wpilibsuite.vscode-wpilib');
+      const api = await bounded(extension.activate(), 'WPILib activation timed out');
+      if (path.resolve(api.getUtilitiesAPI().getWPILibHomeDir()) !== path.resolve(root))
+        throw new Error('Unexpected RobotPy SDK root');
+      const commands = await vscode.commands.getCommands(true);
+      const prefix = 'wpilibcore.robotpy.';
+      for (const action of ['new', 'setup', 'interpreter', 'test', 'sim', 'debug', 'deploy']) {
+        if (!commands.includes(prefix + action)) throw new Error('Missing RobotPy action: ' + action);
+      }
+      const packages = JSON.parse(fs.readFileSync(path.join(root, '.wpilib-manager.json'), 'utf8')).packages;
+      for (const tool of ['glass', 'outlineviewer', 'sysid', 'datalogtool', 'wpical', 'elastic', 'advantagescope']) {
+        if (commands.includes('wpilibInstaller.launch.' + tool) !== !!packages['org.wpilib.' + tool])
+          throw new Error('Tool command does not match installation: ' + tool);
+      }
+      const project = path.join(process.env.WPILIB_PROBE_PROJECTS, 'Python Robot');
+      if (phase === 'python-create') {
+        if (packages['org.wpilib.jdk'] || packages['org.wpilib.gradle'])
+          throw new Error('Python-only installation includes Java');
+        report.created = await bounded(vscode.commands.executeCommand(prefix + 'new', vscode.Uri.file(project)),
+          'RobotPy project creation timed out');
+        if (!fs.existsSync(path.join(project, 'robot.py'))) throw new Error('Missing RobotPy starter');
+      } else {
+        for (const id of ['ms-python.python', 'detachhead.basedpyright', 'ms-python.debugpy']) {
+          const support = vscode.extensions.getExtension(id);
+          if (!support) throw new Error('Missing RobotPy extension: ' + id);
+          await bounded(support.activate(), 'RobotPy extension activation timed out: ' + id);
+        }
+        if (!await bounded(vscode.commands.executeCommand(prefix + 'test'), 'RobotPy tests timed out'))
+          throw new Error('RobotPy tests failed');
+        const uri = vscode.Uri.file(path.join(project, 'robot.py'));
+        const document = await vscode.workspace.openTextDocument(uri);
+        await vscode.window.showTextDocument(document);
+        const lines = document.getText().split('\n');
+        const line = lines.findIndex(value => value.includes('wpilib.TimedRobot'));
+        const position = new vscode.Position(line, lines[line].indexOf('TimedRobot') + 2);
+        const deadline = Date.now() + 90000;
+        do {
+          const defs = await vscode.commands.executeCommand('vscode.executeDefinitionProvider', uri, position);
+          report.definitions = (defs || []).map(d => (d.uri || d.targetUri).fsPath);
+          if (report.definitions.some(file => file.includes('wpilib') && file.includes('site-packages'))) break;
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        } while (Date.now() < deadline);
+        if (!report.definitions.some(file => file.includes('wpilib') && file.includes('site-packages')))
+          throw new Error('TimedRobot did not resolve in the installed RobotPy environment');
+        const stop = lines.findIndex(value => value.includes('self.ticks += 1'));
+        const breakpoint = new vscode.SourceBreakpoint(new vscode.Location(uri, new vscode.Position(stop, 0)));
+        vscode.debug.addBreakpoints([breakpoint]);
+        let tracker;
+        const hit = new Promise((resolve, reject) => {
+          tracker = vscode.debug.registerDebugAdapterTrackerFactory('debugpy', {
+            createDebugAdapterTracker(session) {
+              return {onDidSendMessage(message) {
+                if (message.event === 'stopped' && message.body.reason === 'breakpoint') resolve(session);
+                if (message.event === 'terminated') reject(new Error('Simulation quit before the breakpoint'));
+              }};
+            }
+          });
+        });
+        try {
+          if (!await vscode.commands.executeCommand(prefix + 'debug')) throw new Error('Simulation did not launch');
+          const session = await bounded(hit, 'Simulation breakpoint timed out');
+          report.breakpoint = stop + 1;
+          await vscode.debug.stopDebugging(session);
+        } finally {
+          tracker.dispose();
+          vscode.debug.removeBreakpoints([breakpoint]);
+        }
+      }
+    } else if (phase === 'create') {
       report.activated = [];
       for (const id of ['wpilibsuite.vscode-wpilib', 'ms-vscode.cpptools', 'redhat.java',
                         'vscjava.vscode-java-debug', 'vscjava.vscode-java-dependency']) {

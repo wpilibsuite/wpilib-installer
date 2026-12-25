@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+sdk=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec "$sdk/../python/bin/python3" -I -B "$sdk/robotpy_project.py" "$@"

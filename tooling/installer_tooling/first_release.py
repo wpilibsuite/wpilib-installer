@@ -19,6 +19,13 @@ from .release_composition import compose
 from .repository import validate_packages
 
 
+PYTHON_ROOTS = {
+    'org.robotpy.deploy', 'org.wpilib.vscode.wpilib', 'org.wpilib.vscode.python',
+    'org.wpilib.docs.guide', 'org.wpilib.docs.python',
+}
+ROBOTPY = {'org.robotpy.python', 'org.robotpy.sdk', 'org.robotpy.deploy'}
+
+
 def definition(path):
     value = json.loads(Path(path).read_text())
     from .common import safe_path
@@ -30,11 +37,15 @@ def definition(path):
     if '/' in folder:
         raise ValueError('Installation year folder must be a single path segment')
     ids = [name for names in value['publishers'].values() for name in names]
-    if len(ids) != 24 or len(set(ids)) != 24 or len(value['publishers']) != 9:
-        raise ValueError(
-            'First release requires exactly 24 components and 9 publishers'
-        )
-    if set(value['profiles']) != {
+    scope = value.get('scope', 'first')
+    if scope not in ('first', 'robotpy'):
+        raise ValueError('Unknown release composition scope')
+    expanded = scope == 'robotpy'
+    count = 28 if expanded else 24
+    if len(ids) != count or len(set(ids)) != count or len(value['publishers']) != 9:
+        raise ValueError(f'Release requires exactly {count} components and 9 publishers')
+    profiles = value['profiles']
+    names = {
         'cpp',
         'java',
         'tools',
@@ -42,14 +53,20 @@ def definition(path):
         'java-cli',
         'documentation',
         'full',
-    }:
-        raise ValueError('First-release profiles differ from the approved scope')
-    if set(value['profiles']['full']) != set(ids) or any(
-        name.startswith('org.robotpy.') for name in ids
-    ):
-        raise ValueError(
-            'First-release scope must include all components and exclude RobotPy workloads'
-        )
+    }
+    if expanded:
+        names.update(('python', 'python-cli'))
+        if (set(profiles.get('python', [])) != PYTHON_ROOTS
+                or profiles.get('python-cli') != ['org.robotpy.deploy']
+                or set(value['publishers'].get('robotpy', [])) != ROBOTPY | {'org.wpilib.docs.python'}
+                or 'org.wpilib.vscode.python' not in value['publishers'].get('distribution', [])
+                or set(profiles['tools']).intersection(PYTHON_ROOTS)
+                or set(profiles['documentation']) & ROBOTPY):
+            raise ValueError('Unexpected RobotPy publishers or profile roots')
+    elif any(name.startswith('org.robotpy.') or name == 'org.wpilib.vscode.python' for name in ids):
+        raise ValueError('First-release scope must exclude RobotPy workloads')
+    if set(profiles) != names or set(profiles['full']) != set(ids):
+        raise ValueError('Release profiles differ from the approved scope')
     for roots in value['profiles'].values():
         if not roots or len(set(roots)) != len(roots) or not set(roots) <= set(ids):
             raise ValueError('Unknown or duplicated profile root')
@@ -142,6 +159,24 @@ def inspect(config, spec_paths):
         return sorted(selected)
 
     profiles = {name: closure(roots) for name, roots in config['profiles'].items()}
+    if config.get('scope') == 'robotpy':
+        for component, dependency in [
+            ('org.robotpy.python', None),
+            ('org.robotpy.sdk', 'org.robotpy.python'),
+            ('org.robotpy.deploy', 'org.robotpy.sdk'),
+            ('org.wpilib.vscode.python', 'org.wpilib.vscode'),
+        ]:
+            expected_deps = {dependency: {'exact': packages[dependency]['version']}} if dependency else {}
+            if packages[component].get('dependencies', {}) != expected_deps:
+                raise ValueError('Unexpected RobotPy dependency chain: ' + component)
+        python = ROBOTPY | PYTHON_ROOTS | {'org.wpilib.vscode'}
+        combined = set().union(*(profiles[k] for k in ('java', 'cpp', 'python', 'tools')))
+        if (set(profiles['python']) != python or set(profiles['python-cli']) != ROBOTPY
+                or set(profiles['tools']) != set(config['profiles']['tools'])
+                or len(python | set(profiles['tools'])) != 15
+                or combined != set(packages) - {'org.wpilib.support.xrp', 'org.wpilib.support.romi'}
+                or set(profiles['documentation']) != {n for n in packages if n.startswith('org.wpilib.docs.')}):
+            raise ValueError('Unexpected expanded workload closure')
     # Every component must be checked for cycles even when not a workload default.
     closure(packages)
     return groups, packages, coordinates, profiles

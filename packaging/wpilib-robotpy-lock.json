@@ -1,0 +1,869 @@
+{
+  "kind": "wpilib-robotpy-inputs",
+  "schema": 2,
+  "release": "v2027.1-1.0-beta",
+  "robotpy_version": "2027.1.0b1",
+  "components": [
+    "commands2",
+    "sim"
+  ],
+  "runtimes": {
+    "linux-x64": {
+      "version": "3.15.3",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "sha256": "8b24d2ebd7326059c68fabc9101526523421fc54b3a56e89e77b113111677da5",
+      "size": 34205682
+    },
+    "macos-x64": {
+      "version": "3.15.3",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-apple-darwin-install_only_stripped.tar.gz",
+      "sha256": "db6b7cd50c3ef04829f2d188d1ca78c4c3a5779f3dc9818229d83d08686ad198",
+      "size": 25098297
+    },
+    "macos-arm64": {
+      "version": "3.15.3",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "sha256": "84b278fa787bc1df60ca98b94e717170ac663718e63e0babaa5777d152578646",
+      "size": 25304445
+    },
+    "windows-x64": {
+      "version": "3.15.3",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.15.3%2B20261215-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+      "sha256": "54093039080d089b12c3f769ce81cbe7f5b1508de1b228acd9f336d5d41d01ae",
+      "size": 24898044
+    },
+    "systemcore": {
+      "version": "3.15.1",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261021/cpython-3.15.1%2B20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz",
+      "sha256": "6efe65c43ae0bdebebeab4607f91a0053dd36d5e51cfd69a791d544e9b122be7",
+      "size": 31702997
+    }
+  },
+  "wheels": {
+    "shared": [
+      {
+        "url": "https://files.pythonhosted.org/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl",
+        "size": 7552,
+        "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+        "size": 140049,
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl",
+        "size": 27082,
+        "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl",
+        "size": 1256096,
+        "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/51/39/1f5d8c8877a0fa327db959c19341d4be61660de1ab6b7391f9eb805bcd67/pytest-9.2.0-py3-none-any.whl",
+        "size": 411776,
+        "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/00/35/15734aa39373983adf25cd43a1d76305befe763e45880d3a9dfe4b7a2410/pytest_reraise-2.1.2-py3-none-any.whl",
+        "size": 5207,
+        "sha256": "c22430d33b2cc18905959d7af28978e371113fcc6ef67b5fec95efcd80b88c16"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/8a/f4/ef9f7259822fc26223692fe74a5d17044dabd7f4f9262899798a4ff3cd16/robotpy-2027.1.0b1-py3-none-any.whl",
+        "size": 2047,
+        "sha256": "6ab04794f46fcc702aabff20fc6b47e6bddbe0ccff211cd941a94fed9edba64a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/15/47/d371a02f11ba0830c42eb6d87720873410a27c26a90b8089d09ee7329916/robotpy_cli-2027.0.1b2-py3-none-any.whl",
+        "size": 9126,
+        "sha256": "84b76655702ea1b54e4d1b0eebef3792f1606c67e5b98bf7db0ce02af210eb31"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/db/78/9823cfb6bb206349e841e5e3ffe08081c0e04179b21658795b416bc691af/robotpy_commands_v2-2027.1.0b1-py3-none-any.whl",
+        "size": 72104,
+        "sha256": "393d4a837a2b3b366ab3c56886413cad3af992235c346d0dc9f0f25ddeb1dd72"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/6f/5c/21584971f1bf0c7e102e1fac8fc6905a1d448ecf4deb97186098ac79a61a/robotpy_wpilib_utilities-2027.0.0a4-py3-none-any.whl",
+        "size": 49773,
+        "sha256": "452e5b0dd4335b9f224855d3f530e7021a1af051f89c288e965d5603e06a1004"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/f6/17/57b444fd314d5e1593350b9a31d000e7411ba8e17ce12dc7ad54ca76b810/toposort-1.10-py3-none-any.whl",
+        "size": 8500,
+        "sha256": "cbdbc0d0bee4d2695ab2ceec97fe0679e9c10eab4b2a87a9372b929e70563a87"
+      }
+    ],
+    "hosts": [
+      {
+        "url": "https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl",
+        "size": 160958,
+        "sha256": "f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/13/45/fa0e8d70cb25d2dae06bc238e580a84834f6ca53a4e2408cccc19a78db7b/paramiko-5.1.0-py3-none-any.whl",
+        "size": 211623,
+        "sha256": "d9fe6d67a9d0bbf3eb85b051d26ab850b678c02d060f32915b944e5ca6d0d9e1"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/f1/d9/7fb5aa316bc299258e68c73ba3bddbc499654a07f151cba08f6153988714/pathspec-1.1.1-py3-none-any.whl",
+        "size": 57328,
+        "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/81/58/267b69da183283de67d6f1567dca30b7725f556a5a96451a096e426097e4/pip-26.3.1-py3-none-any.whl",
+        "size": 1951159,
+        "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+        "size": 62600,
+        "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/fe/b8/9473ade9a52e28274d2c6e8a0a2510762d646eda55be3e645a9cad68d72c/pynetconsole-2.0.4-py3-none-any.whl",
+        "size": 5913,
+        "sha256": "3f6b51e3c943e900578ce92a85104d45784ea522863b025816cc7d580bd00069"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/53/6d/7c682725a822bc98527f876cca54867ddaa328a8fe8727c1e0db96d65ea3/robotpy_installer-2027.1.0b1-py3-none-any.whl",
+        "size": 60736,
+        "sha256": "65489b2a9d3dcc8d5a33d5da82c9e9e271a9ea61a5d88863a36e0259fab27b35"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c3/49/6b0a22e69c844c0b18cb66c206bdd791693d0cf845badc5f84e6448f2192/tomlkit-0.15.3-py3-none-any.whl",
+        "size": 55467,
+        "sha256": "a83ce6de3b648e68dd9b50aabadad749ba823eb58b1d026f3c0a283c4767a9c1"
+      }
+    ],
+    "macos": [
+      {
+        "url": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+        "size": 486514,
+        "sha256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/be/7b/4845bbf88e94586ec47a432da4e9107e3fc3ce37eb412b1398630a37f7dd/pynacl-1.6.2-cp38-abi3-macosx_10_10_universal2.whl",
+        "size": 388458,
+        "sha256": "c949ea47e4206af7c8f604b8278093b674f7c79ed0d4719cc836902bf4517465"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/85/ad/f57429752c32e800c2120a694316ddf599b48e93317947b2ff67162f67ec/robotpy_halsim_ds_socket-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 135378,
+        "sha256": "bfeaecb06ec95b6a4f954efb2c9b27057a3bc8e3507deff8ab0ef51dd4beff84"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/48/bb/7f2cd86e6371a401a65dd9f1bd1ea3c89e1c31a5958547c45e6a5f64e8a9/robotpy_halsim_ws-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 602305,
+        "sha256": "6211fd8c23d661d2b2fea37dfe0560c720aabe6d841c2c5424ed991d0ffba321"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/05/2c/01ab91fbb7cb0bb94b71a69263c4c263862809fc042c9516bc6401dbe3a7/robotpy_native_datalog-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 255715,
+        "sha256": "d7d5e6b3251274cb100622919c6209795cec53e2d22ec9a11c0f7d3c65829038"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/75/6b/4cb247472df75f1c80d3158ec914371780a0b48acb026a25db5ee26bf198/robotpy_native_halsim_gui-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 26332603,
+        "sha256": "18b29bf637154a2e2a022d69ca2db789a08605ecb07a314f1a7a4efb7d90fce9"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b5/33/8e5ba8a722051b5a450a337dc5dc41d5acc1663022790547dd404980518d/robotpy_native_ntcore-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 1005358,
+        "sha256": "4a122a3666d1be2ac8a4e2284d5b0b95b59557379893522080c0d284e5df7106"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/27/32/2e6ced4774986dd9faf07792047f6ce76ff99dab720b8b771e0ad988e438/robotpy_native_telemetry-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 257366,
+        "sha256": "7454d05eea837098a5fa4e6d55852c9fd1b52367b947589e1b3ec1e822f54533"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/4c/88/b4420343c08d6f72f495082b1e21cea4847f20f4c90fee445b5df41af08f/robotpy_native_tunables-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 353600,
+        "sha256": "862f06954b979fe5835192b687bd03b6876d5769051e58eebcfec6511fdafdd7"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/54/64/0474074131d6715db894cfd37317a1bf83ce85568891d52791fb73f64ac4/robotpy_native_wpihal-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 4219131,
+        "sha256": "38dfd359a79b39e330710350f993561bd56991e672cbbfc36842e0ed6ab10c87"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/da/09/1d15b24c6b6cbaf03c226bf218ede3a54ffe556e8694176580e7c8efe1cb/robotpy_native_wpilib-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 1492633,
+        "sha256": "76e4763070d3a3678d5e03b74ae008c275cd85f08fec44ef0292521cbebda8bc"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/6b/86/bb0c75675b670aaa6551337b30e8a2efd5d008e4fc2d32efbd3b8e4682ba/robotpy_native_wpilib_drivers-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 378066,
+        "sha256": "333154e627f178411759c0cdaed4e828cda5844489f2a1d55434096190836ccd"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/eb/ba/31fe8eafc36cbec677a76721fb37970d78fd4b6b0954deefa9e752cc5b89/robotpy_native_wpimath-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 3731043,
+        "sha256": "8171a56c4785fcbebdbe00925aca968957f9e5c4383a7b4595026fb91658d9d7"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/eb/0e/4cd279242ab62e2c3dcff64d2a43d9af23472640ecf6b3661ccbc2b9ac60/robotpy_native_wpinet-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 1566205,
+        "sha256": "9c7e76e4926f9003aa5b62605aec7a2450276b398c8105fbcf94165aa53f97e8"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/6d/11/0fc4cb42e49e99c94a16807208d912e3fc047019eb16d2f0f122c7064b59/robotpy_native_wpiutil-2027.1.0b1-py3-none-macosx_13_0_universal2.whl",
+        "size": 1245284,
+        "sha256": "8b3d4caa4f694a48cac3f8882b76b37436a215ee0e6a7b14dadc2c4bb9314a69"
+      }
+    ],
+    "linux-x64": [
+      {
+        "url": "https://files.pythonhosted.org/packages/3e/7f/a2007f1e96e785eaf9b6ab170f70c61fd79991300e7567f19b8ad4e306f9/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl",
+        "size": 257652,
+        "sha256": "fccf7eba8e03af36a77895b9e321aaadac745b5b265fd1a6c571ab1c584819fe"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/44/16/29e6d01b388bef055ecd6ca8244b3f4d336bd09e92d5d892187b9601084e/cffi-2.1.1-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "size": 221630,
+        "sha256": "aeae0e330c9f6acd681f647d46cefd30c29f93e3392882e792e82080c9691399"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/18/94/c212103d25149e9bc9766d42884483973f2fca74543c3eb669d9a4198902/cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl",
+        "size": 5183696,
+        "sha256": "8a16167d118419d8d0e1a1b9121259f29eed950cb850f09842f917f8e1922e04"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/75/4d/b7a3fe939b2401acba4492e7b19881c001cc3de7a2e500147cb7832b880c/protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+        "size": 360691,
+        "sha256": "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c9/a8/b917096b1accc9acd878819a49d3d84875731a41eb665f6ebc826b1af99e/pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl",
+        "size": 1402859,
+        "sha256": "c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/da/21/b7ebcf3fd102fcea872c96b9c13dac67f0317600e213f48060047284e98e/pyntcore-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 1590638,
+        "sha256": "bc16aac8f766f615892ee5ff850288681979ccb6ff4a342c871ef3f7ffe55003"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/52/11/46c1c30179acc6831964adda03894766c00dbea424310d558d157b2298a1/robotpy_hal-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 702738,
+        "sha256": "e130720b105d8dbd56cf068b9e0ec9810dd5ddf5a1da64afb8d0f77709922d5f"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/bd/2a/27bbfebdabce1a1a014d2f2a65c2e16c3fc2982c0bfd5d7d9dc92f681a54/robotpy_halsim_ds_socket-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 72052,
+        "sha256": "cca3cdeb03902de0c93591a1797d9a447d8820e9b9a1763381f8f186571072eb"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/1f/a8/6a8c5e6a7b840c2dcb4b8ec34bee9c083d836f907a35cba84b5808d43f79/robotpy_halsim_gui-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 81816,
+        "sha256": "c8073a63ee91a83694c2f4527ea77b2e8d2ade0eb7d00b6011bdf02bee61f040"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/16/17/6fbe81e152768c8e6f2fee75f8af4135529aaa97acb3c740eae394aeef1f/robotpy_halsim_ws-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 303495,
+        "sha256": "70c1cad1547360ed14c542b38a35b5924ba9fd09a34fe9476b55ced83be335f9"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/34/ba/75d1a84b021480d335becee17b8a515b29e7e43876a5800976e46c8b6464/robotpy_native_datalog-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 155892,
+        "sha256": "f1181f7746f4ad13d11e88e5993415a760d4f6d7cb48ca5b5d9ef15c0b6d3452"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ad/8f/d60407a241eeeaafa0d597f4b9bee3ba27294343639608327234a0357bb5/robotpy_native_halsim_gui-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 13378473,
+        "sha256": "6c2d7f248ac7781752ce2e5e7a6a613adf6ae1ebd73f059fd748bde63f5d9786"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ea/40/316b358c5317ed7f5eb9e81e23f3a19bbb20ba9e65423f7f882dedcfccc6/robotpy_native_ntcore-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 622788,
+        "sha256": "4bc774de76df7edbbca65d7676bdc437410bf3d540f8f318cee506db56565204"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ad/ff/7e45f7a68315809fcde70311056cac88a54b3d2965f9e3f858dd0f912f62/robotpy_native_telemetry-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 170269,
+        "sha256": "f0683d606fb6a9a5b823e6246fd6789e9c139fab9d834ccf29f15e97a7e74044"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/da/d1/ecc98cb712c0fffee9329c5073facae8b99691d493d17a3885a1b2ab3292/robotpy_native_tunables-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 212205,
+        "sha256": "0cd40becae9214f4e45ec9cfbec31c7bed0009b892ffdaaf43402fee9e6352b0"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/6f/26/8ae3c03ad4233628c34f4c54d8cf77a54f4f6cc9bb7aa5007f488da3867f/robotpy_native_wpihal-2027.1.0b1-py3-none-manylinux_2_41_x86_64.whl",
+        "size": 2157432,
+        "sha256": "69a769204ff16be404dc00de4fef8e66394bcb4ec828b2e6705a877120102b60"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/34/7d/04b9017826d96e0cfa02c09589865b36c5d65522b4dc56ee05414679bc7b/robotpy_native_wpilib-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 901369,
+        "sha256": "3b8d097b83951cf43cdad20799d06470162ae0227204a806656913030d66a4ac"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/fc/a1/3a324187a8f5c26297929711f6fb214e41c04f938472e6ac792a5d45fd51/robotpy_native_wpilib_drivers-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 251834,
+        "sha256": "20c91ea31c06bf1a7f66cf686c8ecd13e8075312f6d7dddea854437718304a16"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/e6/ba/345dbf3738d515703f812ff46e9d9d838c56889349a1ae5651aa401d9b60/robotpy_native_wpimath-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 2920073,
+        "sha256": "4b91229fbc644478ee275307779c3d2412e58aa37c8cf759da09c78ed812394f"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/e5/71/4f5b2fb407082c095553909e87df0aa8d45c041ad0d0439076dbc63850c2/robotpy_native_wpinet-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 1013189,
+        "sha256": "c52aee011d97f22910dac5b761f3a19120b8bb9a03474ec31cfe8ab4180129d4"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/da/9f/9908c811c226ec3eb3f7d18b86a2b7278de95a80811cc2998bce69a87289/robotpy_native_wpiutil-2027.1.0b1-py3-none-manylinux_2_39_x86_64.whl",
+        "size": 939837,
+        "sha256": "2d70c481a0119cd3d7ea9f6f38be19844a4a0fc400fc167b85ee480f24f5db3d"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/7c/87/709fcd0b4aa9e8f16879cbff9c22f245e43ba3df4305ec77b39eb448a98b/robotpy_telemetry-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 436840,
+        "sha256": "64266b3026eaf6ead2f70a25e7bfea97401c21c04163a88a838af4d6858aaa1c"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a9/7b/10c1d565b489f301840b760059c20f43c730fda02e3080d10b31916d1ca1/robotpy_tunables-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 580448,
+        "sha256": "d393e8e5f611640e6ed2336ffa6c6e6bba24e6eba12ee15561f32987f72d1156"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ff/a8/ec030f980d29862fd1cd1ba916385b93222b10abe65753cac0d02a796d26/robotpy_wpilog-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 454168,
+        "sha256": "b01fac8449047b077f5d0e32e1c9a9b10869a2a15befc430ebc752586b6c3dbf"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/5c/41/950e80e3f8e030ec831a0210c33bfa1c2cb67ae233628e279703b9f9929e/robotpy_wpimath-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 5582011,
+        "sha256": "bc926b5950d7dc0856d03257ee6cc129cb9dc50172eff9366252b656194f5120"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c0/e3/a7e5298e239581d2e2fd68533d09e2d3f248856e400436e58e98272919cf/robotpy_wpinet-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 156152,
+        "sha256": "dbe563ad5177546699394f67afcd6ddafe08ce6fceb39b6b8f1c5bf8d4f8e93b"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/3f/89/fbe6789cf0ea46ac58efb1311f2f9718a8aaded5562a77873658cd351b61/robotpy_wpiutil-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 377013,
+        "sha256": "3bce0ba3046dbe0fac6d2a687764e44b6ff5b30a6678de3eaf568ed50c03b7fd"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ae/83/d1ef43d1687d092ab9c235455c76e6e709483b346b056f086095c7c263a5/tomli-2.5.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "size": 284910,
+        "sha256": "c47300f9bf791808f77d82747691c4bb09cb14bdf3060cca99b42cdc4361d5a7"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a2/6a/44717e6b40d02d22f0d3368a0c3b95a1525c49c7025a1cc36d74c3047955/wpilib-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 3912970,
+        "sha256": "07af6b5ba274e8452bf7965c92a27b9dd2a92af3d8767c8b716df06146c30a69"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a7/aa/d218197fcf79fbae94c231448751b5c55013d324a65344a8ea52ad95de31/wpilib_drivers-2027.1.0b1-cp315-cp315-manylinux_2_39_x86_64.whl",
+        "size": 784308,
+        "sha256": "cf8cd7981e7860270022b54db890c84914b55a03dfe029666dcc343465354c04"
+      }
+    ],
+    "macos-x64": [
+      {
+        "url": "https://files.pythonhosted.org/packages/5d/ba/2af136406e1c3839aea9ecadc2f6be2bcd1eff255bd451dd39bcf302c47a/bcrypt-5.0.0-cp39-abi3-macosx_10_12_universal2.whl",
+        "size": 495313,
+        "sha256": "0c418ca99fd47e9c59a301744d63328f17798b5947b0f791e9af3c1c499c2d0a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/1b/8a/af668013284634733f02d683458a0728739c7d6ddb5e14cb0c20832266fe/cffi-2.1.1-cp315-cp315-macosx_10_15_x86_64.whl",
+        "size": 184933,
+        "sha256": "fb92203a88b3d3053034db775110081c49d28be6551923805e039924093761e4"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/1b/bc/ee4137cbbe105652c0ee4252792b78fc8e7afa4b8e61d9d5dc05a7f45731/cryptography-48.0.1-cp311-abi3-macosx_10_9_universal2.whl",
+        "size": 8008324,
+        "sha256": "3e4a1a3232eef2e6c732827d5722db29a0cc8b27af2a4d865b094cf954be9ca1"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/08/4c/80a1080ae51e3547cb882d4a1638ba155dc9b94879e0c9668314d1c0d886/pyntcore-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 1167445,
+        "sha256": "11716f54c0de1ff200bd7a9d090d0235464cb7a3616547cab1c8380ee6c4db63"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ea/98/1a35215dd925d7ee2284ed3da7a44777172787b412045738eac61239ffef/robotpy_hal-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 527630,
+        "sha256": "0f052d08d380437ded240cebb2c36b8eea6ff9d4c9e7fbf579f357b8485d2729"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/60/d5/39ee0669225ac2c114a3179c6d2d8980ba52fbb3f96ccb91d46438724016/robotpy_halsim_gui-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 72433,
+        "sha256": "da522a843aa0985d964df6351808e2b02de14e84574288e6f008a12d5e35ec9d"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/19/fa/c503d39a33c4a37fb41653d09930711a0ac818cf9fdad655fc633aa440e6/robotpy_telemetry-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 335990,
+        "sha256": "74e7accbd45b4c1e09c3d2ab7610ee3bb595732157e6fa948ac0ec0c01290293"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/21/2d/35d4f78ae867816e2cd5dd16e772c61b578b906d4c90f1e59c313854e674/robotpy_tunables-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 466046,
+        "sha256": "23494e1fc1bd1e88e985fdbd0fc7191b749691950a3af9ec36dead069a50ac54"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a0/db/af6da09353995ac28d30cfb7aac7e7f61267953fb0368587d386a7da9220/robotpy_wpilog-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 382234,
+        "sha256": "50be63ac198121de07eee8ab0b4c4e033f9df71415bc67a23ef50bd3ea1abdbd"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/68/70/beead9fcc23cfb8b50ab0c560a392725596c458c46d1ce53728229769c39/robotpy_wpimath-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 3379210,
+        "sha256": "5680bc07fe3e3b182feade3772ce266b3261c373212ccbf259d00b2f3c66b1fe"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c0/72/b91138aca6d6c6c80b6ac5f463fb8420aba84f828fb629821607fb912c49/robotpy_wpinet-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 125362,
+        "sha256": "27a1dd498661c44f7d6534ece1200b833cbe9fa95cd769da7808b375d0baaf40"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/9a/49/97edcd1c30bea71b1026c240f0f3f2be99def25fca1af4b222bcaa2b6b82/robotpy_wpiutil-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 304096,
+        "sha256": "a17903f72321eec66f3ff88bea25d35778bfdbde680da10f9631fbb0a4340a79"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/66/98/316fdc00f8c0939e6fe50461dd343c162d3ad51d1286eb25b7db54361d50/tomli-2.5.0-cp315-cp315-macosx_10_15_x86_64.whl",
+        "size": 162775,
+        "sha256": "a525685c2f97da40762b8695eb7aa0af4c8344ca1905c73e4e29cb04d34607dc"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/8f/2d/df03e9bf464232ccd3b1ad40b530747f7cfc49d23ebff1b12ed41b5df425/wpilib-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 2771476,
+        "sha256": "353e928da67d2bc60cd8e6128833981c34b642b271bb27283dc88da0d1107bc4"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/7e/b5/8c29911e9e17a7caddaed6aa8b0995f34dbe2d2711ce7ead93d80f6a0010/wpilib_drivers-2027.1.0b1-cp315-cp315-macosx_13_0_x86_64.whl",
+        "size": 543362,
+        "sha256": "4f3118f5a250e055aa39a3056e4160a8b80bbf150d5f765024fb183afc73f210"
+      }
+    ],
+    "macos-arm64": [
+      {
+        "url": "https://files.pythonhosted.org/packages/cb/81/d6131dfc75815e5258f363197ddd4124d71434893854ed1f2e9b5062745b/bcrypt-5.1.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl",
+        "size": 223613,
+        "sha256": "4f6ab4e0925b89f90e17a23ac0db458b878672b571de6f174a6071421a6907e5"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/0c/75/2f5207ff6d1a613133b23a5203cc0c2a628313b5eb3974d7956ae3c57950/cffi-2.1.1-cp315-cp315-macosx_11_0_arm64.whl",
+        "size": 185002,
+        "sha256": "2ae64be792b8966f2c69538199728b290e34726562896df1e5dc8ffd8d8188e8"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/7f/1e/d23a0bff86065f42620d4f22972b9d6d13d85820f8322ada1bce8347902f/cryptography-51.0.1-cp315-abi3.abi3t-macosx_11_0_arm64.whl",
+        "size": 4265593,
+        "sha256": "6751dd8c1aedc60b4fe0bb2cac64cd09aace74025b0d3214c6a958e7ecf724d2"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b2/2d/84abb95bcd88e6b580b768313ed3f7ea7a727bf35dd80675b473b0b84087/pyntcore-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 1158298,
+        "sha256": "6eaa09193abdfac178d74c5f2bd128692346dc8f30b57081935675b3d1b427ec"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b5/94/8b6f06df11dba666f7c0d3309b9e47e28a1aa1e0323c09ae50ddbbe219a9/robotpy_hal-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 514981,
+        "sha256": "cc2ec408dc76018f68297e26bc4d0639d53e4d5f74943267691fa46c32f19e4c"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/74/38/76538fb67186bf1065fcd6eceab79e375661850a22e8b8b8dbeb0b423993/robotpy_halsim_gui-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 68488,
+        "sha256": "bb44aac008db80d57bb458517737abc11d854b4ee5d5dd526412d688d15dc853"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ff/37/67a02e6eab00ec9e664a1f6c59d02b4c7333836268e1fc599262c01e679c/robotpy_telemetry-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 324804,
+        "sha256": "204ff9746d3683228eac06033f1efcf6afb04db185817af1ae0a9c0e30db5e1b"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/86/0d/290a8acd46f58dfef920df1190e835da4b502dbf2dce5ad929e403e1e65a/robotpy_tunables-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 450549,
+        "sha256": "7c1eb5ec5532aed18adc5f6eea1436b516714e480347e78fbd164e5a415e2419"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/72/7d/9ed4ab53610fd489040386db284cce45a0cc7a47b89864b39587e81d4c1f/robotpy_wpilog-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 372916,
+        "sha256": "233cdf581208b20ec52e1cbc2aaed8cff34784c1204f842d5c9a413821bac8ab"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/9d/98/c69a4affce1e67c04e6ae40a435fd54627bf036e6f385aa35a904d1eca28/robotpy_wpimath-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 3311499,
+        "sha256": "7f3138a76ab79bf64b357a4743eecfccce09fbb058d3682ca42bb3768ace5efd"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/75/5f/08ffc688bdfd75a8e92d73b44cfc67f2d296468efe2f7d99ad0bfbeaf208/robotpy_wpinet-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 121207,
+        "sha256": "eabc6dc6c2ad472ae4008e35e24e63574ca28b0d1afcb908c8cd57ef5a4b545c"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/01/36/4a6db7e80dfbadc849dacf801cb0900190c49f469a16e17f2f3c229a3fd6/robotpy_wpiutil-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 295683,
+        "sha256": "9dadbc3db23e127f9f8a1ad91803ee7bca3b2489fdceefe5e21651e1b673018c"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c5/22/7b10fa5bb01c9539f53f69b619361b19350acc73657772ea7ac70ba309a8/tomli-2.5.0-cp315-cp315-macosx_11_0_arm64.whl",
+        "size": 161406,
+        "sha256": "9dbb18c1cfb2f6517942fc9314437f66aa06d94436ffb1f06102ef3572f35276"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ea/e8/d5ba502cd66c126d42efac193a091da061bd73052d39e04831c99a9ff43a/wpilib-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 2728001,
+        "sha256": "f30b5826d30876c193d9d687fa568f31af70fd4e55a360983a2e44afe02a29ba"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/66/44/44f48da416a0673c56eb9163edb2b8e7e4c401df95b31275cd482d2bb235/wpilib_drivers-2027.1.0b1-cp315-cp315-macosx_13_0_arm64.whl",
+        "size": 543345,
+        "sha256": "ec5284eb3526f6dd87f89fc396700a7a095d0a59ef1decc7d606b78ef2f27855"
+      }
+    ],
+    "windows-x64": [
+      {
+        "url": "https://files.pythonhosted.org/packages/1b/0f/1020a07d4a56c4f420430e74b5f69c335304c381bf13406aef305a783c26/bcrypt-5.1.0-cp315-abi3.abi3t-win_amd64.whl",
+        "size": 144049,
+        "sha256": "4342a19d6587c247ebb5a7f51d10aa55c0c629b8d7eb73cf818feb217c96d0ac"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/e0/31/5158704cc474ab65c1647932e88be78dc0873f47130e253be38bcaf13d01/cffi-2.1.1-cp315-cp315-win_amd64.whl",
+        "size": 187897,
+        "sha256": "e6e8cff14d6fb0be70a09c0bdc58096f501952d04624ebf867e0e56da2df8960"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+        "size": 25335,
+        "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/91/76/b4babd9382361ec837c7e6f8fb660472dcff0c6304fe3069604a23c9a6b3/cryptography-51.0.1-cp315-abi3.abi3t-win_amd64.whl",
+        "size": 4295205,
+        "sha256": "68713d40dab5766a3549bd8b1d07e9aa0ba268c149cf72e2e6f074f095dc6104"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/0e/1e/8a9d623ee1e25c9ad2070e2a03ee643ff46a16df0eabbc299323cb7fef82/msvc_runtime-14.51.36231-cp315-cp315-win_amd64.whl",
+        "size": 2110770,
+        "sha256": "41060d877f76a259700d7f96f673c0873109a01d4e68c6712c48146b81772c61"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/42/58/ad17a11e101083565f338e9d21aa31bff4a10a81cbfec25f3dc6153bee11/protobuf-7.37.1-cp310-abi3-win_amd64.whl",
+        "size": 473735,
+        "sha256": "95e9203bdda228df098d4edee78602d00d31939189cddebd488e2c3990834cc8"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/41/ad/334600e8cacc7d86587fe5f565480fde569dfb487389c8e1be56ac21d8ac/pynacl-1.6.2-cp38-abi3-win_amd64.whl",
+        "size": 239754,
+        "sha256": "62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/26/86/c689c2732889590905d203609e73e88d5df90675e997523d0dab407076e9/pyntcore-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 808485,
+        "sha256": "56a69a04ce7aa414a4ff317fcb0ee4f37608f93116ce964feba7318e2bb77641"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ca/ad/80faed58adcf30c04f38b21c91e52f9b2ad344152fd9c4db38a2cd2e52c4/robotpy_hal-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 380476,
+        "sha256": "020969d03db808c2e69c879d8cf4892f6de5815c4ccab63fcb13a272a9e7f09a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/f3/7f/782d8901af29f56ef3e5e1151b6b91b26ee1d869c8daa786ec00f27ab3bd/robotpy_halsim_ds_socket-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 122995,
+        "sha256": "de8a79701cf3a695405c662532040573e2a262e10c89b482dfa017013605a994"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/3e/57/2aaa4d19899b0f13ad35f67cc4dbac484142c92db435dca60402ceeedba3/robotpy_halsim_gui-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 72555,
+        "sha256": "fcf4084658ec5de690d10a42301fe62303f861b0ca765f98ecbf53da620ba728"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ae/d9/0cbe42deb60ad9f0c437ae83ef0abe1ce75055812c21d59beab3078a619b/robotpy_halsim_ws-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 344788,
+        "sha256": "f158bcfa12843cc51da35814da237918619ed4f7b1f470b0182abfc99f8a5d64"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/ad/76/84c49f88dec880284900c9781e17772ed5c9b90979f26b73e2e224e07d68/robotpy_native_datalog-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 291072,
+        "sha256": "a7a66a30298ea4123b3d89fe836408935591fffddabc4844bdf61cccbe39affd"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/50/26/cc0be1276a42c7f4583d87ce3915342563dc332216a794f4a9da32809a09/robotpy_native_halsim_gui-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 12237123,
+        "sha256": "7ff43896019d084607087a658d6749187e3e0867b54bc7df9ac7e38a03b6e16a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/3b/8f/4b96b3dec8ee2045536a5540c7db215ab649a422e347b24ad673766bb191/robotpy_native_ntcore-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 792200,
+        "sha256": "4571029f614e9214d898cd545fe79b067ee956725c4ccd71bf790de5e24378fc"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c0/21/6d55cc3ee60cac66174e6d195d86dd085a3937b7e20acd1a00424de3de15/robotpy_native_telemetry-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 279353,
+        "sha256": "435528e73ef9791e74fa435a7993788db24e62a231add5447cd8420fbdccb616"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/bc/16/ef0c3c38e70f6f888d0959291eb68a03cfd287149015854b89dcfa5114f5/robotpy_native_tunables-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 345214,
+        "sha256": "a78dc042e27eb32f1a4a050bee5bdd88ef2e28ea2ba873ea9c5f4b24a1fc720d"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b6/30/2ffbf1bf55c1eb5872c75198e45182189ae0cbb7de6376f6861ff5184575/robotpy_native_wpihal-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 3207511,
+        "sha256": "0e4cb378de1b3f321734e0a0efc1cccafc712dc42dbe87b1709221ae955d726a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/20/bc/7f28ad568977954fe59c23cf6a9ccfa6717cb422c1fbf258356cb7a6eb34/robotpy_native_wpilib-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 1176969,
+        "sha256": "5609527798e8844aec8749b82c23560d9f56b0f9e2043214f99e1118345bfad2"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/31/77/5f4de17a002bd52e72978147d8767d6768d46929e441b1803bfd4bf72227/robotpy_native_wpilib_drivers-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 371911,
+        "sha256": "9ef506b5e89c62e6f858a6092e687196f09ec783edc758ac2e4957d1cdffb19d"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/7f/1d/41bfd27e650082745de42e04f4ff21da77fa62b9715dd74ca3767a6cda62/robotpy_native_wpimath-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 2994692,
+        "sha256": "771ea377ae0297a1a63ae4fb5e3a9837453a935fd910c7324f600d6616b6755a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/bc/c4/861219fcc043235146015fb8f4d91ae0789a120284e0c528978025803b12/robotpy_native_wpinet-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 1246932,
+        "sha256": "ec51e01c474e0b91c5ed22c87380b9ebdc0f7a5ee390f94e07cedc8aadfad3e6"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/c9/f3/a3ca8f6b679903542d5cfaf6f715f34c635e721a4a9c799968854608bfd9/robotpy_native_wpiutil-2027.1.0b1-py3-none-win_amd64.whl",
+        "size": 1088719,
+        "sha256": "e0dd5f1563ff6753ab4b83df4f3d19e4939fd13caf57125aa8e4aee938d5bd7a"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/53/53/113a9ba7447d2099bfceff40b2b9ac114f399f578a8162f04c87a51773f7/robotpy_telemetry-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 320799,
+        "sha256": "1ead22fc2e66c6eca24271de93fcbdf6440a6614fd2b86a6fed00fd291721f20"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a0/a9/b06f8bb9ba6cfdea79c2569c47d41613dc8d676fa4961d7a661538815265/robotpy_tunables-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 409965,
+        "sha256": "18436ae6dfffe6c05b3fbbfb6b037596b79f67aba43918dd316d50823ca92173"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/a5/25/be4271ff3c6717cfbf8be12e82d0784ea401453bf1185f9ee79fef36eb5b/robotpy_wpilog-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 325811,
+        "sha256": "a9703b7fd6f065956fb5143656412b8bdc4afd40dce60c8afe65e9c16c265480"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/79/0e/0a17229a14b5553d0a3f7f90c928d7bf49610246c1adb1d7ddb3e9af10bb/robotpy_wpimath-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 2171010,
+        "sha256": "91a62dc68ee22ade41df4d1192ab54cbfefaae70b300452efcef9670582ab537"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/26/b8/1b4c728984e77bec957fcf694355ec8024d0550cf43d19eb1e7f450849d4/robotpy_wpinet-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 107150,
+        "sha256": "03467b7c85dd939de118e64159a9936a4711f7b28d082a6a3c1d1d2f9b0e0730"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/b5/0e/5164681acef83ab207ca4df1abe40b55ced2a545104884cf891d35aabb6b/robotpy_wpiutil-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 301613,
+        "sha256": "8a64cda5f4b8e005560703460a7f9a94e9151411c7a2b286801c047f4f4cde7d"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/4c/bd/31a3790c11d6ea95fcf5e6022ac0f8d0543c9b61120b730fc481bd43d3b4/tomli-2.5.0-cp315-cp315-win_amd64.whl",
+        "size": 114589,
+        "sha256": "d747252933c8a65ef6bd8da0fbb7ce28a90eb6119d8cd00772cd528aa07b68d5"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/33/0a/b84dc2879d79f02f332c8d9860478670c1c4552fab0b9de60ab59884a53b/wpilib-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 1783791,
+        "sha256": "f8310d69c711c0b00d81b9fd1dc30266a235dd60fc67a1db6f72d8102bcce017"
+      },
+      {
+        "url": "https://files.pythonhosted.org/packages/5d/5b/720864f89708064c39a407bfbdcd25bdc6c7aece99a418a36953df0f312f/wpilib_drivers-2027.1.0b1-cp315-cp315-win_amd64.whl",
+        "size": 343942,
+        "sha256": "897e3b7b80f2014a48d542908d3f80794451dfeb7f2d14ec5dcf887ffb943c45"
+      }
+    ],
+    "systemcore": [
+      {
+        "url": "https://files.pythonhosted.org/packages/0b/b6/abbc80fa6221c7fd927a65eb7b2e1b2796532f0f275f9af2a43f9dcef36c/protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl",
+        "size": 359446,
+        "sha256": "c494ba8431716cae99d878cf5c7bacb778e4037b0da3c9b060e93e799705801b"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/pyntcore/2027.1.0b1/pyntcore-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 1476204,
+        "sha256": "a475fc7edacbf26cf1af61fb562040749b0c22b775ad5917b8fd150da867b189"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-hal/2027.1.0b1/robotpy_hal-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 648538,
+        "sha256": "7a1375ac68c893cf19af4a8991fcc2e65380d891cee45058c7a40e6d087cd916"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-datalog/2027.1.0b1/robotpy_native_datalog-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 147968,
+        "sha256": "3544d7526cd870feae64054c1e5b0329f73bde66551daf572f5fd5d851cd7f0a"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-ntcore/2027.1.0b1/robotpy_native_ntcore-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 555936,
+        "sha256": "afe4da23e626957ff46cb5400c3e1ef4df582b456c44082db9f6e0b16ec30c67"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-telemetry/2027.1.0b1/robotpy_native_telemetry-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 155930,
+        "sha256": "361b04ddd8d5724698ea52fe7ba1e858a0bc19571a59a6dba35e1a629a1c2a42"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-tunables/2027.1.0b1/robotpy_native_tunables-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 190635,
+        "sha256": "5a4c0b60e180cdf1e48fee60fd1f90a32ce1a95a151fd0403081cc6085c90481"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpihal/2027.1.0b1/robotpy_native_wpihal-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 352947,
+        "sha256": "e1d2230ed0e9982715418afb479902bd840fa13ca027f565ca10bb755f0caaea"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpilib/2027.1.0b1/robotpy_native_wpilib-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 852908,
+        "sha256": "938b8522a2a11d650e897d51ca0ea053ac2a17ad94c5e8a9a3c764f6e7b163d8"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpilib-drivers/2027.1.0b1/robotpy_native_wpilib_drivers-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 237597,
+        "sha256": "46116523f800312333108cee6251ea97350643a980679c87e9ef0daebf333433"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpimath/2027.1.0b1/robotpy_native_wpimath-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 2789093,
+        "sha256": "a0ada90383e993c58e35419723eb6dbe90b3d11fd7960522239e876d93f116c5"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpinet/2027.1.0b1/robotpy_native_wpinet-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 970725,
+        "sha256": "1b43f685c0e8c7e72c6371a2937ce4194549b0c474c948f038b87ce0edff996f"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-native-wpiutil/2027.1.0b1/robotpy_native_wpiutil-2027.1.0b1-py3-none-linux_systemcore.whl",
+        "size": 921700,
+        "sha256": "151c7af92f4a9f8a43966ad4106bfe8440dd08480ad9ca67293834d21beb8908"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-telemetry/2027.1.0b1/robotpy_telemetry-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 409094,
+        "sha256": "b3c0cedc356eb72f7e8d7ceac1028a28d58399b7bed022ce04b4b3b858a1b936"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-tunables/2027.1.0b1/robotpy_tunables-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 529650,
+        "sha256": "495897b203adf77e671d61071e86c54f536e1aa93e81371df4254aa095e555d9"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-wpilog/2027.1.0b1/robotpy_wpilog-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 421864,
+        "sha256": "6763285c95eeca7b4100dc2703b1d059deec2400a122820ab4cab1cb6301b9f0"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-wpimath/2027.1.0b1/robotpy_wpimath-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 5237722,
+        "sha256": "e81104d2bada22f5b15acc439faf7361322092cd3c4a0e4537f0f9c1f0e76034"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-wpinet/2027.1.0b1/robotpy_wpinet-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 145697,
+        "sha256": "3b34da651aa4a5c89607f8da30e5419a21e321278a642f2ea9690e45bbdab6f9"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/robotpy-wpiutil/2027.1.0b1/robotpy_wpiutil-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 350504,
+        "sha256": "e228421ed3ad22084091241d5557c766c913f6402daa4bbb4115054c26484104"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/wpilib/2027.1.0b1/wpilib-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 3643650,
+        "sha256": "e18a71d47ada8e61d89d3209cf6b6232264ab8a925fa4ad135d1b09e1a2c0a2e"
+      },
+      {
+        "url": "https://wpilib.jfrog.io/artifactory/api/pypi/wpilib-python-release-2027/wpilib-drivers/2027.1.0b1/wpilib_drivers-2027.1.0b1-cp315-cp315-linux_systemcore.whl",
+        "size": 725226,
+        "sha256": "ceee9dfdf57efd2abc2c5e98ffb6696f3c084811b77112b43b347a8d5fdeab5f"
+      }
+    ]
+  },
+  "notices": {
+    "mostrobotpy": {
+      "source": "https://github.com/robotpy/mostrobotpy/blob/fefe7a8e6f01fa1f90ffd3b12b1d18142edb1cc1/LICENSE.md",
+      "text": "Copyright (c) 2009-2023 FIRST and other WPILib contributors\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n   * Redistributions of source code must retain the above copyright\n     notice, this list of conditions and the following disclaimer.\n   * Redistributions in binary form must reproduce the above copyright\n     notice, this list of conditions and the following disclaimer in the\n     documentation and/or other materials provided with the distribution.\n   * Neither the name of FIRST, WPILib, nor the names of other WPILib\n     contributors may be used to endorse or promote products derived from\n     this software without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY FIRST AND OTHER WPILIB CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY NONINFRINGEMENT AND FITNESS FOR A PARTICULAR\nPURPOSE ARE DISCLAIMED. IN NO EVENT SHALL FIRST OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND\nON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n"
+    },
+    "pytest-reraise": {
+      "source": "https://api.github.com/repos/bjoluc/pytest-reraise/git/blobs/96ff47d54589c9a0042a12cd25352268dc4b9e04",
+      "text": "MIT License\n\nCopyright (c) 2020 bjoluc\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    }
+  },
+  "versions": {
+    "python": "3.15.3.1",
+    "sdk": "2027.1.0.2001",
+    "deploy": "2027.1.0.2001"
+  },
+  "release_date": "2026-12-24",
+  "targets": {
+    "linux-x64": {
+      "python": {
+        "content_sha256": "46303486c8d5ab89b2f3480a59abe75114537f76b4e003b2017bf09b9ad30170",
+        "license_source_count": 85
+      },
+      "sdk": {
+        "content_sha256": "58c0e062ce4b53eb197ba93d301fcc4567b62760109b6cf545372072695dade2",
+        "license_source_count": 99
+      },
+      "deploy": {
+        "content_sha256": "64ff3f9c5700a4bec3ae5e7dedd8f70338421b57854527c4e2b8d8a16fd663ba",
+        "license_source_count": 41
+      }
+    },
+    "windows-x64": {
+      "python": {
+        "content_sha256": "4084070f0e88c03b5b309ef17ec0e1a31ebc24014f0d04f664ae1d3090b6f3d6",
+        "license_source_count": 86
+      },
+      "sdk": {
+        "content_sha256": "cf4beabe8cf36c6ab44842eed2da696d9ca1cfab24639f66de3d83328b205e02",
+        "license_source_count": 101
+      },
+      "deploy": {
+        "content_sha256": "64ff3f9c5700a4bec3ae5e7dedd8f70338421b57854527c4e2b8d8a16fd663ba",
+        "license_source_count": 41
+      }
+    },
+    "macos-x64": {
+      "python": {
+        "content_sha256": "09bb545a2e4a480e07791f1ee07b9f0b0d2ea9601f5097c2fc82483414f5d49a",
+        "license_source_count": 85
+      },
+      "sdk": {
+        "content_sha256": "a03e3f3000660b39da96ca449e161d97ac9052f6a02ecbe50cd241044cfa6eff",
+        "license_source_count": 99
+      },
+      "deploy": {
+        "content_sha256": "64ff3f9c5700a4bec3ae5e7dedd8f70338421b57854527c4e2b8d8a16fd663ba",
+        "license_source_count": 41
+      }
+    },
+    "macos-arm64": {
+      "python": {
+        "content_sha256": "c167f2ccb68590b34aa20e9a9d4feab180cb690c4c7cca19a0495855f3dd50ae",
+        "license_source_count": 85
+      },
+      "sdk": {
+        "content_sha256": "870fd96fa614a69e92443a55413469a00d0c2a2968f4da286ca9cba7cc4f4724",
+        "license_source_count": 99
+      },
+      "deploy": {
+        "content_sha256": "64ff3f9c5700a4bec3ae5e7dedd8f70338421b57854527c4e2b8d8a16fd663ba",
+        "license_source_count": 41
+      }
+    }
+  }
+}

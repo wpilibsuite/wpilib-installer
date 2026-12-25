@@ -44,7 +44,8 @@ def publish_composed(args, work, config, editor, descriptor, *, external_origins
                 url + '/tuf',
             ),
         }
-    registry['repositories']['distribution']['external_origins'] = external_origins
+    if 'distribution' in registry['repositories']:
+        registry['repositories']['distribution']['external_origins'] = external_origins
     source_url = (store / target / 'registry/registry.json').as_uri()
     source = {
         'schema': 1,
@@ -64,6 +65,8 @@ def publish_composed(args, work, config, editor, descriptor, *, external_origins
             source_url.rsplit('/', 1)[0] + '/tuf',
         ),
     }
+    if 'python' in config['profiles']:
+        source['robotpy_workload'] = True
     atomic_json(work / 'registry-source.json', source)
     for publisher in config['publishers']:
         print('Publishing', publisher, flush=True)
@@ -96,7 +99,8 @@ def finish_bundle(work, editor, descriptor):
         registry_record=view.record,
         registry_evidence=view.tuf_evidence,
     )
-    shutil.copyfile(editor, work / descriptor['download_name'])
+    if editor is not None:
+        shutil.copyfile(editor, work / descriptor['download_name'])
     atomic_json(
         work / 'acceptance-input.json',
         {

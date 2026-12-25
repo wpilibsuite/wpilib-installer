@@ -126,5 +126,20 @@
     "tests/test_payloads.py",
     ".github/workflows/dashboard-releases.yml",
     "pyproject.toml"
+  ],
+  "robotpy": [
+    ".github/workflows/robotpy-packages.yml",
+    "packaging/*robotpy*.json",
+    "tools/check_robotpy*.py",
+    "tools/robotpy_probe.py",
+    "tools/containers/native-tools.Dockerfile",
+    "tooling/installer_tooling/robotpy_packages.py",
+    "tooling/installer_tooling/assets/robotpy*",
+    "tooling/installer_tooling/producer_recipe.py",
+    "tooling/installer_tooling/extension_packages.py",
+    "client/core/EditorIntegration.cs",
+    "client/core/WorkloadSelection.cs",
+    "tests/test_robotpy_packages.py",
+    "pyproject.toml"
   ]
 }

@@ -161,10 +161,10 @@ def worker(a):
 
     startup = gui('startup')
     if not real and startup.get('wizard'):
-        assert startup['workloads'] == {'java': True, 'cpp': True, 'tools': True}
+        assert startup['workloads'] == {'java': True, 'cpp': True, 'python': True, 'tools': True}
         assert not startup['advanced_selection_expanded']
         wizard = gui('workload-wizard', 'verify,wizard-check', '--bundle', baseline)
-        assert wizard['result']['wizard_combinations'] == 8
+        assert wizard['result']['wizard_combinations'] == 16
         assert wizard['result']['customization_preserved']
 
         legacy = work / 'legacy-same-root'

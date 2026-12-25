@@ -11,6 +11,11 @@ internal static class WorkloadSelectionTests
             {
                 "java",
                 "cpp",
+                "org.robotpy.python",
+                "org.robotpy.sdk",
+                "org.robotpy.deploy",
+                "org.wpilib.vscode.python",
+                "org.wpilib.docs.python",
                 "java-editor",
                 "cpp-editor",
                 "shared",
@@ -43,7 +48,22 @@ internal static class WorkloadSelectionTests
             WorkloadSelection.State(profiles, "tools", new HashSet<string> { "tool-a" }) is null,
             "Partial tools installation was not distinguished"
         );
-        for (int mask = 0; mask < 8; mask++)
+        Require(WorkloadSelection.Available(profiles).Length == 3, "Older catalog changed");
+        profiles["python"] = new JsonArray(
+            "org.robotpy.deploy", "org.wpilib.vscode.python", "org.wpilib.docs.python", "shared"
+        );
+        Require(
+            WorkloadSelection.State(profiles, "python", new HashSet<string> { "org.wpilib.docs.python", "shared" }) == false,
+            "Python documentation selected the SDK"
+        );
+        Require(
+            WorkloadSelection.State(profiles, "python", new HashSet<string> { "org.robotpy.sdk" }) is null,
+            "Missing partial Python SDK state"
+        );
+        var mixed = WorkloadSelection.Toggle(packages, profiles, packages.Select(p => p.Key).ToHashSet(), "python", false);
+        Require(!mixed.Any(id => id.StartsWith("org.robotpy.")) && mixed.Contains("shared")
+            && mixed.Contains("extra") && mixed.Contains("java-editor"), "Python removal changed other workloads");
+        for (int mask = 0; mask < (1 << WorkloadSelection.Available(profiles).Length); mask++)
         {
             var roots = new HashSet<string> { "extra" };
             foreach (var (name, bit) in WorkloadSelection.Names.Select((name, bit) => (name, bit)))

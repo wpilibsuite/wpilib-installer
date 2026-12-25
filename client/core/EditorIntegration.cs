@@ -13,6 +13,12 @@ internal static class EditorIntegration
     internal static readonly Dictionary<string, string[]> Extensions = new()
     {
         ["org.wpilib.vscode.wpilib"] = ["wpilibsuite.vscode-wpilib"],
+        ["org.wpilib.vscode.python"] =
+        [
+            "ms-python.python",
+            "ms-python.debugpy",
+            "detachhead.basedpyright",
+        ],
         ["org.wpilib.vscode.cpp"] = ["ms-vscode.cpptools"],
         ["org.wpilib.vscode.java"] =
         [
@@ -176,10 +182,12 @@ internal static class EditorIntegration
         foreach (var item in entries.AsArray())
         {
             string id = Files.Text(item?["identifier"]?["id"]);
-            if (known.Contains(id))
+            bool managed = item?["metadata"]?["wpilibManaged"]?.GetValue<bool>() == true;
+            if (known.Contains(id) && (managed || Extensions.Any(pair =>
+                packages.ContainsKey(pair.Key) && pair.Value.Contains(id, StringComparer.OrdinalIgnoreCase))))
             {
                 Archive.Require(
-                    item?["metadata"]?["wpilibManaged"]?.GetValue<bool>() == true,
+                    managed,
                     "A user extension conflicts with managed language support: " + id
                 );
                 continue;

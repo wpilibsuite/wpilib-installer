@@ -22,6 +22,7 @@ from . import (
     extension_packages,
     first_release,
     native_tool_packages,
+    robotpy_packages,
     sdk_packages,
     static_documentation,
     toolchain_packages,
@@ -208,6 +209,22 @@ def materialize(sources, output, cache, *, offline=False, evidence=None):
 def definition(root, manifest, *, tag=None):
     path = contained(root, manifest)
     value = json.loads(path.read_text())
+    # Reuse the exact reviewed first-release sources without duplicating their pins.
+    if value.get('kind') == 'wpilib-robotpy-release':
+        overlay = value
+        base = contained(root, overlay['base'])
+        if overlay.get('schema') != 1 or digest(base) != overlay['base_sha256']:
+            raise ValueError('RobotPy release requires the reviewed base manifest')
+        value = json.loads(base.read_bytes())
+        value['composition'] = overlay['composition']
+        for selected in value['targets'].values():
+            recipes = selected['recipes']
+            recipes['robotpy'] = overlay['robotpy']
+            recipes['python'] = overlay['python']
+            recipes['extensions']['lock'] = overlay['extension_lock']
+            recipes['extensions']['sources'].extend(overlay['extension_sources'])
+            for publisher in ('distribution', 'robotpy', 'vscode-wpilib'):
+                selected['publishers'][publisher]['revision'] += 1
     if value.get('schema') != 1 or value.get('kind') != 'wpilib-coordinated-release':
         raise ValueError('Unsupported coordinated release manifest')
     catalog = first_release.definition(contained(root, value['composition']))
@@ -224,8 +241,21 @@ def definition(root, manifest, *, tag=None):
     if set(value['targets']) != set(RUNNERS):
         raise ValueError('Coordinated releases must define all four targets')
     for target, selected in value['targets'].items():
-        if set(selected['recipes']) != FAMILIES:
+        expanded = catalog.get('scope') == 'robotpy'
+        if set(selected['recipes']) != FAMILIES | ({'robotpy'} if expanded else set()):
             raise ValueError('Coordinated release must supply every recipe family')
+        if expanded:
+            recipes = selected['recipes']
+            release = catalog['release']
+            inputs = robotpy_packages.definition(contained(root, recipes['robotpy']['lock']), release)
+            docs = json.loads(contained(root, recipes['python']['lock']).read_bytes())
+            api = docs['releases'][release]['packages']['python']
+            if (recipes['robotpy']['release'] != release or recipes['python']['release'] != release
+                    or api['provenance']['robotpy_version'] != inputs['robotpy_version']
+                    or api['provenance']['producer_asset']['sha256'] != recipes['python']['sources'][0]['sha256']
+                    or any(catalog['versions'][target][pkg['id']] != pkg['version']
+                           for pkg in robotpy_packages.packages(inputs, target))):
+                raise ValueError('RobotPy packages, bindings and API documentation must match')
         if set(selected['publishers']) != set(catalog['publishers']):
             raise ValueError(
                 'Coordinated release must allocate every publisher revision'
@@ -253,12 +283,13 @@ def _validate_recipe(root, target, family, recipe):
         pin(source)
     if family not in {
         'compiler',
+        'robotpy',
         'editor',
         'elastic',
         'advantagescope',
     } and not recipe.get('sources'):
         raise ValueError('Missing pinned producer artifacts: ' + family)
-    if family in {'editor', 'elastic', 'advantagescope'} and recipe.get('sources'):
+    if family in {'editor', 'elastic', 'advantagescope', 'robotpy'} and recipe.get('sources'):
         raise ValueError('This recipe uses artifact pins from its lock: ' + family)
     if 'debugger_source' in recipe:
         if family != 'compiler' or target != 'linux-x64' or recipe.get('sources'):
@@ -410,9 +441,10 @@ def prepare(
                 )
                 for publisher in sdk_packages.PUBLISHERS
             ]
-        elif family in {'cpp', 'training', 'extensions'}:
+        elif family in {'cpp', 'training', 'extensions', 'robotpy'}:
             module = {
                 'cpp': cpp_packages,
+                'robotpy': robotpy_packages,
                 'training': training_packages,
                 'extensions': extension_packages,
             }[family]
@@ -567,7 +599,7 @@ def main():
                 args.cache,
                 offline=args.offline,
                 evidence=evidence,
-            )
+            ) if recipe.get('sources') else None
             receipt = producer_recipe.generate(
                 args.family,
                 contained(args.root, recipe['lock']),

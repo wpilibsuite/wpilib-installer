@@ -264,6 +264,7 @@ internal sealed class ManagerWindow : Window
     int wizardStep;
     bool workloadDefaultsApplied;
     bool customizedWorkloads;
+    bool unavailableWorkload;
     PackageSelection? selection;
     JsonObject? profiles;
     JsonObject? catalog;
@@ -583,6 +584,7 @@ internal sealed class ManagerWindow : Window
                 {
                     ("java", T("Java")),
                     ("cpp", T("C++")),
+                    ("python", T("Python (RobotPy)")),
                     ("tools", T("Tools")),
                 }
             )
@@ -590,7 +592,8 @@ internal sealed class ManagerWindow : Window
                 var box = new CheckBox
                 {
                     Content = label,
-                    IsChecked = wizard,
+                    IsVisible = id != "python" || Installation.RobotPyWorkload(),
+                    IsChecked = wizard && (id != "python" || Installation.RobotPyWorkload()),
                     IsEnabled = wizard,
                 };
                 Avalonia.Automation.AutomationProperties.SetName(box, label);
@@ -609,7 +612,7 @@ internal sealed class ManagerWindow : Window
                         return;
                     }
                     ClearRetry();
-                    if (wizard)
+                    if (wizard && !customizedWorkloads)
                         selection.ChooseProfiles(
                             profiles,
                             workloadChoices.Where(p => p.Value.IsChecked == true).Select(p => p.Key)
@@ -625,7 +628,6 @@ internal sealed class ManagerWindow : Window
                                 box.IsChecked == true
                             )
                         );
-                    customizedWorkloads = false;
                     renderingSelection = true;
                     profile.SelectedIndex = 0;
                     renderingSelection = false;
@@ -1109,17 +1111,18 @@ internal sealed class ManagerWindow : Window
                 error is null && selection!.Roots.SetEquals(original),
                 "Checking a source changed installed package choices"
             );
-            var members = WorkloadSelection
-                .Names.SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
+            var names = WorkloadSelection.Available(profiles!);
+            var members = names.SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
                 .ToHashSet();
             var extras = original.Except(members).ToHashSet();
-            for (int mask = 0; mask < 8; mask++)
+            if (names.Contains("python"))
+                extras.ExceptWith(["org.robotpy.python", "org.robotpy.sdk"]);
+            for (int mask = 0; mask < (1 << names.Length); mask++)
             {
-                for (int bit = 0; bit < 3; bit++)
-                    workloadChoices[WorkloadSelection.Names[bit]].IsChecked =
+                for (int bit = 0; bit < names.Length; bit++)
+                    workloadChoices[names[bit]].IsChecked =
                         (mask & (1 << bit)) != 0;
-                var expected = WorkloadSelection
-                    .Names.Where((_, bit) => (mask & (1 << bit)) != 0)
+                var expected = names.Where((_, bit) => (mask & (1 << bit)) != 0)
                     .SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
                     .Concat(extras);
                 Archive.Require(
@@ -1152,7 +1155,7 @@ internal sealed class ManagerWindow : Window
             result = new JsonObject
             {
                 ["status"] = "ok",
-                ["maintenance_combinations"] = 8,
+                ["maintenance_combinations"] = 1 << names.Length,
                 ["installed_selection_preserved"] = true,
             };
             return;
@@ -1163,8 +1166,19 @@ internal sealed class ManagerWindow : Window
                 wizard && selection is not null && profiles is not null,
                 "Wizard check requires a release catalog"
             );
-            var names = workloadChoices.Keys.ToArray();
-            for (int mask = 0; mask < 8; mask++)
+            var names = WorkloadSelection.Available(profiles!);
+            ShowWizardStep(0);
+            await Task.Delay(150);
+            Capture("wizard-workloads");
+            var workloadWidth = Width;
+            var workloadHeight = Height;
+            Width = MinWidth;
+            Height = MinHeight;
+            await Task.Delay(150);
+            Capture("wizard-workloads-compact");
+            Width = workloadWidth;
+            Height = workloadHeight;
+            for (int mask = 0; mask < (1 << names.Length); mask++)
             {
                 for (int bit = 0; bit < names.Length; bit++)
                 {
@@ -1185,6 +1199,11 @@ internal sealed class ManagerWindow : Window
             var edited = selection!.Roots.First(id => !selection.Required.Contains(id));
             packageChoices[edited].IsChecked = false;
             var customized = selection.Roots.ToHashSet(StringComparer.Ordinal);
+            await Launch("verify");
+            Archive.Require(
+                error is null && selection!.Roots.SetEquals(customized),
+                "Source refresh reset advanced choices"
+            );
             ShowWizardStep(1);
             await Task.Delay(150);
             Capture("wizard-source");
@@ -1289,7 +1308,7 @@ internal sealed class ManagerWindow : Window
             result = new JsonObject
             {
                 ["status"] = "ok",
-                ["wizard_combinations"] = 8,
+                ["wizard_combinations"] = 1 << names.Length,
                 ["customization_preserved"] = true,
             };
             return;
@@ -1741,17 +1760,24 @@ internal sealed class ManagerWindow : Window
                     initialProfileApplied = true;
                     customizedWorkloads = true;
                 }
-                if (wizard && !workloadDefaultsApplied && !installedCatalog)
+                if (wizard && !installedCatalog)
                 {
+                    unavailableWorkload = chosen.Any(id => !packages.ContainsKey(id));
                     foreach (var (id, box) in workloadChoices)
                     {
-                        box.IsEnabled = profiles.ContainsKey(id);
-                        if (!box.IsEnabled)
+                        bool offered = profiles[id] is JsonArray { Count: > 0 };
+                        if (!box.IsVisible && offered && !customizedWorkloads && !workloadDefaultsApplied)
+                            box.IsChecked = true;
+                        if (!offered)
                         {
+                            if (box.IsChecked == true)
+                                unavailableWorkload = true;
                             box.IsChecked = false;
                         }
+                        box.IsVisible = id != "python" || offered;
+                        box.IsEnabled = offered;
                     }
-                    if (initial.Profile is null && initial.Packages.Count == 0)
+                    if (!customizedWorkloads && initial.Profile is null && initial.Packages.Count == 0)
                     {
                         selection.ChooseProfiles(
                             profiles,
@@ -1805,7 +1831,6 @@ internal sealed class ManagerWindow : Window
                         catalog,
                         inventory.Select(p => p.Key).Where(catalog.ContainsKey)
                     );
-                    customizedWorkloads = false;
                     renderingSelection = true;
                     RefreshProfiles(catalog, null);
                     renderingSelection = false;
@@ -2011,10 +2036,14 @@ internal sealed class ManagerWindow : Window
         sourceDetails.IsExpanded = true;
         upstreamDownloads.Text = "";
         upstreamDownloads.IsVisible = false;
+        selected.Clear();
+        if (wizard && customizedWorkloads && selection is not null)
+            selected.UnionWith(selection.Roots);
         selection = null;
         profiles = null;
         workloadDefaultsApplied = false;
-        customizedWorkloads = false;
+        if (!wizard)
+            customizedWorkloads = false;
         if (workloadMode && !wizard)
         {
             renderingSelection = true;
@@ -2026,7 +2055,6 @@ internal sealed class ManagerWindow : Window
             advancedSelection.IsEnabled = false;
             renderingSelection = false;
         }
-        selected.Clear();
         packageChoices.Clear();
         packageList.Children.Clear();
         profile.ItemsSource = new[] { T("Individual packages") };
@@ -2086,6 +2114,11 @@ internal sealed class ManagerWindow : Window
                     : T("Explicit package choice")
             );
         }
+        if (wizard && customizedWorkloads && profiles is not null)
+        {
+            foreach (var (id, box) in workloadChoices)
+                box.IsChecked = WorkloadSelection.State(profiles, id, included);
+        }
         if (workloadMode && profiles is not null && (!wizard || installedCatalog))
         {
             workloadHelp.Text = WorkloadSelection.Names.Any(profiles.ContainsKey)
@@ -2096,6 +2129,7 @@ internal sealed class ManagerWindow : Window
             foreach (var (id, box) in workloadChoices)
             {
                 box.IsChecked = WorkloadSelection.State(profiles, id, included);
+                box.IsVisible = id != "python" || profiles.ContainsKey(id) || box.IsChecked != false;
                 box.IsEnabled =
                     profiles[id] is JsonArray members
                     && members.Any(p => catalog!.ContainsKey(Files.Text(p)));
@@ -2127,6 +2161,8 @@ internal sealed class ManagerWindow : Window
             {
                 selectionSummary.Text = T("Customized selection. ") + selectionSummary.Text;
             }
+            if (unavailableWorkload)
+                selectionSummary.Text = T("Some choices are unavailable from this source. Review the selection. ") + selectionSummary.Text;
             ShowWizardStep(wizardStep);
         }
     }
@@ -2203,7 +2239,7 @@ internal sealed class ManagerWindow : Window
                     }
                     Control focus = step switch
                     {
-                        0 => workloadChoices.Values.FirstOrDefault(box => box.IsEnabled)
+                        0 => workloadChoices.Values.FirstOrDefault(box => box.IsVisible && box.IsEnabled)
                             ?? (Control)wizardNext,
                         1 => source,
                         _ => wizardNext,
@@ -2286,14 +2322,14 @@ internal sealed class ManagerWindow : Window
             ["profile_visible"] =
                 (!workloadMode || advancedSelection.IsExpanded) && WithinClient(profile),
             ["workload_controls_visible"] =
-                workloadMode && workloadChoices.Values.All(WithinClient),
+                workloadMode && workloadChoices.Values.Where(b => b.IsVisible).All(WithinClient),
             ["wizard"] = wizard,
             ["wizard_step"] = wizardStep,
             ["wizard_heading_visible"] = wizard && WithinClient(wizardHeading),
             ["accessible_wizard_step"] = wizard ? UiAccessibility.Name(wizardHeading) : null,
             ["advanced_selection_expanded"] = workloadMode && advancedSelection.IsExpanded,
             ["workloads"] = new JsonObject(
-                workloadChoices.Select(p => new KeyValuePair<string, JsonNode?>(
+                workloadChoices.Where(p => p.Value.IsVisible).Select(p => new KeyValuePair<string, JsonNode?>(
                     p.Key,
                     JsonValue.Create(p.Value.IsChecked)
                 ))

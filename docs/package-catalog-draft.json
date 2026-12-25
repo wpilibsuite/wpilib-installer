@@ -583,14 +583,7 @@
         "org.wpilib.vscode.wpilib",
         "org.wpilib.vscode.python",
         "org.wpilib.docs.guide",
-        "org.wpilib.docs.python",
-        "org.wpilib.glass",
-        "org.wpilib.outlineviewer",
-        "org.wpilib.sysid",
-        "org.wpilib.datalogtool",
-        "org.wpilib.wpical",
-        "org.wpilib.elastic",
-        "org.wpilib.advantagescope"
+        "org.wpilib.docs.python"
       ],
       "release_scope": "deferred"
     },

@@ -4,6 +4,10 @@
 in the [catalog](release-composition.json). See the [full build instructions](../CONTRIBUTING.md#build-the-full-first-release-catalog)
 and [publication workflow](../deployment/coordinated-releases.md).
 
+The [RobotPy beta 1 dependency check](../docs/robotpy-workload.md#repeat-the-dependency-checks)
+uses a separate [input lock](wpilib-robotpy-lock.json). It stages Linux and
+Systemcore inputs without adding packages to the release catalog.
+
 ## Build-time inventories
 
 The release manifest uses two Maven input policies.

@@ -1,6 +1,6 @@
 # Production-readiness plan
 
-The selected implementation is the NativeAOT C#/Avalonia client in `client/` with a private Qt installation engine. Python is publishing/build/acceptance tooling. This repository has moved beyond choosing an implementation, but **there is no production release readiness claim**. Test artifacts embed disposable public trust and must not be distributed as the production installer.
+The selected implementation is the NativeAOT C#/Avalonia client in `client/` with a private Qt installation engine. The manager does not require a system Python installation. This repository has moved beyond choosing an implementation, but **there is no production release readiness claim**. Test artifacts embed disposable public trust and must not be distributed as the production installer.
 
 ## First release milestone
 
@@ -476,3 +476,19 @@ probe also compiled/executed a vendor library with WPILib and loaded a vendor pl
 beside GradleRIO, verifying marker/transitive resolution and a single shared Gson
 artifact on the plugin classpath. These local commits have not been pushed; the
 Windows/macOS final-code matrix remains pending.
+
+## RobotPy qualification
+
+The [expanded development release](robotpy-workload.md) has separate manifest
+and composition inputs. Keep the existing three-workload release as the
+production default until the following checks are complete.
+
+- [ ] Accept the signed Python-only and mixed installations on all four targets,
+  including Ubuntu 26.04, with clean profiles, offline simulation, editor
+  debugging and retained maintenance.
+- [ ] Complete the redistribution review for CPython, native libraries, wheels
+  and VSIX packages and confirm the shipping artifact hashes.
+- [ ] Deploy to a clean supported Systemcore on an isolated robot network,
+  verify restart and deploy a second revision. Record the host and image.
+- [ ] Review the expanded publisher revisions and registry profiles before
+  switching the production manifest and bootstrap.

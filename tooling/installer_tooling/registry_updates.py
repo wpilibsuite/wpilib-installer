@@ -67,6 +67,8 @@ def validate_source(source):
     for field in ("public_key", "season", "channel", "target"):
         if not isinstance(source.get(field), str) or not source[field]:
             raise ValueError(f"Missing registry bootstrap {field}")
+    if type(source.get("robotpy_workload", False)) is not bool:
+        raise ValueError("Invalid RobotPy workload bootstrap flag")
     if "wpilib_year_folder" in source:
         folder = source["wpilib_year_folder"]
         safe_path(folder)

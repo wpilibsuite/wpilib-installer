@@ -83,6 +83,13 @@ public static class Installation
         );
     }
 
+    public static bool RobotPyWorkload()
+    {
+        using var bootstrap = Resource("bootstrap.json");
+        return bootstrap is not null
+            && JsonNode.Parse(bootstrap)!["robotpy_workload"]?.GetValue<bool>() == true;
+    }
+
     public static string? ReleaseYearFolder()
     {
         using var bootstrap = Resource("bootstrap.json");

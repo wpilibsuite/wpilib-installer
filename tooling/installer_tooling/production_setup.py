@@ -88,6 +88,7 @@ def create_trust(root, manifest, output, *, yubikey_identity=None):
             'public_key': registry_key,
             'archive_policy': dict(INDEFINITE_POLICY),
             'wpilib_year_folder': composition['wpilib_year_folder'],
+            **({'robotpy_workload': True} if 'python' in composition['profiles'] else {}),
             'url': PRIMARY + scope + '/registry/registry.json',
             'tuf': trust(
                 'registry-authority',
@@ -194,6 +195,7 @@ def configure(
                 ]
             )
             or source.get('wpilib_year_folder') != composition['wpilib_year_folder']
+            or source.get('robotpy_workload', False) != ('python' in composition['profiles'])
             or source.get('allow_loopback_http')
             or source.get('transport_mirrors') != MIRRORS
             or source['url'] != PRIMARY + scope + '/registry/registry.json'

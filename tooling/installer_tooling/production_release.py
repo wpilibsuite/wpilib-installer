@@ -72,6 +72,7 @@ def plan(root, path, manifest):
             or source.get('allow_loopback_http')
             or source.get('transport_mirrors') != MIRRORS
             or source.get('wpilib_year_folder') != composition['wpilib_year_folder']
+            or source.get('robotpy_workload', False) != ('python' in composition['profiles'])
             or source['url'] != PRIMARY + scope + '/registry/registry.json'
             or source['tuf']['url'] != PRIMARY + scope + '/registry/tuf'
             or source['client_updates']['url'] != PRIMARY + scope + '/manager/tuf'

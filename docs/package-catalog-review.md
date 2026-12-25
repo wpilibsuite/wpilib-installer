@@ -125,13 +125,19 @@ These are accepted default selections, not hard coupling between tools and SDKs.
 | --- | --- | --- | ---: |
 | C++ development | C++ SDK, WPILib/C++ editor support, guide and C++ API docs | Shared SDK, GradleRIO support, Gradle, JDK, Systemcore toolchain, VS Code | 11 |
 | Java development | Java SDK, WPILib/Java editor support, guide and Java API docs | Shared SDK, GradleRIO support, Gradle, JDK, VS Code; no C++ cross toolchain | 10 |
-| Python development (deferred) | RobotPy deployment assets, WPILib/Python editor support, seven tools, guide and Python API docs | RobotPy host SDK, standalone Python, VS Code; no Java/Gradle/C++ toolchain | 15 |
+| Python development (expanded catalog) | RobotPy deployment assets, WPILib/Python editor support, guide and Python API docs | RobotPy host SDK, standalone Python, VS Code | 8 |
 | Tools only | Seven tools | Only private dependencies inside their payloads | 7 |
 | C++ SDK without editor | C++ SDK | Shared SDK, GradleRIO support, Gradle, JDK, Systemcore toolchain | 6 |
 | Java SDK without editor | Java SDK | Shared SDK, GradleRIO support, Gradle, JDK | 5 |
-| Python SDK without editor (deferred) | RobotPy deployment assets | RobotPy host SDK and Python | 3 |
+| Python SDK without editor (expanded catalog) | RobotPy deployment assets | RobotPy host SDK and Python | 3 |
 | Offline documentation | Guide and all three API references | None | 4 |
 | All first-release components | Every first-release component for this host/Systemcore release, including Romi/XRP and Python API docs; no Python workload | The Systemcore toolchain | 24 |
+
+The [expanded composition](../packaging/release-composition-robotpy.json)
+adds the three RobotPy components and Python editor support. Python and Tools
+together select 15 packages. All four workloads select 26. The expanded
+`full` profile also includes Romi and XRP for a total of 28.
+See [RobotPy qualification](robotpy-workload.md).
 
 Counts are graph checks of the catalog design, not counts of validated release artifacts. A real feed may expose only the subset validated for its host and Systemcore release; omit profiles that cannot be fully satisfied. Profile combinations are unions, so Java+C++ share the JDK, build support and common SDK. Selecting all three initial workloads produces 21 components; the advanced full selection additionally includes Romi, XRP and Python API docs. Each language can be installed without the editor via the corresponding advanced profile. A project choosing a different JDK/Python installation is a future provider/override feature; the default package graph does not rely on system installations.
 

@@ -1,0 +1,53 @@
+{
+  "base": "packaging/release.json",
+  "base_sha256": "60ee5edb2272975b253489ce414aad765f1045a0adb2780bb3e97908ba0efd42",
+  "composition": "packaging/release-composition-robotpy.json",
+  "extension_lock": "packaging/wpilib-extensions-robotpy-lock.json",
+  "extension_sources": [
+    {
+      "destination": "vsCodeExtensions/ms-python.python-2026.14.0.vsix",
+      "format": "file",
+      "sha256": "ab95ae47f4ad9e0afac45c49195446a48b4239121f7ce44c8809ae1915203a6e",
+      "size": 6671771,
+      "url": "https://open-vsx.org/api/ms-python/python/2026.14.0/file/ms-python.python-2026.14.0.vsix"
+    },
+    {
+      "destination": "vsCodeExtensions/ms-python.debugpy-2026.6.0.vsix",
+      "format": "file",
+      "sha256": "a5b8169877cbc836b997d7066e8dac164484c976df1c76cd6c0b0ef66a0163a2",
+      "size": 4708073,
+      "url": "https://open-vsx.org/api/ms-python/debugpy/2026.6.0/file/ms-python.debugpy-2026.6.0.vsix"
+    },
+    {
+      "destination": "vsCodeExtensions/detachhead.basedpyright-1.40.3.vsix",
+      "format": "file",
+      "sha256": "416d421b3b98935181b071744fcc6dafc5d4b3ad1af0a1a41ec1e48df00ff269",
+      "size": 6433288,
+      "url": "https://open-vsx.org/api/detachhead/basedpyright/1.40.3/file/detachhead.basedpyright-1.40.3.vsix"
+    }
+  ],
+  "kind": "wpilib-robotpy-release",
+  "python": {
+    "lock": "packaging/wpilib-robotpy-docs-lock.json",
+    "release": "v2027.1-1.0-beta",
+    "sources": [
+      {
+        "format": "archive",
+        "select": [
+          {
+            "destination": ".",
+            "member": "mostrobotpy"
+          }
+        ],
+        "sha256": "31480c0c0ddce730240b67e7e44d435611acd973d9dca6b5a12e85e427bf510f",
+        "size": 6863381,
+        "url": "https://robotpy.readthedocs.io/_/downloads/robotpy/en/2027.1.0b1/htmlzip/"
+      }
+    ]
+  },
+  "robotpy": {
+    "lock": "packaging/wpilib-robotpy-lock.json",
+    "release": "v2027.1-1.0-beta"
+  },
+  "schema": 1
+}
