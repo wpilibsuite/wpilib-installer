@@ -132,9 +132,9 @@
   "season": "2027",
   "versions": {
     "linux-x64": {
-      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.deploy": "2027.1.0.2003",
       "org.robotpy.python": "3.15.3.1",
-      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.robotpy.sdk": "2027.1.0.2003",
       "org.wpilib.advantagescope": "27.0.0.1",
       "org.wpilib.build": "2027.1.1.0",
       "org.wpilib.cpp": "2027.1.1.0",
@@ -162,9 +162,9 @@
       "org.wpilib.wpical": "2027.1.1.0"
     },
     "macos-arm64": {
-      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.deploy": "2027.1.0.2003",
       "org.robotpy.python": "3.15.3.1",
-      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.robotpy.sdk": "2027.1.0.2003",
       "org.wpilib.advantagescope": "27.0.0.1",
       "org.wpilib.build": "2027.1.1.0",
       "org.wpilib.cpp": "2027.1.1.0",
@@ -192,9 +192,9 @@
       "org.wpilib.wpical": "2027.1.1.0"
     },
     "macos-x64": {
-      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.deploy": "2027.1.0.2003",
       "org.robotpy.python": "3.15.3.1",
-      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.robotpy.sdk": "2027.1.0.2003",
       "org.wpilib.advantagescope": "27.0.0.1",
       "org.wpilib.build": "2027.1.1.0",
       "org.wpilib.cpp": "2027.1.1.0",
@@ -222,9 +222,9 @@
       "org.wpilib.wpical": "2027.1.1.0"
     },
     "windows-x64": {
-      "org.robotpy.deploy": "2027.1.0.2001",
+      "org.robotpy.deploy": "2027.1.0.2003",
       "org.robotpy.python": "3.15.3.1",
-      "org.robotpy.sdk": "2027.1.0.2001",
+      "org.robotpy.sdk": "2027.1.0.2003",
       "org.wpilib.advantagescope": "27.0.0.1",
       "org.wpilib.build": "2027.1.1.0",
       "org.wpilib.cpp": "2027.1.1.0",

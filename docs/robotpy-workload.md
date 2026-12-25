@@ -2,8 +2,9 @@
 
 **Beta 1 development catalog.** See the [project commands](../client/README.md#python-robotpy). A student can select
 **Python (RobotPy)** alone, install from offline media, create a working robot
-project, run tests and simulation, then deploy over the robot network without
-internet access. The computer can start without Python, Java, Gradle or a C++
+project, run tests and simulation, and verify the Systemcore deployment cache
+without internet access. Deployment over the robot network still needs
+physical acceptance. The computer can start without Python, Java, Gradle or a C++
 toolchain. The manager itself stays self-contained.
 
 Keep the [first-release scope](production-readiness.md#first-release-milestone)
@@ -77,7 +78,8 @@ and matched upgrades. Keep its signing keys and fixture store private.
 the baseline probe. Only the signed bundle and matching development manager
 are needed for a fresh offline install.
 
-The SDK and deployment versions encode beta 1 as `2027.1.0.2001`. Reserve
+The SDK and deployment packages use `2027.1.0.2003` for this revision of
+beta 1. The editor and API docs retain their initial beta 1 revision. Reserve
 the fourth field's 1000, 2000, 3000 and 4000 ranges for alpha, beta, release
 candidate and stable revisions respectively. The runtime uses the CPython
 version followed by a packaging revision. Never reuse a version with changed
@@ -121,9 +123,11 @@ The Ubuntu 26.04 test used Xvfb and SDL's software renderer.
 The [probe](../tools/robotpy_probe.py) used a fresh virtual environment in a
 path with spaces, read-only staged inputs and loopback networking only. It
 checked that a robot callback ran while the simulator owned a visible window.
-The 1,961 staged entries totaled 202,581,405 bytes, excluding the project,
-editor, installed-manager cache and recovery space. Clean Desktop, native Mac
-and Windows execution, and a physical Systemcore deployment remain open.
+The 1,961 staged entries total about 203 MB, excluding the project, editor,
+installed-manager cache and recovery space. Each project has its own runtime
+under `.venv/base/python` so editor and command-line bytecode caches stay
+outside the signed installation. The local probe does not cover a clean
+Desktop, other operating systems or a physical Systemcore.
 
 #### Repeat the dependency checks
 

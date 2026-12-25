@@ -48,14 +48,19 @@ exports.run = async () => {
         const lines = document.getText().split('\n');
         const line = lines.findIndex(value => value.includes('wpilib.TimedRobot'));
         const position = new vscode.Position(line, lines[line].indexOf('TimedRobot') + 2);
+        const fromProject = file => {
+          const relative = path.relative(path.join(project, '.venv'), file);
+          return !path.isAbsolute(relative) && !relative.startsWith('..') &&
+            relative.split(path.sep).includes('site-packages') && relative.includes('wpilib');
+        };
         const deadline = Date.now() + 90000;
         do {
           const defs = await vscode.commands.executeCommand('vscode.executeDefinitionProvider', uri, position);
           report.definitions = (defs || []).map(d => (d.uri || d.targetUri).fsPath);
-          if (report.definitions.some(file => file.includes('wpilib') && file.includes('site-packages'))) break;
+          if (report.definitions.some(fromProject)) break;
           await new Promise(resolve => setTimeout(resolve, 1000));
         } while (Date.now() < deadline);
-        if (!report.definitions.some(file => file.includes('wpilib') && file.includes('site-packages')))
+        if (!report.definitions.some(fromProject))
           throw new Error('TimedRobot did not resolve in the installed RobotPy environment');
         const stop = lines.findIndex(value => value.includes('self.ticks += 1'));
         const breakpoint = new vscode.SourceBreakpoint(new vscode.Location(uri, new vscode.Position(stop, 0)));

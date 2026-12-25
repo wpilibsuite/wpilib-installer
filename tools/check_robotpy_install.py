@@ -105,7 +105,9 @@ def exercise(args):
     root = run / 'WPILib installation'
     env = dict(os.environ, HOME=str(home), XDG_DATA_HOME=str(home / 'data'),
                XDG_CONFIG_HOME=str(home / 'config'), XDG_CACHE_HOME=str(home / 'cache'),
-               QT_QPA_PLATFORM='offscreen', PYTHONDONTWRITEBYTECODE='1')
+               QT_QPA_PLATFORM='offscreen')
+    env.pop('PYTHONDONTWRITEBYTECODE', None)
+    env.pop('PYTHONPYCACHEPREFIX', None)
     if os.name == 'nt':
         env.update(USERPROFILE=str(home), APPDATA=str(home / 'AppData/Roaming'),
                    LOCALAPPDATA=str(home / 'AppData/Local'))
@@ -132,6 +134,9 @@ def exercise(args):
     helper = sdk / 'sdk' / ('robotpy.cmd' if os.name == 'nt' else 'robotpy')
     project = run / 'My Robot'
     subprocess.run([helper, 'new', project], env=env, cwd=run, check=True, timeout=240)
+    interpreter = project / '.venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
+    subprocess.run([interpreter, '-m', 'robotpy', 'test', '-j', '1'],
+                   env=env, cwd=project, check=True, timeout=180)
     for action in ('test', 'check-deploy'):
         subprocess.run([helper, action], env=env, cwd=project, check=True, timeout=180)
     assert inventory(sdk) == files, 'Running RobotPy modified installed files'

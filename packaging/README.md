@@ -4,9 +4,11 @@
 in the [catalog](release-composition.json). See the [full build instructions](../CONTRIBUTING.md#build-the-full-first-release-catalog)
 and [publication workflow](../deployment/coordinated-releases.md).
 
-The [RobotPy beta 1 dependency check](../docs/robotpy-workload.md#repeat-the-dependency-checks)
-uses a separate [input lock](wpilib-robotpy-lock.json). It stages Linux and
-Systemcore inputs without adding packages to the release catalog.
+Use [release-robotpy.json](release-robotpy.json) to build the separate
+[28-component RobotPy beta 1 catalog](release-composition-robotpy.json).
+The [dependency check](../docs/robotpy-workload.md#repeat-the-dependency-checks)
+uses the [input lock](wpilib-robotpy-lock.json) for four desktop targets and
+Systemcore. The Linux installation requires Ubuntu 26.04.
 
 ## Build-time inventories
 

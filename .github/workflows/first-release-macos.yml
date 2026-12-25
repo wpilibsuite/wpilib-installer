@@ -53,7 +53,7 @@ jobs:
       - run: python tools/bootstrap_ifw.py
       - name: Check locked extensions and complete publisher composition
         run: python -m unittest -v tests.test_ci_release_media tests.test_extension_packages tests.test_editor_adapter tests.test_first_release tests.test_first_release_runtime tests.test_native_process
-      - name: Assemble all 24 components with disposable trust
+      - name: Assemble the selected catalog with disposable trust
         shell: bash
         env:
           RELEASE_MANIFEST: ${{ inputs.release_manifest }}

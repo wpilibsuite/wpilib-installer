@@ -27,10 +27,10 @@ specific builds tested. The beta requires its own native release matrix.
 | Documentation | WPILib user guide and Java, C++ **and Python API documentation**. Existing Python documentation is explicitly retained without a Python runtime dependency. |
 | Integration | Environment/launch wrappers, tool discovery, icons/shortcuts and editor setup supporting those workloads at the existing fixed roots. Shared generated state needs explicit ownership and safe removal. |
 
-RobotPy's standalone runtime, host SDK/wheels, controller deployment assets and
-Python editor workload are deferred. Their catalog entries remain future design
-work, not first-release blockers. The first-release subset has **24 components and
-7 catalog profiles across 9 publishers**; the `robotpy` publisher supplies only the
+The [RobotPy development catalog](#robotpy-qualification) adds a standalone
+runtime, host SDK and wheels, controller deployment assets and Python editor
+support. The first-release subset keeps **24 components and 7 catalog profiles
+across 9 publishers**. Its `robotpy` publisher supplies only the
 Python API documentation in this milestone. Systemcore remains the only robot
 controller target. Host acceptance remains Windows x64, Linux x64 and macOS
 Intel/ARM64; this component-scope decision does not enable Windows/Linux ARM.

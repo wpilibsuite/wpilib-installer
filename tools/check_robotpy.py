@@ -73,8 +73,6 @@ def check_linux(docker, work):
         '/tmp:exec,size=1g',
         '-e',
         'HOME=/tmp/home',
-        '-e',
-        'PYTHONDONTWRITEBYTECODE=1',
         '-v',
         f'{work}/inputs:/inputs:ro',
         '-w',

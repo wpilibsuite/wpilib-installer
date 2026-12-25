@@ -16,8 +16,9 @@ The selected client is one NativeAOT executable (one `.app` on macOS), containin
 
 `Tuf` 1.1.1 verifies online metadata and root thresholds. Historical cache proofs are authenticated from the original pin through the library's public threshold verifier, solely to establish rollback history; obtaining a usable view still requires a new current-clock `TufClient` verification. No cached root becomes an independent trust anchor.
 
-Release builds open a guided fresh-install wizard with Java, C++ and Tools all
-selected. Each workload can be selected independently. Maintenance shows the same
+The fresh-install wizard selects Java, C++, Tools and, where available,
+[Python (RobotPy)](#python-robotpy). Each workload can be selected independently.
+Maintenance shows the same
 controls initialized from installed packages, including mixed states for partial
 workloads; individual packages and other profiles are under **Advanced selection**.
 Checking a source preserves those choices and makes missing components available.
@@ -174,11 +175,13 @@ Set-Location "$HOME\My Robot"
 In WPILib VS Code, use **WPILib: New RobotPy Project** and choose a new
 folder. Open the project and use **WPILib: Select Python Interpreter** to
 choose its `.venv` if needed. The WPILib test, simulation and debug commands
-use this project environment. The helper creates it from the installed,
-hash-checked wheels. For an existing compatible project run `setup` from the
+use this project environment. The helper copies the bundled Python runtime
+into `.venv` and installs the hash-checked wheels there. Allow an extra
+70–100 MB per project for the runtime in addition to the packages.
+For an existing compatible project run `setup` from the
 project directory. Use `setup --recreate` to move an older environment to a
 backup beside the new one. Uninstalling the SDK preserves your projects and
-environments. They may need the SDK reinstalled to run.
+environments. Reinstall the SDK to use the project helper again.
 
 Run `check-deploy` to verify the local target cache without contacting a
 controller. Only when ready to upload, use `deploy --team 1234` with your

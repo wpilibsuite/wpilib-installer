@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 from installer_tooling.common import atomic_json, digest, safe_path
 from installer_tooling.offline_acceptance import host_target
-from installer_tooling.payload import verify_installed
+from installer_tooling.payload import inventory, verify_installed
 from installer_tooling.macos_ci_firewall import macos_ci_firewall
 
 if __package__:
@@ -248,12 +248,14 @@ def exercise(args):
         python_only = cli('install-python', 'install', '--profile', 'python', *source, '--accept-licenses')
         assert set(python_only['inventory']) == set(catalog['profile_closures']['python'])
         assert len(python_only['inventory']) == 8
+        python_files = inventory(root / 'robotpy')
         launch_window('python-editor', 'launch-editor')
         editor_probe('python-create')
         editor_probe('python')
         helper = root / 'robotpy/sdk' / ('robotpy.cmd' if os.name == 'nt' else 'robotpy')
         result = run_bounded([helper, 'check-deploy'], cwd=projects / 'Python Robot', env=editor_env, timeout=120)
         assert result.returncode == 0, result.stderr
+        assert inventory(root / 'robotpy') == python_files
         record('python-only-project-and-deployment-cache')
     editor_env.update(JAVA_HOME=str(root / 'jdk/25'), GRADLE_USER_HOME=str(profile / 'gradle'))
     installed = cli('install-full', 'install', '--profile', 'full', *source, '--accept-licenses')
@@ -316,6 +318,7 @@ def exercise(args):
     launch_window('editor', 'launch-editor')
     if robotpy:
         editor_probe('python-mixed')
+        assert inventory(root / 'robotpy') == python_files
         for component in ('org.robotpy.python', 'org.robotpy.sdk', 'org.robotpy.deploy'):
             verify_installed(root, state['packages'][component])
     editor_probe('create')
@@ -363,7 +366,14 @@ def exercise(args):
         'metadata': {'isMachineScoped': True}})
     atomic_json(extension_list, registrations)
 
+    if robotpy:
+        project = projects / 'Python Robot'
+        python_hashes = {f: digest(f) for f in (project / 'robot.py', project / 'pyproject.toml',
+                                               project / '.venv/wpilib-robotpy.json')}
+
     def preserved_profile():
+        if robotpy:
+            assert all(digest(f) == expected for f, expected in python_hashes.items())
         assert digest(settings) == settings_hash, 'Managed refresh changed user JSONC settings'
         assert {path.name: digest(path) for path in user_extension.iterdir()} == user_hashes
         assert digest(projects / 'java/build.gradle') == project_hash
@@ -381,6 +391,24 @@ def exercise(args):
     editor_probe('profile-restored')
     preserved_profile()
     record('retained-extension-refresh-preserves-user-settings-extensions-and-projects')
+    if robotpy:
+        # Remove only the language-specific closure from the retained installation.
+        closures = catalog['profile_closures']
+        shared = set().union(*(closures[k] for k in ('java', 'cpp', 'tools')))
+        private = set(closures['python']) - shared
+        removed = cli('remove-python', 'remove',
+                      *(arg for name in sorted(private) for arg in ('--package', name)),
+                      '--accept-licenses')
+        assert set(removed['inventory']) == set(catalog['versions']) - private
+        assert not helper.exists()
+        preserved_profile()
+        restored = cli('reinstall-python', 'install', '--profile', 'python', '--accept-licenses')
+        assert restored['inventory'] == catalog['versions']
+        result = run_bounded([helper, 'test'], cwd=project, env=editor_env, timeout=180)
+        assert result.returncode == 0, result.stderr
+        assert inventory(root / 'robotpy') == python_files
+        preserved_profile()
+        record('retained-python-removal-and-reinstall-preserve-other-workloads')
     cli('uninstall-full', 'uninstall', '--accept-licenses')
     assert cli('installed-empty', 'list')['inventory'] == {}
     shortcuts = cli('refresh-empty-shortcuts', 'refresh-shortcuts')['shortcuts']

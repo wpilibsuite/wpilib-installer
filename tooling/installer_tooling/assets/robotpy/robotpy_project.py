@@ -57,9 +57,15 @@ def setup(recreate):
         backup = Path('.venv-' + uuid.uuid4().hex)
         directory.rename(backup)
         print('Previous environment saved at', backup)
+    directory.mkdir()
     try:
-        directory.mkdir()
-        subprocess.run([sys.executable, '-I', '-B', '-m', 'venv', directory], check=True)
+        # A venv shares its base standard library. Plain Python and editor
+        # tools can write __pycache__ there even when setup itself uses -B.
+        # Keep that base inside the project, outside the signed installation.
+        base = directory / 'base/python'
+        shutil.copytree(ROOT / 'python', base, symlinks=True)
+        interpreter = base / ('python.exe' if os.name == 'nt' else 'bin/python3')
+        subprocess.run([interpreter, '-I', '-B', '-m', 'venv', directory], check=True)
         pip = [python, '-I', '-B', '-m', 'pip', '--isolated', '--disable-pip-version-check', '--no-cache-dir']
         subprocess.run([*pip, 'install', '--no-index', '--find-links', ROOT / 'host-wheels',
                         '--require-hashes', '--only-binary=:all:', '-r', SDK / 'requirements.txt'], check=True)

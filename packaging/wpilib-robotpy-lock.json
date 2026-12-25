@@ -804,8 +804,8 @@
   },
   "versions": {
     "python": "3.15.3.1",
-    "sdk": "2027.1.0.2001",
-    "deploy": "2027.1.0.2001"
+    "sdk": "2027.1.0.2003",
+    "deploy": "2027.1.0.2003"
   },
   "release_date": "2026-12-24",
   "targets": {
@@ -815,7 +815,7 @@
         "license_source_count": 85
       },
       "sdk": {
-        "content_sha256": "58c0e062ce4b53eb197ba93d301fcc4567b62760109b6cf545372072695dade2",
+        "content_sha256": "151ed4b2d1a8a2d565323dd1db7deae304179ef39473b4267a3a2f0c9415ec3f",
         "license_source_count": 99
       },
       "deploy": {
@@ -829,7 +829,7 @@
         "license_source_count": 86
       },
       "sdk": {
-        "content_sha256": "cf4beabe8cf36c6ab44842eed2da696d9ca1cfab24639f66de3d83328b205e02",
+        "content_sha256": "8121f950f9702906c6c1e3d3e83d64b894927f54c3d3b5a5c80a48f8e03fe5af",
         "license_source_count": 101
       },
       "deploy": {
@@ -843,7 +843,7 @@
         "license_source_count": 85
       },
       "sdk": {
-        "content_sha256": "a03e3f3000660b39da96ca449e161d97ac9052f6a02ecbe50cd241044cfa6eff",
+        "content_sha256": "50bbbe1864da301f210b361c5f9f040b8dc4d533380748fb40030ac27fc1d8c8",
         "license_source_count": 99
       },
       "deploy": {
@@ -857,7 +857,7 @@
         "license_source_count": 85
       },
       "sdk": {
-        "content_sha256": "870fd96fa614a69e92443a55413469a00d0c2a2968f4da286ca9cba7cc4f4724",
+        "content_sha256": "a377477f6c9b8589f23bff3f2c8415ad4d5d95962997e87b448f1d866580922e",
         "license_source_count": 99
       },
       "deploy": {
