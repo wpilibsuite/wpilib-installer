@@ -78,7 +78,7 @@ and matched upgrades. Keep its signing keys and fixture store private.
 the baseline probe. Only the signed bundle and matching development manager
 are needed for a fresh offline install.
 
-The SDK and deployment packages use `2027.1.0.2003` for this revision of
+The SDK and deployment packages use `2027.1.0.2005` for this revision of
 beta 1. The editor and API docs retain their initial beta 1 revision. Reserve
 the fourth field's 1000, 2000, 3000 and 4000 ranges for alpha, beta, release
 candidate and stable revisions respectively. The runtime uses the CPython

@@ -134,6 +134,10 @@ def exercise(args):
     helper = sdk / 'sdk' / ('robotpy.cmd' if os.name == 'nt' else 'robotpy')
     project = run / 'My Robot'
     subprocess.run([helper, 'new', project], env=env, cwd=run, check=True, timeout=240)
+    if os.name == 'nt':
+        # Reopen an editor-created project through a different drive-letter spelling.
+        alternate = str(project)[0].swapcase() + str(project)[1:]
+        subprocess.run([helper, 'setup'], env=env, cwd=alternate, check=True, timeout=60)
     interpreter = project / '.venv' / ('Scripts/python.exe' if os.name == 'nt' else 'bin/python')
     subprocess.run([interpreter, '-m', 'robotpy', 'test', '-j', '1'],
                    env=env, cwd=project, check=True, timeout=180)

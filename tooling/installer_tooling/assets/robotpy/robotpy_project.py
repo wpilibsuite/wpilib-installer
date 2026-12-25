@@ -40,8 +40,9 @@ def setup(recreate):
     python = directory / VENV_PYTHON
     marker = directory / 'wpilib-robotpy.json'
     expected = {
-        'sdk': str(SDK),
-        'project': str(Path.cwd()),
+        # VS Code file URIs and cmd.exe can spell the same drive differently.
+        'sdk': os.path.normcase(SDK),
+        'project': os.path.normcase(Path.cwd().resolve()),
         'python': sys.version,
         'version': CONFIG['sdk_version'],
         'requirements': hashlib.sha256((SDK / 'requirements.txt').read_bytes()).hexdigest(),
@@ -51,9 +52,13 @@ def setup(recreate):
         if directory.is_symlink() or directory.is_junction() or not (directory / 'pyvenv.cfg').is_file():
             fail('Refusing to change an unrelated .venv directory or link.')
         if not recreate:
-            if marker.is_file() and json.loads(marker.read_bytes()) == expected and python.is_file():
+            stored = json.loads(marker.read_bytes()) if marker.is_file() else {}
+            if stored == expected and python.is_file():
                 return python
-            fail('Existing .venv does not match this SDK. Use "setup --recreate" to keep a backup and rebuild.')
+            mismatch = [key for key, value in expected.items() if stored.get(key) != value]
+            reason = ', '.join(mismatch) or 'environment layout'
+            fail(f'Existing .venv does not match this SDK ({reason}). '
+                 'Use "setup --recreate" to keep a backup and rebuild.')
         backup = Path('.venv-' + uuid.uuid4().hex)
         directory.rename(backup)
         print('Previous environment saved at', backup)
