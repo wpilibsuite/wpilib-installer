@@ -14,11 +14,11 @@ import time
 
 if __package__:
     from .check_tool_windows import linux, linux_screenshot, macos, windows
-    from .native_process import run_bounded
+    from .native_process import WindowsOwnedProcess, run_bounded
     from .linux_sandbox_probe import linux_renderer_sandbox
 else:
     from check_tool_windows import linux, linux_screenshot, macos, windows
-    from native_process import run_bounded
+    from native_process import WindowsOwnedProcess, run_bounded
     from linux_sandbox_probe import linux_renderer_sandbox
 
 
@@ -106,9 +106,11 @@ def check(root, recipe, work, release, commit, user_data):
             # must not leave any of this disposable editor instance running.
             if os.name == 'nt':
                 if process.poll() is None:
-                    subprocess.run([str(Path(os.environ['SystemRoot']) / 'System32/taskkill.exe'),
-                                    '/PID', str(process.pid), '/T', '/F'], check=True,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+                    owned = WindowsOwnedProcess(process.pid, root)
+                    try:
+                        owned.stop_tree()
+                    finally:
+                        owned.close()
             else:
                 try:
                     os.killpg(process.pid, signal.SIGTERM)
