@@ -50,19 +50,38 @@ internal static class WorkloadSelectionTests
         );
         Require(WorkloadSelection.Available(profiles).Length == 3, "Older catalog changed");
         profiles["python"] = new JsonArray(
-            "org.robotpy.deploy", "org.wpilib.vscode.python", "org.wpilib.docs.python", "shared"
+            "org.robotpy.deploy",
+            "org.wpilib.vscode.python",
+            "org.wpilib.docs.python",
+            "shared"
         );
         Require(
-            WorkloadSelection.State(profiles, "python", new HashSet<string> { "org.wpilib.docs.python", "shared" }) == false,
+            WorkloadSelection.State(
+                profiles,
+                "python",
+                new HashSet<string> { "org.wpilib.docs.python", "shared" }
+            ) == false,
             "Python documentation selected the SDK"
         );
         Require(
-            WorkloadSelection.State(profiles, "python", new HashSet<string> { "org.robotpy.sdk" }) is null,
+            WorkloadSelection.State(profiles, "python", new HashSet<string> { "org.robotpy.sdk" })
+                is null,
             "Missing partial Python SDK state"
         );
-        var mixed = WorkloadSelection.Toggle(packages, profiles, packages.Select(p => p.Key).ToHashSet(), "python", false);
-        Require(!mixed.Any(id => id.StartsWith("org.robotpy.")) && mixed.Contains("shared")
-            && mixed.Contains("extra") && mixed.Contains("java-editor"), "Python removal changed other workloads");
+        var mixed = WorkloadSelection.Toggle(
+            packages,
+            profiles,
+            packages.Select(p => p.Key).ToHashSet(),
+            "python",
+            false
+        );
+        Require(
+            !mixed.Any(id => id.StartsWith("org.robotpy."))
+                && mixed.Contains("shared")
+                && mixed.Contains("extra")
+                && mixed.Contains("java-editor"),
+            "Python removal changed other workloads"
+        );
         for (int mask = 0; mask < (1 << WorkloadSelection.Available(profiles).Length); mask++)
         {
             var roots = new HashSet<string> { "extra" };

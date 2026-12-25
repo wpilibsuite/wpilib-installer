@@ -36,3 +36,8 @@ tools/relink_manager.py text eol=lf
 tools/manager-source-notice.txt text eol=lf
 tools/rebuild_ifw.py text eol=lf
 .github/containers/ifw-rebuild.Dockerfile text eol=lf
+
+# The expanded manifest binds its base and the installed Python editor adapter.
+packaging/release.json text eol=lf
+tooling/installer_tooling/assets/robotpy_editor_adapter.js text eol=lf
+tooling/installer_tooling/assets/robotpy/** text eol=lf

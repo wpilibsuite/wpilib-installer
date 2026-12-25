@@ -183,8 +183,16 @@ internal static class EditorIntegration
         {
             string id = Files.Text(item?["identifier"]?["id"]);
             bool managed = item?["metadata"]?["wpilibManaged"]?.GetValue<bool>() == true;
-            if (known.Contains(id) && (managed || Extensions.Any(pair =>
-                packages.ContainsKey(pair.Key) && pair.Value.Contains(id, StringComparer.OrdinalIgnoreCase))))
+            if (
+                known.Contains(id)
+                && (
+                    managed
+                    || Extensions.Any(pair =>
+                        packages.ContainsKey(pair.Key)
+                        && pair.Value.Contains(id, StringComparer.OrdinalIgnoreCase)
+                    )
+                )
+            )
             {
                 Archive.Require(
                     managed,

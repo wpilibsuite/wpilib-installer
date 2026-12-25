@@ -1112,7 +1112,8 @@ internal sealed class ManagerWindow : Window
                 "Checking a source changed installed package choices"
             );
             var names = WorkloadSelection.Available(profiles!);
-            var members = names.SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
+            var members = names
+                .SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
                 .ToHashSet();
             var extras = original.Except(members).ToHashSet();
             if (names.Contains("python"))
@@ -1120,9 +1121,9 @@ internal sealed class ManagerWindow : Window
             for (int mask = 0; mask < (1 << names.Length); mask++)
             {
                 for (int bit = 0; bit < names.Length; bit++)
-                    workloadChoices[names[bit]].IsChecked =
-                        (mask & (1 << bit)) != 0;
-                var expected = names.Where((_, bit) => (mask & (1 << bit)) != 0)
+                    workloadChoices[names[bit]].IsChecked = (mask & (1 << bit)) != 0;
+                var expected = names
+                    .Where((_, bit) => (mask & (1 << bit)) != 0)
                     .SelectMany(n => profiles![n]!.AsArray().Select(Files.Text))
                     .Concat(extras);
                 Archive.Require(
@@ -1766,7 +1767,12 @@ internal sealed class ManagerWindow : Window
                     foreach (var (id, box) in workloadChoices)
                     {
                         bool offered = profiles[id] is JsonArray { Count: > 0 };
-                        if (!box.IsVisible && offered && !customizedWorkloads && !workloadDefaultsApplied)
+                        if (
+                            !box.IsVisible
+                            && offered
+                            && !customizedWorkloads
+                            && !workloadDefaultsApplied
+                        )
                             box.IsChecked = true;
                         if (!offered)
                         {
@@ -1777,7 +1783,11 @@ internal sealed class ManagerWindow : Window
                         box.IsVisible = id != "python" || offered;
                         box.IsEnabled = offered;
                     }
-                    if (!customizedWorkloads && initial.Profile is null && initial.Packages.Count == 0)
+                    if (
+                        !customizedWorkloads
+                        && initial.Profile is null
+                        && initial.Packages.Count == 0
+                    )
                     {
                         selection.ChooseProfiles(
                             profiles,
@@ -2129,7 +2139,8 @@ internal sealed class ManagerWindow : Window
             foreach (var (id, box) in workloadChoices)
             {
                 box.IsChecked = WorkloadSelection.State(profiles, id, included);
-                box.IsVisible = id != "python" || profiles.ContainsKey(id) || box.IsChecked != false;
+                box.IsVisible =
+                    id != "python" || profiles.ContainsKey(id) || box.IsChecked != false;
                 box.IsEnabled =
                     profiles[id] is JsonArray members
                     && members.Any(p => catalog!.ContainsKey(Files.Text(p)));
@@ -2162,7 +2173,9 @@ internal sealed class ManagerWindow : Window
                 selectionSummary.Text = T("Customized selection. ") + selectionSummary.Text;
             }
             if (unavailableWorkload)
-                selectionSummary.Text = T("Some choices are unavailable from this source. Review the selection. ") + selectionSummary.Text;
+                selectionSummary.Text =
+                    T("Some choices are unavailable from this source. Review the selection. ")
+                    + selectionSummary.Text;
             ShowWizardStep(wizardStep);
         }
     }
@@ -2239,8 +2252,9 @@ internal sealed class ManagerWindow : Window
                     }
                     Control focus = step switch
                     {
-                        0 => workloadChoices.Values.FirstOrDefault(box => box.IsVisible && box.IsEnabled)
-                            ?? (Control)wizardNext,
+                        0 => workloadChoices.Values.FirstOrDefault(box =>
+                            box.IsVisible && box.IsEnabled
+                        ) ?? (Control)wizardNext,
                         1 => source,
                         _ => wizardNext,
                     };
@@ -2329,10 +2343,12 @@ internal sealed class ManagerWindow : Window
             ["accessible_wizard_step"] = wizard ? UiAccessibility.Name(wizardHeading) : null,
             ["advanced_selection_expanded"] = workloadMode && advancedSelection.IsExpanded,
             ["workloads"] = new JsonObject(
-                workloadChoices.Where(p => p.Value.IsVisible).Select(p => new KeyValuePair<string, JsonNode?>(
-                    p.Key,
-                    JsonValue.Create(p.Value.IsChecked)
-                ))
+                workloadChoices
+                    .Where(p => p.Value.IsVisible)
+                    .Select(p => new KeyValuePair<string, JsonNode?>(
+                        p.Key,
+                        JsonValue.Create(p.Value.IsChecked)
+                    ))
             ),
             ["catalog_kind"] =
                 catalog is null ? null
